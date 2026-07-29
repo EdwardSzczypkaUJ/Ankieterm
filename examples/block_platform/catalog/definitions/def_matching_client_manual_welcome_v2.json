@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_matching_client_manual_welcome_v2",
+    "block_type": "matching",
+    "category": "matching",
+    "name": "Dopasowanie podanego klienta — wybór wartości",
+    "description": "Klient lub operator wybiera wartości bezpośrednio w dedykowanym edytorze Matching; system zwraca podobne anonimowe rekordy z CSV V2.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "Kandydaci z CSV",
+        "required": true,
+        "multiple": false,
+        "accepts": [
+          "grouped_dataset",
+          "grouping_result"
+        ],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "matching",
+        "artifact_type": "matching_result",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "query_mode": "manual_profile",
+      "strategy": "similar",
+      "feature_columns": [
+        "age",
+        "edu_level",
+        "fav_animals",
+        "fav_place"
+      ],
+      "similar_features": [],
+      "complementary_features": [],
+      "anchor_features": [
+        "age",
+        "edu_level"
+      ],
+      "mixed_similarity_weight": 0.7,
+      "top_n_per_record": 10,
+      "same_group_only": false,
+      "group_column": "",
+      "id_column": "participant_id",
+      "name_column": "",
+      "selected_record_value": "",
+      "query_id_column": "response_id",
+      "query_name_column": "client_label",
+      "manual_profile_id": "CLIENT-001",
+      "manual_profile_name": "Klient testowy",
+      "manual_profile": {
+        "age": "35-44",
+        "edu_level": "Wyższe",
+        "fav_animals": "Psy",
+        "fav_place": "W górach"
+      },
+      "exclude_self": true,
+      "minimum_score": 0.5,
+      "carry_columns": [
+        "age",
+        "edu_level",
+        "fav_animals",
+        "fav_place",
+        "gender"
+      ],
+      "max_records": 1000,
+      "max_queries": 100
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "matching",
+    "author": "Ankieterm built-in tutorial 3.3.4",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Manual-profile matching for a client choosing values directly in the dedicated Matching editor.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input_definition_ids": [
+        "def_value_mapping_client_matching_v2"
+      ],
+      "source_project_ids": [
+        "project_client_matching_manual_welcome_v2"
+      ]
+    }
+  }
+}

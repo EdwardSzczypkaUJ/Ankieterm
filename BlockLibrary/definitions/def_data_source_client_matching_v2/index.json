@@ -1,0 +1,21 @@
+{
+  "block_type": "data_source",
+  "category": "data_sources",
+  "definition_id": "def_data_source_client_matching_v2",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.509477+00:00",
+  "name": "Uczestnicy V2 z identyfikatorem — 229 rekordów",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.505259+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.507073+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

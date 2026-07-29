@@ -1,0 +1,572 @@
+"""System integrity and documentation audit services for Ankieterm.
+
+The module is intentionally independent from Streamlit so it can be used by:
+- the administrator panel,
+- release verification scripts,
+- automated tests,
+- command-line documentation validation.
+"""
+
+from __future__ import annotations
+
+import fnmatch
+import hashlib
+import json
+import os
+import re
+import tempfile
+from dataclasses import dataclass, asdict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+from ankieterm_blocks.version import BASE_APP_VERSION, BLOCK_PLATFORM_VERSION
+from core.version import APP_AUTHOR, APP_AUTHOR_EMAIL, APP_NAME, APP_VERSION
+from core.i18n_inventory import audit_localization
+
+_TEXT_EXTENSIONS = {".md", ".txt", ".tex", ".json", ".toml", ".yaml", ".yml", ".cff", ".py"}
+_DOC_EXTENSIONS = {".md", ".pdf", ".docx", ".tex"}
+_VERSION_RE = re.compile(r"(?<!\d)(\d+\.\d+\.\d+)(?!\d)")
+_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+
+_MUTABLE_PREFIXES = (
+    ".git/",
+    ".venv/",
+    "venv/",
+    "Projects_Graph/",
+    "Projects/",
+    "BlockLibrary/",
+    "cache/",
+    "logs/",
+    "validation/",
+    ".editor_workspaces/",
+    ".pytest_cache/",
+    ".ruff_cache/",
+    ".mypy_cache/",
+    ".hotfix_backups/",
+    "backups/",
+)
+_MUTABLE_PARTS = {"__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache"}
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _word_count(text: str) -> int:
+    return len(re.findall(r"\b[\wÀ-ž]+\b", text, flags=re.UNICODE))
+
+
+def _version_tuple(value: str) -> tuple[int, int, int]:
+    try:
+        parts = tuple(int(part) for part in value.split("."))
+    except (TypeError, ValueError):
+        return (0, 0, 0)
+    if len(parts) != 3:
+        return (0, 0, 0)
+    return parts  # type: ignore[return-value]
+
+
+def _matches_any(path: str, patterns: Iterable[str]) -> bool:
+    normalized = path.replace("\\", "/")
+    return any(fnmatch.fnmatch(normalized, pattern) for pattern in patterns)
+
+
+def _is_mutable_or_generated(relative: str) -> bool:
+    normalized = relative.replace("\\", "/")
+    if normalized == "FILE_MANIFEST_SHA256.txt":
+        return True
+    if any(normalized.startswith(prefix) for prefix in _MUTABLE_PREFIXES):
+        return True
+    return any(part in _MUTABLE_PARTS for part in Path(normalized).parts)
+
+
+def _load_json(path: Path, default: Any) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeError):
+        return default
+
+
+def _parse_sha_manifest(path: Path) -> tuple[dict[str, str], list[str]]:
+    files: dict[str, str] = {}
+    errors: list[str] = []
+    if not path.is_file():
+        return files, [f"Missing release manifest: {path.name}"]
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeError) as exc:
+        return files, [f"Cannot read release manifest: {exc}"]
+    for number, raw in enumerate(lines, start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split(maxsplit=1)
+        if len(parts) != 2 or not re.fullmatch(r"[0-9a-fA-F]{64}", parts[0]):
+            errors.append(f"Invalid manifest line {number}: {raw}")
+            continue
+        relative = parts[1].strip().replace("\\", "/")
+        files[relative] = parts[0].lower()
+    return files, errors
+
+
+@dataclass(frozen=True)
+class IntegrityItem:
+    path: str
+    status: str
+    expected_sha256: str = ""
+    actual_sha256: str = ""
+    reason: str = ""
+    size_bytes: int = 0
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def audit_original_ui(root: Path) -> dict[str, Any]:
+    """Compare the current installation with the original UI baseline.
+
+    A mismatch listed in ``config/original_ui_exceptions.json`` is an approved
+    platform change, not an integrity failure.  An unlisted mismatch is marked
+    as unexpected and makes the audit fail.
+    """
+
+    manifest_path = root / "config" / "original_ui_manifest.json"
+    exceptions_path = root / "config" / "original_ui_exceptions.json"
+    manifest = _load_json(manifest_path, {})
+    exceptions = _load_json(exceptions_path, {})
+    approved = dict(exceptions.get("approved") or {})
+    files = dict(manifest.get("files") or {})
+    items: list[IntegrityItem] = []
+
+    if str(manifest.get("algorithm") or "").lower() != "sha256":
+        return {
+            "status": "FAIL",
+            "source": str(manifest.get("source") or ""),
+            "algorithm": manifest.get("algorithm"),
+            "summary": {"tracked": len(files), "original": 0, "approved_changes": 0, "unexpected_changes": 0, "missing": 0},
+            "items": [],
+            "errors": ["The original UI manifest does not declare sha256."],
+        }
+
+    for relative, expected in sorted(files.items()):
+        path = root / relative
+        if not path.is_file():
+            items.append(IntegrityItem(path=relative, status="MISSING", expected_sha256=str(expected)))
+            continue
+        actual = _sha256(path)
+        if actual == str(expected).lower():
+            status = "ORIGINAL"
+            reason = "Byte-identical to the original UI baseline."
+        elif relative in approved:
+            status = "APPROVED_CHANGE"
+            reason = str(approved[relative])
+        else:
+            status = "UNEXPECTED_CHANGE"
+            reason = "The file differs from the baseline and is not listed as an approved platform change."
+        items.append(
+            IntegrityItem(
+                path=relative,
+                status=status,
+                expected_sha256=str(expected).lower(),
+                actual_sha256=actual,
+                reason=reason,
+                size_bytes=path.stat().st_size,
+            )
+        )
+
+    counts = {
+        "tracked": len(items),
+        "original": sum(item.status == "ORIGINAL" for item in items),
+        "approved_changes": sum(item.status == "APPROVED_CHANGE" for item in items),
+        "unexpected_changes": sum(item.status == "UNEXPECTED_CHANGE" for item in items),
+        "missing": sum(item.status == "MISSING" for item in items),
+    }
+    tracked = max(1, counts["tracked"])
+    counts["originality_percent"] = round(100.0 * counts["original"] / tracked, 1)
+    counts["compatible_percent"] = round(
+        100.0 * (counts["original"] + counts["approved_changes"]) / tracked,
+        1,
+    )
+    status = "PASS" if counts["unexpected_changes"] == 0 and counts["missing"] == 0 else "FAIL"
+    return {
+        "status": status,
+        "source": str(manifest.get("source") or ""),
+        "algorithm": "sha256",
+        "manifest": manifest_path.relative_to(root).as_posix(),
+        "approved_exceptions": exceptions_path.relative_to(root).as_posix() if exceptions_path.is_file() else "",
+        "summary": counts,
+        "items": [item.to_dict() for item in items],
+        "errors": [],
+    }
+
+
+def audit_release_integrity(root: Path) -> dict[str, Any]:
+    """Compare current application files with the release SHA-256 manifest."""
+
+    manifest_path = root / "FILE_MANIFEST_SHA256.txt"
+    expected_files, parse_errors = _parse_sha_manifest(manifest_path)
+    items: list[IntegrityItem] = []
+    for relative, expected in sorted(expected_files.items()):
+        path = root / relative
+        if not path.is_file():
+            items.append(IntegrityItem(path=relative, status="MISSING", expected_sha256=expected))
+            continue
+        actual = _sha256(path)
+        items.append(
+            IntegrityItem(
+                path=relative,
+                status="EXACT" if actual == expected else "MODIFIED",
+                expected_sha256=expected,
+                actual_sha256=actual,
+                reason=("Matches this release." if actual == expected else "Differs from the installed release manifest."),
+                size_bytes=path.stat().st_size,
+            )
+        )
+
+    extras: list[IntegrityItem] = []
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(root).as_posix()
+        if relative in expected_files or _is_mutable_or_generated(relative):
+            continue
+        extras.append(
+            IntegrityItem(
+                path=relative,
+                status="UNTRACKED",
+                actual_sha256=_sha256(path),
+                reason="File is not listed in the release manifest.",
+                size_bytes=path.stat().st_size,
+            )
+        )
+
+    counts = {
+        "tracked": len(items),
+        "exact": sum(item.status == "EXACT" for item in items),
+        "modified": sum(item.status == "MODIFIED" for item in items),
+        "missing": sum(item.status == "MISSING" for item in items),
+        "untracked": len(extras),
+    }
+    status = "PASS" if not parse_errors and counts["modified"] == 0 and counts["missing"] == 0 else "FAIL"
+    if status == "PASS" and extras:
+        status = "WARN"
+    return {
+        "status": status,
+        "manifest": manifest_path.name,
+        "summary": counts,
+        "items": [item.to_dict() for item in items],
+        "untracked_items": [item.to_dict() for item in extras],
+        "errors": parse_errors,
+    }
+
+
+def _validate_markdown_links(root: Path, path: Path, text: str) -> list[str]:
+    issues: list[str] = []
+    for raw in _LINK_RE.findall(text):
+        target = raw.strip().split("#", 1)[0].strip()
+        if not target or target.startswith(("http://", "https://", "mailto:", "sandbox:")):
+            continue
+        resolved = (path.parent / target).resolve()
+        try:
+            resolved.relative_to(root.resolve())
+        except ValueError:
+            issues.append(f"Link leaves the application directory: {raw}")
+            continue
+        if not resolved.exists():
+            issues.append(f"Missing link target: {raw}")
+    return issues
+
+
+def _document_candidate_paths(root: Path) -> list[Path]:
+    paths: set[Path] = set()
+    for path in root.iterdir():
+        if path.is_file() and path.suffix.lower() in _DOC_EXTENSIONS:
+            paths.add(path)
+    docs = root / "docs"
+    if docs.is_dir():
+        for path in docs.rglob("*"):
+            if path.is_file() and path.suffix.lower() in _DOC_EXTENSIONS:
+                paths.add(path)
+    return sorted(paths)
+
+
+def _extract_versions(path: Path, text: str = "") -> list[str]:
+    candidates = list(_VERSION_RE.findall(path.name))
+    if text:
+        candidates.extend(_VERSION_RE.findall(text[:12000]))
+    seen: list[str] = []
+    for value in candidates:
+        if value not in seen:
+            seen.append(value)
+    return seen
+
+
+def _current_metadata_issues(root: Path) -> list[str]:
+    issues: list[str] = []
+    try:
+        import tomllib
+
+        project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8")).get("project", {})
+        if str(project.get("version")) != APP_VERSION:
+            issues.append("pyproject.toml version differs from core.version.APP_VERSION")
+        if str(project.get("name")) != "ankieterm-block-platform":
+            issues.append("pyproject.toml package name is not ankieterm-block-platform")
+    except Exception as exc:  # pragma: no cover - defensive admin diagnostics
+        issues.append(f"Cannot validate pyproject.toml: {exc}")
+
+    metadata = _load_json(root / "config" / "app_metadata.json", {})
+    expected = {
+        "name": APP_NAME,
+        "version": APP_VERSION,
+        "author": APP_AUTHOR,
+        "author_email": APP_AUTHOR_EMAIL,
+    }
+    for key, value in expected.items():
+        if metadata.get(key) != value:
+            issues.append(f"config/app_metadata.json field {key!r} differs from core.version")
+
+    config = _load_json(root / "config" / "config.json", {})
+    if ((config.get("app") or {}).get("title")) != APP_NAME:
+        issues.append("config/config.json app.title differs from the current product name")
+
+    try:
+        citation = (root / "CITATION.cff").read_text(encoding="utf-8")
+        for value in (APP_NAME, APP_VERSION, APP_AUTHOR, APP_AUTHOR_EMAIL):
+            if value not in citation:
+                issues.append(f"CITATION.cff is missing current metadata: {value}")
+    except OSError as exc:
+        issues.append(f"Cannot read CITATION.cff: {exc}")
+
+    if BLOCK_PLATFORM_VERSION != APP_VERSION:
+        issues.append(
+            f"Public application version {APP_VERSION} differs from Block Platform version {BLOCK_PLATFORM_VERSION}"
+        )
+    if BASE_APP_VERSION != "2.6.23":
+        issues.append(f"Unexpected legacy base version: {BASE_APP_VERSION}")
+    return issues
+
+
+def audit_documentation(root: Path) -> dict[str, Any]:
+    """Validate current documentation and classify stale/historical files."""
+
+    registry_path = root / "config" / "documentation_registry.json"
+    registry = _load_json(registry_path, {})
+    current_version = str(registry.get("current_version") or BLOCK_PLATFORM_VERSION)
+    historical_globs = list(registry.get("historical_globs") or [])
+    ignored_globs = list(registry.get("ignored_globs") or [])
+    forbidden = list(registry.get("forbidden_current_phrases") or [])
+    required_rules = list(registry.get("required") or [])
+    required_by_path = {str(item.get("path")): item for item in required_rules}
+
+    required_items: list[dict[str, Any]] = []
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    for rule in required_rules:
+        relative = str(rule.get("path") or "")
+        path = root / relative
+        item: dict[str, Any] = {
+            "path": relative,
+            "kind": str(rule.get("kind") or path.suffix.lstrip(".")),
+            "required": True,
+            "status": "CURRENT",
+            "issues": [],
+            "size_bytes": path.stat().st_size if path.is_file() else 0,
+            "words": 0,
+            "versions": [],
+        }
+        if not path.is_file():
+            item["status"] = "MISSING"
+            item["issues"].append("Required document is missing.")
+            errors.append(f"Missing document: {relative}")
+            required_items.append(item)
+            continue
+
+        minimum_bytes = int(rule.get("minimum_bytes") or 0)
+        if minimum_bytes and path.stat().st_size < minimum_bytes:
+            item["issues"].append(f"File is too small ({path.stat().st_size} B; minimum {minimum_bytes} B).")
+
+        text = ""
+        if path.suffix.lower() in _TEXT_EXTENSIONS:
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeError) as exc:
+                item["issues"].append(f"Cannot read text: {exc}")
+            item["words"] = _word_count(text)
+            minimum_words = int(rule.get("minimum_words") or 0)
+            if minimum_words and item["words"] < minimum_words:
+                item["issues"].append(
+                    f"Document has {item['words']} words; minimum is {minimum_words}."
+                )
+            for phrase in rule.get("required_phrases") or []:
+                if str(phrase).casefold() not in text.casefold():
+                    item["issues"].append(f"Missing required phrase: {phrase}")
+            for phrase in forbidden:
+                if str(phrase).casefold() in text.casefold():
+                    item["issues"].append(f"Outdated product phrase found: {phrase}")
+            if path.suffix.lower() == ".md":
+                item["issues"].extend(_validate_markdown_links(root, path, text))
+            if APP_AUTHOR not in text or APP_AUTHOR_EMAIL not in text:
+                item["issues"].append("Current author/contact block is missing.")
+        source = str(rule.get("source") or "")
+        if source and not (root / source).is_file():
+            item["issues"].append(f"Declared source document is missing: {source}")
+
+        versions = _extract_versions(path, text)
+        item["versions"] = versions
+        policy = str(rule.get("version_policy") or "")
+        if policy in {"filename-current", "current-content"} and current_version not in versions:
+            item["issues"].append(f"Current version {current_version} is not declared.")
+        elif policy == "sidecar-current" and source:
+            try:
+                source_text = (root / source).read_text(encoding="utf-8")
+            except (OSError, UnicodeError):
+                source_text = ""
+            if current_version not in _extract_versions(root / source, source_text):
+                item["issues"].append(f"Source document {source} is not current for {current_version}.")
+
+        if item["issues"]:
+            item["status"] = "INVALID"
+            errors.extend(f"{relative}: {issue}" for issue in item["issues"])
+        required_items.append(item)
+
+    catalog_items: list[dict[str, Any]] = []
+    required_paths = set(required_by_path)
+    current_tuple = _version_tuple(current_version)
+    for path in _document_candidate_paths(root):
+        relative = path.relative_to(root).as_posix()
+        if _matches_any(relative, ignored_globs):
+            continue
+        if relative in required_paths:
+            continue
+        historical = _matches_any(relative, historical_globs)
+        text = ""
+        if path.suffix.lower() in {".md", ".tex"}:
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeError):
+                text = ""
+        versions = _extract_versions(path, text)
+        stale_versions = [value for value in versions if _version_tuple(value) < current_tuple and value != BASE_APP_VERSION]
+        has_forbidden = any(str(phrase).casefold() in text.casefold() for phrase in forbidden)
+        if historical:
+            status = "HISTORICAL"
+            reason = "Explicitly classified as historical documentation."
+        elif stale_versions or has_forbidden:
+            status = "OUTDATED"
+            reasons = []
+            if stale_versions:
+                reasons.append("older version: " + ", ".join(stale_versions))
+            if has_forbidden:
+                reasons.append("outdated product name")
+            reason = "; ".join(reasons)
+            warnings.append(f"Outdated document: {relative} ({reason})")
+        else:
+            status = "UNREGISTERED"
+            reason = "Document is not part of the current required documentation registry."
+        catalog_items.append(
+            {
+                "path": relative,
+                "status": status,
+                "reason": reason,
+                "size_bytes": path.stat().st_size,
+                "versions": versions,
+            }
+        )
+
+    metadata_issues = _current_metadata_issues(root)
+    errors.extend(metadata_issues)
+    counts = {
+        "required": len(required_items),
+        "current": sum(item["status"] == "CURRENT" for item in required_items),
+        "invalid": sum(item["status"] == "INVALID" for item in required_items),
+        "missing": sum(item["status"] == "MISSING" for item in required_items),
+        "outdated": sum(item["status"] == "OUTDATED" for item in catalog_items),
+        "historical": sum(item["status"] == "HISTORICAL" for item in catalog_items),
+        "unregistered": sum(item["status"] == "UNREGISTERED" for item in catalog_items),
+    }
+    status = "FAIL" if errors else ("WARN" if warnings else "PASS")
+    return {
+        "status": status,
+        "current_version": current_version,
+        "base_version": str(registry.get("base_version") or BASE_APP_VERSION),
+        "registry": registry_path.relative_to(root).as_posix(),
+        "summary": counts,
+        "required_items": required_items,
+        "catalog_items": catalog_items,
+        "metadata_issues": metadata_issues,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def run_system_audit(root: Path) -> dict[str, Any]:
+    root = root.resolve()
+    original = audit_original_ui(root)
+    release = audit_release_integrity(root)
+    documentation = audit_documentation(root)
+    localization = audit_localization(root)
+    statuses = {
+        original["status"],
+        release["status"],
+        documentation["status"],
+        localization["status"],
+    }
+    if "FAIL" in statuses:
+        status = "FAIL"
+    elif "WARN" in statuses:
+        status = "WARN"
+    else:
+        status = "PASS"
+    return {
+        "format": "ankieterm.system-audit.v1",
+        "generated_at_utc": _now_iso(),
+        "root": str(root),
+        "product": APP_NAME,
+        "version": APP_VERSION,
+        "base_version": BASE_APP_VERSION,
+        "status": status,
+        "original_ui": original,
+        "release_integrity": release,
+        "documentation": documentation,
+        "localization": localization,
+    }
+
+
+def write_audit_report(root: Path, result: dict[str, Any], path: Path | None = None) -> Path:
+    output = path or root / "validation" / f"ADMIN_SYSTEM_AUDIT_{APP_VERSION}.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{output.name}.", suffix=".tmp", dir=str(output.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_name, output)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+    return output
+
+
+__all__ = [
+    "audit_original_ui",
+    "audit_release_integrity",
+    "audit_documentation",
+    "audit_localization",
+    "run_system_audit",
+    "write_audit_report",
+]

@@ -1,0 +1,28 @@
+digraph Project {
+  rankdir=TB;
+  graph [fontname=Helvetica];
+  node [shape=box, style=rounded, fontname=Helvetica];
+  "cm_adapter" [label="Profil klienta jako dataset\nPINNED v1 · READY"];
+  "cm_chart" [label="Wykres rankingu\nPINNED v1 · READY"];
+  "cm_clean" [label="Jawne braki odpowiedzi\nPINNED v1 · READY"];
+  "cm_collect" [label="Bieżąca odpowiedź klienta\nPINNED v1 · READY"];
+  "cm_form" [label="Formularz profilu klienta\nPINNED v1 · READY"];
+  "cm_match" [label="Dopasuj klienta\nPINNED v1 · READY"];
+  "cm_model" [label="Model danych uczestników\nPINNED v1 · READY"];
+  "cm_publish" [label="Publikacja formularza\nPINNED v1 · READY"];
+  "cm_report" [label="Raport dopasowania\nPINNED v1 · READY"];
+  "cm_rules" [label="Walidacja profilu klienta\nPINNED v1 · READY"];
+  "cm_source" [label="Uczestnicy V2 z identyfikatorem\nPINNED v1 · READY"];
+  "cm_source" -> "cm_model" [label="dataset → dataset · LATEST"];
+  "cm_model" -> "cm_clean" [label="dataset → dataset · LATEST"];
+  "cm_form" -> "cm_rules" [label="form_schema → form_schema · LATEST"];
+  "cm_rules" -> "cm_publish" [label="validated_form → form · LATEST"];
+  "cm_publish" -> "cm_collect" [label="publication → publication · LATEST"];
+  "cm_collect" -> "cm_adapter" [label="responses → responses · LATEST"];
+  "cm_clean" -> "cm_match" [label="dataset → dataset · LATEST"];
+  "cm_adapter" -> "cm_match" [label="dataset → queries · LATEST"];
+  "cm_match" -> "cm_chart" [label="matching → dataset · LATEST"];
+  "cm_match" -> "cm_report" [label="matching → datasets · LATEST"];
+  "cm_chart" -> "cm_report" [label="chart → charts · LATEST"];
+  "cm_publish" -> "cm_report" [label="publication → forms · LATEST"];
+}

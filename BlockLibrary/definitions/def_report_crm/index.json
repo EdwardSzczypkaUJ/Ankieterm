@@ -1,0 +1,21 @@
+{
+  "block_type": "report",
+  "category": "reports",
+  "definition_id": "def_report_crm",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.486027+00:00",
+  "name": "Raport odpowiedzi połączonych z CRM",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.472462+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.482991+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

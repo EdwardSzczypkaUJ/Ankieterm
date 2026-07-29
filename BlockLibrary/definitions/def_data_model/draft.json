@@ -1,0 +1,108 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "data_model",
+  "category": "data_models",
+  "change_note": "",
+  "created_at": "2026-07-28T21:06:43.167036+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "nullable": {},
+    "roles": {
+      "active": "status",
+      "age": "feature",
+      "availability": "feature",
+      "consent_match": "consent",
+      "contact_style": "feature",
+      "display_name": "label",
+      "edu_level": "feature",
+      "fav_animals": "feature",
+      "fav_place": "feature",
+      "gender": "feature",
+      "goal": "feature",
+      "respondent_id": "identifier",
+      "segment_id": "segment"
+    },
+    "strict": false,
+    "types": {
+      "active": "boolean",
+      "age": "string",
+      "availability": "string",
+      "consent_match": "boolean",
+      "contact_style": "string",
+      "display_name": "string",
+      "edu_level": "string",
+      "fav_animals": "string",
+      "fav_place": "string",
+      "gender": "string",
+      "goal": "string",
+      "respondent_id": "string",
+      "segment_id": "string"
+    }
+  },
+  "definition_id": "def_data_model",
+  "description": "Gotowy model 13 pól respondentów, z rolami identyfikatora, cech, statusu aktywności i zgody.",
+  "implementation": "data_model",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_data_model.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "field_count": 13,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_data_source_csv",
+    "sample": true
+  },
+  "modified_at": "2026-07-28T21:06:43.172927+00:00",
+  "name": "Model danych respondentów demonstracyjnych",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "data_schema",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "schema",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_data_model",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

@@ -1,0 +1,1 @@
+(Age BETWEEN 15 AND 70) AND `First Name` LIKE '%M%' OR Sex = 'Female' AND `Likes tomatoes` = TRUE

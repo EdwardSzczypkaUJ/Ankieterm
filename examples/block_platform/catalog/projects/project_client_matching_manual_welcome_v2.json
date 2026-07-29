@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "kind": "project_graph",
+  "project": {
+    "project_id": "project_client_matching_manual_welcome_v2",
+    "name": "Dopasowanie podanego klienta — wybór wartości z CSV",
+    "description": "Operator lub klient wybiera cztery wartości w edytorze klocka Matching; system porównuje profil z 229 anonimowymi rekordami CSV i tworzy Top 10 oraz raport.",
+    "status": "DRAFT",
+    "tags": [
+      "gotowy",
+      "matching",
+      "csv",
+      "bez-zgody",
+      "manual-profile",
+      "klient"
+    ],
+    "icon": "🎯",
+    "template_key": "client_matching_manual_welcome_v2",
+    "instances": {
+      "cm_source": {
+        "instance_id": "cm_source",
+        "definition_id": "def_data_source_client_matching_v2",
+        "name": "Uczestnicy V2 z identyfikatorem",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "local_revision": 0,
+        "notes": ""
+      },
+      "cm_model": {
+        "instance_id": "cm_model",
+        "definition_id": "def_data_model_client_matching_v2",
+        "name": "Model danych uczestników",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "local_revision": 0,
+        "notes": ""
+      },
+      "cm_clean": {
+        "instance_id": "cm_clean",
+        "definition_id": "def_value_mapping_client_matching_v2",
+        "name": "Jawne braki odpowiedzi",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "local_revision": 0,
+        "notes": ""
+      },
+      "cm_match": {
+        "instance_id": "cm_match",
+        "definition_id": "def_matching_client_manual_welcome_v2",
+        "name": "Podaj profil i dopasuj klienta",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [
+          "matching"
+        ],
+        "local_revision": 0,
+        "notes": ""
+      },
+      "cm_chart": {
+        "instance_id": "cm_chart",
+        "definition_id": "def_chart_client_matching_welcome_v2",
+        "name": "Wykres rankingu",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "local_revision": 0,
+        "notes": ""
+      },
+      "cm_report": {
+        "instance_id": "cm_report",
+        "definition_id": "def_report_client_manual_welcome_v2",
+        "name": "Raport podanego klienta",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "local_revision": 0,
+        "notes": ""
+      }
+    },
+    "connections": [
+      {
+        "connection_id": "cmm_c01",
+        "source_instance_id": "cm_source",
+        "source_port": "dataset",
+        "target_instance_id": "cm_model",
+        "target_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      },
+      {
+        "connection_id": "cmm_c02",
+        "source_instance_id": "cm_model",
+        "source_port": "dataset",
+        "target_instance_id": "cm_clean",
+        "target_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      },
+      {
+        "connection_id": "cmm_c03",
+        "source_instance_id": "cm_clean",
+        "source_port": "dataset",
+        "target_instance_id": "cm_match",
+        "target_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      },
+      {
+        "connection_id": "cmm_c04",
+        "source_instance_id": "cm_match",
+        "source_port": "matching",
+        "target_instance_id": "cm_chart",
+        "target_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      },
+      {
+        "connection_id": "cmm_c05",
+        "source_instance_id": "cm_match",
+        "source_port": "matching",
+        "target_instance_id": "cm_report",
+        "target_port": "datasets",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      },
+      {
+        "connection_id": "cmm_c06",
+        "source_instance_id": "cm_chart",
+        "source_port": "chart",
+        "target_instance_id": "cm_report",
+        "target_port": "charts",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      }
+    ],
+    "public_outputs": {
+      "public_client_matching": {
+        "output_id": "public_client_matching",
+        "name": "Ranking dla bieżącego klienta",
+        "instance_id": "cm_match",
+        "port": "matching",
+        "artifact_type": "matching_result",
+        "description": "Top N anonimowych rekordów dopasowanych do profilu klienta.",
+        "version_mode": "LATEST",
+        "artifact_id": null,
+        "artifact_version": null,
+        "visibility": "PUBLIC"
+      }
+    },
+    "final_artifact_ids": [],
+    "execution_history": [],
+    "graph_revision": 0,
+    "metadata": {
+      "sample": true,
+      "ready_project": true,
+      "catalog_schema_version": 1,
+      "catalog_content": "client_selected_profile_without_consent_column",
+      "local_override_count": 0,
+      "project_management": {
+        "candidate_stream": "reusable and versioned",
+        "client_input_stream": "isolated form branch",
+        "matching_output": "public",
+        "contact_branch": "not included",
+        "stable_candidate_id": "participant_id added in a derived source copy",
+        "definition_versions": "PINNED in the ready template",
+        "experiments": "clone the project instead of editing the ready template",
+        "production_contact": "separate project and private consent source only"
+      },
+      "source_original": "welcome_survey_simple_v2(2).csv",
+      "source_packaged": "DANE_PRZYKLADOWE_V2_Z_ID.csv",
+      "contains_contact_data": false,
+      "contains_consent_column": false,
+      "catalog_role": "ready_project",
+      "scenario": "single client chooses values directly in the Matching editor",
+      "source_file": "welcome_survey_simple_v2(2).csv",
+      "source_record_count": 229,
+      "recommended_project_management": {
+        "development": "clone this template and keep definitions LATEST only during design",
+        "production": "publish definitions and use PINNED versions",
+        "contact": "separate private project after human approval and a lawful contact basis"
+      }
+    }
+  }
+}

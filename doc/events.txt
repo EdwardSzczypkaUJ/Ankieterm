@@ -1,0 +1,16 @@
+Events
+
+
+Jeśli chcesz, by wybrane tematy automatycznie tworzyły statusy (np. deploy.*), dodaj gdzieś przy starcie:
+
+from core import event_bus as E
+from core import status as S
+
+def _deploy_to_status(ev: E.Event):
+    if ev.topic.startswith("deploy."):
+        level = ev.level or "INFO"
+        msg = ev.payload.get("message") or ev.topic
+        S.upsert(ev.object_type or "event", ev.object_id or ev.topic, level, msg,
+                 tag=ev.payload.get("tag","deploy"), source=ev.source)
+
+E.subscribe("deploy.*", _deploy_to_status)

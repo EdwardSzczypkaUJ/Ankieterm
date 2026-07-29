@@ -1,0 +1,24 @@
+flowchart TB
+  n_cm_adapter["Profil klienta jako dataset\nPINNED v1 · READY"]
+  n_cm_chart["Wykres rankingu\nPINNED v1 · READY"]
+  n_cm_clean["Jawne braki odpowiedzi\nPINNED v1 · READY"]
+  n_cm_collect["Bieżąca odpowiedź klienta\nPINNED v1 · READY"]
+  n_cm_form["Formularz profilu klienta\nPINNED v1 · READY"]
+  n_cm_match["Dopasuj klienta\nPINNED v1 · READY"]
+  n_cm_model["Model danych uczestników\nPINNED v1 · READY"]
+  n_cm_publish["Publikacja formularza\nPINNED v1 · READY"]
+  n_cm_report["Raport dopasowania\nPINNED v1 · READY"]
+  n_cm_rules["Walidacja profilu klienta\nPINNED v1 · READY"]
+  n_cm_source["Uczestnicy V2 z identyfikatorem\nPINNED v1 · READY"]
+  n_cm_source -->|"dataset → dataset · LATEST"| n_cm_model
+  n_cm_model -->|"dataset → dataset · LATEST"| n_cm_clean
+  n_cm_form -->|"form_schema → form_schema · LATEST"| n_cm_rules
+  n_cm_rules -->|"validated_form → form · LATEST"| n_cm_publish
+  n_cm_publish -->|"publication → publication · LATEST"| n_cm_collect
+  n_cm_collect -->|"responses → responses · LATEST"| n_cm_adapter
+  n_cm_clean -->|"dataset → dataset · LATEST"| n_cm_match
+  n_cm_adapter -->|"dataset → queries · LATEST"| n_cm_match
+  n_cm_match -->|"matching → dataset · LATEST"| n_cm_chart
+  n_cm_match -->|"matching → datasets · LATEST"| n_cm_report
+  n_cm_chart -->|"chart → charts · LATEST"| n_cm_report
+  n_cm_publish -->|"publication → forms · LATEST"| n_cm_report

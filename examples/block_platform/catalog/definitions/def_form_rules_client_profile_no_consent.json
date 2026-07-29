@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_form_rules_client_profile_no_consent",
+    "block_type": "form_rules",
+    "category": "form_rules",
+    "name": "Walidacja profilu klienta",
+    "description": "Wymaga czterech cech dopasowania i nie dodaje pola zgody, ponieważ projekt nie wysyła wiadomości.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "form_schema",
+        "artifact_type": "form_schema",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "validated_form",
+        "artifact_type": "validated_form_definition",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "rules": [],
+      "metadata": {
+        "required_fields": [
+          "age",
+          "edu_level",
+          "fav_animals",
+          "fav_place"
+        ],
+        "contact_branch_enabled": false
+      }
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "form_rules",
+    "author": "Ankieterm built-in tutorial 3.3.4",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Client-selected profile matching from the user-provided CSV without a consent column.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input_definition_id": "def_form_schema_client_profile_no_consent",
+      "source_project_ids": [
+        "project_client_matching_welcome_v2"
+      ]
+    }
+  }
+}

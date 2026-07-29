@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_response_collector",
+    "block_type": "response_collector",
+    "category": "response_collectors",
+    "name": "Kolektor odpowiedzi na żywo — szkolenie",
+    "description": "Kolektor interaktywny: po publikacji formularza zatrzymuje przepływ do czasu zapisania co najmniej jednej rzeczywistej odpowiedzi.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "publication",
+        "artifact_type": "form_publication",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "responses",
+        "artifact_type": "responses",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "statuses",
+        "artifact_type": "response_statuses",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "collection_mode": "submitted_only",
+      "generate_demo_responses": false,
+      "demo_response_count": 1,
+      "deduplicate_by_token": true,
+      "responses": [],
+      "wait_for_submitted_responses": true,
+      "minimum_submitted_responses": 1,
+      "require_new_submission": false,
+      "use_latest_submitted_response_only": false,
+      "include_test_responses": false
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "response_collector",
+    "author": "Ankieterm built-in interactive workflows 3.3.13",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Human-in-the-loop form gate counts only persisted submissions; configured/demo fixtures cannot bypass it. Imported test responses remain opt-in for collector execution.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_ankieter_full"
+      ],
+      "response_count": 0,
+      "recommended_input_definition_id": "def_form_publisher",
+      "interactive_gate": true,
+      "collection_mode": "submitted_only",
+      "wait_for_submitted_responses": true,
+      "minimum_submitted_responses": 1,
+      "require_new_submission": false,
+      "use_latest_submitted_response_only": false
+    }
+  }
+}

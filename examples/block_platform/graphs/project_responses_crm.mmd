@@ -1,0 +1,13 @@
+flowchart TB
+  n_crm_filter["Aktywni klienci\nPINNED v1 · READY"]
+  n_crm_group["Segmentacja połączonych danych\nPINNED v1 · READY"]
+  n_crm_join["LEFT JOIN odpowiedzi + CRM\nPINNED v1 · READY"]
+  n_crm_report["Raport CRM\nPINNED v1 · READY"]
+  n_crm_source["Źródło CRM\nPINNED v1 · READY"]
+  n_external_project_ankieter_full_public_ankieter_responses["🔗 project_ankieter_full\npublic output"]
+  n_external_project_ankieter_full_public_ankieter_responses -->|"dataset → datasets · LATEST"| n_crm_join
+  n_crm_source -->|"dataset → datasets · LATEST"| n_crm_join
+  n_crm_join -->|"dataset → dataset · LATEST"| n_crm_filter
+  n_crm_filter -->|"dataset → dataset · LATEST"| n_crm_group
+  n_crm_group -->|"grouped_dataset → datasets · LATEST"| n_crm_report
+  n_crm_group -->|"model → models · LATEST"| n_crm_report

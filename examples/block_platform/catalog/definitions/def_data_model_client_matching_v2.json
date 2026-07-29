@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_data_model_client_matching_v2",
+    "block_type": "data_model",
+    "category": "data_models",
+    "name": "Model danych dopasowania klienta V2",
+    "description": "Typy i role dla anonimowych cech uczestników. participant_id jest identyfikatorem, gender domyślnie nie uczestniczy w rankingu.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "schema",
+        "artifact_type": "data_schema",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "types": {
+        "participant_id": "string",
+        "age": "string",
+        "edu_level": "string",
+        "fav_animals": "string",
+        "fav_place": "string",
+        "gender": "string"
+      },
+      "roles": {
+        "participant_id": "identifier",
+        "age": "feature",
+        "edu_level": "feature",
+        "fav_animals": "feature",
+        "fav_place": "feature",
+        "gender": "metadata"
+      },
+      "nullable": {
+        "participant_id": false,
+        "age": false,
+        "edu_level": false,
+        "fav_animals": false,
+        "fav_place": true,
+        "gender": true
+      },
+      "strict": true
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "data_model",
+    "author": "Ankieterm built-in tutorial 3.3.4",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Gotowy przykład dopasowania klienta z rzeczywistego CSV bez danych kontaktowych.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_client_matching_v2"
+      ],
+      "recommended_input_definition_id": "def_data_source_client_matching_v2",
+      "field_count": 6
+    }
+  }
+}

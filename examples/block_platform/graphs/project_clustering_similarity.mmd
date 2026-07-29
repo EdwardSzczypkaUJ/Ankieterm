@@ -1,0 +1,19 @@
+flowchart TB
+  n_cl_chart["Wykres grup\nPINNED v1 · READY"]
+  n_cl_group["Grupowanie\nPINNED v1 · READY"]
+  n_cl_map["Standaryzacja pól\nPINNED v1 · READY"]
+  n_cl_match["Dopasowanie rekordów\nPINNED v1 · READY"]
+  n_cl_model["Model danych\nPINNED v1 · READY"]
+  n_cl_prepare["Przygotowanie\nPINNED v1 · READY"]
+  n_cl_report["Raport klasteryzacji\nPINNED v1 · READY"]
+  n_cl_source["Źródło danych przykładowych\nPINNED v1 · READY"]
+  n_cl_source -->|"dataset → dataset · LATEST"| n_cl_model
+  n_cl_model -->|"dataset → dataset · LATEST"| n_cl_map
+  n_cl_map -->|"dataset → dataset · LATEST"| n_cl_prepare
+  n_cl_prepare -->|"dataset → dataset · LATEST"| n_cl_group
+  n_cl_group -->|"grouped_dataset → dataset · LATEST"| n_cl_match
+  n_cl_group -->|"grouped_dataset → dataset · LATEST"| n_cl_chart
+  n_cl_group -->|"grouped_dataset → datasets · LATEST"| n_cl_report
+  n_cl_match -->|"matching → datasets · LATEST"| n_cl_report
+  n_cl_chart -->|"chart → charts · LATEST"| n_cl_report
+  n_cl_group -->|"model → models · LATEST"| n_cl_report

@@ -1,0 +1,21 @@
+{
+  "block_type": "matching",
+  "category": "matching",
+  "definition_id": "def_matching",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.388188+00:00",
+  "name": "Dopasowanie mixed w obrębie grup",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.383713+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.385431+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+﻿__respondent_id,__token,__consent,__submitted_at,client_label,age,edu_level,fav_animals,fav_place
+,profile-test-001,false,2026-07-22T05:58:00Z,Testowy klient 01,45-54,Podstawowe,Koty,Brak odpowiedzi
+,profile-test-002,false,2026-07-13T02:12:00Z,Testowy klient 02,25-34,Podstawowe,Koty i Psy,Brak odpowiedzi
+,profile-test-003,false,2026-07-09T23:04:00Z,Testowy klient 03,45-54,Wyższe,Psy,Brak odpowiedzi
+,profile-test-004,false,2026-07-06T20:09:00Z,Testowy klient 04,55-64,Średnie,Koty,Brak odpowiedzi
+,profile-test-005,false,2026-07-10T04:30:00Z,Testowy klient 05,25-34,Wyższe,Psy,Brak odpowiedzi
+,profile-test-006,false,2026-07-19T01:44:00Z,Testowy klient 06,55-64,Wyższe,Psy,W lesie
+,profile-test-007,false,2026-07-11T02:33:00Z,Testowy klient 07,25-34,Średnie,Psy,Inne
+,profile-test-008,false,2026-07-20T01:50:00Z,Testowy klient 08,45-54,Średnie,Inne,W górach
+,profile-test-009,false,2026-07-04T04:42:00Z,Testowy klient 09,18-24,Podstawowe,Psy,Brak odpowiedzi
+,profile-test-010,false,2026-07-11T18:25:00Z,Testowy klient 10,55-64,Podstawowe,Inne,Inne
+,profile-test-011,false,2026-07-21T00:22:00Z,Testowy klient 11,35-44,Wyższe,Psy,Inne
+,profile-test-012,false,2026-07-14T04:00:00Z,Testowy klient 12,25-34,Wyższe,Koty,Inne
+,profile-test-013,false,2026-07-23T03:49:00Z,Testowy klient 13,18-24,Podstawowe,Koty,Brak odpowiedzi
+,profile-test-014,false,2026-07-22T21:29:00Z,Testowy klient 14,18-24,Średnie,Inne,W lesie
+,profile-test-015,false,2026-07-14T18:08:00Z,Testowy klient 15,25-34,Średnie,Psy,Nad wodą
+,profile-test-016,false,2026-07-04T07:25:00Z,Testowy klient 16,55-64,Wyższe,Brak ulubionych,Brak odpowiedzi
+,profile-test-017,false,2026-07-16T22:02:00Z,Testowy klient 17,25-34,Podstawowe,Brak ulubionych,W górach
+,profile-test-018,false,2026-07-12T02:19:00Z,Testowy klient 18,18-24,Wyższe,Koty,Nad wodą
+,profile-test-019,false,2026-07-05T21:54:00Z,Testowy klient 19,45-54,Wyższe,Koty,W lesie
+,profile-test-020,false,2026-07-15T02:38:00Z,Testowy klient 20,55-64,Podstawowe,Koty i Psy,Nad wodą
+,profile-test-021,false,2026-07-05T00:47:00Z,Testowy klient 21,45-54,Podstawowe,Inne,Brak odpowiedzi
+,profile-test-022,false,2026-07-16T03:04:00Z,Testowy klient 22,35-44,Wyższe,Inne,W lesie
+,profile-test-023,false,2026-07-12T03:04:00Z,Testowy klient 23,25-34,Wyższe,Brak ulubionych,Nad wodą
+,profile-test-024,false,2026-07-05T02:36:00Z,Testowy klient 24,25-34,Wyższe,Brak ulubionych,Inne

@@ -1,0 +1,64 @@
+{
+  "graph_revision": 0,
+  "layout_version": 4,
+  "mode": "DESIGN",
+  "modified_at": "2026-07-28T21:06:43.742265+00:00",
+  "nodes": {
+    "cl_chart": {
+      "collapsed": false,
+      "manual": false,
+      "x": 520.0,
+      "y": 1430.0
+    },
+    "cl_group": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 1160.0
+    },
+    "cl_map": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 620.0
+    },
+    "cl_match": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 1430.0
+    },
+    "cl_model": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 350.0
+    },
+    "cl_prepare": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 890.0
+    },
+    "cl_report": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 1700.0
+    },
+    "cl_source": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 80.0
+    }
+  },
+  "project_id": "project_clustering_similarity",
+  "simplified": false,
+  "view_revision": 2,
+  "viewport": {
+    "x": 0.0,
+    "y": 0.0,
+    "zoom": 1.0
+  }
+}

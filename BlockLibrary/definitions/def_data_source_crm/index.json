@@ -1,0 +1,21 @@
+{
+  "block_type": "data_source",
+  "category": "data_sources",
+  "definition_id": "def_data_source_crm",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.165520+00:00",
+  "name": "CRM demonstracyjny — 12 klientów",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.161638+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.163413+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

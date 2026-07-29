@@ -1,0 +1,3 @@
+# --- Core UI needed to start the app ---
+streamlit==1.54.0                 # main UI framework
+streamlit-antd-components==0.3.2  # SAC menu and Ant Design components

@@ -1,0 +1,261 @@
+{
+  "project": {
+    "connections": [
+      {
+        "connection_id": "crm_c01",
+        "created_at": "2026-07-28T21:50:32.318095+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "external_ankieter",
+        "source_port": "dataset",
+        "source_project_id": "project_ankieter_full",
+        "source_public_output_id": "public_ankieter_responses",
+        "status": "STALE",
+        "target_instance_id": "crm_join",
+        "target_port": "datasets",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "crm_c02",
+        "created_at": "2026-07-28T21:50:32.318098+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "crm_source",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "crm_join",
+        "target_port": "datasets",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "crm_c03",
+        "created_at": "2026-07-28T21:50:32.318102+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "crm_join",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "crm_filter",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "crm_c04",
+        "created_at": "2026-07-28T21:50:32.318105+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "crm_filter",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "crm_group",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "crm_c05",
+        "created_at": "2026-07-28T21:50:32.318108+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "crm_group",
+        "source_port": "grouped_dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "crm_report",
+        "target_port": "datasets",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "crm_c06",
+        "created_at": "2026-07-28T21:50:32.318111+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "crm_group",
+        "source_port": "model",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "crm_report",
+        "target_port": "models",
+        "version_mode": "LATEST"
+      }
+    ],
+    "created_at": "2026-07-28T21:50:32.854537+00:00",
+    "description": "Publiczne wyjście Ankietera i lokalne źródło CRM łączone w jednym generycznym grafie.",
+    "execution_history": [
+      "run_8657a4e7e56e"
+    ],
+    "final_artifact_ids": [
+      "artifact_bb8813942568"
+    ],
+    "graph_revision": 0,
+    "icon": "🔗",
+    "instances": {
+      "crm_filter": {
+        "created_at": "2026-07-28T21:50:32.318081+00:00",
+        "definition_id": "def_filter_active_customers",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "crm_filter",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318082+00:00",
+        "name": "Aktywni klienci",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "crm_group": {
+        "created_at": "2026-07-28T21:50:32.318086+00:00",
+        "definition_id": "def_grouping_crm",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "crm_group",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318087+00:00",
+        "name": "Segmentacja połączonych danych",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "crm_join": {
+        "created_at": "2026-07-28T21:50:32.318076+00:00",
+        "definition_id": "def_join",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "crm_join",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318077+00:00",
+        "name": "LEFT JOIN odpowiedzi + CRM",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "crm_report": {
+        "created_at": "2026-07-28T21:50:32.318090+00:00",
+        "definition_id": "def_report_crm",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "crm_report",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318092+00:00",
+        "name": "Raport CRM",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "crm_source": {
+        "created_at": "2026-07-28T21:50:32.318069+00:00",
+        "definition_id": "def_data_source_crm",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "crm_source",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318072+00:00",
+        "name": "Źródło CRM",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      }
+    },
+    "metadata": {
+      "catalog_content": "ready_reusable_definitions",
+      "catalog_file": "projects/project_responses_crm.json",
+      "catalog_id": "ankieterm_builtin_examples",
+      "catalog_schema_version": 1,
+      "local_override_count": 0,
+      "ready_project": true,
+      "sample": true
+    },
+    "modified_at": "2026-07-28T21:50:41.681404+00:00",
+    "name": "Połączenie odpowiedzi z CRM",
+    "project_id": "project_responses_crm",
+    "public_outputs": {},
+    "publication_note": "",
+    "publication_status": "DRAFT",
+    "published_at": null,
+    "published_by": "",
+    "published_graph_revision": null,
+    "release_label": "",
+    "release_revision": 0,
+    "status": "READY",
+    "tags": [
+      "gotowy",
+      "wieloprojektowy",
+      "crm"
+    ],
+    "template_key": "responses_crm",
+    "visibility": "PRIVATE"
+  },
+  "security": {
+    "data_samples_exported": false,
+    "note": "Only graph metadata and artifact names are included.",
+    "secrets_exported": false
+  },
+  "view": {
+    "graph_revision": 0,
+    "layout_version": 4,
+    "mode": "DESIGN",
+    "modified_at": "2026-07-28T21:50:32.857697+00:00",
+    "nodes": {
+      "crm_filter": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 620.0
+      },
+      "crm_group": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 890.0
+      },
+      "crm_join": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 350.0
+      },
+      "crm_report": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 1160.0
+      },
+      "crm_source": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 80.0
+      }
+    },
+    "project_id": "project_responses_crm",
+    "simplified": false,
+    "view_revision": 2,
+    "viewport": {
+      "x": 0.0,
+      "y": 0.0,
+      "zoom": 1.0
+    }
+  }
+}

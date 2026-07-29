@@ -1,0 +1,6 @@
+services:
+  survey-studio:
+    build:
+      args:
+        APP_REQUIREMENTS: requirements_min.txt
+    image: ankieterm-block-platform:3.3.52-minimal

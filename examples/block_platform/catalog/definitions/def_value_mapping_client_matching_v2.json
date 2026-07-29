@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_value_mapping_client_matching_v2",
+    "block_type": "value_mapping",
+    "category": "value_mappings",
+    "name": "Braki odpowiedzi → jawna kategoria",
+    "description": "Zamienia braki w fav_place i gender na czytelną kategorię Brak odpowiedzi bez dopisywania zgód ani danych kontaktowych.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "mappings": {
+        "fav_place": {
+          "<NULL>": "Brak odpowiedzi"
+        },
+        "gender": {
+          "<NULL>": "Brak odpowiedzi"
+        }
+      },
+      "strict": false
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "value_mapping",
+    "author": "Ankieterm built-in tutorial 3.3.4",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Gotowy przykład dopasowania klienta z rzeczywistego CSV bez danych kontaktowych.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_client_matching_v2"
+      ],
+      "mapped_columns": [
+        "fav_place",
+        "gender"
+      ],
+      "recommended_input_definition_id": "def_data_model_client_matching_v2"
+    }
+  }
+}

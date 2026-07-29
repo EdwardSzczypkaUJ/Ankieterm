@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_report_client_manual_welcome_v2",
+    "block_type": "report",
+    "category": "reports",
+    "name": "Raport podanego klienta — wybór wartości",
+    "description": "Bogaty raport HTML z profilem wybranym w edytorze Matching, rankingiem i ograniczeniami anonimowego CSV.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "datasets",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": true,
+        "accepts": [
+          "matching_result"
+        ],
+        "contract_schema": {}
+      },
+      {
+        "name": "charts",
+        "artifact_type": "chart",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "forms",
+        "artifact_type": "form_publication",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "models",
+        "artifact_type": "model",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "texts",
+        "artifact_type": "text",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "report",
+        "artifact_type": "report",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "template_id": null,
+      "template_name": "Raport dopasowania podanego klienta",
+      "title": "Dopasowanie podanego klienta do uczestników — CSV bez kolumny zgody",
+      "description": "Klient lub operator wybiera cztery wartości w dedykowanym edytorze. System zwraca ranking anonimowych participant_id; projekt nie wykonuje kontaktu.",
+      "author": "",
+      "language": "pl",
+      "theme": "workshop",
+      "style": "executive",
+      "include_raw_table": true,
+      "include_filters": true,
+      "include_methodology": true,
+      "project_graph_title": "Przepływ dopasowania klienta",
+      "project_graph_description": "Strumień kandydatów z CSV kończy się klockiem Matching, w którym podawany jest profil jednego klienta; wynik zasila wykres i raport.",
+      "sections": [],
+      "executive_summary": "Dla jednego jawnie podanego profilu system zwraca dziesięć najbardziej podobnych anonimowych rekordów.",
+      "methodology": "Porównywane są age, edu_level, fav_animals i fav_place. Braki fav_place są mapowane na Brak danych. Gender nie uczestniczy w wyniku domyślnym.",
+      "data_quality": "Oryginalne źródło ma 229 rekordów i 5 cech. Tutorial tworzy kopię z szóstą, techniczną kolumną participant_id. fav_place zawiera 29 braków, a gender 2 braki; są one jawnie mapowane przed dopasowaniem.",
+      "key_metrics": "Liczba kandydatów, liczba profili klientów, final_score, ranking i cechy wspólne.",
+      "visualizations": "Poziomy wykres Top 10 final_score.",
+      "interpretation": "Wyższy final_score oznacza większe podobieństwo według skonfigurowanych cech, nie ocenę wartości osoby.",
+      "evaluator_assessment": "",
+      "findings": [
+        "Profil klienta jest konfiguracją wejściową klocka Matching, a nie rekordem dopisanym do bazy kandydatów.",
+        "Dopasowanie kończy się rankingiem i raportem; nie wykonuje kontaktu."
+      ],
+      "evidence": [
+        "welcome_survey_simple_v2(2).csv ma 229 rekordów i 5 kolumn cech.",
+        "Kopia tutorialowa dodaje wyłącznie participant_id i nie zawiera e-maila ani kolumny zgody."
+      ],
+      "risks": [
+        "Identyfikator participant_id jest techniczny i zależy od kolejności wierszy w pierwszym imporcie.",
+        "Cechy są deklaratywne i nie powinny służyć do decyzji wysokiego ryzyka."
+      ],
+      "recommendations": [
+        "Trzymać dane kontaktowe i podstawę kontaktu w osobnym, prywatnym źródle oraz dołączać je dopiero po zatwierdzeniu rankingu.",
+        "Wersję produkcyjną przypiąć do opublikowanych wersji klocków PINNED."
+      ],
+      "caveats": [
+        "Gender jest wyłączony z domyślnego dopasowania.",
+        "Wynik zależy od wybranych cech i strategii."
+      ],
+      "follow_up_questions": [
+        "Czy cechy powinny mieć różne wagi?",
+        "Czy potrzebny jest tryb komplementarny?"
+      ],
+      "footer": "Wygenerowano w Ankieterm Block Platform.",
+      "custom_blocks": [],
+      "charts": [],
+      "evaluator_profile": {},
+      "target_audience": "operator projektu",
+      "decision_context": "dobór podobnych uczestników",
+      "evaluator_tone": "neutral",
+      "use_ai": false,
+      "ai_focus": "Wyjaśnij profil podanego klienta, ranking podobnych anonimowych rekordów, jakość dopasowania, ryzyka oraz następne kroki bez sugerowania danych kontaktowych.",
+      "narrative_source": "manual",
+      "narrative_provider": "",
+      "narrative_model": "",
+      "input_text_blocks": [],
+      "auto_visualizations": true,
+      "minimum_chart_count": 4,
+      "maximum_chart_count": 6,
+      "dashboard_columns": 2,
+      "report_type": "matching"
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "report",
+    "author": "Ankieterm built-in tutorial 3.3.4",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Report template for direct manual client-profile matching.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input_definition_id": "def_matching_client_manual_welcome_v2",
+      "source_project_ids": [
+        "project_client_matching_manual_welcome_v2"
+      ]
+    }
+  }
+}

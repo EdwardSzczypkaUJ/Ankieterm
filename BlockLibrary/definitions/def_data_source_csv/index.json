@@ -1,0 +1,21 @@
+{
+  "block_type": "data_source",
+  "category": "data_sources",
+  "definition_id": "def_data_source_csv",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.135251+00:00",
+  "name": "Respondenci demonstracyjni — 480 rekordów",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.131262+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.132776+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

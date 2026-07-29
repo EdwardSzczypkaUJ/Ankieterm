@@ -1,0 +1,91 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "filter",
+  "category": "filters",
+  "change_note": "",
+  "created_at": "2026-07-28T21:06:43.239062+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "condition_tree": {
+      "children1": {
+        "r-active": {
+          "id": "r-active",
+          "properties": {
+            "field": "active_customer",
+            "operator": "equal",
+            "value": true
+          },
+          "type": "rule"
+        }
+      },
+      "id": "g-active",
+      "properties": {
+        "conjunction": "AND",
+        "not": false
+      },
+      "type": "group"
+    },
+    "natural_language": "Klient jest aktywny",
+    "sql": "SELECT * FROM data WHERE active_customer = TRUE"
+  },
+  "definition_id": "def_filter_active_customers",
+  "description": "Gotowy filtr Condition Tree / SQL / NL wybierający active_customer = TRUE.",
+  "implementation": "filter",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_filter_active_customers.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "filter_summary": "active_customer = TRUE",
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input": "dataset po JOIN odpowiedzi + CRM",
+    "sample": true,
+    "source_project_ids": [
+      "project_responses_crm"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.244475+00:00",
+  "name": "Tylko aktywni klienci CRM",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_filter_active_customers",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

@@ -1,0 +1,21 @@
+{
+  "block_type": "data_source",
+  "category": "data_sources",
+  "definition_id": "def_data_source_v2",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.153530+00:00",
+  "name": "DANE_PRZYKŁADOWE_V2 — 229 rekordów",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.150174+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.151680+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

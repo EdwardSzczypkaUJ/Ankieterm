@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_grouping",
+    "block_type": "grouping",
+    "category": "grouping",
+    "name": "KMeans — 5 grup respondentów",
+    "description": "Gotowa konfiguracja KMeans dla pięciu cech po standaryzacji kolumn. Parametry algorytmu, odległości, preprocessingu i jakości są edytowane w Record Grouping Studio.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "model",
+        "artifact_type": "model",
+        "description": "",
+        "required": false,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "grouped_dataset",
+        "artifact_type": "grouped_dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "model",
+        "artifact_type": "model",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "statistics",
+        "artifact_type": "statistics",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "algorithm": "kmeans",
+      "n_clusters": 5,
+      "feature_columns": [
+        "age_band",
+        "education_level",
+        "fav_animals",
+        "fav_place",
+        "gender"
+      ],
+      "exclude_columns": [],
+      "seed": 42,
+      "max_iter": 200,
+      "fallback_to_kmeans": true,
+      "scale": true,
+      "group_column": "_group_id",
+      "auto_select_clusters": false,
+      "min_clusters": 2,
+      "max_clusters": 10,
+      "selection_metric": "silhouette",
+      "numeric_missing_strategy": "median",
+      "categorical_missing_strategy": "constant",
+      "categorical_missing_value": "<missing>",
+      "categorical_encoding": "one_hot",
+      "scaling_method": "standard",
+      "distance_metric": "euclidean",
+      "evaluation_distance_metric": "euclidean",
+      "evaluation_metrics": [
+        "silhouette",
+        "calinski_harabasz",
+        "davies_bouldin"
+      ],
+      "initialization": "k-means++",
+      "n_init": 10,
+      "tolerance": 0.0001,
+      "batch_size": 256,
+      "linkage": "ward",
+      "eps": 0.5,
+      "min_samples": 5,
+      "minkowski_p": 2.0,
+      "birch_threshold": 0.5,
+      "birch_branching_factor": 50,
+      "pycaret_estimator": "kmeans"
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "grouping",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_clustering_similarity"
+      ],
+      "recommended_input_definition_id": "def_column_mapping_clustering"
+    }
+  }
+}

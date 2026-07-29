@@ -1,0 +1,32 @@
+digraph Project {
+  rankdir=TB;
+  graph [fontname=Helvetica];
+  node [shape=box, style=rounded, fontname=Helvetica];
+  "ank_adapter" [label="Dataset odpowiedzi\nPINNED v1 · READY"];
+  "ank_assessment" [label="Wstępna ocena pracy\nPINNED v1 · READY"];
+  "ank_chart" [label="Oceny według działu\nPINNED v1 · READY"];
+  "ank_collect" [label="Zbieranie odpowiedzi\nPINNED v1 · READY"];
+  "ank_columns" [label="Mapowanie odpowiedzi\nPINNED v1 · READY"];
+  "ank_filter" [label="Filtr ocen 3+\nPINNED v1 · READY"];
+  "ank_form" [label="Schemat formularza\nPINNED v1 · READY"];
+  "ank_publish" [label="Publikacja formularza\nPINNED v1 · READY"];
+  "ank_recipients" [label="Źródło respondentów\nPINNED v1 · READY"];
+  "ank_report" [label="Raport HTML\nPINNED v1 · READY"];
+  "ank_rules" [label="Reguły formularza\nPINNED v1 · READY"];
+  "ank_values" [label="Mapowanie wartości\nPINNED v1 · READY"];
+  "ank_recipients" -> "ank_publish" [label="dataset → recipients · LATEST"];
+  "ank_form" -> "ank_rules" [label="form_schema → form_schema · LATEST"];
+  "ank_rules" -> "ank_publish" [label="validated_form → form · LATEST"];
+  "ank_publish" -> "ank_collect" [label="publication → publication · LATEST"];
+  "ank_collect" -> "ank_adapter" [label="responses → responses · LATEST"];
+  "ank_adapter" -> "ank_columns" [label="dataset → dataset · LATEST"];
+  "ank_columns" -> "ank_values" [label="dataset → dataset · LATEST"];
+  "ank_values" -> "ank_filter" [label="dataset → dataset · LATEST"];
+  "ank_filter" -> "ank_chart" [label="dataset → dataset · LATEST"];
+  "ank_filter" -> "ank_report" [label="dataset → datasets · LATEST"];
+  "ank_chart" -> "ank_report" [label="chart → charts · LATEST"];
+  "ank_publish" -> "ank_report" [label="publication → forms · LATEST"];
+  "ank_adapter" -> "ank_assessment" [label="dataset → dataset · LATEST"];
+  "ank_assessment" -> "ank_report" [label="dataset → datasets · LATEST"];
+  "ank_assessment" -> "ank_report" [label="feedback → texts · LATEST"];
+}

@@ -1,0 +1,481 @@
+respondent_id,display_name,segment_id,consent_match,active,age,edu_level,fav_animals,fav_place,goal,contact_style,availability,gender
+demo-0001,Julia N.,social_connectors,True,True,45-54,Wyższe,Inne,W lesie,Networking,Kontakt online,Elastycznie,Mężczyzna
+demo-0002,Michał N.,curious_learners,True,True,25-34,Wyższe,Koty,Inne,Nauka i rozwój,Spotkanie na żywo,Elastycznie,Inna / nie podaję
+demo-0003,Ewa W.,social_connectors,True,True,18-24,Średnie,Koty i Psy,Nad wodą,Wspólny projekt,Rozmowa 1:1,Weekend,Kobieta
+demo-0004,Adam C.,curious_learners,True,True,35-44,Wyższe,Inne,W lesie,Nauka i rozwój,Mała grupa,Weekend,Kobieta
+demo-0005,Jan P.,active_explorers,True,True,<18,Wyższe,Koty i Psy,W lesie,Networking,Spotkanie na żywo,Elastycznie,Inna / nie podaję
+demo-0006,Rafał K.,curious_learners,True,True,35-44,Wyższe,Koty,Nad wodą,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0007,Adam S.,active_explorers,True,True,25-34,Średnie,Koty i Psy,Inne,Networking,Mała grupa,Elastycznie,Inna / nie podaję
+demo-0008,Kamil J.,social_connectors,True,True,45-54,Wyższe,Inne,Nad wodą,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0009,Alicja R.,social_connectors,True,True,25-34,Średnie,Psy,Nad wodą,Networking,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0010,Katarzyna D.,calm_nature_lovers,True,True,>=65,Wyższe,Koty,W lesie,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0011,Robert R.,calm_nature_lovers,True,True,45-54,Średnie,Koty i Psy,W górach,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Inna / nie podaję
+demo-0012,Celina H.,social_connectors,True,True,35-44,Podstawowe,Psy,Inne,Networking,Spotkanie na żywo,Elastycznie,Inna / nie podaję
+demo-0013,Iga J.,curious_learners,True,True,18-24,Wyższe,Inne,W lesie,Nauka i rozwój,Kontakt online,Elastycznie,Kobieta
+demo-0014,Alicja B.,curious_learners,True,True,18-24,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0015,Joanna G.,active_explorers,True,True,18-24,Podstawowe,Koty i Psy,W górach,Aktywność i hobby,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0016,Karolina J.,active_explorers,True,True,25-34,Wyższe,Koty i Psy,W górach,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0017,Celina T.,focused_builders,True,True,25-34,Wyższe,Inne,Nad wodą,Wspólny projekt,Kontakt online,Elastycznie,Mężczyzna
+demo-0018,Alicja N.,active_explorers,True,True,25-34,Średnie,Psy,Nad wodą,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0019,Piotr W.,active_explorers,True,True,25-34,Średnie,Koty,W górach,Aktywność i hobby,Spotkanie na żywo,Weekend,Kobieta
+demo-0020,Grzegorz R.,calm_nature_lovers,True,True,unknown,Średnie,Brak ulubionych,W lesie,Aktywność i hobby,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0021,Mateusz C.,curious_learners,True,True,25-34,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0022,Adam P.,curious_learners,True,True,25-34,Wyższe,Psy,Inne,Aktywność i hobby,Mała grupa,Dni robocze wieczorem,Inna / nie podaję
+demo-0023,Robert D.,calm_nature_lovers,True,True,unknown,Średnie,Koty i Psy,W lesie,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0024,Adam K.,social_connectors,True,True,45-54,Wyższe,Koty i Psy,Inne,Networking,Kontakt online,Weekend,Kobieta
+demo-0025,Kamil A.,curious_learners,True,True,35-44,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0026,Joanna A.,social_connectors,True,True,25-34,Wyższe,Inne,W lesie,Networking,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0027,Julia B.,social_connectors,True,True,18-24,Średnie,Koty i Psy,Inne,Networking,Kontakt online,Weekend,Kobieta
+demo-0028,Wiktor J.,active_explorers,True,True,35-44,Wyższe,Psy,W lesie,Networking,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0029,Rafał K.,focused_builders,True,True,25-34,Wyższe,Inne,Inne,Wspólny projekt,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0030,Karolina N.,active_explorers,True,True,18-24,Wyższe,Koty i Psy,Nad wodą,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0031,Tomasz M.,active_explorers,False,True,55-64,Średnie,Psy,W górach,Aktywność i hobby,Mała grupa,Weekend,Kobieta
+demo-0032,Barbara H.,social_connectors,True,True,18-24,Średnie,Psy,Nad wodą,Networking,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0033,Marek A.,social_connectors,True,True,45-54,Podstawowe,Inne,Inne,Networking,Rozmowa 1:1,Dni robocze wieczorem,Mężczyzna
+demo-0034,Jakub N.,active_explorers,True,True,18-24,Wyższe,Koty,W lesie,Aktywność i hobby,Mała grupa,Weekend,Kobieta
+demo-0035,Natalia L.,calm_nature_lovers,True,True,55-64,Wyższe,Koty i Psy,Nad wodą,Aktywność i hobby,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0036,Patrycja H.,social_connectors,True,False,18-24,Średnie,Inne,Nad wodą,Networking,Mała grupa,Weekend,Kobieta
+demo-0037,Marek S.,focused_builders,True,True,25-34,Wyższe,Brak ulubionych,Nad wodą,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Inna / nie podaję
+demo-0038,Tomasz Z.,social_connectors,True,True,45-54,Wyższe,Psy,Nad wodą,Networking,Kontakt online,Elastycznie,Mężczyzna
+demo-0039,Paweł H.,active_explorers,True,True,25-34,Wyższe,Koty,Inne,Aktywność i hobby,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0040,Paweł A.,focused_builders,True,True,35-44,Średnie,Inne,Inne,Wspólny projekt,Rozmowa 1:1,Dni robocze wieczorem,Mężczyzna
+demo-0041,Celina Z.,calm_nature_lovers,True,True,>=65,Średnie,Brak ulubionych,W lesie,Networking,Mała grupa,Weekend,Mężczyzna
+demo-0042,Renata M.,social_connectors,True,True,35-44,Średnie,Koty i Psy,Inne,Networking,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0043,Barbara H.,focused_builders,True,True,25-34,Podstawowe,Inne,Nad wodą,Wspólny projekt,Rozmowa 1:1,Dni robocze wieczorem,Mężczyzna
+demo-0044,Karolina A.,social_connectors,True,True,45-54,Średnie,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0045,Ewa B.,calm_nature_lovers,True,True,unknown,Podstawowe,Koty,W lesie,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0046,Barbara M.,social_connectors,True,True,25-34,Średnie,Koty i Psy,Inne,Networking,Rozmowa 1:1,Dni robocze wieczorem,Mężczyzna
+demo-0047,Natalia L.,active_explorers,True,True,55-64,Średnie,Koty i Psy,W górach,Aktywność i hobby,Rozmowa 1:1,Weekend,Inna / nie podaję
+demo-0048,Tomasz J.,focused_builders,True,True,35-44,Podstawowe,Inne,Inne,Networking,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0049,Daniel C.,calm_nature_lovers,True,True,>=65,Średnie,Koty,Inne,Aktywność i hobby,Kontakt online,Elastycznie,Kobieta
+demo-0050,Wiktor Z.,calm_nature_lovers,True,True,25-34,Średnie,Koty,Nad wodą,Nauka i rozwój,Mała grupa,Weekend,Mężczyzna
+demo-0051,Wojciech R.,curious_learners,True,True,18-24,Wyższe,Koty,Inne,Nauka i rozwój,Kontakt online,Elastycznie,Kobieta
+demo-0052,Ewa P.,curious_learners,True,True,35-44,Wyższe,Koty,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0053,Alicja B.,active_explorers,True,True,<18,Średnie,Koty i Psy,W lesie,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0054,Sara P.,focused_builders,False,True,35-44,Wyższe,Brak ulubionych,W lesie,Aktywność i hobby,Rozmowa 1:1,Dni robocze rano,Kobieta
+demo-0055,Zofia S.,curious_learners,True,True,18-24,Wyższe,Koty i Psy,Inne,Nauka i rozwój,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0056,Grzegorz D.,focused_builders,True,True,45-54,Średnie,Inne,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Dni robocze wieczorem,Inna / nie podaję
+demo-0057,Anna D.,calm_nature_lovers,True,True,35-44,Średnie,Brak ulubionych,W lesie,Nauka i rozwój,Mała grupa,Weekend,Mężczyzna
+demo-0058,Ewa T.,curious_learners,True,True,25-34,Wyższe,Koty i Psy,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0059,Patrycja A.,social_connectors,True,True,25-34,Średnie,Koty i Psy,Inne,Networking,Kontakt online,Dni robocze rano,Kobieta
+demo-0060,Karolina Z.,active_explorers,True,True,25-34,Wyższe,Psy,Inne,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0061,Magda L.,calm_nature_lovers,True,True,unknown,Wyższe,Koty i Psy,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0062,Rafał B.,active_explorers,True,True,18-24,Średnie,Psy,Nad wodą,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0063,Tomasz J.,social_connectors,True,True,25-34,Średnie,Inne,Nad wodą,Networking,Rozmowa 1:1,Weekend,Kobieta
+demo-0064,Michał M.,focused_builders,True,True,45-54,Wyższe,Inne,Inne,Wspólny projekt,Kontakt online,Elastycznie,Kobieta
+demo-0065,Karol H.,focused_builders,True,True,>=65,Średnie,Brak ulubionych,Inne,Aktywność i hobby,Kontakt online,Elastycznie,Inna / nie podaję
+demo-0066,Lena R.,focused_builders,True,True,25-34,Wyższe,Brak ulubionych,Nad wodą,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0067,Anna A.,calm_nature_lovers,True,True,>=65,Wyższe,Brak ulubionych,Nad wodą,Aktywność i hobby,Mała grupa,Weekend,Kobieta
+demo-0068,Kamil M.,focused_builders,True,True,45-54,Wyższe,Brak ulubionych,Inne,Wspólny projekt,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0069,Jan T.,active_explorers,True,True,18-24,Wyższe,Koty i Psy,W górach,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0070,Iga R.,curious_learners,True,True,18-24,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0071,Adam G.,active_explorers,True,True,35-44,Wyższe,Koty i Psy,W lesie,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0072,Grzegorz P.,social_connectors,True,True,45-54,Wyższe,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0073,Alicja P.,active_explorers,True,True,35-44,Średnie,Psy,W górach,Networking,Rozmowa 1:1,Weekend,Kobieta
+demo-0074,Hanna Z.,calm_nature_lovers,True,True,45-54,Wyższe,Koty,W górach,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Inna / nie podaję
+demo-0075,Wiktor H.,active_explorers,True,True,25-34,Średnie,Psy,Nad wodą,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0076,Katarzyna R.,curious_learners,True,True,45-54,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0077,Natalia N.,curious_learners,True,True,35-44,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Mała grupa,Weekend,Mężczyzna
+demo-0078,Tomasz D.,calm_nature_lovers,True,True,>=65,Średnie,Koty,W górach,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0079,Barbara R.,curious_learners,True,True,18-24,Wyższe,Koty i Psy,W lesie,Nauka i rozwój,Kontakt online,Dni robocze rano,Inna / nie podaję
+demo-0080,Daniel W.,active_explorers,True,True,35-44,Średnie,Psy,W lesie,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0081,Kamil B.,active_explorers,True,True,18-24,Wyższe,Koty i Psy,W lesie,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0082,Paweł M.,curious_learners,False,True,45-54,Podstawowe,Brak ulubionych,Inne,Aktywność i hobby,Kontakt online,Elastycznie,Kobieta
+demo-0083,Dominika H.,social_connectors,True,True,35-44,Wyższe,Inne,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0084,Alicja P.,curious_learners,True,True,55-64,Wyższe,Koty,Inne,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0085,Piotr D.,social_connectors,True,True,>=65,Wyższe,Koty,Nad wodą,Networking,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0086,Dominika K.,curious_learners,True,True,45-54,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Rozmowa 1:1,Dni robocze wieczorem,Kobieta
+demo-0087,Renata P.,curious_learners,True,True,45-54,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0088,Wiktor P.,curious_learners,True,True,18-24,Wyższe,Koty,Nad wodą,Networking,Mała grupa,Elastycznie,Kobieta
+demo-0089,Michał W.,focused_builders,True,True,45-54,Wyższe,Koty,W lesie,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Mężczyzna
+demo-0090,Lena C.,social_connectors,True,True,55-64,Średnie,Inne,Nad wodą,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0091,Adam M.,social_connectors,True,True,unknown,Podstawowe,Koty i Psy,Nad wodą,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0092,Jakub G.,focused_builders,True,True,25-34,Średnie,Inne,W górach,Nauka i rozwój,Mała grupa,Dni robocze rano,Inna / nie podaję
+demo-0093,Julia H.,active_explorers,True,True,25-34,Wyższe,Inne,W górach,Wspólny projekt,Mała grupa,Elastycznie,Inna / nie podaję
+demo-0094,Wojciech J.,focused_builders,True,True,35-44,Średnie,Koty,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0095,Marek T.,focused_builders,True,True,35-44,Wyższe,Inne,Nad wodą,Wspólny projekt,Kontakt online,Dni robocze rano,Kobieta
+demo-0096,Ewa R.,calm_nature_lovers,True,True,55-64,Średnie,Brak ulubionych,W lesie,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0097,Barbara J.,calm_nature_lovers,True,True,>=65,Wyższe,Psy,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Inna / nie podaję
+demo-0098,Robert C.,curious_learners,True,True,45-54,Podstawowe,Psy,Inne,Wspólny projekt,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0099,Olga S.,curious_learners,True,True,45-54,Średnie,Inne,W lesie,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0100,Adam G.,social_connectors,True,True,25-34,Wyższe,Inne,W lesie,Networking,Kontakt online,Elastycznie,Mężczyzna
+demo-0101,Filip H.,calm_nature_lovers,True,True,>=65,Średnie,Brak ulubionych,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0102,Paweł H.,focused_builders,True,True,25-34,Wyższe,Brak ulubionych,Inne,Wspólny projekt,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0103,Sara S.,active_explorers,True,True,45-54,Wyższe,Psy,W lesie,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0104,Celina J.,active_explorers,True,True,25-34,Średnie,Psy,Inne,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0105,Lena H.,social_connectors,True,True,45-54,Wyższe,Psy,Inne,Networking,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0106,Barbara L.,social_connectors,True,True,45-54,Wyższe,Inne,Nad wodą,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0107,Barbara W.,calm_nature_lovers,True,True,45-54,Wyższe,Psy,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0108,Paweł S.,focused_builders,True,True,>=65,Wyższe,Inne,Inne,Wspólny projekt,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0109,Mateusz N.,active_explorers,True,True,35-44,Średnie,Koty i Psy,W lesie,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0110,Kamil P.,curious_learners,True,True,35-44,Wyższe,Koty,W lesie,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0111,Natalia B.,focused_builders,True,True,55-64,Średnie,Brak ulubionych,Inne,Wspólny projekt,Kontakt online,Elastycznie,Inna / nie podaję
+demo-0112,Dominika B.,calm_nature_lovers,True,True,>=65,Wyższe,Koty,W lesie,Aktywność i hobby,Kontakt online,Weekend,Kobieta
+demo-0113,Julia G.,calm_nature_lovers,True,True,45-54,Wyższe,Brak ulubionych,Nad wodą,Aktywność i hobby,Mała grupa,Elastycznie,Inna / nie podaję
+demo-0114,Dominika A.,focused_builders,True,True,25-34,Średnie,Brak ulubionych,Inne,Wspólny projekt,Kontakt online,Elastycznie,Kobieta
+demo-0115,Grzegorz Z.,calm_nature_lovers,True,True,35-44,Wyższe,Brak ulubionych,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Dni robocze rano,Inna / nie podaję
+demo-0116,Marek K.,active_explorers,True,True,35-44,Średnie,Koty i Psy,W górach,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0117,Zofia K.,focused_builders,True,True,35-44,Wyższe,Brak ulubionych,W lesie,Wspólny projekt,Kontakt online,Dni robocze rano,Kobieta
+demo-0118,Hanna D.,social_connectors,True,True,<18,Średnie,Psy,Nad wodą,Networking,Kontakt online,Weekend,Kobieta
+demo-0119,Wojciech P.,curious_learners,True,True,18-24,Wyższe,Inne,Inne,Nauka i rozwój,Kontakt online,Weekend,Mężczyzna
+demo-0120,Celina S.,calm_nature_lovers,True,True,>=65,Średnie,Brak ulubionych,W lesie,Nauka i rozwój,Mała grupa,Weekend,Kobieta
+demo-0121,Wiktor D.,active_explorers,True,False,25-34,Średnie,Koty i Psy,Nad wodą,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0122,Renata G.,focused_builders,True,True,unknown,Średnie,Inne,W lesie,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Mężczyzna
+demo-0123,Hanna T.,curious_learners,True,True,35-44,Wyższe,Inne,W lesie,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0124,Zofia K.,focused_builders,True,True,25-34,Średnie,Brak ulubionych,Inne,Wspólny projekt,Kontakt online,Elastycznie,Mężczyzna
+demo-0125,Magda T.,social_connectors,True,True,18-24,Średnie,Psy,Inne,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0126,Filip K.,calm_nature_lovers,True,True,35-44,Średnie,Brak ulubionych,W lesie,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0127,Joanna C.,focused_builders,True,True,45-54,Wyższe,Inne,Nad wodą,Networking,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0128,Bartosz S.,curious_learners,True,False,18-24,Wyższe,Inne,W lesie,Networking,Mała grupa,Weekend,Kobieta
+demo-0129,Tomasz K.,curious_learners,True,True,45-54,Wyższe,Brak ulubionych,Nad wodą,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0130,Kamil C.,focused_builders,True,True,>=65,Wyższe,Inne,Inne,Wspólny projekt,Spotkanie na żywo,Dni robocze rano,Mężczyzna
+demo-0131,Kamil G.,active_explorers,False,True,18-24,Średnie,Psy,W lesie,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0132,Jakub M.,active_explorers,True,True,35-44,Średnie,Inne,Inne,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0133,Magda A.,active_explorers,False,True,35-44,Wyższe,Koty i Psy,W lesie,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0134,Rafał R.,focused_builders,True,True,25-34,Średnie,Brak ulubionych,Nad wodą,Nauka i rozwój,Spotkanie na żywo,Elastycznie,Inna / nie podaję
+demo-0135,Olga P.,curious_learners,True,True,35-44,Wyższe,Koty,Inne,Networking,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0136,Jan N.,social_connectors,True,True,45-54,Wyższe,Koty i Psy,Nad wodą,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0137,Barbara B.,focused_builders,True,True,25-34,Średnie,Inne,Nad wodą,Wspólny projekt,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0138,Celina Z.,focused_builders,True,True,35-44,Wyższe,Inne,Inne,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0139,Michał R.,social_connectors,True,True,25-34,Podstawowe,Psy,Nad wodą,Networking,Spotkanie na żywo,Dni robocze rano,Mężczyzna
+demo-0140,Julia W.,social_connectors,True,True,18-24,Podstawowe,Koty i Psy,Nad wodą,Networking,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0141,Kamil Z.,focused_builders,True,True,unknown,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Rozmowa 1:1,Dni robocze wieczorem,Inna / nie podaję
+demo-0142,Julia R.,social_connectors,True,False,35-44,Wyższe,Koty i Psy,Inne,Aktywność i hobby,Kontakt online,Dni robocze wieczorem,Inna / nie podaję
+demo-0143,Katarzyna T.,curious_learners,True,True,25-34,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0144,Magda W.,social_connectors,True,True,25-34,Podstawowe,Psy,Nad wodą,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0145,Łukasz R.,active_explorers,True,True,18-24,Wyższe,Koty i Psy,W lesie,Networking,Mała grupa,Elastycznie,Kobieta
+demo-0146,Zofia N.,social_connectors,True,True,18-24,Wyższe,Inne,Inne,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0147,Lena L.,curious_learners,True,True,35-44,Wyższe,Inne,Inne,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0148,Natalia K.,social_connectors,True,True,45-54,Średnie,Inne,Inne,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0149,Łukasz L.,curious_learners,True,True,45-54,Wyższe,Koty,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0150,Patrycja A.,calm_nature_lovers,True,True,unknown,Wyższe,Koty i Psy,Nad wodą,Nauka i rozwój,Mała grupa,Elastycznie,Mężczyzna
+demo-0151,Patrycja R.,calm_nature_lovers,True,True,35-44,Średnie,Brak ulubionych,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0152,Robert S.,focused_builders,True,True,35-44,Średnie,Brak ulubionych,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0153,Zofia K.,curious_learners,True,True,35-44,Wyższe,Koty,W lesie,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0154,Grzegorz C.,active_explorers,True,True,45-54,Wyższe,Koty i Psy,Inne,Networking,Kontakt online,Elastycznie,Mężczyzna
+demo-0155,Tomasz D.,social_connectors,True,True,25-34,Wyższe,Koty i Psy,Nad wodą,Networking,Kontakt online,Elastycznie,Mężczyzna
+demo-0156,Grzegorz A.,active_explorers,True,True,35-44,Średnie,Koty,W górach,Networking,Mała grupa,Elastycznie,Kobieta
+demo-0157,Bartosz S.,social_connectors,True,True,<18,Wyższe,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0158,Łukasz T.,active_explorers,True,True,>=65,Wyższe,Koty i Psy,W górach,Wspólny projekt,Mała grupa,Weekend,Mężczyzna
+demo-0159,Lena J.,focused_builders,True,True,45-54,Średnie,Brak ulubionych,Inne,Aktywność i hobby,Rozmowa 1:1,Dni robocze wieczorem,Kobieta
+demo-0160,Tomasz B.,curious_learners,True,True,35-44,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0161,Karol W.,focused_builders,True,True,25-34,Średnie,Inne,Nad wodą,Nauka i rozwój,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0162,Patrycja C.,calm_nature_lovers,True,True,55-64,Wyższe,Brak ulubionych,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0163,Wojciech T.,focused_builders,True,True,45-54,Średnie,Inne,Nad wodą,Wspólny projekt,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0164,Joanna J.,active_explorers,True,True,>=65,Wyższe,Psy,Nad wodą,Aktywność i hobby,Mała grupa,Elastycznie,Inna / nie podaję
+demo-0165,Paweł T.,curious_learners,True,True,55-64,Wyższe,Inne,Inne,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0166,Wiktor A.,focused_builders,True,True,35-44,Wyższe,Brak ulubionych,W lesie,Aktywność i hobby,Kontakt online,Dni robocze rano,Kobieta
+demo-0167,Renata H.,social_connectors,True,True,35-44,Wyższe,Inne,Nad wodą,Networking,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0168,Iga S.,social_connectors,True,True,45-54,Wyższe,Psy,Inne,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0169,Magda R.,calm_nature_lovers,True,True,55-64,Wyższe,Koty,W lesie,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0170,Katarzyna L.,calm_nature_lovers,True,True,>=65,Wyższe,Brak ulubionych,W lesie,Networking,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0171,Kamil L.,social_connectors,True,True,18-24,Wyższe,Koty i Psy,Nad wodą,Wspólny projekt,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0172,Ewa T.,social_connectors,False,True,35-44,Wyższe,Koty i Psy,Inne,Networking,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0173,Adam J.,active_explorers,True,True,35-44,Średnie,Psy,W górach,Nauka i rozwój,Mała grupa,Elastycznie,Mężczyzna
+demo-0174,Anna P.,social_connectors,True,True,35-44,Wyższe,Inne,Inne,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0175,Ewa C.,active_explorers,True,True,18-24,Wyższe,Psy,W lesie,Networking,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0176,Ewa A.,active_explorers,True,True,18-24,Wyższe,Psy,W lesie,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0177,Anna P.,active_explorers,True,True,18-24,Wyższe,Psy,Inne,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0178,Renata D.,social_connectors,True,True,45-54,Wyższe,Psy,Nad wodą,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0179,Grzegorz M.,active_explorers,True,True,18-24,Wyższe,Psy,W górach,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0180,Karolina G.,curious_learners,True,True,55-64,Wyższe,Brak ulubionych,W lesie,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0181,Renata H.,curious_learners,True,True,45-54,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0182,Alicja C.,curious_learners,True,True,35-44,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0183,Tomasz G.,focused_builders,True,True,unknown,Średnie,Brak ulubionych,Nad wodą,Wspólny projekt,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0184,Ewa H.,active_explorers,False,True,55-64,Średnie,Inne,W lesie,Aktywność i hobby,Mała grupa,Weekend,Kobieta
+demo-0185,Renata S.,focused_builders,True,True,35-44,Wyższe,Inne,W lesie,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0186,Renata K.,calm_nature_lovers,True,True,45-54,Wyższe,Koty,W lesie,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0187,Dominika H.,focused_builders,True,True,55-64,Wyższe,Inne,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0188,Joanna D.,active_explorers,True,True,>=65,Średnie,Koty i Psy,W górach,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0189,Olga M.,focused_builders,True,True,45-54,Średnie,Psy,Nad wodą,Wspólny projekt,Kontakt online,Elastycznie,Kobieta
+demo-0190,Wojciech R.,curious_learners,True,True,45-54,Wyższe,Psy,Inne,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Mężczyzna
+demo-0191,Joanna N.,calm_nature_lovers,True,True,45-54,Wyższe,Koty,Nad wodą,Aktywność i hobby,Kontakt online,Elastycznie,Kobieta
+demo-0192,Iga R.,social_connectors,True,True,25-34,Wyższe,Brak ulubionych,Nad wodą,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0193,Kamil Z.,focused_builders,True,True,45-54,Wyższe,Inne,Inne,Wspólny projekt,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0194,Mateusz T.,curious_learners,True,True,35-44,Wyższe,Koty,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0195,Michał A.,social_connectors,True,True,25-34,Wyższe,Koty i Psy,Inne,Networking,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0196,Anna H.,calm_nature_lovers,False,True,55-64,Wyższe,Psy,Nad wodą,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0197,Grzegorz N.,active_explorers,True,False,18-24,Średnie,Psy,W lesie,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0198,Hanna R.,focused_builders,True,True,45-54,Średnie,Psy,Nad wodą,Networking,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0199,Lena W.,calm_nature_lovers,True,True,45-54,Wyższe,Koty,Nad wodą,Nauka i rozwój,Mała grupa,Elastycznie,Inna / nie podaję
+demo-0200,Celina M.,curious_learners,True,True,18-24,Wyższe,Psy,Nad wodą,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0201,Sara R.,calm_nature_lovers,True,True,<18,Wyższe,Koty,W lesie,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0202,Renata W.,curious_learners,True,True,25-34,Średnie,Koty,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0203,Filip J.,active_explorers,True,True,35-44,Wyższe,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0204,Hanna M.,curious_learners,True,True,25-34,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Mała grupa,Elastycznie,Mężczyzna
+demo-0205,Olga Z.,curious_learners,True,True,35-44,Wyższe,Psy,Inne,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0206,Karolina N.,calm_nature_lovers,True,True,55-64,Średnie,Koty,W lesie,Nauka i rozwój,Kontakt online,Weekend,Mężczyzna
+demo-0207,Julia J.,focused_builders,True,True,35-44,Wyższe,Inne,Nad wodą,Wspólny projekt,Rozmowa 1:1,Dni robocze wieczorem,Mężczyzna
+demo-0208,Mateusz W.,focused_builders,True,True,45-54,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Kontakt online,Weekend,Kobieta
+demo-0209,Marek T.,curious_learners,True,True,35-44,Podstawowe,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0210,Julia K.,focused_builders,True,True,25-34,Średnie,Koty i Psy,Inne,Wspólny projekt,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0211,Zofia N.,social_connectors,True,True,18-24,Średnie,Inne,Inne,Networking,Spotkanie na żywo,Dni robocze rano,Inna / nie podaję
+demo-0212,Iga J.,curious_learners,True,True,45-54,Wyższe,Koty,W lesie,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0213,Magda C.,social_connectors,True,True,35-44,Wyższe,Brak ulubionych,Nad wodą,Networking,Kontakt online,Weekend,Mężczyzna
+demo-0214,Hanna Z.,social_connectors,True,True,45-54,Wyższe,Brak ulubionych,Nad wodą,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0215,Piotr R.,calm_nature_lovers,False,True,25-34,Średnie,Inne,W górach,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0216,Alicja S.,calm_nature_lovers,True,True,55-64,Wyższe,Brak ulubionych,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0217,Dominika T.,calm_nature_lovers,True,True,>=65,Średnie,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Elastycznie,Kobieta
+demo-0218,Joanna P.,active_explorers,True,True,unknown,Wyższe,Koty i Psy,Nad wodą,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0219,Natalia J.,social_connectors,True,True,>=65,Średnie,Koty i Psy,Inne,Nauka i rozwój,Rozmowa 1:1,Dni robocze wieczorem,Mężczyzna
+demo-0220,Daniel K.,social_connectors,True,True,35-44,Wyższe,Psy,W górach,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0221,Robert M.,social_connectors,True,True,35-44,Średnie,Brak ulubionych,Nad wodą,Networking,Spotkanie na żywo,Dni robocze rano,Kobieta
+demo-0222,Daniel N.,calm_nature_lovers,True,True,35-44,Wyższe,Koty i Psy,Inne,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0223,Jakub L.,curious_learners,True,True,>=65,Wyższe,Inne,W lesie,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0224,Jan H.,curious_learners,True,True,25-34,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0225,Wojciech R.,social_connectors,True,True,unknown,Wyższe,Inne,Nad wodą,Networking,Mała grupa,Weekend,Kobieta
+demo-0226,Katarzyna R.,curious_learners,True,True,35-44,Wyższe,Brak ulubionych,W lesie,Wspólny projekt,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0227,Anna C.,calm_nature_lovers,True,True,55-64,Średnie,Koty,W górach,Nauka i rozwój,Rozmowa 1:1,Weekend,Kobieta
+demo-0228,Kamil S.,calm_nature_lovers,True,True,35-44,Wyższe,Brak ulubionych,W lesie,Aktywność i hobby,Mała grupa,Weekend,Kobieta
+demo-0229,Wiktor M.,active_explorers,True,True,18-24,Średnie,Koty i Psy,W lesie,Aktywność i hobby,Spotkanie na żywo,Weekend,Kobieta
+demo-0230,Rafał S.,calm_nature_lovers,True,True,>=65,Wyższe,Brak ulubionych,W lesie,Aktywność i hobby,Mała grupa,Weekend,Kobieta
+demo-0231,Lena W.,social_connectors,True,True,25-34,Wyższe,Psy,Nad wodą,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0232,Marek W.,active_explorers,True,True,55-64,Średnie,Koty i Psy,W górach,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0233,Julia B.,calm_nature_lovers,True,True,>=65,Średnie,Koty i Psy,W lesie,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0234,Olga B.,social_connectors,True,True,45-54,Średnie,Koty i Psy,Nad wodą,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0235,Kamil M.,active_explorers,True,True,18-24,Wyższe,Koty i Psy,W górach,Aktywność i hobby,Spotkanie na żywo,Dni robocze rano,Mężczyzna
+demo-0236,Bartosz A.,social_connectors,True,True,45-54,Średnie,Koty i Psy,Nad wodą,Wspólny projekt,Kontakt online,Weekend,Kobieta
+demo-0237,Iga W.,curious_learners,True,True,35-44,Wyższe,Inne,Inne,Wspólny projekt,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0238,Katarzyna B.,active_explorers,True,False,35-44,Wyższe,Psy,W górach,Aktywność i hobby,Mała grupa,Dni robocze rano,Kobieta
+demo-0239,Robert P.,active_explorers,True,True,35-44,Wyższe,Koty i Psy,W górach,Nauka i rozwój,Mała grupa,Weekend,Kobieta
+demo-0240,Anna W.,social_connectors,True,True,35-44,Wyższe,Psy,Inne,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0241,Renata M.,active_explorers,True,True,18-24,Podstawowe,Psy,W górach,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0242,Olga A.,curious_learners,True,True,unknown,Wyższe,Brak ulubionych,W lesie,Networking,Spotkanie na żywo,Dni robocze rano,Kobieta
+demo-0243,Wiktor N.,curious_learners,True,True,18-24,Średnie,Inne,Inne,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0244,Renata S.,calm_nature_lovers,True,True,18-24,Wyższe,Koty i Psy,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0245,Barbara N.,calm_nature_lovers,True,True,>=65,Średnie,Koty i Psy,Nad wodą,Nauka i rozwój,Mała grupa,Weekend,Mężczyzna
+demo-0246,Jan T.,active_explorers,True,True,18-24,Wyższe,Koty i Psy,W górach,Networking,Mała grupa,Dni robocze rano,Mężczyzna
+demo-0247,Karol R.,curious_learners,True,True,45-54,Wyższe,Inne,Inne,Nauka i rozwój,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0248,Anna T.,active_explorers,True,True,35-44,Średnie,Psy,W górach,Networking,Mała grupa,Elastycznie,Kobieta
+demo-0249,Mateusz P.,social_connectors,True,True,35-44,Wyższe,Inne,Inne,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0250,Kamil D.,curious_learners,True,True,25-34,Wyższe,Inne,Inne,Nauka i rozwój,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0251,Bartosz M.,calm_nature_lovers,True,True,55-64,Średnie,Koty i Psy,Nad wodą,Nauka i rozwój,Mała grupa,Weekend,Mężczyzna
+demo-0252,Daniel A.,active_explorers,True,True,18-24,Średnie,Psy,W górach,Aktywność i hobby,Spotkanie na żywo,Weekend,Kobieta
+demo-0253,Daniel B.,social_connectors,True,True,35-44,Wyższe,Psy,Nad wodą,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0254,Bartosz B.,curious_learners,True,True,25-34,Podstawowe,Koty,Nad wodą,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0255,Filip W.,curious_learners,True,True,>=65,Wyższe,Inne,W lesie,Aktywność i hobby,Spotkanie na żywo,Dni robocze rano,Inna / nie podaję
+demo-0256,Mateusz B.,focused_builders,True,True,25-34,Średnie,Koty,Nad wodą,Networking,Kontakt online,Weekend,Mężczyzna
+demo-0257,Olga W.,calm_nature_lovers,True,True,55-64,Średnie,Brak ulubionych,W lesie,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0258,Daniel K.,active_explorers,True,True,35-44,Średnie,Psy,W górach,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0259,Lena J.,social_connectors,True,True,18-24,Średnie,Psy,Inne,Networking,Mała grupa,Weekend,Mężczyzna
+demo-0260,Grzegorz D.,social_connectors,True,True,18-24,Wyższe,Brak ulubionych,Nad wodą,Nauka i rozwój,Kontakt online,Elastycznie,Inna / nie podaję
+demo-0261,Karolina T.,social_connectors,True,True,45-54,Wyższe,Inne,W lesie,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0262,Jakub C.,active_explorers,True,True,unknown,Wyższe,Psy,W lesie,Networking,Mała grupa,Elastycznie,Kobieta
+demo-0263,Ewa D.,curious_learners,True,True,25-34,Średnie,Inne,W lesie,Networking,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0264,Lena T.,focused_builders,True,True,25-34,Średnie,Brak ulubionych,Nad wodą,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0265,Zofia C.,active_explorers,True,True,45-54,Wyższe,Psy,W górach,Networking,Mała grupa,Weekend,Mężczyzna
+demo-0266,Barbara C.,active_explorers,True,True,35-44,Wyższe,Koty i Psy,W górach,Aktywność i hobby,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0267,Zofia A.,active_explorers,True,True,>=65,Średnie,Koty i Psy,W górach,Networking,Mała grupa,Weekend,Kobieta
+demo-0268,Karol S.,focused_builders,True,True,>=65,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0269,Sara P.,calm_nature_lovers,True,True,35-44,Średnie,Brak ulubionych,W lesie,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Kobieta
+demo-0270,Piotr J.,active_explorers,True,True,25-34,Wyższe,Psy,W lesie,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0271,Dominika C.,focused_builders,True,True,45-54,Wyższe,Brak ulubionych,Inne,Wspólny projekt,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0272,Robert C.,focused_builders,True,True,35-44,Średnie,Inne,Nad wodą,Wspólny projekt,Kontakt online,Weekend,Kobieta
+demo-0273,Olga D.,focused_builders,True,True,25-34,Wyższe,Inne,W lesie,Wspólny projekt,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0274,Joanna R.,curious_learners,True,True,45-54,Wyższe,Inne,Inne,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0275,Tomasz R.,active_explorers,True,True,35-44,Wyższe,Psy,Inne,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0276,Filip S.,curious_learners,True,True,18-24,Wyższe,Koty,Inne,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0277,Lena M.,social_connectors,True,True,45-54,Średnie,Inne,W górach,Networking,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0278,Paweł B.,social_connectors,True,True,18-24,Wyższe,Koty i Psy,Nad wodą,Aktywność i hobby,Spotkanie na żywo,Dni robocze rano,Mężczyzna
+demo-0279,Tomasz H.,social_connectors,True,True,25-34,Średnie,Koty i Psy,W lesie,Networking,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0280,Alicja M.,social_connectors,True,True,25-34,Podstawowe,Inne,Inne,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0281,Tomasz C.,active_explorers,True,True,unknown,Wyższe,Koty i Psy,W lesie,Aktywność i hobby,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0282,Lena T.,calm_nature_lovers,False,True,18-24,Średnie,Koty i Psy,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0283,Sara P.,curious_learners,True,True,35-44,Wyższe,Inne,Inne,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0284,Rafał G.,curious_learners,True,True,35-44,Wyższe,Koty,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0285,Mateusz R.,calm_nature_lovers,True,True,>=65,Wyższe,Koty,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Dni robocze wieczorem,Inna / nie podaję
+demo-0286,Mateusz Z.,social_connectors,True,True,>=65,Średnie,Inne,Inne,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0287,Zofia W.,calm_nature_lovers,True,True,>=65,Wyższe,Koty i Psy,Nad wodą,Networking,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0288,Natalia Z.,active_explorers,True,True,25-34,Wyższe,Koty i Psy,W górach,Wspólny projekt,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0289,Rafał L.,curious_learners,False,True,18-24,Wyższe,Inne,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Inna / nie podaję
+demo-0290,Hanna Z.,social_connectors,True,True,35-44,Średnie,Psy,Inne,Wspólny projekt,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0291,Kamil Z.,curious_learners,True,True,18-24,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0292,Marek P.,calm_nature_lovers,True,True,55-64,Średnie,Psy,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0293,Daniel G.,curious_learners,True,True,35-44,Średnie,Koty,Inne,Nauka i rozwój,Mała grupa,Elastycznie,Mężczyzna
+demo-0294,Ewa M.,social_connectors,True,True,45-54,Wyższe,Koty i Psy,Inne,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0295,Katarzyna H.,active_explorers,True,True,35-44,Średnie,Koty i Psy,W lesie,Networking,Kontakt online,Weekend,Kobieta
+demo-0296,Katarzyna M.,focused_builders,True,True,35-44,Wyższe,Psy,Inne,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Kobieta
+demo-0297,Piotr J.,curious_learners,True,True,25-34,Wyższe,Inne,W lesie,Nauka i rozwój,Mała grupa,Elastycznie,Mężczyzna
+demo-0298,Sara J.,focused_builders,True,True,35-44,Średnie,Inne,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Kobieta
+demo-0299,Katarzyna A.,curious_learners,True,True,25-34,Wyższe,Koty,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Inna / nie podaję
+demo-0300,Hanna K.,active_explorers,True,True,35-44,Wyższe,Psy,W lesie,Aktywność i hobby,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0301,Zofia G.,curious_learners,True,False,<18,Wyższe,Psy,Inne,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0302,Jan P.,curious_learners,True,True,18-24,Wyższe,Inne,W lesie,Wspólny projekt,Kontakt online,Elastycznie,Kobieta
+demo-0303,Rafał N.,curious_learners,True,True,25-34,Wyższe,Inne,Nad wodą,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0304,Olga N.,calm_nature_lovers,True,True,45-54,Podstawowe,Koty i Psy,Nad wodą,Nauka i rozwój,Mała grupa,Weekend,Kobieta
+demo-0305,Lena S.,active_explorers,True,True,18-24,Średnie,Psy,W lesie,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0306,Adam S.,calm_nature_lovers,True,True,45-54,Średnie,Koty,W lesie,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0307,Łukasz A.,social_connectors,True,True,45-54,Średnie,Koty,Inne,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0308,Ewa N.,social_connectors,True,True,55-64,Wyższe,Psy,W górach,Networking,Mała grupa,Elastycznie,Kobieta
+demo-0309,Michał M.,curious_learners,True,True,18-24,Wyższe,Koty,Inne,Nauka i rozwój,Mała grupa,Elastycznie,Mężczyzna
+demo-0310,Alicja R.,active_explorers,True,True,<18,Wyższe,Psy,W lesie,Networking,Mała grupa,Weekend,Mężczyzna
+demo-0311,Sara J.,social_connectors,True,True,55-64,Średnie,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0312,Adam C.,active_explorers,True,True,18-24,Wyższe,Koty i Psy,W lesie,Networking,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0313,Iga W.,active_explorers,True,True,18-24,Średnie,Psy,W górach,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0314,Adam T.,calm_nature_lovers,False,True,unknown,Wyższe,Koty,Nad wodą,Nauka i rozwój,Mała grupa,Weekend,Mężczyzna
+demo-0315,Magda W.,curious_learners,True,True,18-24,Wyższe,Brak ulubionych,Inne,Networking,Mała grupa,Elastycznie,Kobieta
+demo-0316,Jan W.,calm_nature_lovers,True,True,45-54,Wyższe,Koty,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Weekend,Kobieta
+demo-0317,Jan Z.,calm_nature_lovers,True,True,55-64,Średnie,Koty i Psy,Nad wodą,Wspólny projekt,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0318,Magda Z.,calm_nature_lovers,True,False,<18,Wyższe,Koty,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0319,Mateusz L.,calm_nature_lovers,True,True,45-54,Wyższe,Koty,Nad wodą,Aktywność i hobby,Spotkanie na żywo,Dni robocze wieczorem,Inna / nie podaję
+demo-0320,Jakub H.,focused_builders,True,True,35-44,Wyższe,Inne,Inne,Wspólny projekt,Kontakt online,Dni robocze rano,Kobieta
+demo-0321,Wiktor Z.,curious_learners,True,True,45-54,Wyższe,Koty,Inne,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0322,Jakub A.,curious_learners,True,True,18-24,Średnie,Brak ulubionych,W górach,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0323,Wiktor J.,active_explorers,True,True,35-44,Średnie,Koty i Psy,Inne,Aktywność i hobby,Spotkanie na żywo,Weekend,Kobieta
+demo-0324,Olga A.,focused_builders,True,True,25-34,Podstawowe,Inne,Inne,Wspólny projekt,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0325,Mateusz H.,curious_learners,True,True,45-54,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0326,Olga S.,focused_builders,True,False,25-34,Wyższe,Inne,Nad wodą,Nauka i rozwój,Spotkanie na żywo,Dni robocze rano,Mężczyzna
+demo-0327,Natalia S.,curious_learners,True,True,18-24,Średnie,Inne,W lesie,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0328,Daniel M.,curious_learners,True,False,18-24,Wyższe,Brak ulubionych,W górach,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0329,Filip J.,curious_learners,True,True,18-24,Wyższe,Koty i Psy,W lesie,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0330,Filip N.,active_explorers,True,True,35-44,Średnie,Koty i Psy,W lesie,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0331,Jan Z.,active_explorers,True,True,18-24,Wyższe,Psy,W lesie,Aktywność i hobby,Spotkanie na żywo,Dni robocze rano,Mężczyzna
+demo-0332,Anna B.,social_connectors,True,True,25-34,Wyższe,Psy,Inne,Networking,Kontakt online,Weekend,Kobieta
+demo-0333,Anna H.,calm_nature_lovers,True,True,55-64,Podstawowe,Psy,W lesie,Nauka i rozwój,Mała grupa,Weekend,Kobieta
+demo-0334,Katarzyna H.,active_explorers,True,True,18-24,Wyższe,Koty i Psy,W lesie,Networking,Spotkanie na żywo,Dni robocze rano,Mężczyzna
+demo-0335,Kamil K.,active_explorers,True,True,25-34,Średnie,Psy,W górach,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0336,Tomasz G.,social_connectors,True,True,>=65,Wyższe,Koty i Psy,Inne,Networking,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0337,Bartosz K.,focused_builders,True,False,25-34,Wyższe,Brak ulubionych,Nad wodą,Wspólny projekt,Kontakt online,Elastycznie,Mężczyzna
+demo-0338,Jan K.,curious_learners,True,True,25-34,Podstawowe,Brak ulubionych,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0339,Iga Z.,active_explorers,True,True,25-34,Wyższe,Psy,W górach,Aktywność i hobby,Mała grupa,Weekend,Kobieta
+demo-0340,Anna R.,active_explorers,True,True,25-34,Wyższe,Psy,W lesie,Nauka i rozwój,Spotkanie na żywo,Weekend,Kobieta
+demo-0341,Renata H.,social_connectors,True,True,unknown,Podstawowe,Koty i Psy,Nad wodą,Wspólny projekt,Kontakt online,Elastycznie,Mężczyzna
+demo-0342,Paweł C.,calm_nature_lovers,True,True,55-64,Średnie,Brak ulubionych,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0343,Wiktor Z.,focused_builders,True,True,35-44,Wyższe,Brak ulubionych,Nad wodą,Wspólny projekt,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0344,Renata N.,active_explorers,True,True,25-34,Średnie,Psy,W górach,Aktywność i hobby,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0345,Celina C.,focused_builders,True,True,45-54,Wyższe,Inne,Inne,Wspólny projekt,Rozmowa 1:1,Weekend,Kobieta
+demo-0346,Jakub C.,active_explorers,True,True,25-34,Średnie,Koty i Psy,W lesie,Networking,Mała grupa,Weekend,Kobieta
+demo-0347,Tomasz S.,curious_learners,True,True,18-24,Wyższe,Koty,W lesie,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0348,Wojciech L.,curious_learners,True,True,18-24,Średnie,Koty,Inne,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0349,Sara C.,focused_builders,True,True,25-34,Wyższe,Brak ulubionych,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Dni robocze rano,Kobieta
+demo-0350,Karolina W.,calm_nature_lovers,True,True,>=65,Średnie,Koty,Nad wodą,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0351,Karol Z.,focused_builders,True,True,45-54,Średnie,Inne,Inne,Wspólny projekt,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0352,Zofia N.,focused_builders,True,True,unknown,Średnie,Brak ulubionych,Inne,Wspólny projekt,Kontakt online,Elastycznie,Inna / nie podaję
+demo-0353,Filip W.,active_explorers,True,True,35-44,Wyższe,Psy,W lesie,Aktywność i hobby,Mała grupa,Elastycznie,Mężczyzna
+demo-0354,Michał K.,curious_learners,True,True,18-24,Wyższe,Inne,W górach,Nauka i rozwój,Mała grupa,Dni robocze rano,Kobieta
+demo-0355,Karol M.,calm_nature_lovers,True,True,>=65,Średnie,Koty i Psy,W lesie,Networking,Mała grupa,Elastycznie,Kobieta
+demo-0356,Daniel W.,calm_nature_lovers,True,True,55-64,Średnie,Koty,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0357,Paweł Z.,active_explorers,True,True,35-44,Średnie,Psy,W górach,Nauka i rozwój,Mała grupa,Weekend,Inna / nie podaję
+demo-0358,Lena L.,active_explorers,True,True,35-44,Średnie,Psy,W lesie,Networking,Mała grupa,Weekend,Mężczyzna
+demo-0359,Piotr P.,social_connectors,True,True,45-54,Średnie,Inne,Nad wodą,Networking,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0360,Ewa A.,focused_builders,True,True,25-34,Wyższe,Brak ulubionych,Inne,Wspólny projekt,Kontakt online,Elastycznie,Kobieta
+demo-0361,Jakub G.,calm_nature_lovers,True,False,35-44,Średnie,Koty i Psy,W lesie,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0362,Celina T.,focused_builders,True,True,25-34,Średnie,Inne,Nad wodą,Aktywność i hobby,Kontakt online,Weekend,Kobieta
+demo-0363,Rafał P.,focused_builders,True,True,45-54,Średnie,Brak ulubionych,Inne,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Kobieta
+demo-0364,Piotr W.,social_connectors,True,True,18-24,Średnie,Brak ulubionych,W lesie,Networking,Spotkanie na żywo,Dni robocze rano,Mężczyzna
+demo-0365,Karolina K.,active_explorers,True,True,35-44,Średnie,Psy,W lesie,Aktywność i hobby,Spotkanie na żywo,Weekend,Kobieta
+demo-0366,Bartosz T.,curious_learners,True,True,35-44,Wyższe,Inne,W lesie,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0367,Dominika Z.,focused_builders,True,True,45-54,Średnie,Inne,W lesie,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0368,Mateusz B.,social_connectors,True,True,45-54,Wyższe,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0369,Joanna C.,focused_builders,True,True,<18,Wyższe,Inne,Nad wodą,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0370,Jakub M.,curious_learners,True,True,18-24,Średnie,Inne,Nad wodą,Nauka i rozwój,Kontakt online,Elastycznie,Kobieta
+demo-0371,Paweł B.,social_connectors,True,True,45-54,Średnie,Inne,Inne,Networking,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0372,Natalia T.,calm_nature_lovers,True,True,55-64,Średnie,Koty,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0373,Celina G.,social_connectors,True,True,25-34,Wyższe,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0374,Patrycja N.,active_explorers,True,True,35-44,Średnie,Brak ulubionych,W górach,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0375,Tomasz C.,focused_builders,False,True,18-24,Średnie,Koty,Inne,Wspólny projekt,Kontakt online,Elastycznie,Kobieta
+demo-0376,Daniel G.,social_connectors,True,True,45-54,Średnie,Psy,Nad wodą,Networking,Rozmowa 1:1,Dni robocze wieczorem,Inna / nie podaję
+demo-0377,Dominika D.,calm_nature_lovers,True,True,35-44,Średnie,Inne,W lesie,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0378,Paweł K.,focused_builders,True,False,45-54,Średnie,Brak ulubionych,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Mężczyzna
+demo-0379,Magda T.,social_connectors,True,True,35-44,Wyższe,Inne,Nad wodą,Networking,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0380,Patrycja W.,active_explorers,True,True,25-34,Wyższe,Koty i Psy,Inne,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0381,Sara K.,focused_builders,True,True,45-54,Wyższe,Inne,Inne,Wspólny projekt,Rozmowa 1:1,Dni robocze rano,Kobieta
+demo-0382,Łukasz D.,social_connectors,True,True,35-44,Średnie,Inne,Inne,Aktywność i hobby,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0383,Robert S.,social_connectors,True,True,35-44,Wyższe,Inne,Inne,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0384,Rafał P.,calm_nature_lovers,True,True,18-24,Średnie,Koty,W lesie,Nauka i rozwój,Kontakt online,Weekend,Mężczyzna
+demo-0385,Robert N.,curious_learners,True,True,35-44,Wyższe,Psy,Inne,Aktywność i hobby,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0386,Piotr J.,calm_nature_lovers,True,True,>=65,Podstawowe,Brak ulubionych,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0387,Anna P.,active_explorers,True,True,>=65,Średnie,Psy,W lesie,Networking,Spotkanie na żywo,Weekend,Kobieta
+demo-0388,Jakub L.,curious_learners,True,True,25-34,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0389,Lena R.,active_explorers,True,True,18-24,Średnie,Koty i Psy,W lesie,Networking,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0390,Alicja G.,active_explorers,True,True,35-44,Wyższe,Psy,W górach,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0391,Piotr P.,focused_builders,True,True,35-44,Wyższe,Inne,W górach,Nauka i rozwój,Kontakt online,Dni robocze rano,Kobieta
+demo-0392,Tomasz M.,calm_nature_lovers,True,True,45-54,Średnie,Koty i Psy,W górach,Nauka i rozwój,Rozmowa 1:1,Weekend,Kobieta
+demo-0393,Daniel N.,active_explorers,True,True,35-44,Wyższe,Inne,W lesie,Aktywność i hobby,Rozmowa 1:1,Weekend,Kobieta
+demo-0394,Paweł S.,active_explorers,True,True,<18,Podstawowe,Brak ulubionych,W górach,Nauka i rozwój,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0395,Piotr D.,active_explorers,True,True,25-34,Średnie,Koty i Psy,W górach,Wspólny projekt,Rozmowa 1:1,Weekend,Kobieta
+demo-0396,Karolina C.,curious_learners,True,True,18-24,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Elastycznie,Kobieta
+demo-0397,Wiktor M.,social_connectors,True,True,45-54,Średnie,Koty i Psy,Inne,Networking,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0398,Mateusz N.,social_connectors,False,True,45-54,Wyższe,Psy,Nad wodą,Networking,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0399,Daniel B.,curious_learners,True,True,25-34,Wyższe,Koty,Inne,Nauka i rozwój,Mała grupa,Dni robocze rano,Inna / nie podaję
+demo-0400,Anna S.,curious_learners,False,True,18-24,Wyższe,Inne,W lesie,Nauka i rozwój,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0401,Julia J.,social_connectors,True,True,18-24,Średnie,Inne,Inne,Networking,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0402,Anna B.,active_explorers,True,True,25-34,Wyższe,Koty i Psy,W górach,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0403,Jakub C.,social_connectors,True,True,35-44,Średnie,Psy,Inne,Networking,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0404,Piotr Z.,active_explorers,True,True,35-44,Wyższe,Psy,W lesie,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0405,Joanna K.,curious_learners,True,True,45-54,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0406,Zofia W.,calm_nature_lovers,True,True,>=65,Średnie,Koty,W lesie,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0407,Iga P.,calm_nature_lovers,True,True,35-44,Wyższe,Koty,W lesie,Nauka i rozwój,Mała grupa,Dni robocze rano,Mężczyzna
+demo-0408,Karol T.,curious_learners,False,True,18-24,Wyższe,Koty,W lesie,Networking,Rozmowa 1:1,Dni robocze wieczorem,Kobieta
+demo-0409,Kamil A.,calm_nature_lovers,True,True,>=65,Podstawowe,Brak ulubionych,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0410,Tomasz B.,focused_builders,True,True,35-44,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0411,Tomasz G.,active_explorers,True,True,35-44,Wyższe,Psy,W górach,Networking,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0412,Kamil G.,social_connectors,True,True,25-34,Średnie,Brak ulubionych,Nad wodą,Networking,Kontakt online,Weekend,Mężczyzna
+demo-0413,Wojciech B.,active_explorers,True,True,25-34,Wyższe,Psy,W lesie,Aktywność i hobby,Mała grupa,Elastycznie,Mężczyzna
+demo-0414,Łukasz M.,focused_builders,True,True,25-34,Średnie,Inne,Nad wodą,Wspólny projekt,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0415,Iga N.,active_explorers,True,True,35-44,Średnie,Koty,W górach,Aktywność i hobby,Mała grupa,Weekend,Mężczyzna
+demo-0416,Natalia W.,social_connectors,True,True,45-54,Średnie,Koty i Psy,Nad wodą,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0417,Piotr R.,active_explorers,True,True,25-34,Wyższe,Koty i Psy,W lesie,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0418,Filip N.,curious_learners,True,True,55-64,Wyższe,Koty,W lesie,Nauka i rozwój,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0419,Karolina R.,focused_builders,True,True,35-44,Średnie,Psy,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0420,Barbara P.,social_connectors,True,True,25-34,Wyższe,Koty i Psy,Nad wodą,Nauka i rozwój,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0421,Marek G.,active_explorers,True,False,35-44,Wyższe,Koty i Psy,Inne,Networking,Rozmowa 1:1,Weekend,Kobieta
+demo-0422,Celina G.,calm_nature_lovers,True,True,>=65,Średnie,Brak ulubionych,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Weekend,Kobieta
+demo-0423,Olga N.,curious_learners,True,True,45-54,Wyższe,Koty,W lesie,Networking,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0424,Ewa K.,social_connectors,True,True,35-44,Wyższe,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0425,Hanna S.,calm_nature_lovers,True,True,55-64,Wyższe,Brak ulubionych,W lesie,Aktywność i hobby,Rozmowa 1:1,Weekend,Kobieta
+demo-0426,Alicja B.,social_connectors,True,True,unknown,Średnie,Brak ulubionych,Inne,Networking,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0427,Grzegorz K.,active_explorers,False,True,<18,Wyższe,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0428,Sara B.,social_connectors,True,True,35-44,Wyższe,Koty i Psy,Nad wodą,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0429,Daniel A.,focused_builders,True,True,35-44,Wyższe,Inne,Inne,Nauka i rozwój,Kontakt online,Dni robocze rano,Mężczyzna
+demo-0430,Joanna T.,social_connectors,True,True,45-54,Średnie,Psy,W lesie,Networking,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0431,Zofia K.,active_explorers,True,True,18-24,Średnie,Inne,W lesie,Networking,Mała grupa,Weekend,Inna / nie podaję
+demo-0432,Zofia W.,focused_builders,True,True,45-54,Wyższe,Inne,Nad wodą,Nauka i rozwój,Kontakt online,Dni robocze rano,Kobieta
+demo-0433,Wojciech H.,social_connectors,True,True,25-34,Wyższe,Koty i Psy,Inne,Networking,Kontakt online,Weekend,Mężczyzna
+demo-0434,Dominika D.,curious_learners,True,True,25-34,Wyższe,Koty,Inne,Nauka i rozwój,Kontakt online,Elastycznie,Inna / nie podaję
+demo-0435,Marek L.,social_connectors,True,True,unknown,Wyższe,Inne,Nad wodą,Wspólny projekt,Mała grupa,Dni robocze wieczorem,Mężczyzna
+demo-0436,Adam J.,active_explorers,True,True,55-64,Średnie,Koty i Psy,W lesie,Networking,Mała grupa,Weekend,Kobieta
+demo-0437,Barbara W.,calm_nature_lovers,True,True,35-44,Wyższe,Psy,Nad wodą,Nauka i rozwój,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0438,Łukasz M.,curious_learners,True,True,45-54,Średnie,Inne,W lesie,Aktywność i hobby,Kontakt online,Elastycznie,Mężczyzna
+demo-0439,Lena H.,focused_builders,True,True,35-44,Średnie,Inne,Nad wodą,Nauka i rozwój,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0440,Daniel W.,calm_nature_lovers,False,True,55-64,Średnie,Inne,Inne,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0441,Joanna L.,calm_nature_lovers,True,True,unknown,Wyższe,Psy,W lesie,Aktywność i hobby,Rozmowa 1:1,Elastycznie,Kobieta
+demo-0442,Zofia C.,social_connectors,True,True,35-44,Średnie,Brak ulubionych,Nad wodą,Networking,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0443,Adam D.,focused_builders,True,True,35-44,Wyższe,Inne,Inne,Wspólny projekt,Kontakt online,Elastycznie,Kobieta
+demo-0444,Paweł P.,focused_builders,True,True,<18,Średnie,Inne,W górach,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0445,Karolina C.,calm_nature_lovers,True,True,35-44,Wyższe,Koty,W górach,Nauka i rozwój,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0446,Marek K.,calm_nature_lovers,True,True,>=65,Średnie,Koty,Nad wodą,Aktywność i hobby,Mała grupa,Elastycznie,Mężczyzna
+demo-0447,Adam N.,active_explorers,True,True,25-34,Wyższe,Psy,W górach,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0448,Marek D.,curious_learners,True,True,35-44,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Kontakt online,Elastycznie,Mężczyzna
+demo-0449,Julia D.,active_explorers,True,True,35-44,Wyższe,Koty i Psy,W górach,Aktywność i hobby,Mała grupa,Elastycznie,Mężczyzna
+demo-0450,Michał D.,calm_nature_lovers,True,True,unknown,Średnie,Koty,Nad wodą,Nauka i rozwój,Rozmowa 1:1,Elastycznie,Mężczyzna
+demo-0451,Zofia B.,social_connectors,True,True,25-34,Średnie,Psy,Inne,Nauka i rozwój,Spotkanie na żywo,Dni robocze wieczorem,Kobieta
+demo-0452,Bartosz S.,curious_learners,True,False,25-34,Wyższe,Koty,W lesie,Nauka i rozwój,Kontakt online,Dni robocze wieczorem,Kobieta
+demo-0453,Barbara D.,calm_nature_lovers,True,True,55-64,Wyższe,Brak ulubionych,W lesie,Aktywność i hobby,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0454,Olga H.,active_explorers,True,True,18-24,Wyższe,Psy,W górach,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0455,Tomasz W.,focused_builders,True,True,25-34,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0456,Karol L.,calm_nature_lovers,True,True,35-44,Wyższe,Koty i Psy,Nad wodą,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0457,Iga M.,social_connectors,True,True,<18,Wyższe,Psy,Nad wodą,Networking,Kontakt online,Elastycznie,Kobieta
+demo-0458,Adam A.,calm_nature_lovers,True,True,35-44,Średnie,Inne,Nad wodą,Aktywność i hobby,Rozmowa 1:1,Weekend,Mężczyzna
+demo-0459,Patrycja P.,curious_learners,True,True,25-34,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Mała grupa,Dni robocze rano,Mężczyzna
+demo-0460,Karol G.,social_connectors,True,True,45-54,Średnie,Koty i Psy,Inne,Networking,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0461,Renata J.,curious_learners,True,True,18-24,Wyższe,Inne,Inne,Wspólny projekt,Kontakt online,Dni robocze wieczorem,Mężczyzna
+demo-0462,Marek M.,focused_builders,True,True,<18,Średnie,Inne,Inne,Wspólny projekt,Mała grupa,Elastycznie,Mężczyzna
+demo-0463,Barbara P.,calm_nature_lovers,True,True,>=65,Wyższe,Brak ulubionych,Inne,Nauka i rozwój,Mała grupa,Elastycznie,Kobieta
+demo-0464,Hanna T.,calm_nature_lovers,True,True,45-54,Wyższe,Koty,W górach,Aktywność i hobby,Mała grupa,Elastycznie,Kobieta
+demo-0465,Katarzyna N.,active_explorers,True,True,unknown,Średnie,Koty i Psy,W lesie,Networking,Mała grupa,Weekend,Kobieta
+demo-0466,Sara M.,social_connectors,True,True,35-44,Średnie,Psy,Inne,Networking,Rozmowa 1:1,Dni robocze wieczorem,Kobieta
+demo-0467,Magda Z.,social_connectors,True,True,45-54,Wyższe,Koty,Nad wodą,Networking,Mała grupa,Dni robocze wieczorem,Kobieta
+demo-0468,Adam C.,social_connectors,True,True,35-44,Wyższe,Psy,Nad wodą,Networking,Mała grupa,Elastycznie,Mężczyzna
+demo-0469,Zofia H.,active_explorers,True,True,25-34,Wyższe,Koty i Psy,Nad wodą,Wspólny projekt,Spotkanie na żywo,Elastycznie,Kobieta
+demo-0470,Filip J.,social_connectors,True,True,45-54,Średnie,Koty i Psy,Nad wodą,Networking,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0471,Joanna H.,active_explorers,True,True,25-34,Wyższe,Psy,W lesie,Aktywność i hobby,Mała grupa,Dni robocze wieczorem,Inna / nie podaję
+demo-0472,Paweł J.,social_connectors,True,True,35-44,Wyższe,Koty,Inne,Networking,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0473,Iga J.,focused_builders,True,True,45-54,Wyższe,Koty i Psy,W górach,Wspólny projekt,Spotkanie na żywo,Dni robocze wieczorem,Mężczyzna
+demo-0474,Katarzyna T.,calm_nature_lovers,True,True,55-64,Wyższe,Brak ulubionych,W lesie,Nauka i rozwój,Rozmowa 1:1,Dni robocze rano,Kobieta
+demo-0475,Magda N.,curious_learners,True,False,18-24,Wyższe,Koty,W lesie,Wspólny projekt,Spotkanie na żywo,Weekend,Mężczyzna
+demo-0476,Karolina A.,calm_nature_lovers,True,True,55-64,Wyższe,Koty i Psy,Nad wodą,Wspólny projekt,Kontakt online,Elastycznie,Kobieta
+demo-0477,Daniel B.,social_connectors,True,True,18-24,Średnie,Psy,Inne,Networking,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0478,Natalia D.,curious_learners,True,True,18-24,Wyższe,Koty,W lesie,Wspólny projekt,Kontakt online,Dni robocze rano,Kobieta
+demo-0479,Tomasz B.,active_explorers,True,True,35-44,Wyższe,Koty i Psy,W lesie,Aktywność i hobby,Spotkanie na żywo,Elastycznie,Mężczyzna
+demo-0480,Sara Z.,social_connectors,True,True,35-44,Wyższe,Psy,Nad wodą,Networking,Spotkanie na żywo,Weekend,Inna / nie podaję

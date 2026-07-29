@@ -1,0 +1,433 @@
+{
+  "format": "ankieterm.documentation-registry.v1",
+  "current_version": "3.3.52",
+  "base_version": "2.6.23",
+  "product_name": "Ankieterm Block Platform",
+  "required": [
+    {
+      "path": "README.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "ProjectGraph",
+        "SharedVar",
+        "System integrity",
+        "Localization",
+        "BlockLibrary",
+        "package"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "AUTHOR.md",
+      "kind": "markdown",
+      "minimum_words": 80,
+      "required_phrases": [
+        "Edward Szczypka",
+        "edward@szczypka.guru",
+        "Ankieterm Block Platform"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "NOTICE.md",
+      "kind": "markdown",
+      "minimum_words": 50,
+      "required_phrases": [
+        "Edward Szczypka",
+        "Proprietary",
+        "Ankieterm Block Platform"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "kind": "markdown",
+      "minimum_words": 500,
+      "required_phrases": [
+        "3.3.52",
+        "System integrity",
+        "Documentation validation"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "kind": "markdown",
+      "minimum_words": 100,
+      "required_phrases": [
+        "ProjectGraph",
+        "SharedVar",
+        "Ankieterm Block Platform 3.3.52"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "README_DOSTAWA_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "3.3.52",
+        "System integrity",
+        "Documentation validation"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "INSTALLATION_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 120,
+      "required_phrases": [
+        "Windows",
+        "Ubuntu",
+        "streamlit run app.py"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "RELEASE_NOTES_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 160,
+      "required_phrases": [
+        "original_ui_manifest",
+        "documentation",
+        "Admin"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 500,
+      "required_phrases": [
+        "Original UI baseline",
+        "Current release integrity",
+        "Documentation validation",
+        "Localization coverage",
+        "Package accounting"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 250,
+      "required_phrases": [
+        "facts",
+        "interpretations",
+        "risks",
+        "recommendations",
+        "Auto spread"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "ANKIETERM_BLOCK_PLATFORM_V3.md",
+      "kind": "markdown",
+      "minimum_words": 2600,
+      "required_phrases": [
+        "Ankieterm Block Platform 3.3.52",
+        "ProjectGraph",
+        "SharedVar",
+        "original_ui_manifest",
+        "Documentation validation",
+        "english.json",
+        "Localization"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "ANKIETERM_BLOCK_PLATFORM_V3.docx",
+      "kind": "docx",
+      "minimum_bytes": 30000,
+      "version_policy": "sidecar-current",
+      "source": "ANKIETERM_BLOCK_PLATFORM_V3.md"
+    },
+    {
+      "path": "ANKIETERM_BLOCK_PLATFORM_V3.pdf",
+      "kind": "pdf",
+      "minimum_bytes": 50000,
+      "version_policy": "sidecar-current",
+      "source": "ANKIETERM_BLOCK_PLATFORM_V3.md"
+    },
+    {
+      "path": "ANKIETERM_BLOCK_PLATFORM_V3.tex",
+      "kind": "latex",
+      "minimum_words": 2000,
+      "required_phrases": [
+        "Ankieterm Block Platform 3.3.52",
+        "ProjectGraph",
+        "original_ui_manifest"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "ANKIETERM_3.3.52_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
+      "kind": "markdown",
+      "minimum_words": 2000,
+      "required_phrases": [
+        "Run project",
+        "Report Quality Preflight",
+        "Auto spread",
+        "_group_id"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "ANKIETERM_3.3.52_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.docx",
+      "kind": "docx",
+      "minimum_bytes": 50000,
+      "version_policy": "sidecar-current",
+      "source": "ANKIETERM_3.3.52_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md"
+    },
+    {
+      "path": "ANKIETERM_3.3.52_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf",
+      "kind": "pdf",
+      "minimum_bytes": 80000,
+      "version_policy": "sidecar-current",
+      "source": "ANKIETERM_3.3.52_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md"
+    },
+    {
+      "path": "DISCORD_KROTKI_ANKIETERM_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 80,
+      "required_phrases": [
+        "ProjectGraph",
+        "AI",
+        "Edward Szczypka"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "OPIS_ANKIETERM_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "ProjectGraph",
+        "SharedVar",
+        "lokaliz"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "docs/MANIFEST_DOKUMENTACJI.md",
+      "kind": "markdown",
+      "minimum_words": 150,
+      "required_phrases": [
+        "Ankieterm Block Platform 3.3.52",
+        "Dokumenty wymagane",
+        "Dokumenty historyczne"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/generated/SYSTEM_INVENTORY_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 250,
+      "required_phrases": [
+        "Ankieterm Block Platform",
+        "ProjectGraph",
+        "System integrity and documentation"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "docs/v3/README.md",
+      "kind": "markdown",
+      "minimum_words": 100,
+      "required_phrases": [
+        "3.3.52",
+        "ProjectGraph",
+        "Edward Szczypka"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/ACCEPTANCE_MATRIX.md",
+      "kind": "markdown",
+      "minimum_words": 500,
+      "required_phrases": [
+        "3.3.52",
+        "PASS",
+        "SystemIntegrityPanel"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/ARCHITEKTURA_KLOCKOW.md",
+      "kind": "markdown",
+      "minimum_words": 450,
+      "required_phrases": [
+        "3.3.52",
+        "ProjectGraph",
+        "SharedVar",
+        "Report Quality Preflight"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/ARCHITEKTURA_KLOCKOW.tex",
+      "kind": "latex",
+      "minimum_words": 300,
+      "required_phrases": [
+        "3.3.52",
+        "ProjectGraph",
+        "Edward Szczypka"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/KATALOG_KONTRAKTOW_WEJSCIA_WYJSCIA.json",
+      "kind": "json",
+      "minimum_bytes": 20000,
+      "required_phrases": [
+        "3.3.52",
+        "Edward Szczypka",
+        "definition_count"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/KATALOG_KONTRAKTOW_WEJSCIA_WYJSCIA.md",
+      "kind": "markdown",
+      "minimum_words": 3000,
+      "required_phrases": [
+        "3.3.52",
+        "46",
+        "Inputy",
+        "Outputy"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/PRZEWODNIK_PROJEKT_ANKIETER.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "3.3.52",
+        "WAITING_FOR_INPUT",
+        "ProjectGraph"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/PRZEWODNIK_PROJEKT_KLASTERYZACJA.md",
+      "kind": "markdown",
+      "minimum_words": 220,
+      "required_phrases": [
+        "3.3.52",
+        "_group_id",
+        "Calinski-Harabasz",
+        "SharedVar"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/SKLADANIE_PROJEKTU.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "3.3.52",
+        "Auto spread",
+        "Ports and connections"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/SPECYFIKACJA_GRAFICZNEGO_EDYTORA.md",
+      "kind": "markdown",
+      "minimum_words": 350,
+      "required_phrases": [
+        "3.3.52",
+        "Auto spread",
+        "ProjectGraph",
+        "drag"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/SPECYFIKACJA_GRAFICZNEGO_EDYTORA.tex",
+      "kind": "latex",
+      "minimum_words": 300,
+      "required_phrases": [
+        "3.3.52",
+        "ProjectGraph",
+        "Edward Szczypka"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/TWORZENIE_NIEZALEZNEGO_KLOCKA.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "3.3.52",
+        "Assistance and AI settings",
+        "DRAFT"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/URUCHAMIANIE_PROJEKTU.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "3.3.52",
+        "Run whole project",
+        "WAITING_FOR_INPUT"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/v3/ANKIETERM_BLOCK_PLATFORM_V3.pdf",
+      "kind": "pdf",
+      "minimum_bytes": 50000,
+      "version_policy": "sidecar-current",
+      "source": "ANKIETERM_BLOCK_PLATFORM_V3.md"
+    },
+    {
+      "path": "RELEASE_VALIDATION_REPORT_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "finalnego ZIP-a",
+        "Report Quality Preflight",
+        "original_ui_manifest"
+      ],
+      "version_policy": "filename-current"
+    },
+    {
+      "path": "MANIFEST_ZMIAN_3.3.52.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "System integrity and documentation",
+        "Report Quality Preflight",
+        "Auto spread"
+      ],
+      "version_policy": "filename-current"
+    }
+  ],
+  "historical_globs": [
+    "docs/legacy/**",
+    "**/*_3.3.0.*",
+    "**/*_3.3.21_*",
+    "**/*_3.3.50.*"
+  ],
+  "ignored_globs": [
+    ".git/**",
+    ".venv/**",
+    "validation/**",
+    "Projects_Graph/**",
+    "BlockLibrary/**",
+    "cache/**",
+    "logs/**",
+    ".editor_workspaces/**",
+    "**/__pycache__/**",
+    "**/.pytest_cache/**",
+    "docs/reference_ankieterm_3.3.52.docx"
+  ],
+  "forbidden_current_phrases": [
+    "Stage A Plugin GUI"
+  ]
+}

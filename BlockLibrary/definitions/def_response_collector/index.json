@@ -1,0 +1,21 @@
+{
+  "block_type": "response_collector",
+  "category": "response_collectors",
+  "definition_id": "def_response_collector",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.311896+00:00",
+  "name": "Kolektor odpowiedzi na żywo — szkolenie",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.307397+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.309704+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

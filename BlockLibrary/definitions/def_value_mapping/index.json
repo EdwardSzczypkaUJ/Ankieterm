@@ -1,0 +1,21 @@
+{
+  "block_type": "value_mapping",
+  "category": "value_mappings",
+  "definition_id": "def_value_mapping",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.214267+00:00",
+  "name": "Rekomendacja szkolenia: Tak/Nie → YES/NO",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.210680+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.212291+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

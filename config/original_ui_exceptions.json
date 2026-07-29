@@ -1,0 +1,26 @@
+{
+  "format": "ankieterm.original-ui-exceptions.v1",
+  "description": "Approved, intentional modifications to files tracked by config/original_ui_manifest.json. A mismatch outside this list is treated as unexpected.",
+  "approved": {
+    "config/config.json": "Product title, default collapsed menu behaviour and current Block Platform routing.",
+    "core/i18n.py": "Current central i18n, placeholder preservation and safe catalog fallback.",
+    "core/i18n_autofill.py": "Safe automatic translation without copied-English pseudo-translations.",
+    "core/kernel.py": "Early application configuration, debug control and current runtime bootstrap.",
+    "requirements_min.txt": "Security-supported Streamlit version while retaining the original minimal package set.",
+    "ui/panels/about_panel.py": "Current Ankieterm Block Platform identity, version and architecture description.",
+    "ui/panels/analysis_step_panel.py": "Logical mapped-data preview and current analytical workflow integration.",
+    "ui/panels/control_panel.py": "Current central i18n and safe dynamic widget behaviour.",
+    "ui/panels/data_modeler_step.py": "Real modeled-data preview and active input synchronization.",
+    "ui/panels/debug_console_panel.py": "Debug Active switch now disables collection rather than only hiding the console.",
+    "ui/panels/events_panel.py": "Current translated event presentation and filtering.",
+    "ui/panels/playground_panel.py": "Current translated labels and shared-state diagnostics.",
+    "ui/panels/projects_panel.py": "Project/source selection synchronization used by the generic ProjectGraph layer.",
+    "ui/panels/status_panel.py": "Rich current status details and translated presentation.",
+    "ui/panels/test_event_panel.py": "Current i18n and diagnostic integration.",
+    "ui/panels/test_panel.py": "Current i18n and diagnostic integration.",
+    "ui/panels/test_status_panel.py": "Current i18n and diagnostic integration.",
+    "ui/panels/value_mapping_step.py": "Current value-mapping context and logical dataset preview.",
+    "ui/widgets.py": "Stable Streamlit/SharedVar reconciliation, debug gating and current widget safety fixes.",
+    "ui/panels/packages_panel.py": "Complete package accounting: every requirement line is classified exactly once, the Total/OK difference is explained, and all new labels use central i18n."
+  }
+}

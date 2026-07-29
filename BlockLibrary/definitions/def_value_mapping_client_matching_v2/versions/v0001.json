@@ -1,0 +1,82 @@
+{
+  "author": "Ankieterm built-in tutorial 3.3.4",
+  "block_type": "value_mapping",
+  "category": "value_mappings",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.526308+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "mappings": {
+      "fav_place": {
+        "<NULL>": "Brak odpowiedzi"
+      },
+      "gender": {
+        "<NULL>": "Brak odpowiedzi"
+      }
+    },
+    "strict": false
+  },
+  "definition_id": "def_value_mapping_client_matching_v2",
+  "description": "Zamienia braki w fav_place i gender na czytelną kategorię Brak odpowiedzi bez dopisywania zgód ani danych kontaktowych.",
+  "implementation": "value_mapping",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_value_mapping_client_matching_v2.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "mapped_columns": [
+      "fav_place",
+      "gender"
+    ],
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_data_model_client_matching_v2",
+    "sample": true,
+    "source_project_ids": [
+      "project_client_matching_v2"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.530126+00:00",
+  "name": "Braki odpowiedzi → jawna kategoria",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

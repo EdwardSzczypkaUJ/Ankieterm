@@ -1,0 +1,98 @@
+{
+  "author": "Ankieterm built-in tutorial 3.3.4",
+  "block_type": "data_source",
+  "category": "data_sources",
+  "change_note": "",
+  "created_at": "2026-07-28T21:06:43.500474+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "column_types": {
+      "age": "string",
+      "edu_level": "string",
+      "fav_animals": "string",
+      "fav_place": "string",
+      "gender": "string",
+      "participant_id": "string"
+    },
+    "content_sha256": "3b3550f5e5e7e3ada7c707491e9d3ac4f6ff80ae8caf08a130422fa4395d2d5c",
+    "decimal": ".",
+    "detected_schema": {
+      "column_count": 6,
+      "columns": [
+        "participant_id",
+        "age",
+        "edu_level",
+        "fav_animals",
+        "fav_place",
+        "gender"
+      ],
+      "record_count": 229
+    },
+    "encoding": "utf-8",
+    "format": "csv",
+    "header": true,
+    "lines": false,
+    "managed_upload": false,
+    "name": "Uczestnicy V2 z ID",
+    "original_filename": "DANE_PRZYKLADOWE_V2_Z_ID.csv",
+    "path": "${APP_ROOT}/examples/block_platform/data/DANE_PRZYKLADOWE_V2_Z_ID.csv",
+    "quotechar": "\"",
+    "records": [],
+    "separator": ";",
+    "sheet_name": 0,
+    "source_mode": "existing_path",
+    "url": ""
+  },
+  "definition_id": "def_data_source_client_matching_v2",
+  "description": "Rzeczywisty zestaw welcome_survey_simple_v2 z dodanym technicznym participant_id; bez e-maila i bez zgody kontaktowej.",
+  "implementation": "data_source",
+  "input_ports": [],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_data_source_client_matching_v2.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "column_count": 6,
+    "contains_consent": false,
+    "contains_contact_data": false,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "record_count": 229,
+    "sample": true,
+    "source_project_ids": [
+      "project_client_matching_v2"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.507073+00:00",
+  "name": "Uczestnicy V2 z identyfikatorem — 229 rekordów",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_data_source_client_matching_v2",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

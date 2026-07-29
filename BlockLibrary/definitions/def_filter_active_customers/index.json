@@ -1,0 +1,21 @@
+{
+  "block_type": "filter",
+  "category": "filters",
+  "definition_id": "def_filter_active_customers",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.246971+00:00",
+  "name": "Tylko aktywni klienci CRM",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.242754+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.244475+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

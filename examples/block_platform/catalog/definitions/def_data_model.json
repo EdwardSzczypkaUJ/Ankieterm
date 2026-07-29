@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_data_model",
+    "block_type": "data_model",
+    "category": "data_models",
+    "name": "Model danych respondentów demonstracyjnych",
+    "description": "Gotowy model 13 pól respondentów, z rolami identyfikatora, cech, statusu aktywności i zgody.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "schema",
+        "artifact_type": "data_schema",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "types": {
+        "respondent_id": "string",
+        "display_name": "string",
+        "segment_id": "string",
+        "consent_match": "boolean",
+        "active": "boolean",
+        "age": "string",
+        "edu_level": "string",
+        "fav_animals": "string",
+        "fav_place": "string",
+        "goal": "string",
+        "contact_style": "string",
+        "availability": "string",
+        "gender": "string"
+      },
+      "roles": {
+        "respondent_id": "identifier",
+        "display_name": "label",
+        "segment_id": "segment",
+        "consent_match": "consent",
+        "active": "status",
+        "age": "feature",
+        "edu_level": "feature",
+        "fav_animals": "feature",
+        "fav_place": "feature",
+        "goal": "feature",
+        "contact_style": "feature",
+        "availability": "feature",
+        "gender": "feature"
+      },
+      "nullable": {},
+      "strict": false
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "data_model",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input_definition_id": "def_data_source_csv",
+      "field_count": 13
+    }
+  }
+}

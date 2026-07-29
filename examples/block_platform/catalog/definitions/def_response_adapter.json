@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_response_adapter",
+    "block_type": "response_adapter",
+    "category": "result_stores",
+    "name": "Odpowiedzi szkoleniowe → dataset",
+    "description": "Gotowy adapter materializujący odpowiedzi formularza jako wersjonowany dataset.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "responses",
+        "artifact_type": "responses",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "include_metadata": false,
+      "flatten_answers": true,
+      "column_prefix": ""
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "response_adapter",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_ankieter_full"
+      ],
+      "recommended_input_definition_id": "def_response_collector"
+    }
+  }
+}

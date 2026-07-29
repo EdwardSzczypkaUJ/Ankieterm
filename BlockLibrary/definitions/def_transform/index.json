@@ -1,0 +1,21 @@
+{
+  "block_type": "transform",
+  "category": "transformations",
+  "definition_id": "def_transform",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.227422+00:00",
+  "name": "Uzupełnienie braków w ulubionym miejscu",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.222266+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.224421+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

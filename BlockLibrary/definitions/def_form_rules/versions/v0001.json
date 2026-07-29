@@ -1,0 +1,95 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "form_rules",
+  "category": "form_rules",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.281354+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "metadata": {},
+    "rules": [
+      {
+        "action": "error",
+        "enabled": true,
+        "message": "Ocena nie może być mniejsza niż 1.",
+        "operator": "gte",
+        "rule_id": "satisfaction_min",
+        "rule_type": "validation",
+        "source_field": "satisfaction",
+        "target": "satisfaction",
+        "value": 1
+      },
+      {
+        "action": "error",
+        "enabled": true,
+        "message": "Ocena nie może być większa niż 5.",
+        "operator": "lte",
+        "rule_id": "satisfaction_max",
+        "rule_type": "validation",
+        "source_field": "satisfaction",
+        "target": "satisfaction",
+        "value": 5
+      }
+    ]
+  },
+  "definition_id": "def_form_rules",
+  "description": "Gotowe reguły minimalnej i maksymalnej oceny formularza.",
+  "implementation": "form_rules",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "form_schema",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "form_schema",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_form_rules.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_form_schema",
+    "rule_count": 2,
+    "sample": true,
+    "source_project_ids": [
+      "project_ankieter_full"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.285358+00:00",
+  "name": "Walidacja oceny szkolenia 1–5",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "validated_form_definition",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "validated_form",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

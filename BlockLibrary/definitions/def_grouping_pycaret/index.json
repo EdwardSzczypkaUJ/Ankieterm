@@ -1,0 +1,21 @@
+{
+  "block_type": "grouping",
+  "category": "grouping",
+  "definition_id": "def_grouping_pycaret",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.364420+00:00",
+  "name": "PyCaret / KMeans fallback — 4 grupy",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.358853+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.360612+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

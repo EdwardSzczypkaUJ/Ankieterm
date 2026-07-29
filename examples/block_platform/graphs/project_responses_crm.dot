@@ -1,0 +1,17 @@
+digraph Project {
+  rankdir=TB;
+  graph [fontname=Helvetica];
+  node [shape=box, style=rounded, fontname=Helvetica];
+  "crm_filter" [label="Aktywni klienci\nPINNED v1 · READY"];
+  "crm_group" [label="Segmentacja połączonych danych\nPINNED v1 · READY"];
+  "crm_join" [label="LEFT JOIN odpowiedzi + CRM\nPINNED v1 · READY"];
+  "crm_report" [label="Raport CRM\nPINNED v1 · READY"];
+  "crm_source" [label="Źródło CRM\nPINNED v1 · READY"];
+  "external_project_ankieter_full_public_ankieter_responses" [shape=component, label="🔗 project_ankieter_full"];
+  "external_project_ankieter_full_public_ankieter_responses" -> "crm_join" [label="dataset → datasets · LATEST"];
+  "crm_source" -> "crm_join" [label="dataset → datasets · LATEST"];
+  "crm_join" -> "crm_filter" [label="dataset → dataset · LATEST"];
+  "crm_filter" -> "crm_group" [label="dataset → dataset · LATEST"];
+  "crm_group" -> "crm_report" [label="grouped_dataset → datasets · LATEST"];
+  "crm_group" -> "crm_report" [label="model → models · LATEST"];
+}

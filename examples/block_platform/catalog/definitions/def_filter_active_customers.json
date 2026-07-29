@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_filter_active_customers",
+    "block_type": "filter",
+    "category": "filters",
+    "name": "Tylko aktywni klienci CRM",
+    "description": "Gotowy filtr Condition Tree / SQL / NL wybierający active_customer = TRUE.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "condition_tree": {
+        "type": "group",
+        "id": "g-active",
+        "children1": {
+          "r-active": {
+            "type": "rule",
+            "id": "r-active",
+            "properties": {
+              "field": "active_customer",
+              "operator": "equal",
+              "value": true
+            }
+          }
+        },
+        "properties": {
+          "conjunction": "AND",
+          "not": false
+        }
+      },
+      "sql": "SELECT * FROM data WHERE active_customer = TRUE",
+      "natural_language": "Klient jest aktywny"
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "filter",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input": "dataset po JOIN odpowiedzi + CRM",
+      "source_project_ids": [
+        "project_responses_crm"
+      ],
+      "filter_summary": "active_customer = TRUE"
+    }
+  }
+}

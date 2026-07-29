@@ -1,0 +1,834 @@
+{
+  "menu": [
+    {
+      "key": "about",
+      "label": "About",
+      "icon": "info-circle",
+      "panel": {
+        "class": "ui.panels.about_panel.AboutPanel",
+        "wrappers": [
+          {
+            "name": "Expandable",
+            "args": {
+              "default_label": "Open me",
+              "expanded_default": true
+            }
+          },
+          {
+            "name": "Header",
+            "args": {
+              "default_title": "About this app",
+              "default_icon": "ℹ️",
+              "level": 2
+            }
+          }
+        ],
+        "id": "menu.about"
+      }
+    },
+    {
+      "key": "block-library",
+      "label": "Block library",
+      "icon": "boxes",
+      "children": [
+        {
+          "key": "blocks.data_sources",
+          "label": "Data sources",
+          "icon": "database",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "data_sources"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Data sources",
+                  "default_icon": "🗄️",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.data_sources.body"
+          }
+        },
+        {
+          "key": "blocks.data_models",
+          "label": "Data models and schemas",
+          "icon": "diagram-3",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "data_models"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Data models and schemas",
+                  "default_icon": "🧬",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.data_models.body"
+          }
+        },
+        {
+          "key": "blocks.column_mappings",
+          "label": "Column mappings",
+          "icon": "arrow-left-right",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "column_mappings"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Column mappings",
+                  "default_icon": "🧭",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.column_mappings.body"
+          }
+        },
+        {
+          "key": "blocks.value_mappings",
+          "label": "Value mappings",
+          "icon": "shuffle",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "value_mappings"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Value mappings",
+                  "default_icon": "🔁",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.value_mappings.body"
+          }
+        },
+        {
+          "key": "blocks.transformations",
+          "label": "Data transformations",
+          "icon": "magic",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "transformations"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Data transformations",
+                  "default_icon": "⚙️",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.transformations.body"
+          }
+        },
+        {
+          "key": "blocks.filters",
+          "label": "Filters",
+          "icon": "funnel",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "filters"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Filters",
+                  "default_icon": "🔎",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.filters.body"
+          }
+        },
+        {
+          "key": "blocks.aggregations",
+          "label": "Aggregations",
+          "icon": "calculator",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "aggregations"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Aggregations",
+                  "default_icon": "Σ",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.aggregations.body"
+          }
+        },
+        {
+          "key": "blocks.joins",
+          "label": "Data joins",
+          "icon": "intersect",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "joins"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Data joins",
+                  "default_icon": "🔗",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.joins.body"
+          }
+        },
+        {
+          "key": "blocks.form_schemas",
+          "label": "Form schemas",
+          "icon": "ui-radios",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "form_schemas"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Form schemas",
+                  "default_icon": "🧾",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.form_schemas.body"
+          }
+        },
+        {
+          "key": "blocks.form_rules",
+          "label": "Validation and logic rules",
+          "icon": "signpost-split",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "form_rules"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Validation and logic rules",
+                  "default_icon": "✅",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.form_rules.body"
+          }
+        },
+        {
+          "key": "blocks.form_publishers",
+          "label": "Form publishers",
+          "icon": "send",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "form_publishers"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Form publishers",
+                  "default_icon": "🌐",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.form_publishers.body"
+          }
+        },
+        {
+          "key": "blocks.response_collectors",
+          "label": "Response collectors",
+          "icon": "inbox",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "response_collectors"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Response collectors",
+                  "default_icon": "📥",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.response_collectors.body"
+          }
+        },
+        {
+          "key": "blocks.result_stores",
+          "label": "Result stores",
+          "icon": "archive",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "result_stores"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Result stores",
+                  "default_icon": "🗃️",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.result_stores.body"
+          }
+        },
+        {
+          "key": "blocks.assessments",
+          "label": "Preliminary assessments",
+          "icon": "clipboard-check",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "assessments"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Preliminary assessments",
+                  "default_icon": "🧭",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.assessments.body"
+          }
+        },
+        {
+          "key": "blocks.grouping",
+          "label": "Grouping configurations",
+          "icon": "bounding-box",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "grouping"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Grouping configurations",
+                  "default_icon": "🧠",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.grouping.body"
+          }
+        },
+        {
+          "key": "blocks.matching",
+          "label": "Matching configurations",
+          "icon": "people",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "matching"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Matching configurations",
+                  "default_icon": "🤝",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.matching.body"
+          }
+        },
+        {
+          "key": "blocks.charts",
+          "label": "Chart templates",
+          "icon": "bar-chart",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "charts"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Chart templates",
+                  "default_icon": "📊",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.charts.body"
+          }
+        },
+        {
+          "key": "blocks.reports",
+          "label": "Report templates",
+          "icon": "file-earmark-richtext",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "reports"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Report templates",
+                  "default_icon": "📄",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.reports.body"
+          }
+        },
+        {
+          "key": "blocks.exports",
+          "label": "Exports",
+          "icon": "download",
+          "panel": {
+            "class": "ui.panels.block_library_panel.BlockLibraryPanel",
+            "args": {
+              "category": "exports"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Exports",
+                  "default_icon": "⬇️",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "blocks.exports.body"
+          }
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "label": "Projects",
+      "icon": "share",
+      "children": [
+        {
+          "key": "projects.workspace",
+          "label": "Project workspace",
+          "icon": "folder2-open",
+          "panel": {
+            "class": "ui.panels.project_workspace_panel.ProjectWorkspacePanel",
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Project workspace",
+                  "default_icon": "📁",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "projects.workspace.body"
+          }
+        },
+        {
+          "key": "projects.map",
+          "label": "Project map",
+          "icon": "bezier2",
+          "panel": {
+            "class": "ui.panels.project_graph_panel.ProjectGraphPanel",
+            "args": {
+              "mode": "map"
+            },
+            "wrappers": [
+              {
+                "name": "Visible",
+                "args": {
+                  "show_default": true
+                }
+              },
+              {
+                "name": "Layout",
+                "args": {
+                  "area": "body",
+                  "container": true
+                }
+              },
+              {
+                "name": "Header",
+                "args": {
+                  "default_title": "Project map",
+                  "default_icon": "🔗",
+                  "level": 2
+                }
+              }
+            ],
+            "id": "projects.map.body"
+          }
+        }
+      ]
+    }
+  ],
+  "global": [
+    {
+      "class": "ui.panels.events_panel.EventsPanel",
+      "wrappers": [
+        {
+          "name": "Layout",
+          "args": {
+            "area": "sidebar",
+            "container": true
+          }
+        },
+        {
+          "name": "Header",
+          "args": {
+            "default_title": "Event Stream",
+            "default_icon": "📡",
+            "level": 2
+          }
+        },
+        {
+          "name": "Expandable",
+          "args": {
+            "default_label": "Events",
+            "expanded_default": false
+          }
+        }
+      ],
+      "id": "global.events"
+    },
+    {
+      "class": "ui.panels.control_panel.ControlPanel",
+      "wrappers": [
+        {
+          "name": "Layout",
+          "args": {
+            "area": "sidebar",
+            "container": true
+          }
+        },
+        {
+          "name": "Header",
+          "args": {
+            "default_title": "Control Panels",
+            "default_icon": "🛠️",
+            "level": 2
+          }
+        },
+        {
+          "name": "Expandable",
+          "args": {
+            "default_label": "Panels",
+            "expanded_default": true
+          }
+        }
+      ],
+      "id": "global.control"
+    }
+  ]
+}

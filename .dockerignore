@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+logs
+cache/*
+.env
+.env.*
+!.env.example
+Projects/**/.workflow/studio
+Projects/**/.workflow/reports
+Projects/**/.workflow/llm_traces

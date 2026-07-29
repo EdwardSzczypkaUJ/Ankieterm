@@ -1,0 +1,187 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "preliminary_assessment",
+  "category": "assessments",
+  "change_note": "",
+  "created_at": "2026-07-28T21:06:43.324498+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "criteria": [
+      {
+        "criterion_id": "work_summary",
+        "criterion_type": "text_length",
+        "improvement_message": "Rozwiń opis pracy: wskaż cel, wykonane działania i osiągnięty rezultat.",
+        "label": "Opis wykonanej pracy",
+        "max_value": 1.0,
+        "min_value": 0.0,
+        "pass_score": 0.6,
+        "required": true,
+        "score_map": {},
+        "source_column": "work_summary",
+        "strength_message": "Opis pracy przedstawia cel, wykonane działania lub rezultat.",
+        "target_length": 180,
+        "weight": 0.35
+      },
+      {
+        "criterion_id": "work_evidence",
+        "criterion_type": "text_length",
+        "improvement_message": "Dodaj konkretny rezultat, dowód, plik, obserwację albo sposób weryfikacji pracy.",
+        "label": "Dowód lub rezultat",
+        "max_value": 1.0,
+        "min_value": 0.0,
+        "pass_score": 0.6,
+        "required": true,
+        "score_map": {},
+        "source_column": "work_evidence",
+        "strength_message": "Wskazano konkretny rezultat lub sposób sprawdzenia wykonanej pracy.",
+        "target_length": 140,
+        "weight": 0.4
+      },
+      {
+        "criterion_id": "next_step",
+        "criterion_type": "text_length",
+        "improvement_message": "Sprecyzuj jeden możliwy do wykonania kolejny krok i oczekiwany efekt.",
+        "label": "Plan dalszej poprawy",
+        "max_value": 1.0,
+        "min_value": 0.0,
+        "pass_score": 0.55,
+        "required": true,
+        "score_map": {},
+        "source_column": "next_step",
+        "strength_message": "Podano konkretny kolejny krok lub usprawnienie.",
+        "target_length": 90,
+        "weight": 0.2
+      },
+      {
+        "criterion_id": "comment",
+        "criterion_type": "presence",
+        "improvement_message": "Opcjonalnie dodaj refleksję, która pomoże prowadzącemu zrozumieć kontekst pracy.",
+        "label": "Dodatkowa refleksja",
+        "max_value": 1.0,
+        "min_value": 0.0,
+        "pass_score": 1.0,
+        "required": false,
+        "score_map": {},
+        "source_column": "comment",
+        "strength_message": "Dodano dodatkową refleksję lub informację zwrotną.",
+        "target_length": 40,
+        "weight": 0.05
+      }
+    ],
+    "disclaimer": "To automatyczna ocena wstępna oparta wyłącznie na jawnej rubryce, długości i kompletności odpowiedzi. Nie ocenia prawdziwości ani jakości merytorycznej dowodu i nie zastępuje oceny prowadzącego.",
+    "human_review_required": true,
+    "include_source_values": false,
+    "max_improvements": 3,
+    "max_strengths": 3,
+    "missing_value_policy": "zero",
+    "publish_to_respondent": true,
+    "rubric_version": "training-work-v1",
+    "score_max": 100.0,
+    "score_min": 0.0,
+    "strict_columns": true,
+    "subject_id_column": "response_id",
+    "subject_name_column": "respondent_id",
+    "thresholds": [
+      {
+        "label": "Wymaga uzupełnienia",
+        "min_score": 0.0,
+        "summary": "Brakuje wymaganych dowodów albo odpowiedzi są zbyt ogólne."
+      },
+      {
+        "label": "Do dalszej weryfikacji",
+        "min_score": 50.0,
+        "summary": "Praca ma podstawowy opis, ale wymaga rozwinięcia lub sprawdzenia przez prowadzącego."
+      },
+      {
+        "label": "Wstępnie spełnia kryteria",
+        "min_score": 75.0,
+        "summary": "Dostępne dowody wstępnie spełniają większość jawnych kryteriów."
+      },
+      {
+        "label": "Wstępnie bardzo dobra",
+        "min_score": 90.0,
+        "summary": "Opis i dowody są kompletne względem rubryki, ale nadal wymagają oceny merytorycznej."
+      }
+    ],
+    "title": "Wstępna ocena pracy uczestnika"
+  },
+  "definition_id": "def_preliminary_assessment",
+  "description": "Deterministyczna ocena wstępna według jawnej rubryki. Pokazuje wynik, mocne strony, braki dowodów i wymaga oceny człowieka.",
+  "implementation": "preliminary_assessment",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "Dataset rzeczywistych odpowiedzi formularza.",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "assessment_type": "PRELIMINARY",
+    "catalog_file": "definitions/def_preliminary_assessment.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "human_review_required": true,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_response_adapter",
+    "sample": true,
+    "source_project_ids": [
+      "project_ankieter_full"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.330940+00:00",
+  "name": "Wstępna ocena pracy uczestnika",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "preliminary_assessment",
+      "contract_schema": {},
+      "description": "Strukturalna ocena wstępna i rubryka.",
+      "multiple": false,
+      "name": "assessment",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "Tabela ocen wstępnych.",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "text",
+      "contract_schema": {},
+      "description": "Tekst informacji zwrotnej do raportu i widoku respondenta.",
+      "multiple": false,
+      "name": "feedback",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_preliminary_assessment",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

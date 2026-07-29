@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_form_publisher_client_profile_no_consent",
+    "block_type": "form_publisher",
+    "category": "form_publishers",
+    "name": "Publikacja formularza profilu klienta",
+    "description": "Anonimowa publikacja jednorazowego formularza profilu. Nie zbiera e-maila ani zgody na kontakt.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "form",
+        "artifact_type": "validated_form_definition",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "recipients",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": false,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "publication",
+        "artifact_type": "form_publication",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "form_html",
+        "artifact_type": "file",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "token_mode": "none",
+      "base_url": "",
+      "expires_after_days": 0,
+      "allow_anonymous": true,
+      "single_response": false,
+      "success_message": "Profil zapisany. Trwa przygotowanie dopasowania."
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "form_publisher",
+    "author": "Ankieterm built-in tutorial 3.3.4",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Client-selected profile matching from the user-provided CSV without a consent column.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input_definition_id": "def_form_rules_client_profile_no_consent",
+      "source_project_ids": [
+        "project_client_matching_welcome_v2"
+      ]
+    }
+  }
+}

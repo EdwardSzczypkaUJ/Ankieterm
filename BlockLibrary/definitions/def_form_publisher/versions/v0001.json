@@ -1,0 +1,93 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "form_publisher",
+  "category": "form_publishers",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.291374+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "allow_anonymous": true,
+    "base_url": "",
+    "expires_after_days": 0,
+    "single_response": true,
+    "success_message": "Dziękujemy za odpowiedź.",
+    "token_mode": "optional"
+  },
+  "definition_id": "def_form_publisher",
+  "description": "Gotowy publikator formularza z opcjonalnymi tokenami i pojedynczą odpowiedzią.",
+  "implementation": "form_publisher",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "validated_form_definition",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "form",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "recipients",
+      "required": false
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_form_publisher.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_form_rules",
+    "sample": true,
+    "source_project_ids": [
+      "project_ankieter_full"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.295458+00:00",
+  "name": "Publikacja badania uczestników szkolenia",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "form_publication",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "publication",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "file",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "form_html",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

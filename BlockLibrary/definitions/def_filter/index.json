@@ -1,0 +1,21 @@
+{
+  "block_type": "filter",
+  "category": "filters",
+  "definition_id": "def_filter",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.236518+00:00",
+  "name": "Ocena szkolenia co najmniej 3",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.232569+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.234420+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="2102" viewBox="0 0 800 2102" role="img" aria-label="Project graph Dopasowanie klienta do uczestników — CSV bez zgody">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="24" y="32" font-family="sans-serif" font-size="20" font-weight="700">Dopasowanie klienta do uczestników — CSV bez zgody</text>
+<path d="M 599.0 150.0 C 599.0 237.4, 599.0 244.6, 599.0 332.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="515.0" y="236.6" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="599.0" y="248.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; dataset · LATEST</text>
+<path d="M 599.0 420.0 C 599.0 507.4, 599.0 514.6, 599.0 602.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="515.0" y="506.6" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="599.0" y="518.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; dataset · LATEST</text>
+<path d="M 159.0 150.0 C 159.0 237.4, 159.0 244.6, 159.0 332.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="52.2" y="236.6" width="213.5" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="159.0" y="248.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">form_schema -&gt; form_schema · LATEST</text>
+<path d="M 159.0 420.0 C 159.0 507.4, 159.0 514.6, 159.0 602.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="63.6" y="506.6" width="190.7" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="159.0" y="518.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">validated_form -&gt; form · LATEST</text>
+<path d="M 205.0 690.0 C 205.0 777.4, 333.0 784.6, 333.0 872.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="172.5" y="776.6" width="213.5" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="279.2" y="788.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">publication -&gt; publication · LATEST</text>
+<path d="M 379.0 960.0 C 379.0 1047.4, 379.0 1054.6, 379.0 1142.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="283.6" y="1046.6" width="190.7" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="1058.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">responses -&gt; responses · LATEST</text>
+<path d="M 553.0 690.0 C 553.0 1036.6, 425.0 1065.4, 425.0 1412.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="394.8" y="1089.8" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="478.8" y="1101.8" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; dataset · LATEST</text>
+<path d="M 379.0 1230.0 C 379.0 1317.4, 379.0 1324.6, 379.0 1412.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="295.1" y="1316.6" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="1328.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; queries · LATEST</text>
+<path d="M 379.0 1500.0 C 379.0 1587.4, 379.0 1594.6, 379.0 1682.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="292.2" y="1586.6" width="173.6" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="1598.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">matching -&gt; dataset · LATEST</text>
+<path d="M 379.0 1500.0 C 379.0 1717.0, 379.0 1735.0, 379.0 1952.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="289.4" y="1743.2" width="179.3" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="1755.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">matching -&gt; datasets · LATEST</text>
+<path d="M 379.0 1770.0 C 379.0 1857.4, 379.0 1864.6, 379.0 1952.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="303.6" y="1856.6" width="150.8" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="1868.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">chart -&gt; charts · LATEST</text>
+<path d="M 205.0 690.0 C 205.0 1295.8, 333.0 1346.2, 333.0 1952.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="189.6" y="1403.0" width="179.3" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="279.2" y="1415.0" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">publication -&gt; forms · LATEST</text>
+<g id="cm_adapter" role="group" aria-label="Profil klienta jako dataset, status READY">
+<rect x="264.0" y="1142.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="1166.0" font-family="sans-serif" font-size="14" font-weight="700">Profil klienta jako dataset</text>
+<text x="276.0" y="1186.0" font-family="sans-serif" font-size="11">def_response_adapter_client_profil</text>
+<text x="276.0" y="1206.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_chart" role="group" aria-label="Wykres rankingu, status READY">
+<rect x="264.0" y="1682.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="1706.0" font-family="sans-serif" font-size="14" font-weight="700">Wykres rankingu</text>
+<text x="276.0" y="1726.0" font-family="sans-serif" font-size="11">def_chart_client_matching_welcome_</text>
+<text x="276.0" y="1746.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_clean" role="group" aria-label="Jawne braki odpowiedzi, status READY">
+<rect x="484.0" y="602.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="496.0" y="626.0" font-family="sans-serif" font-size="14" font-weight="700">Jawne braki odpowiedzi</text>
+<text x="496.0" y="646.0" font-family="sans-serif" font-size="11">def_value_mapping_client_matching_</text>
+<text x="496.0" y="666.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_collect" role="group" aria-label="Bieżąca odpowiedź klienta, status READY">
+<rect x="264.0" y="872.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="896.0" font-family="sans-serif" font-size="14" font-weight="700">Bieżąca odpowiedź klienta</text>
+<text x="276.0" y="916.0" font-family="sans-serif" font-size="11">def_response_collector_client_prof</text>
+<text x="276.0" y="936.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_form" role="group" aria-label="Formularz profilu klienta, status READY">
+<rect x="44.0" y="62.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="56.0" y="86.0" font-family="sans-serif" font-size="14" font-weight="700">Formularz profilu klienta</text>
+<text x="56.0" y="106.0" font-family="sans-serif" font-size="11">def_form_schema_client_profile_no_</text>
+<text x="56.0" y="126.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_match" role="group" aria-label="Dopasuj klienta, status READY">
+<rect x="264.0" y="1412.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="1436.0" font-family="sans-serif" font-size="14" font-weight="700">Dopasuj klienta</text>
+<text x="276.0" y="1456.0" font-family="sans-serif" font-size="11">def_matching_client_welcome_v2</text>
+<text x="276.0" y="1476.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_model" role="group" aria-label="Model danych uczestników, status READY">
+<rect x="484.0" y="332.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="496.0" y="356.0" font-family="sans-serif" font-size="14" font-weight="700">Model danych uczestników</text>
+<text x="496.0" y="376.0" font-family="sans-serif" font-size="11">def_data_model_client_matching_v2</text>
+<text x="496.0" y="396.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_publish" role="group" aria-label="Publikacja formularza, status READY">
+<rect x="44.0" y="602.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="56.0" y="626.0" font-family="sans-serif" font-size="14" font-weight="700">Publikacja formularza</text>
+<text x="56.0" y="646.0" font-family="sans-serif" font-size="11">def_form_publisher_client_profile_</text>
+<text x="56.0" y="666.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_report" role="group" aria-label="Raport dopasowania, status READY">
+<rect x="264.0" y="1952.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="1976.0" font-family="sans-serif" font-size="14" font-weight="700">Raport dopasowania</text>
+<text x="276.0" y="1996.0" font-family="sans-serif" font-size="11">def_report_client_matching_welcome</text>
+<text x="276.0" y="2016.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_rules" role="group" aria-label="Walidacja profilu klienta, status READY">
+<rect x="44.0" y="332.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="56.0" y="356.0" font-family="sans-serif" font-size="14" font-weight="700">Walidacja profilu klienta</text>
+<text x="56.0" y="376.0" font-family="sans-serif" font-size="11">def_form_rules_client_profile_no_c</text>
+<text x="56.0" y="396.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="cm_source" role="group" aria-label="Uczestnicy V2 z identyfikatorem, status READY">
+<rect x="484.0" y="62.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="496.0" y="86.0" font-family="sans-serif" font-size="14" font-weight="700">Uczestnicy V2 z identyfikatorem</text>
+<text x="496.0" y="106.0" font-family="sans-serif" font-size="11">def_data_source_client_matching_v2</text>
+<text x="496.0" y="126.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+</svg>

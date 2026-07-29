@@ -1,0 +1,225 @@
+{
+  "project": {
+    "connections": [
+      {
+        "connection_id": "py_c01",
+        "created_at": "2026-07-28T21:50:32.318242+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "py_source",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "py_group",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "py_c02",
+        "created_at": "2026-07-28T21:50:32.318246+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "py_group",
+        "source_port": "grouped_dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "py_chart",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "py_c03",
+        "created_at": "2026-07-28T21:50:32.318249+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "py_group",
+        "source_port": "grouped_dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "py_report",
+        "target_port": "datasets",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "py_c04",
+        "created_at": "2026-07-28T21:50:32.318252+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "py_chart",
+        "source_port": "chart",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "py_report",
+        "target_port": "charts",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "py_c05",
+        "created_at": "2026-07-28T21:50:32.318255+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "py_group",
+        "source_port": "model",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "py_report",
+        "target_port": "models",
+        "version_mode": "LATEST"
+      }
+    ],
+    "created_at": "2026-07-28T21:50:32.861378+00:00",
+    "description": "Demonstracja opcjonalnego lazy import PyCaret z działającym fallbackiem.",
+    "execution_history": [
+      "run_6bad6b43beb0"
+    ],
+    "final_artifact_ids": [
+      "artifact_1003874f5b2e"
+    ],
+    "graph_revision": 0,
+    "icon": "🧪",
+    "instances": {
+      "py_chart": {
+        "created_at": "2026-07-28T21:50:32.318232+00:00",
+        "definition_id": "def_chart_pycaret",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "py_chart",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318234+00:00",
+        "name": "Wykres grup PyCaret",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "py_group": {
+        "created_at": "2026-07-28T21:50:32.318228+00:00",
+        "definition_id": "def_grouping_pycaret",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "py_group",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318229+00:00",
+        "name": "PyCaret / fallback KMeans",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "py_report": {
+        "created_at": "2026-07-28T21:50:32.318237+00:00",
+        "definition_id": "def_report_pycaret",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "py_report",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318239+00:00",
+        "name": "Raport PyCaret",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "py_source": {
+        "created_at": "2026-07-28T21:50:32.318222+00:00",
+        "definition_id": "def_data_source_v1",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "py_source",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318224+00:00",
+        "name": "Dane z lekcji",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      }
+    },
+    "metadata": {
+      "catalog_content": "ready_reusable_definitions",
+      "catalog_file": "projects/project_pycaret_lesson.json",
+      "catalog_id": "ankieterm_builtin_examples",
+      "catalog_schema_version": 1,
+      "local_override_count": 0,
+      "ready_project": true,
+      "sample": true
+    },
+    "modified_at": "2026-07-28T21:50:40.197621+00:00",
+    "name": "PyCaret z lekcji",
+    "project_id": "project_pycaret_lesson",
+    "public_outputs": {},
+    "publication_note": "",
+    "publication_status": "DRAFT",
+    "published_at": null,
+    "published_by": "",
+    "published_graph_revision": null,
+    "release_label": "",
+    "release_revision": 0,
+    "status": "READY",
+    "tags": [
+      "gotowy",
+      "pycaret",
+      "lekcja"
+    ],
+    "template_key": "pycaret_lesson",
+    "visibility": "PRIVATE"
+  },
+  "security": {
+    "data_samples_exported": false,
+    "note": "Only graph metadata and artifact names are included.",
+    "secrets_exported": false
+  },
+  "view": {
+    "graph_revision": 0,
+    "layout_version": 4,
+    "mode": "DESIGN",
+    "modified_at": "2026-07-28T21:50:32.864322+00:00",
+    "nodes": {
+      "py_chart": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 620.0
+      },
+      "py_group": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 350.0
+      },
+      "py_report": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 890.0
+      },
+      "py_source": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 80.0
+      }
+    },
+    "project_id": "project_pycaret_lesson",
+    "simplified": false,
+    "view_revision": 2,
+    "viewport": {
+      "x": 0.0,
+      "y": 0.0,
+      "zoom": 1.0
+    }
+  }
+}

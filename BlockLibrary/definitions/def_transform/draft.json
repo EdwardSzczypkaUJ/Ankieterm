@@ -1,0 +1,121 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "transform",
+  "category": "transformations",
+  "change_note": "",
+  "created_at": "2026-07-28T21:06:43.216412+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "on_error": "stop",
+    "operations": [
+      {
+        "add_indicator": true,
+        "ascending": true,
+        "case_sensitive": true,
+        "columns": [
+          "fav_place"
+        ],
+        "date_format": "",
+        "dayfirst": false,
+        "ddof": 0,
+        "decimals": 0,
+        "direction": "both",
+        "dtype": "string",
+        "enabled": true,
+        "errors": "coerce",
+        "expression": "",
+        "group_by": [],
+        "how": "any",
+        "indicator_suffix": "_was_missing",
+        "interpolation_method": "linear",
+        "keep": "first",
+        "limit": null,
+        "lower": null,
+        "method": "standard",
+        "minimum_non_null": null,
+        "na_position": "last",
+        "operation_id": "fill-fav-place",
+        "operator": "multiply",
+        "part": "year",
+        "pattern": "",
+        "protected_columns": [],
+        "regex": false,
+        "replace_infinite": true,
+        "replacement": "",
+        "separator": " ",
+        "skip_missing": true,
+        "strategy": "constant",
+        "target": "",
+        "target_suffix": "",
+        "threshold": 1.0,
+        "type": "fillna",
+        "upper": null,
+        "utc": false,
+        "value": "Brak danych",
+        "whole_cell": false
+      }
+    ],
+    "reset_index": true,
+    "strict": true
+  },
+  "definition_id": "def_transform",
+  "description": "Gotowa transformacja uzupełniająca brakujące wartości w fav_place i zapisująca wskaźnik braków. Data Transformation Studio obsługuje również statystyki, forward/back fill, interpolację, czyszczenie tekstu, typy i daty, skalowanie, wyliczenia oraz operacje na wierszach i kolumnach.",
+  "implementation": "transform",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_transform.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "operation_count": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_data_source_v2",
+    "sample": true,
+    "source_project_ids": [
+      "project_clustering_similarity"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.224421+00:00",
+  "name": "Uzupełnienie braków w ulubionym miejscu",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_transform",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

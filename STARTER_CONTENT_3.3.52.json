@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "release": "3.3.52",
+  "generated_at_utc": "2026-07-28T22:03:35.679564+00:00",
+  "definitions": {
+    "count": 46,
+    "ids": [
+      "def_aggregation",
+      "def_chart",
+      "def_chart_client_matching_welcome_v2",
+      "def_chart_groups",
+      "def_chart_pycaret",
+      "def_column_mapping",
+      "def_column_mapping_clustering",
+      "def_data_model",
+      "def_data_model_client_matching_v2",
+      "def_data_model_clustering",
+      "def_data_source_client_matching_v2",
+      "def_data_source_crm",
+      "def_data_source_csv",
+      "def_data_source_v1",
+      "def_data_source_v2",
+      "def_export",
+      "def_filter",
+      "def_filter_active_customers",
+      "def_form_publisher",
+      "def_form_publisher_client_profile_no_consent",
+      "def_form_rules",
+      "def_form_rules_client_profile_no_consent",
+      "def_form_schema",
+      "def_form_schema_client_profile_no_consent",
+      "def_grouping",
+      "def_grouping_crm",
+      "def_grouping_pycaret",
+      "def_join",
+      "def_matching",
+      "def_matching_client_manual_welcome_v2",
+      "def_matching_client_welcome_v2",
+      "def_preliminary_assessment",
+      "def_report",
+      "def_report_client_manual_welcome_v2",
+      "def_report_client_matching_welcome_v2",
+      "def_report_clustering",
+      "def_report_crm",
+      "def_report_pycaret",
+      "def_response_adapter",
+      "def_response_adapter_client_profile",
+      "def_response_collector",
+      "def_response_collector_client_profile_demo",
+      "def_result_store",
+      "def_transform",
+      "def_value_mapping",
+      "def_value_mapping_client_matching_v2"
+    ]
+  },
+  "projects": {
+    "count": 6,
+    "ids": [
+      "project_ankieter_full",
+      "project_client_matching_manual_welcome_v2",
+      "project_client_matching_welcome_v2",
+      "project_clustering_similarity",
+      "project_pycaret_lesson",
+      "project_responses_crm"
+    ]
+  },
+  "examples": {
+    "file_count": 109,
+    "root": "examples"
+  },
+  "integrity_policy": "BlockLibrary and Projects_Graph are shipped as editable starter state and are intentionally excluded from immutable release-integrity checks. The declarative examples catalog remains the rebuild source."
+}

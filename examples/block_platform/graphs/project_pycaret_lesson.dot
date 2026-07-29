@@ -1,0 +1,14 @@
+digraph Project {
+  rankdir=TB;
+  graph [fontname=Helvetica];
+  node [shape=box, style=rounded, fontname=Helvetica];
+  "py_chart" [label="Wykres grup PyCaret\nPINNED v1 · READY"];
+  "py_group" [label="PyCaret / fallback KMeans\nPINNED v1 · READY"];
+  "py_report" [label="Raport PyCaret\nPINNED v1 · READY"];
+  "py_source" [label="Dane z lekcji\nPINNED v1 · READY"];
+  "py_source" -> "py_group" [label="dataset → dataset · LATEST"];
+  "py_group" -> "py_chart" [label="grouped_dataset → dataset · LATEST"];
+  "py_group" -> "py_report" [label="grouped_dataset → datasets · LATEST"];
+  "py_chart" -> "py_report" [label="chart → charts · LATEST"];
+  "py_group" -> "py_report" [label="model → models · LATEST"];
+}

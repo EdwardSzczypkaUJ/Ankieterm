@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_value_mapping",
+    "block_type": "value_mapping",
+    "category": "value_mappings",
+    "name": "Rekomendacja szkolenia: Tak/Nie → YES/NO",
+    "description": "Gotowe mapowanie rzeczywistych wartości odpowiedzi w kolumnie recommend.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "mappings": {
+        "recommend": {
+          "Tak": "YES",
+          "Nie": "NO"
+        }
+      },
+      "strict": false
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "value_mapping",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input": "dataset odpowiedzi po mapowaniu kolumn",
+      "mapped_columns": [
+        "recommend"
+      ],
+      "source_project_ids": [
+        "project_ankieter_full"
+      ]
+    }
+  }
+}

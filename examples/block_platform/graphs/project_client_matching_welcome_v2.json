@@ -1,0 +1,518 @@
+{
+  "project": {
+    "connections": [
+      {
+        "connection_id": "cm_c01",
+        "created_at": "2026-07-28T21:50:32.318523+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_source",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_model",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c02",
+        "created_at": "2026-07-28T21:50:32.318526+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_model",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_clean",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c03",
+        "created_at": "2026-07-28T21:50:32.318529+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_form",
+        "source_port": "form_schema",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_rules",
+        "target_port": "form_schema",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c04",
+        "created_at": "2026-07-28T21:50:32.318532+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_rules",
+        "source_port": "validated_form",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_publish",
+        "target_port": "form",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c05",
+        "created_at": "2026-07-28T21:50:32.318535+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_publish",
+        "source_port": "publication",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_collect",
+        "target_port": "publication",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c06",
+        "created_at": "2026-07-28T21:50:32.318538+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_collect",
+        "source_port": "responses",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_adapter",
+        "target_port": "responses",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c07",
+        "created_at": "2026-07-28T21:50:32.318541+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_clean",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_match",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c08",
+        "created_at": "2026-07-28T21:50:32.318544+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_adapter",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_match",
+        "target_port": "queries",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c09",
+        "created_at": "2026-07-28T21:50:32.318548+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_match",
+        "source_port": "matching",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_chart",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c10",
+        "created_at": "2026-07-28T21:50:32.318552+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_match",
+        "source_port": "matching",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_report",
+        "target_port": "datasets",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c11",
+        "created_at": "2026-07-28T21:50:32.318555+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_chart",
+        "source_port": "chart",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_report",
+        "target_port": "charts",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cm_c12",
+        "created_at": "2026-07-28T21:50:32.318558+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cm_publish",
+        "source_port": "publication",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cm_report",
+        "target_port": "forms",
+        "version_mode": "LATEST"
+      }
+    ],
+    "created_at": "2026-07-28T21:50:32.873110+00:00",
+    "description": "Klient wypełnia profil → odpowiedź staje się datasetem queries → system porównuje ją z 229 anonimowymi rekordami CSV z technicznym ID → wykres i raport.",
+    "execution_history": [
+      "run_e93ade711215",
+      "run_62242475280a"
+    ],
+    "final_artifact_ids": [
+      "artifact_3112e5b8354f"
+    ],
+    "graph_revision": 0,
+    "icon": "🎯",
+    "instances": {
+      "cm_adapter": {
+        "created_at": "2026-07-28T21:50:32.318503+00:00",
+        "definition_id": "def_response_adapter_client_profile",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_adapter",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318505+00:00",
+        "name": "Profil klienta jako dataset",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_chart": {
+        "created_at": "2026-07-28T21:50:32.318513+00:00",
+        "definition_id": "def_chart_client_matching_welcome_v2",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_chart",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318515+00:00",
+        "name": "Wykres rankingu",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_clean": {
+        "created_at": "2026-07-28T21:50:32.318479+00:00",
+        "definition_id": "def_value_mapping_client_matching_v2",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_clean",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318480+00:00",
+        "name": "Jawne braki odpowiedzi",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_collect": {
+        "created_at": "2026-07-28T21:50:32.318499+00:00",
+        "definition_id": "def_response_collector_client_profile_demo",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_collect",
+        "local_overrides": {
+          "redacted": true
+        },
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318500+00:00",
+        "name": "Bieżąca odpowiedź klienta",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_form": {
+        "created_at": "2026-07-28T21:50:32.318484+00:00",
+        "definition_id": "def_form_schema_client_profile_no_consent",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_form",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318485+00:00",
+        "name": "Formularz profilu klienta",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_match": {
+        "created_at": "2026-07-28T21:50:32.318509+00:00",
+        "definition_id": "def_matching_client_welcome_v2",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_match",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318510+00:00",
+        "name": "Dopasuj klienta",
+        "notes": "",
+        "public_output_ports": [
+          "matching"
+        ],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_model": {
+        "created_at": "2026-07-28T21:50:32.318474+00:00",
+        "definition_id": "def_data_model_client_matching_v2",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_model",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318476+00:00",
+        "name": "Model danych uczestników",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_publish": {
+        "created_at": "2026-07-28T21:50:32.318493+00:00",
+        "definition_id": "def_form_publisher_client_profile_no_consent",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_publish",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318495+00:00",
+        "name": "Publikacja formularza",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_report": {
+        "created_at": "2026-07-28T21:50:32.318518+00:00",
+        "definition_id": "def_report_client_matching_welcome_v2",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_report",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318520+00:00",
+        "name": "Raport dopasowania",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_rules": {
+        "created_at": "2026-07-28T21:50:32.318489+00:00",
+        "definition_id": "def_form_rules_client_profile_no_consent",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_rules",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318490+00:00",
+        "name": "Walidacja profilu klienta",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cm_source": {
+        "created_at": "2026-07-28T21:50:32.318467+00:00",
+        "definition_id": "def_data_source_client_matching_v2",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cm_source",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.318470+00:00",
+        "name": "Uczestnicy V2 z identyfikatorem",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      }
+    },
+    "metadata": {
+      "catalog_content": "client_selected_profile_without_consent_column",
+      "catalog_file": "projects/project_client_matching_welcome_v2.json",
+      "catalog_id": "ankieterm_builtin_examples",
+      "catalog_schema_version": 1,
+      "contains_consent_column": false,
+      "contains_contact_data": false,
+      "local_override_count": 0,
+      "project_management": {
+        "candidate_stream": "reusable and versioned",
+        "client_input_stream": "isolated form branch",
+        "contact_branch": "not included",
+        "definition_versions": "PINNED in the ready template",
+        "experiments": "clone the project instead of editing the ready template",
+        "matching_output": "public",
+        "production_contact": "separate project and private consent source only",
+        "stable_candidate_id": "participant_id added in a derived source copy"
+      },
+      "ready_project": true,
+      "sample": true,
+      "source_original": "welcome_survey_simple_v2(2).csv",
+      "source_packaged": "DANE_PRZYKLADOWE_V2_Z_ID.csv"
+    },
+    "modified_at": "2026-07-28T21:50:43.734983+00:00",
+    "name": "Dopasowanie klienta do uczestników — CSV bez zgody",
+    "project_id": "project_client_matching_welcome_v2",
+    "public_outputs": {
+      "public_client_matching": {
+        "artifact_id": "artifact_899b3eb165bc",
+        "artifact_type": "matching_result",
+        "artifact_version": 1,
+        "created_at": "2026-07-28T21:50:32.318564+00:00",
+        "description": "Top N anonimowych rekordów dopasowanych do profilu klienta.",
+        "instance_id": "cm_match",
+        "modified_at": "2026-07-28T21:50:42.117711+00:00",
+        "name": "Ranking dla bieżącego klienta",
+        "output_id": "public_client_matching",
+        "port": "matching",
+        "publication_revision": 1,
+        "published_at": "2026-07-28T21:50:32.318562+00:00",
+        "published_by": "",
+        "release_note": "",
+        "slug": "",
+        "version_mode": "LATEST",
+        "visibility": "PUBLIC"
+      }
+    },
+    "publication_note": "",
+    "publication_status": "DRAFT",
+    "published_at": null,
+    "published_by": "",
+    "published_graph_revision": null,
+    "release_label": "",
+    "release_revision": 0,
+    "status": "READY",
+    "tags": [
+      "gotowy",
+      "matching",
+      "csv",
+      "bez-zgody",
+      "klient"
+    ],
+    "template_key": "client_matching_welcome_v2",
+    "visibility": "PRIVATE"
+  },
+  "security": {
+    "data_samples_exported": false,
+    "note": "Only graph metadata and artifact names are included.",
+    "secrets_exported": false
+  },
+  "view": {
+    "graph_revision": 0,
+    "layout_version": 4,
+    "mode": "DESIGN",
+    "modified_at": "2026-07-28T21:50:32.876371+00:00",
+    "nodes": {
+      "cm_adapter": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 1160.0
+      },
+      "cm_chart": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 1700.0
+      },
+      "cm_clean": {
+        "collapsed": false,
+        "manual": false,
+        "x": 520.0,
+        "y": 620.0
+      },
+      "cm_collect": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 890.0
+      },
+      "cm_form": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 80.0
+      },
+      "cm_match": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 1430.0
+      },
+      "cm_model": {
+        "collapsed": false,
+        "manual": false,
+        "x": 520.0,
+        "y": 350.0
+      },
+      "cm_publish": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 620.0
+      },
+      "cm_report": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 1970.0
+      },
+      "cm_rules": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 350.0
+      },
+      "cm_source": {
+        "collapsed": false,
+        "manual": false,
+        "x": 520.0,
+        "y": 80.0
+      }
+    },
+    "project_id": "project_client_matching_welcome_v2",
+    "simplified": false,
+    "view_revision": 2,
+    "viewport": {
+      "x": 0.0,
+      "y": 0.0,
+      "zoom": 1.0
+    }
+  }
+}

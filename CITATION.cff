@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Ankieterm Block Platform"
+message: "W przypadku cytowania lub opisywania oprogramowania należy wskazać autora projektu: Edward Szczypka."
+type: software
+authors:
+  - family-names: "Szczypka"
+    given-names: "Edward"
+    email: "edward@szczypka.guru"
+version: "3.3.52"
+date-released: "2026-07-28"
+repository-code: ""
+abstract: >-
+  Generyczna platforma Streamlit do budowania procesów jako grafów niezależnych,
+  wersjonowanych klocków z typowanymi wejściami i wyjściami. Obsługuje źródła
+  danych, modele, transformacje, formularze, klasteryzację, matching, wykresy,
+  pomoc AI, raporty evidence-based, statusy, eventy, SharedVar oraz lineage.
+license: "LicenseRef-Proprietary"

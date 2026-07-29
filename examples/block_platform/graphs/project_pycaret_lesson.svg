@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1022" viewBox="0 0 800 1022" role="img" aria-label="Project graph PyCaret z lekcji">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="24" y="32" font-family="sans-serif" font-size="20" font-weight="700">PyCaret z lekcji</text>
+<path d="M 159.0 150.0 C 159.0 237.4, 159.0 244.6, 159.0 332.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="75.0" y="236.6" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="159.0" y="248.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; dataset · LATEST</text>
+<path d="M 159.0 420.0 C 159.0 507.4, 159.0 514.6, 159.0 602.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="52.2" y="506.6" width="213.5" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="159.0" y="518.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">grouped_dataset -&gt; dataset · LATEST</text>
+<path d="M 147.0 420.0 C 147.0 637.0, 147.0 655.0, 147.0 872.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="37.4" y="586.6" width="219.2" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="147.0" y="598.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">grouped_dataset -&gt; datasets · LATEST</text>
+<path d="M 159.0 690.0 C 159.0 777.4, 159.0 784.6, 159.0 872.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="83.6" y="776.6" width="150.8" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="159.0" y="788.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">chart -&gt; charts · LATEST</text>
+<path d="M 171.0 420.0 C 171.0 637.0, 171.0 655.0, 171.0 872.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="95.6" y="721.6" width="150.8" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="171.0" y="733.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">model -&gt; models · LATEST</text>
+<g id="py_chart" role="group" aria-label="Wykres grup PyCaret, status READY">
+<rect x="44.0" y="602.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="56.0" y="626.0" font-family="sans-serif" font-size="14" font-weight="700">Wykres grup PyCaret</text>
+<text x="56.0" y="646.0" font-family="sans-serif" font-size="11">def_chart_pycaret</text>
+<text x="56.0" y="666.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="py_group" role="group" aria-label="PyCaret / fallback KMeans, status READY">
+<rect x="44.0" y="332.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="56.0" y="356.0" font-family="sans-serif" font-size="14" font-weight="700">PyCaret / fallback KMeans</text>
+<text x="56.0" y="376.0" font-family="sans-serif" font-size="11">def_grouping_pycaret</text>
+<text x="56.0" y="396.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="py_report" role="group" aria-label="Raport PyCaret, status READY">
+<rect x="44.0" y="872.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="56.0" y="896.0" font-family="sans-serif" font-size="14" font-weight="700">Raport PyCaret</text>
+<text x="56.0" y="916.0" font-family="sans-serif" font-size="11">def_report_pycaret</text>
+<text x="56.0" y="936.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="py_source" role="group" aria-label="Dane z lekcji, status READY">
+<rect x="44.0" y="62.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="56.0" y="86.0" font-family="sans-serif" font-size="14" font-weight="700">Dane z lekcji</text>
+<text x="56.0" y="106.0" font-family="sans-serif" font-size="11">def_data_source_v1</text>
+<text x="56.0" y="126.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+</svg>

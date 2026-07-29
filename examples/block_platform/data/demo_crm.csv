@@ -1,0 +1,13 @@
+respondent_id,crm_segment,customer_value,account_manager,active_customer
+R-001,B,1175,Piotr,True
+R-002,C,1350,Karolina,True
+R-003,A,1525,Anna,True
+R-004,B,1700,Piotr,True
+R-005,C,1875,Karolina,False
+R-006,A,2050,Anna,True
+R-007,B,2225,Piotr,True
+R-008,C,2400,Karolina,True
+R-009,A,2575,Anna,True
+R-010,B,2750,Piotr,False
+R-011,C,2925,Karolina,True
+R-012,A,3100,Anna,True

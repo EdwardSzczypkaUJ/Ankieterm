@@ -1,0 +1,21 @@
+{
+  "block_type": "form_rules",
+  "category": "form_rules",
+  "definition_id": "def_form_rules",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.289022+00:00",
+  "name": "Walidacja oceny szkolenia 1–5",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.285358+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.286947+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

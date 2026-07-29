@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_report_crm",
+    "block_type": "report",
+    "category": "reports",
+    "name": "Raport odpowiedzi połączonych z CRM",
+    "description": "Gotowy raport wieloprojektowy dla JOIN, filtra aktywnych klientów i segmentacji.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "datasets",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": true,
+        "accepts": [
+          "grouped_dataset",
+          "grouping_result",
+          "matching_result"
+        ],
+        "contract_schema": {}
+      },
+      {
+        "name": "charts",
+        "artifact_type": "chart",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "forms",
+        "artifact_type": "form_publication",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "models",
+        "artifact_type": "model",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "texts",
+        "artifact_type": "text",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "report",
+        "artifact_type": "report",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "template_id": null,
+      "template_name": "Raport Ankieterm",
+      "title": "Połączenie odpowiedzi z CRM",
+      "description": "",
+      "author": "",
+      "language": "pl",
+      "theme": "executive",
+      "style": "executive",
+      "include_raw_table": false,
+      "include_filters": true,
+      "include_methodology": true,
+      "project_graph_title": "Przepływ projektu",
+      "project_graph_description": "",
+      "sections": [],
+      "executive_summary": "",
+      "methodology": "",
+      "data_quality": "",
+      "key_metrics": "",
+      "interpretation": "",
+      "evaluator_assessment": "",
+      "findings": [
+        "Dataset publiczny z projektu Ankieter zasila JOIN bez kopiowania całego projektu."
+      ],
+      "evidence": [],
+      "risks": [],
+      "recommendations": [],
+      "caveats": [],
+      "follow_up_questions": [],
+      "footer": "",
+      "custom_blocks": [],
+      "charts": [],
+      "evaluator_profile": {},
+      "target_audience": "",
+      "decision_context": "",
+      "evaluator_tone": "neutral",
+      "use_ai": false,
+      "ai_focus": "Wyjaśnij wynik połączenia odpowiedzi z CRM, jakość JOIN, aktywność klientów, segmenty, ryzyka brakujących kluczy i decyzje biznesowe.",
+      "narrative_source": "manual",
+      "narrative_provider": "",
+      "narrative_model": "",
+      "input_text_blocks": [],
+      "auto_visualizations": true,
+      "minimum_chart_count": 4,
+      "maximum_chart_count": 6,
+      "dashboard_columns": 2,
+      "report_type": "operational"
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "report",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_responses_crm"
+      ],
+      "recommended_inputs": [
+        "def_join",
+        "def_filter_active_customers",
+        "def_grouping_crm"
+      ]
+    }
+  }
+}

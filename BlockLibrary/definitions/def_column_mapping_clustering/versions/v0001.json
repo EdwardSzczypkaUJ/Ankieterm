@@ -1,0 +1,75 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "column_mapping",
+  "category": "column_mappings",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.195539+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "mapping": {
+      "age": "age_band",
+      "edu_level": "education_level"
+    },
+    "strict": true
+  },
+  "definition_id": "def_column_mapping_clustering",
+  "description": "Gotowe mapowanie age → age_band oraz edu_level → education_level.",
+  "implementation": "column_mapping",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_column_mapping_clustering.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "mapping_count": 2,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_data_source_v2",
+    "sample": true,
+    "source_project_ids": [
+      "project_clustering_similarity"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.198793+00:00",
+  "name": "Standaryzacja pól klasteryzacji",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

@@ -1,0 +1,121 @@
+{
+  "author": "Ankieterm built-in tutorial 3.3.4",
+  "block_type": "matching",
+  "category": "matching",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.607575+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "anchor_features": [
+      "age",
+      "edu_level"
+    ],
+    "carry_columns": [
+      "age",
+      "edu_level",
+      "fav_animals",
+      "fav_place",
+      "gender"
+    ],
+    "complementary_features": [],
+    "exclude_self": true,
+    "feature_columns": [
+      "age",
+      "edu_level",
+      "fav_animals",
+      "fav_place"
+    ],
+    "group_column": "",
+    "id_column": "participant_id",
+    "manual_profile": {},
+    "manual_profile_id": "CLIENT",
+    "manual_profile_name": "Bieżący klient",
+    "max_queries": 100,
+    "max_records": 1000,
+    "minimum_score": 0.5,
+    "mixed_similarity_weight": 0.7,
+    "name_column": "",
+    "query_id_column": "response_id",
+    "query_mode": "query_dataset",
+    "query_name_column": "client_label",
+    "same_group_only": false,
+    "selected_record_value": "",
+    "similar_features": [],
+    "strategy": "similar",
+    "top_n_per_record": 10
+  },
+  "definition_id": "def_matching_client_welcome_v2",
+  "description": "Porównuje profil wybrany przez klienta z 229 anonimowymi rekordami. Nie wymaga kolumny zgody i nie wykonuje kontaktu.",
+  "implementation": "matching",
+  "input_ports": [
+    {
+      "accepts": [
+        "grouped_dataset",
+        "grouping_result"
+      ],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "Kandydaci z CSV",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "Profile klientów",
+      "multiple": false,
+      "name": "queries",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_matching_client_welcome_v2.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_ids": [
+      "def_value_mapping_client_matching_v2",
+      "def_response_adapter_client_profile"
+    ],
+    "sample": true,
+    "source_project_ids": [
+      "project_client_matching_welcome_v2"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.611011+00:00",
+  "name": "Dopasowanie klienta do uczestników z CSV V2",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "matching_result",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "matching",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

@@ -1,0 +1,28 @@
+# Original UI stack — pinned deliberately to preserve the existing appearance
+# and widget behaviour in both local and Docker/full installations.
+streamlit==1.54.0
+streamlit-antd-components==0.3.2
+streamlit-tree-select==0.0.5
+streamlit-condition-tree==0.3.0
+
+# Original configuration, API and data stack
+python-dotenv==1.1.1
+pydantic==2.11.9
+requests==2.32.5
+openai==2.0.0
+pandas==2.3.3
+openpyxl==3.1.5
+pyarrow==21.0.0
+SQLAlchemy==2.0.44
+
+# Added infrastructure / analytics / reporting capabilities
+filelock>=3.16,<4.0
+numpy>=1.26,<3.0
+scikit-learn>=1.5,<2.0
+plotly>=6.0,<7.0
+matplotlib>=3.9,<4.0
+kaleido>=1.0,<2.0
+Jinja2>=3.1,<4.0
+python-docx>=1.1,<2.0
+reportlab>=4.2,<5.0
+weasyprint>=65,<70

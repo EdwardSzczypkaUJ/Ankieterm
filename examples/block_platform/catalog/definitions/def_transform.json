@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_transform",
+    "block_type": "transform",
+    "category": "transformations",
+    "name": "Uzupełnienie braków w ulubionym miejscu",
+    "description": "Gotowa transformacja uzupełniająca brakujące wartości w fav_place i zapisująca wskaźnik braków. Data Transformation Studio obsługuje również statystyki, forward/back fill, interpolację, czyszczenie tekstu, typy i daty, skalowanie, wyliczenia oraz operacje na wierszach i kolumnach.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "operations": [
+        {
+          "operation_id": "fill-fav-place",
+          "enabled": true,
+          "type": "fillna",
+          "columns": [
+            "fav_place"
+          ],
+          "strategy": "constant",
+          "value": "Brak danych",
+          "group_by": [],
+          "limit": null,
+          "add_indicator": true,
+          "indicator_suffix": "_was_missing"
+        }
+      ],
+      "strict": true,
+      "on_error": "stop",
+      "reset_index": true
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "transform",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Expanded native Data Transformation Studio 3.3.28",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input_definition_id": "def_data_source_v2",
+      "operation_count": 1,
+      "source_project_ids": [
+        "project_clustering_similarity"
+      ]
+    }
+  }
+}

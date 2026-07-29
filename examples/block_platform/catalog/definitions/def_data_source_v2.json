@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_data_source_v2",
+    "block_type": "data_source",
+    "category": "data_sources",
+    "name": "DANE_PRZYKŁADOWE_V2 — 229 rekordów",
+    "description": "Drugi rzeczywisty zestaw przykładowy użytkownika do klasteryzacji i wyszukiwania podobieństwa.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array"
+        }
+      }
+    },
+    "default_config": {
+      "source_mode": "existing_path",
+      "name": "DANE_PRZYKŁADOWE_V2",
+      "format": "csv",
+      "path": "${APP_ROOT}/examples/block_platform/data/DANE_PRZYKLADOWE_V2.csv",
+      "url": "",
+      "records": [],
+      "separator": ";",
+      "encoding": "utf-8",
+      "header": true,
+      "decimal": ".",
+      "quotechar": "\"",
+      "sheet_name": 0,
+      "lines": false,
+      "original_filename": "DANE_PRZYKLADOWE_V2.csv",
+      "content_sha256": "",
+      "managed_upload": false,
+      "column_types": {
+        "age": "string",
+        "edu_level": "string",
+        "fav_animals": "string",
+        "fav_place": "string",
+        "gender": "string"
+      },
+      "detected_schema": {
+        "record_count": 229,
+        "column_count": 5,
+        "columns": [
+          "age",
+          "edu_level",
+          "fav_animals",
+          "fav_place",
+          "gender"
+        ]
+      }
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "data_source",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "record_count": 229,
+      "column_count": 5,
+      "source_project_ids": [
+        "project_clustering_similarity"
+      ],
+      "recommended_for": [
+        "data_model",
+        "grouping",
+        "matching"
+      ]
+    }
+  }
+}

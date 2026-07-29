@@ -1,0 +1,214 @@
+% Ankieterm Block Platform 3.3.52
+% Architektura niezależnych klocków
+% ProjectGraph; Autor: Edward Szczypka; Kontakt: edward@szczypka.guru
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.2cm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Architektura niezależnych
+klocków}\label{architektura-niezaleux17cnych-klockuxf3w}
+
+\subsection{Reguła nadrzędna}\label{reguux142a-nadrzux119dna}
+
+W pakiecie \texttt{ankieterm\_blocks} istnieje jedna abstrakcja
+projektu: \texttt{ProjectGraph}. Domena procesu wynika wyłącznie z
+wybranych definicji i połączeń. Formularz, ankieta, klasteryzacja, CRM i
+raport nie są typami projektu.
+
+\subsection{Model}\label{model}
+
+\subsubsection{\texorpdfstring{\texttt{BlockDefinition}}{BlockDefinition}}\label{blockdefinition}
+
+Globalna, reusable definicja. Jest przechowywana pod
+\texttt{BlockLibrary/definitions/\textless{}id\textgreater{}}. Wersja
+opublikowana jest niezmienna; edycja odbywa się w osobnym szkicu. Porty
+i parametry należą do definicji, dane i połączenia - nie.
+
+\subsubsection{\texorpdfstring{\texttt{BlockInstance}}{BlockInstance}}\label{blockinstance}
+
+Instancja w \texttt{ProjectGraph}. Wskazuje \texttt{definition\_id},
+\texttt{PINNED/LATEST}, wersję rozwiązaną, lokalne nadpisania, status i
+publiczne porty. Usunięcie instancji nie usuwa definicji bibliotecznej.
+
+\subsubsection{\texorpdfstring{\texttt{Connection}}{Connection}}\label{connection}
+
+Skierowane powiązanie
+\texttt{source\_instance.port\ →\ target\_instance.port}. Może wskazywać
+publiczne wyjście innego projektu. Walidator blokuje cykl, zły typ, brak
+portu, przekroczenie krotności i użycie niepublicznego wyniku.
+
+\subsubsection{\texorpdfstring{\texttt{ProjectExecution} i
+\texttt{StepExecution}}{ProjectExecution i StepExecution}}\label{projectexecution-i-stepexecution}
+
+Niezmienna historia konkretnego planu topologicznego. Każdy krok
+zapisuje attempt, status, postęp, czas, wejściowe/wyjściowe artefakty,
+liczby rekordów, log i błąd.
+
+\subsubsection{\texorpdfstring{\texttt{Artifact}}{Artifact}}\label{artifact}
+
+Wersjonowany wynik portu. Payload jest zapisany oddzielnie od
+metadanych. Artefakt przechowuje pełne lineage oraz fingerprint.
+Repozytorium potrafi wskazać najnowszą wersję danego portu.
+
+\subsubsection{\texorpdfstring{\texttt{GraphViewState}}{GraphViewState}}\label{graphviewstate}
+
+Stan prezentacji. Jest zapisany w \texttt{view.json} i nie należy do
+grafu biznesowego. Zmiana x/y/zoom nie podnosi rewizji projektu.
+
+\subsection{Repozytoria}\label{repozytoria}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{LibraryRepository} - szkice, publikacje, historia,
+  import/eksport, fork i duplikacja;
+\item
+  \texttt{ProjectRepository} - atomowy zapis grafu i osobny zapis
+  widoku;
+\item
+  \texttt{ArtifactRepository} - metadane i wersje wyników;
+\item
+  \texttt{ExecutionRepository} - historia uruchomień;
+\item
+  \texttt{AtomicJsonStore} - blokada procesu, zapis tymczasowy i atomowe
+  zastąpienie.
+\end{itemize}
+
+\subsection{Usługi}\label{usux142ugi}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{GraphValidator} - kontrakty portów, wymagane wejścia, DAG i
+  zależności projektów;
+\item
+  \texttt{GraphEditorService} - bezpieczne mutacje z kontrolą
+  \texttt{expected\_revision};
+\item
+  \texttt{SelectionCoordinator} - wspólny wybór dla drzewa, grafu i
+  inspektora;
+\item
+  \texttt{GraphProjectionBuilder} - read model węzłów i krawędzi dla
+  GUI;
+\item
+  \texttt{GraphExporter} - JSON, Mermaid, DOT i SVG bez sekretów;
+\item
+  \texttt{ProjectRuntime} - topologiczne wykonanie, artefakty, postęp i
+  STALE;
+\item
+  \texttt{DefinitionTester} - wykonanie definicji poza projektem na
+  testowym wejściu.
+\end{itemize}
+
+\subsection{Wersjonowanie}\label{wersjonowanie}
+
+Po publikacji v1 repozytorium tworzy szkic v2. \texttt{PINNED} zawsze
+rozwiązuje wskazaną wersję. \texttt{LATEST} porównuje
+\texttt{resolved\_version} z najnowszą publikacją. Publikacja nie
+wykonuje automatycznej migracji konfiguracji; pokazuje wpływ i oznacza
+zależności jako \texttt{STALE}.
+
+\subsection{Implementacje i adaptery}\label{implementacje-i-adaptery}
+
+\texttt{ExecutorRegistry} mapuje jawny klucz \texttt{implementation} na
+funkcję wykonawczą. Nie ma routera zależnego od typu projektu. Adaptery
+formularzy i raportu wywołują istniejące moduły Ankieterma, dzięki czemu
+golden master zachowuje funkcje.
+
+\subsection{Zależności między
+projektami}\label{zaleux17cnoux15bci-miux119dzy-projektami}
+
+Projekt konsument przechowuje tylko referencję do
+\texttt{source\_project\_id} i \texttt{source\_public\_output\_id}.
+Płótno pokazuje węzeł referencyjny, nie cały obcy projekt. Repozytorium
+wykrywa cykl na poziomie projektów. Nowy publiczny artefakt propaguje
+\texttt{STALE} tylko do połączeń \texttt{LATEST}.
+
+\subsection{Inwarianty}\label{inwarianty}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Definicja nie jest własnością projektu.
+\item
+  Projekt nie ma domenowego podtypu.
+\item
+  Każda krawędź łączy jawne porty.
+\item
+  Graf biznesowy jest DAG.
+\item
+  Widok nie jest źródłem logiki.
+\item
+  Artefakt jest identyfikowalny i wersjonowany.
+\item
+  Zmiana reusable definicji nie zmienia po cichu \texttt{PINNED}.
+\item
+  Opóźniony callback nie może zmienić nowszego wyboru.
+\item
+  Brak opcjonalnego GUI/PyCaret nie zatrzymuje aplikacji.
+\item
+  Raport korzysta z istniejącego bogatego silnika.
+\end{enumerate}
+
+\end{document}
+
+% Autor: Edward Szczypka; Kontakt: edward@szczypka.guru

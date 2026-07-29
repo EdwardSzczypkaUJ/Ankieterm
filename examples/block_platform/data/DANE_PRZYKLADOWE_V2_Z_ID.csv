@@ -1,0 +1,230 @@
+participant_id;age;edu_level;fav_animals;fav_place;gender
+P0001;<18;Podstawowe;Brak ulubionych;;Kobieta
+P0002;25-34;Średnie;Psy;Nad wodą;Mężczyzna
+P0003;45-54;Wyższe;Psy;W lesie;Mężczyzna
+P0004;35-44;Średnie;Koty;W górach;Mężczyzna
+P0005;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0006;25-34;Wyższe;Psy;W lesie;Mężczyzna
+P0007;25-34;Wyższe;Koty;W górach;Mężczyzna
+P0008;25-34;Wyższe;Brak ulubionych;W górach;Mężczyzna
+P0009;45-54;Wyższe;Psy;W górach;Kobieta
+P0010;18-24;Średnie;Koty;W górach;Mężczyzna
+P0011;35-44;Wyższe;Brak ulubionych;W górach;Mężczyzna
+P0012;25-34;Wyższe;Psy;W lesie;Kobieta
+P0013;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0014;35-44;Średnie;Inne;W górach;Mężczyzna
+P0015;45-54;Wyższe;Inne;Nad wodą;Mężczyzna
+P0016;35-44;Średnie;Koty;Nad wodą;Mężczyzna
+P0017;>=65;Wyższe;Brak ulubionych;;Mężczyzna
+P0018;45-54;Wyższe;Psy;W górach;Mężczyzna
+P0019;35-44;Wyższe;Koty;;Mężczyzna
+P0020;45-54;Wyższe;Koty i Psy;Nad wodą;Kobieta
+P0021;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0022;>=65;Wyższe;Brak ulubionych;W lesie;Kobieta
+P0023;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0024;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0025;45-54;Średnie;Psy;Nad wodą;Mężczyzna
+P0026;45-54;Wyższe;Psy;W lesie;Mężczyzna
+P0027;35-44;Wyższe;Koty;W górach;Mężczyzna
+P0028;35-44;Wyższe;Koty;W górach;Mężczyzna
+P0029;25-34;Wyższe;Koty;W górach;Kobieta
+P0030;25-34;Wyższe;Koty;W górach;Mężczyzna
+P0031;55-64;Wyższe;Inne;;Mężczyzna
+P0032;35-44;Średnie;Psy;Nad wodą;Kobieta
+P0033;35-44;Wyższe;Koty;Nad wodą;Mężczyzna
+P0034;25-34;Średnie;Inne;Inne;Mężczyzna
+P0035;45-54;Średnie;Koty;Inne;Mężczyzna
+P0036;25-34;Średnie;Psy;Nad wodą;Mężczyzna
+P0037;25-34;Średnie;Inne;W górach;Mężczyzna
+P0038;35-44;Wyższe;Brak ulubionych;Nad wodą;Mężczyzna
+P0039;45-54;Średnie;Psy;W górach;Mężczyzna
+P0040;25-34;Wyższe;Psy;W górach;Mężczyzna
+P0041;45-54;Wyższe;Koty;W lesie;Mężczyzna
+P0042;35-44;Wyższe;Psy;W górach;
+P0043;35-44;Wyższe;Brak ulubionych;W lesie;Mężczyzna
+P0044;35-44;Średnie;Psy;Nad wodą;Kobieta
+P0045;45-54;Wyższe;Psy;Nad wodą;Kobieta
+P0046;45-54;Średnie;Psy;Nad wodą;Mężczyzna
+P0047;35-44;Wyższe;Inne;W górach;Mężczyzna
+P0048;45-54;Wyższe;Psy;Nad wodą;Kobieta
+P0049;unknown;Wyższe;Brak ulubionych;;
+P0050;>=65;Wyższe;Brak ulubionych;W górach;Kobieta
+P0051;45-54;Wyższe;Brak ulubionych;W górach;Kobieta
+P0052;45-54;Wyższe;Inne;W lesie;Kobieta
+P0053;25-34;Wyższe;Psy;Inne;Kobieta
+P0054;18-24;Wyższe;Brak ulubionych;W górach;Mężczyzna
+P0055;35-44;Wyższe;Psy;W lesie;Mężczyzna
+P0056;25-34;Średnie;Koty;W lesie;Mężczyzna
+P0057;55-64;Wyższe;Psy;W górach;Mężczyzna
+P0058;35-44;Wyższe;Psy;W górach;Mężczyzna
+P0059;35-44;Wyższe;Psy;W lesie;Mężczyzna
+P0060;35-44;Wyższe;Inne;Nad wodą;Mężczyzna
+P0061;45-54;Wyższe;Psy;W górach;Mężczyzna
+P0062;35-44;Wyższe;Inne;Nad wodą;Mężczyzna
+P0063;35-44;Średnie;Brak ulubionych;;Kobieta
+P0064;35-44;Wyższe;Koty i Psy;W górach;Kobieta
+P0065;35-44;Wyższe;Koty;W górach;Mężczyzna
+P0066;>=65;Wyższe;Brak ulubionych;W górach;Mężczyzna
+P0067;45-54;Wyższe;Inne;Inne;Mężczyzna
+P0068;45-54;Wyższe;Psy;Nad wodą;Mężczyzna
+P0069;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0070;25-34;Wyższe;Psy;Nad wodą;Kobieta
+P0071;35-44;Wyższe;Inne;Nad wodą;Kobieta
+P0072;55-64;Wyższe;Psy;Nad wodą;Mężczyzna
+P0073;55-64;Wyższe;Psy;Nad wodą;Mężczyzna
+P0074;45-54;Wyższe;Koty i Psy;;Mężczyzna
+P0075;35-44;Wyższe;Psy;W górach;Mężczyzna
+P0076;35-44;Wyższe;Psy;W lesie;Kobieta
+P0077;55-64;Wyższe;Koty i Psy;Nad wodą;Mężczyzna
+P0078;35-44;Wyższe;Psy;;Kobieta
+P0079;25-34;Wyższe;Psy;W lesie;Kobieta
+P0080;35-44;Wyższe;Psy;;Mężczyzna
+P0081;25-34;Wyższe;Inne;W górach;Mężczyzna
+P0082;55-64;Wyższe;Psy;;Mężczyzna
+P0083;18-24;Średnie;Psy;W górach;Mężczyzna
+P0084;35-44;Wyższe;Psy;Nad wodą;Kobieta
+P0085;45-54;Wyższe;Psy;;Mężczyzna
+P0086;35-44;Wyższe;Inne;Inne;Kobieta
+P0087;45-54;Wyższe;Psy;Nad wodą;Kobieta
+P0088;35-44;Wyższe;Brak ulubionych;W górach;Mężczyzna
+P0089;45-54;Średnie;Psy;W górach;Mężczyzna
+P0090;25-34;Wyższe;Psy;Nad wodą;Mężczyzna
+P0091;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0092;25-34;Wyższe;Inne;W lesie;Mężczyzna
+P0093;25-34;Średnie;Psy;W górach;Mężczyzna
+P0094;45-54;Średnie;Inne;W lesie;Mężczyzna
+P0095;unknown;Wyższe;Psy;Nad wodą;Kobieta
+P0096;35-44;Wyższe;Psy;W lesie;Mężczyzna
+P0097;45-54;Wyższe;Psy;W lesie;Mężczyzna
+P0098;55-64;Wyższe;Psy;W lesie;Mężczyzna
+P0099;35-44;Średnie;Psy;W lesie;Kobieta
+P0100;35-44;Wyższe;Psy;;Mężczyzna
+P0101;35-44;Wyższe;Psy;Nad wodą;Kobieta
+P0102;35-44;Wyższe;Brak ulubionych;Nad wodą;Mężczyzna
+P0103;35-44;Wyższe;Brak ulubionych;;Mężczyzna
+P0104;45-54;Średnie;Inne;Inne;Mężczyzna
+P0105;45-54;Średnie;Brak ulubionych;W górach;Mężczyzna
+P0106;55-64;Wyższe;Psy;Nad wodą;Mężczyzna
+P0107;35-44;Średnie;Psy;W górach;Mężczyzna
+P0108;35-44;Wyższe;Koty;W górach;Kobieta
+P0109;45-54;Wyższe;Psy;Nad wodą;Kobieta
+P0110;25-34;Średnie;Koty;W lesie;Mężczyzna
+P0111;45-54;Wyższe;Psy;Nad wodą;Mężczyzna
+P0112;45-54;Wyższe;Psy;Nad wodą;Mężczyzna
+P0113;35-44;Wyższe;Koty;W górach;Mężczyzna
+P0114;45-54;Wyższe;Psy;Inne;Mężczyzna
+P0115;45-54;Wyższe;Psy;W lesie;Mężczyzna
+P0116;25-34;Wyższe;Koty;;Mężczyzna
+P0117;45-54;Wyższe;Brak ulubionych;Nad wodą;Mężczyzna
+P0118;45-54;Wyższe;Inne;W lesie;Mężczyzna
+P0119;45-54;Wyższe;Psy;W lesie;Mężczyzna
+P0120;25-34;Wyższe;Psy;W górach;Mężczyzna
+P0121;45-54;Średnie;Inne;W górach;Mężczyzna
+P0122;18-24;Średnie;Psy;Nad wodą;Mężczyzna
+P0123;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0124;45-54;Wyższe;Psy;W lesie;Mężczyzna
+P0125;>=65;Wyższe;Psy;Nad wodą;Mężczyzna
+P0126;35-44;Wyższe;Koty;W górach;Mężczyzna
+P0127;35-44;Wyższe;Psy;Inne;Mężczyzna
+P0128;45-54;Wyższe;Psy;;Kobieta
+P0129;45-54;Wyższe;Inne;Nad wodą;Mężczyzna
+P0130;35-44;Wyższe;Brak ulubionych;W lesie;Mężczyzna
+P0131;18-24;Średnie;Psy;W górach;Mężczyzna
+P0132;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0133;45-54;Wyższe;Koty;W lesie;Mężczyzna
+P0134;35-44;Wyższe;Inne;W górach;Mężczyzna
+P0135;55-64;Wyższe;Psy;Nad wodą;Mężczyzna
+P0136;35-44;Wyższe;Koty;W górach;Mężczyzna
+P0137;35-44;Wyższe;Psy;W górach;Mężczyzna
+P0138;45-54;Wyższe;Psy;W lesie;Kobieta
+P0139;35-44;Wyższe;Psy;Nad wodą;Kobieta
+P0140;18-24;Średnie;Inne;W górach;Mężczyzna
+P0141;45-54;Średnie;Koty;W lesie;Mężczyzna
+P0142;25-34;Wyższe;Psy;;Mężczyzna
+P0143;45-54;Wyższe;Inne;W górach;Mężczyzna
+P0144;35-44;Średnie;Koty;W górach;Mężczyzna
+P0145;45-54;Wyższe;Psy;W lesie;Kobieta
+P0146;45-54;Wyższe;Psy;Nad wodą;Mężczyzna
+P0147;25-34;Wyższe;Psy;W lesie;Mężczyzna
+P0148;25-34;Wyższe;Psy;Nad wodą;Mężczyzna
+P0149;45-54;Wyższe;Koty;;Mężczyzna
+P0150;35-44;Wyższe;Brak ulubionych;Nad wodą;Kobieta
+P0151;35-44;Średnie;Psy;W lesie;Mężczyzna
+P0152;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0153;45-54;Wyższe;Inne;W górach;Mężczyzna
+P0154;25-34;Wyższe;Koty;;Mężczyzna
+P0155;25-34;Wyższe;Psy;Nad wodą;Kobieta
+P0156;25-34;Średnie;Psy;W górach;Mężczyzna
+P0157;55-64;Wyższe;Inne;;Mężczyzna
+P0158;55-64;Wyższe;Koty;Nad wodą;Mężczyzna
+P0159;35-44;Wyższe;Koty i Psy;W górach;Kobieta
+P0160;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0161;25-34;Wyższe;Psy;W górach;Kobieta
+P0162;45-54;Wyższe;Brak ulubionych;W lesie;Mężczyzna
+P0163;18-24;Średnie;Koty;W górach;Kobieta
+P0164;25-34;Wyższe;Psy;W górach;Mężczyzna
+P0165;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0166;25-34;Średnie;Koty;;Mężczyzna
+P0167;25-34;Wyższe;Psy;W górach;Kobieta
+P0168;35-44;Wyższe;Psy;W górach;Mężczyzna
+P0169;45-54;Wyższe;Koty;W lesie;Kobieta
+P0170;35-44;Wyższe;Psy;W górach;Kobieta
+P0171;25-34;Średnie;Brak ulubionych;W górach;Kobieta
+P0172;45-54;Wyższe;Koty;W lesie;Mężczyzna
+P0173;35-44;Wyższe;Psy;W górach;Mężczyzna
+P0174;35-44;Wyższe;Psy;Nad wodą;Kobieta
+P0175;18-24;Średnie;Koty;W lesie;Mężczyzna
+P0176;55-64;Wyższe;Psy;W lesie;Mężczyzna
+P0177;45-54;Wyższe;Psy;W górach;Mężczyzna
+P0178;45-54;Wyższe;Psy;W górach;Mężczyzna
+P0179;45-54;Wyższe;Psy;Nad wodą;Mężczyzna
+P0180;55-64;Wyższe;Brak ulubionych;W lesie;Kobieta
+P0181;35-44;Średnie;Inne;Nad wodą;Mężczyzna
+P0182;35-44;Wyższe;Psy;W górach;Mężczyzna
+P0183;35-44;Wyższe;Inne;W górach;Mężczyzna
+P0184;25-34;Wyższe;Inne;W lesie;Mężczyzna
+P0185;45-54;Średnie;Koty;;Kobieta
+P0186;45-54;Wyższe;Koty;W górach;Mężczyzna
+P0187;25-34;Wyższe;Psy;W lesie;Mężczyzna
+P0188;45-54;Wyższe;Koty;;Kobieta
+P0189;18-24;Wyższe;Inne;;Mężczyzna
+P0190;45-54;Wyższe;Psy;;Mężczyzna
+P0191;35-44;Średnie;Psy;Nad wodą;Mężczyzna
+P0192;35-44;Wyższe;Psy;W górach;Mężczyzna
+P0193;35-44;Wyższe;Inne;Nad wodą;Kobieta
+P0194;45-54;Wyższe;Koty;Nad wodą;Mężczyzna
+P0195;35-44;Wyższe;Psy;W górach;Kobieta
+P0196;35-44;Wyższe;Psy;W lesie;Mężczyzna
+P0197;55-64;Wyższe;Koty;W lesie;Mężczyzna
+P0198;>=65;Wyższe;Psy;Nad wodą;Mężczyzna
+P0199;35-44;Wyższe;Koty;Nad wodą;Kobieta
+P0200;35-44;Wyższe;Psy;;Mężczyzna
+P0201;35-44;Wyższe;Psy;W lesie;Mężczyzna
+P0202;45-54;Wyższe;Psy;W górach;Mężczyzna
+P0203;18-24;Średnie;Psy;Nad wodą;Mężczyzna
+P0204;45-54;Średnie;Psy;Nad wodą;Mężczyzna
+P0205;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0206;45-54;Średnie;Brak ulubionych;W górach;Mężczyzna
+P0207;>=65;Średnie;Psy;;Mężczyzna
+P0208;45-54;Wyższe;Psy;Nad wodą;Mężczyzna
+P0209;45-54;Wyższe;Psy;W górach;Mężczyzna
+P0210;35-44;Wyższe;Brak ulubionych;Nad wodą;Mężczyzna
+P0211;45-54;Wyższe;Psy;W lesie;Mężczyzna
+P0212;45-54;Wyższe;Psy;;Kobieta
+P0213;45-54;Wyższe;Koty i Psy;Nad wodą;Mężczyzna
+P0214;45-54;Wyższe;Koty;W górach;Mężczyzna
+P0215;45-54;Wyższe;Psy;W lesie;Mężczyzna
+P0216;45-54;Wyższe;Psy;Nad wodą;Kobieta
+P0217;35-44;Wyższe;Psy;Nad wodą;Mężczyzna
+P0218;45-54;Wyższe;Inne;Nad wodą;Kobieta
+P0219;45-54;Wyższe;Psy;W górach;Mężczyzna
+P0220;55-64;Wyższe;Inne;;Mężczyzna
+P0221;45-54;Wyższe;Psy;W górach;Kobieta
+P0222;25-34;Wyższe;Koty;Nad wodą;Mężczyzna
+P0223;45-54;Wyższe;Psy;W górach;Kobieta
+P0224;35-44;Wyższe;Inne;;Kobieta
+P0225;35-44;Wyższe;Koty;Inne;Kobieta
+P0226;45-54;Wyższe;Inne;W lesie;Mężczyzna
+P0227;25-34;Wyższe;Psy;W górach;Mężczyzna
+P0228;35-44;Wyższe;Brak ulubionych;W górach;Mężczyzna
+P0229;45-54;Wyższe;Koty;Nad wodą;Mężczyzna

@@ -1,0 +1,10 @@
+flowchart TB
+  n_py_chart["Wykres grup PyCaret\nPINNED v1 · READY"]
+  n_py_group["PyCaret / fallback KMeans\nPINNED v1 · READY"]
+  n_py_report["Raport PyCaret\nPINNED v1 · READY"]
+  n_py_source["Dane z lekcji\nPINNED v1 · READY"]
+  n_py_source -->|"dataset → dataset · LATEST"| n_py_group
+  n_py_group -->|"grouped_dataset → dataset · LATEST"| n_py_chart
+  n_py_group -->|"grouped_dataset → datasets · LATEST"| n_py_report
+  n_py_chart -->|"chart → charts · LATEST"| n_py_report
+  n_py_group -->|"model → models · LATEST"| n_py_report

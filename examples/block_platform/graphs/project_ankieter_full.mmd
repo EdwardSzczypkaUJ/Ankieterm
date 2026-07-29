@@ -1,0 +1,28 @@
+flowchart TB
+  n_ank_adapter["Dataset odpowiedzi\nPINNED v1 · READY"]
+  n_ank_assessment["Wstępna ocena pracy\nPINNED v1 · READY"]
+  n_ank_chart["Oceny według działu\nPINNED v1 · READY"]
+  n_ank_collect["Zbieranie odpowiedzi\nPINNED v1 · READY"]
+  n_ank_columns["Mapowanie odpowiedzi\nPINNED v1 · READY"]
+  n_ank_filter["Filtr ocen 3+\nPINNED v1 · READY"]
+  n_ank_form["Schemat formularza\nPINNED v1 · READY"]
+  n_ank_publish["Publikacja formularza\nPINNED v1 · READY"]
+  n_ank_recipients["Źródło respondentów\nPINNED v1 · READY"]
+  n_ank_report["Raport HTML\nPINNED v1 · READY"]
+  n_ank_rules["Reguły formularza\nPINNED v1 · READY"]
+  n_ank_values["Mapowanie wartości\nPINNED v1 · READY"]
+  n_ank_recipients -->|"dataset → recipients · LATEST"| n_ank_publish
+  n_ank_form -->|"form_schema → form_schema · LATEST"| n_ank_rules
+  n_ank_rules -->|"validated_form → form · LATEST"| n_ank_publish
+  n_ank_publish -->|"publication → publication · LATEST"| n_ank_collect
+  n_ank_collect -->|"responses → responses · LATEST"| n_ank_adapter
+  n_ank_adapter -->|"dataset → dataset · LATEST"| n_ank_columns
+  n_ank_columns -->|"dataset → dataset · LATEST"| n_ank_values
+  n_ank_values -->|"dataset → dataset · LATEST"| n_ank_filter
+  n_ank_filter -->|"dataset → dataset · LATEST"| n_ank_chart
+  n_ank_filter -->|"dataset → datasets · LATEST"| n_ank_report
+  n_ank_chart -->|"chart → charts · LATEST"| n_ank_report
+  n_ank_publish -->|"publication → forms · LATEST"| n_ank_report
+  n_ank_adapter -->|"dataset → dataset · LATEST"| n_ank_assessment
+  n_ank_assessment -->|"dataset → datasets · LATEST"| n_ank_report
+  n_ank_assessment -->|"feedback → texts · LATEST"| n_ank_report

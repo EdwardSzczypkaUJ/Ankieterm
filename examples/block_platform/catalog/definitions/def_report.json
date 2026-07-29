@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_report",
+    "block_type": "report",
+    "category": "reports",
+    "name": "Raport uczestników szkolenia",
+    "description": "Gotowy bogaty raport HTML dla projektu Ankieter.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "datasets",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": true,
+        "accepts": [
+          "grouped_dataset",
+          "grouping_result",
+          "matching_result"
+        ],
+        "contract_schema": {}
+      },
+      {
+        "name": "charts",
+        "artifact_type": "chart",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "forms",
+        "artifact_type": "form_publication",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "models",
+        "artifact_type": "model",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "texts",
+        "artifact_type": "text",
+        "description": "",
+        "required": false,
+        "multiple": true,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "report",
+        "artifact_type": "report",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "template_id": null,
+      "template_name": "Raport Ankieterm",
+      "title": "Ankieter — raport uczestników szkolenia",
+      "description": "",
+      "author": "",
+      "language": "pl",
+      "theme": "storytelling",
+      "style": "executive",
+      "include_raw_table": false,
+      "include_filters": true,
+      "include_methodology": true,
+      "project_graph_title": "Przepływ projektu",
+      "project_graph_description": "",
+      "sections": [],
+      "executive_summary": "",
+      "methodology": "",
+      "data_quality": "",
+      "key_metrics": "",
+      "interpretation": "",
+      "evaluator_assessment": "",
+      "findings": [
+        "Projekt jest grafem generycznych klocków.",
+        "Odpowiedzi są materializowane jako wersjonowany dataset."
+      ],
+      "evidence": [],
+      "risks": [],
+      "recommendations": [
+        "Ponownie przeliczać tylko węzły STALE."
+      ],
+      "caveats": [],
+      "follow_up_questions": [],
+      "footer": "",
+      "custom_blocks": [],
+      "charts": [],
+      "evaluator_profile": {},
+      "target_audience": "",
+      "decision_context": "",
+      "evaluator_tone": "neutral",
+      "use_ai": false,
+      "ai_focus": "Oceń jakość badania uczestników, pokaż różnice między działami, rozkład ocen, rekomendacje oraz ograniczenia danych. Oddziel fakty od interpretacji.",
+      "narrative_source": "manual",
+      "narrative_provider": "",
+      "narrative_model": "",
+      "input_text_blocks": [],
+      "auto_visualizations": true,
+      "minimum_chart_count": 5,
+      "maximum_chart_count": 6,
+      "dashboard_columns": 2,
+      "visualizations": "Kolorowy dashboard pięciu wykresów: działy, oceny, rekomendacja i struktura wieku.",
+      "report_type": "survey"
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "report",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_ankieter_full"
+      ],
+      "recommended_inputs": [
+        "def_filter",
+        "def_chart",
+        "def_form_publisher"
+      ]
+    }
+  }
+}

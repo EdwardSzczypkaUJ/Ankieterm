@@ -1,0 +1,876 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Ankieterm Block Platform
+3.3.52}\label{ankieterm-block-platform-3351}
+
+\subsection{Architektura niezależnych klocków, grafów projektowych i
+kontrolowanego
+runtime}\label{architektura-niezaleux17cnych-klockuxf3w-grafuxf3w-projektowych-i-kontrolowanego-runtime}
+
+\textbf{Autor oprogramowania i dokumentacji:} Edward Szczypka\\
+\textbf{Kontakt:}
+\href{mailto:edward@szczypka.guru}{\nolinkurl{edward@szczypka.guru}}\\
+\textbf{Wydanie platformy:} 3.3.52\\
+\textbf{Bazowa powłoka aplikacji:} Ankieterm 2.6.23\\
+\textbf{Data dokumentu:} 28 lipca 2026
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Cel dokumentu}\label{1-cel-dokumentu}
+
+Ankieterm Block Platform 3.3.52 rozwija istniejącą aplikację Ankieterm
+bez przepisywania jej od zera. Zachowuje powłokę Streamlit, centralne
+i18n, layouty, wrappery paneli, \texttt{AppState}, \texttt{SharedVar},
+\texttt{EventBus}, \texttt{Status}, źródła danych, Data Modeler,
+mapowania, filtry, formularze, odpowiedzi, wykresy i bogaty generator
+raportów. Nowa warstwa porządkuje te możliwości w jeden model
+architektoniczny:
+
+\begin{quote}
+\textbf{Projekt jest wyłącznie grafem instancji niezależnych,
+wersjonowanych klocków o typowanych wejściach i wyjściach.}
+\end{quote}
+
+Nie istnieje osobny \texttt{SurveyProject}, drugi rejestr projektów
+ankietowych ani obowiązkowy typ domenowy „Ankieta''. „Ankieter - pełny
+przepływ'' jest gotowym projektem złożonym z generycznych klocków
+formularza, reguł, publikacji, kolektora, adaptera odpowiedzi, danych,
+wykresów i raportu. Projekt klasteryzacyjny korzysta z tej samej
+infrastruktury, lecz łączy źródło, model, transformacje, grouping,
+matching, Chart i Report.
+
+Dokument opisuje strukturę systemu, lifecycle definicji i projektów,
+runtime, artefakty, lineage, AI, graficzny edytor, publikację,
+bezpieczeństwo oraz administracyjną kontrolę oryginalności i aktualności
+dokumentacji.
+
+\subsection{2. Tożsamość produktu i relacja do bazowego
+Ankietera}\label{2-toux17csamoux15bux107-produktu-i-relacja-do-bazowego-ankietera}
+
+Publiczną nazwą produktu jest \textbf{Ankieterm Block Platform}, a
+bieżącą wersją 3.3.52. Wersja 2.6.23 oznacza bazową powłokę, z której
+zachowano mechanizmy interfejsu i infrastruktury. Te numery nie mogą być
+używane zamiennie. Panel About, raporty, metadane pakietu, dokumentacja
+i panel administratora pokazują wersję platformy, natomiast wersja
+bazowa jest informacją techniczną.
+
+Historyczny opis aplikacji jako środowiska przeznaczonego głównie do budowy ankiet nie reprezentuje już
+zakresu produktu. Ankieterm nie ogranicza się do projektowania
+kwestionariuszy. Obsługuje procesy wieloźródłowe, przygotowanie danych,
+formularze, klasteryzację, matching, dashboardy, raportowanie
+evidence-based, eksporty oraz integrację artefaktów między projektami.
+
+\includegraphics{docs/images/arch_layers_3.3.52.png}
+
+\emph{Rysunek 1. Biblioteka definicji, ProjectGraph, runtime, artefakty
+oraz wspólny interfejs.}
+
+\subsection{3. Dwie warstwy systemu}\label{3-dwie-warstwy-systemu}
+
+\subsubsection{3.1. Biblioteka klocków}\label{31-biblioteka-klockuxf3w}
+
+\texttt{BlockLibrary} przechowuje definicje niezależnie od projektów.
+Definicja deklaruje:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{definition\_id}, kategorię, nazwę i opis;
+\item
+  autora, datę utworzenia i historię zmian;
+\item
+  status \texttt{DRAFT}, \texttt{PUBLISHED} albo \texttt{ARCHIVED};
+\item
+  wersję i kompatybilność;
+\item
+  porty wejściowe i wyjściowe;
+\item
+  schemat konfiguracji oraz wartości domyślne;
+\item
+  walidację, zależności pakietowe i wykonawcę;
+\item
+  edytor przyjazny dla danego typu klocka;
+\item
+  testowe wejście, ostatni test i miejsca użycia.
+\end{itemize}
+
+Definicję można utworzyć i testować bez aktywnego projektu. Dotyczy to
+Data Source, Data Model, Column Mapping, Value Mapping, Transformation,
+Filter, Aggregation, Data Join, Form Schema, Form Rules, Publisher,
+Collector, Grouping, Matching, Chart, Report i Export.
+
+\subsubsection{3.2. Projekty}\label{32-projekty}
+
+Jedynym modelem projektu jest \texttt{ProjectGraph}. Projekt
+przechowuje:
+
+\begin{itemize}
+\tightlist
+\item
+  identyfikator, nazwę, opis, tagi, ikonę i status;
+\item
+  instancje klocków wskazujące definicje i wersje;
+\item
+  lokalne nadpisania parametrów;
+\item
+  typowane połączenia portów;
+\item
+  publiczne wyjścia;
+\item
+  historię uruchomień;
+\item
+  artefakty końcowe i zależności międzyprojektowe;
+\item
+  \texttt{graph\_revision} logiki biznesowej.
+\end{itemize}
+
+Położenia węzłów, zoom, viewport, minimapa i stan zwinięcia zapisuje
+\texttt{GraphViewState} w osobnym \texttt{view.json}. Przesunięcie
+klocka nie zmienia konfiguracji biznesowej, nie tworzy nowej wersji
+definicji i nie oznacza wyniku jako \texttt{STALE}.
+
+\subsection{4. Cztery rozróżniane
+byty}\label{4-cztery-rozruxf3ux17cniane-byty}
+
+\subsubsection{4.1. BlockDefinition}\label{41-blockdefinition}
+
+Niezależny, wielokrotnie używalny kontrakt oraz implementacja klocka.
+Definicja jest globalna względem projektów.
+
+\subsubsection{4.2. BlockInstance}\label{42-blockinstance}
+
+Konkretne użycie definicji w projekcie. Instancja wskazuje
+\texttt{definition\_id}, wersję albo tryb \texttt{LATEST}, posiada nazwę
+prezentacyjną, stan, wejścia i lokalne nadpisania.
+
+\subsubsection{4.3. Execution}\label{43-execution}
+
+Uruchomienie projektu lub jego zakresu. \texttt{ProjectExecution}
+przechowuje plan topologiczny, zakres, status i końcowe wyniki.
+\texttt{StepExecution} opisuje próbę wykonania konkretnej instancji,
+czas, postęp, wejścia, outputy, błędy i log.
+
+\subsubsection{4.4. Artifact}\label{44-artifact}
+
+Wersjonowany wynik wykonania: dataset, schema, model, statystyki
+grupowania, formularz, publikacja, odpowiedzi, chart, raport, plik albo
+tekst. Artefakt jest właściwym nośnikiem danych między klockami. Projekt
+nie przekazuje przypadkowych obiektów z \texttt{session\_state}.
+
+\subsection{5. Lifecycle, publikacja i
+wersjonowanie}\label{5-lifecycle-publikacja-i-wersjonowanie}
+
+\subsubsection{5.1. Definicje klocków}\label{51-definicje-klockuxf3w}
+
+Cykl życia definicji obejmuje:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{DRAFT} - edytowalny szkic;
+\item
+  \texttt{PUBLISHED} - niezmienną wersję możliwą do użycia w projektach;
+\item
+  \texttt{ARCHIVED} - wersję historyczną, niewybieraną domyślnie;
+\item
+  duplikowanie, fork, porównanie wersji, import i eksport;
+\item
+  publikację kolejnej rewizji.
+\end{itemize}
+
+Nowa wersja definicji nie może po cichu zmienić istniejących projektów.
+
+\subsubsection{5.2. PINNED i LATEST}\label{52-pinned-i-latest}
+
+\texttt{PINNED} wiąże instancję z konkretną wersją. Publikacja v2 nie
+zmienia projektu przypiętego do v1. \texttt{LATEST} rozwiązuje najnowszą
+opublikowaną wersję, ale wykryta zmiana oznacza instancję i downstream
+jako \texttt{STALE}. Użytkownik jawnie uruchamia przeliczenie.
+
+\subsubsection{5.3. Projekty i artefakty}\label{53-projekty-i-artefakty}
+
+Projekt może mieć status roboczy, opublikowany lub archiwalny.
+Publikacja projektu zapisuje wersję grafu, definicji, publiczne wyjścia
+oraz wymagane metadane. Konkretne wyniki również mogą zostać
+opublikowane i użyte przez inne projekty jako \texttt{PINNED}
+artifact\_id albo \texttt{LATEST} public output.
+
+\subsection{6. Typowane porty i DAG}\label{6-typowane-porty-i-dag}
+
+Każdy port ma nazwę, typ, krotność, wymaganie i opcjonalne aliasy.
+Przykładowe typy:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{dataset}, \texttt{grouped\_dataset}, \texttt{data\_schema};
+\item
+  \texttt{field\_mapping}, \texttt{value\_mapping};
+\item
+  \texttt{form\_schema}, \texttt{form\_publication}, \texttt{responses};
+\item
+  \texttt{model}, \texttt{grouping\_statistics}, \texttt{matching};
+\item
+  \texttt{chart}, \texttt{report}, \texttt{file}, \texttt{text},
+  \texttt{configuration}.
+\end{itemize}
+
+Walidator sprawdza istnienie instancji i definicji, porty, zgodność
+typów, krotność wejścia, wymagane wejścia, cykle lokalne i
+międzyprojektowe, publiczność artefaktów oraz opcjonalne biblioteki.
+Połączenie niezgodne typowo lub tworzące cykl jest odrzucane przed
+zapisem.
+
+Inputy i outputy są edytowane oddzielnie. Użytkownik może wskazać port
+wejściowy i wybrać kompatybilne źródła albo wskazać output i
+rozprowadzić go do wielu downstream. Port \texttt{single} pozwala na
+jedno źródło i wymaga jawnego zastąpienia. Port \texttt{multiple}
+przyjmuje kilka połączeń.
+
+\subsection{7. Kontrakty głównych
+klocków}\label{7-kontrakty-gux142uxf3wnych-klockuxf3w}
+
+\subsubsection{7.1. Data Source}\label{71-data-source}
+
+Pozyskuje dane z pliku, bazy, API, URL lub artefaktu. Wyjściem jest
+\texttt{dataset}. Edytor obsługuje upload, kodowanie, separator,
+nagłówek, arkusz i typy kolumn. Podgląd i runtime korzystają z jednego
+mechanizmu odczytu.
+
+\subsubsection{7.2. Data Model}\label{72-data-model}
+
+Przyjmuje jeden, już złożony dataset. Nadaje typy, role semantyczne,
+nullability i reguły schematu. Publikuje dataset i
+\texttt{data\_schema}. Nie łączy wielu źródeł.
+
+\subsubsection{7.3. Data Join}\label{73-data-join}
+
+Przyjmuje 2..N datasetów i tworzy jeden wynik. Obsługuje LEFT, INNER,
+RIGHT, OUTER i CROSS, klucze, relacje
+one-to-one/one-to-many/many-to-one/many-to-many oraz wieloetapowe
+łączenie.
+
+\subsubsection{7.4. Column Mapping i Value
+Mapping}\label{74-column-mapping-i-value-mapping}
+
+Column Mapping zmienia schemat nazw. Value Mapping zmienia wartości. Oba
+zachowują lineage i propagują nową strukturę downstream. Podgląd i
+executor używają tej samej logiki. Kolumny kategoryczne są bezpiecznie
+rozszerzane o nowe etykiety.
+
+\subsubsection{7.5. Data Transformation}\label{75-data-transformation}
+
+Studio transformacji tworzy uporządkowany pipeline: fillna, usuwanie
+wierszy lub kolumn z brakami, konwersje typów, tekst, daty, działania
+liczbowe, wyliczenia, sortowanie, deduplikacja, select i drop. Operacje
+AI są przed walidacją tłumaczone do kanonicznego kontraktu, np.
+\texttt{impute\_categorical} -\textgreater{} \texttt{fillna},
+\texttt{most\_frequent} -\textgreater{} \texttt{mode}.
+
+\subsubsection{7.6. Filter}\label{76-filter}
+
+Filtr ma trzy wymienne widoki: Condition Tree, SQL i język naturalny.
+Wszystkie opisują tę samą kanoniczną logikę, nie trzy osobne definicje.
+
+\subsection{8. Formularze jako generyczne
+adaptery}\label{8-formularze-jako-generyczne-adaptery}
+
+Bogaty projektant ankiet został zachowany jako zestaw klocków:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{form\_schema} - sekcje, pola, typy, opcje i metadane;
+\item
+  \texttt{form\_rules} - walidacja, widoczność i logika warunkowa;
+\item
+  \texttt{form\_publisher} - wersja publikacji i formularz;
+\item
+  \texttt{response\_collector} - odpowiedzi oraz statusy;
+\item
+  \texttt{response\_adapter} - wersjonowany dataset odpowiedzi.
+\end{enumerate}
+
+Te same elementy budują ankietę, rejestrację, quiz, onboarding,
+formularz oceny lub audyt. Runtime zatrzymuje projekt na kolektorze jako
+\texttt{WAITING\_FOR\_INPUT}, pokazuje formularz, zapisuje odpowiedź i
+kontynuuje od właściwego miejsca bez uruchamiania wszystkiego od
+początku.
+
+\subsection{9. Grouping i matching}\label{9-grouping-i-matching}
+
+\subsubsection{9.1. Record Grouping}\label{91-record-grouping}
+
+Grouping działa na dowolnym datasetcie i deklarowanych cechach. Studio
+obsługuje KMeans, MiniBatch KMeans, Agglomerative, DBSCAN, BIRCH oraz
+opcjonalny PyCaret. Można konfigurować preprocessing, kodowanie,
+skalowanie, brakujące wartości, liczbę klastrów i miary odległości.
+
+Artefakty:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{grouped\_dataset} z kolumną grupy, domyślnie
+  \texttt{\_group\_id};
+\item
+  \texttt{model};
+\item
+  \texttt{grouping\_statistics}.
+\end{itemize}
+
+Miary jakości obejmują Silhouette, Calinski-Harabasz i Davies-Bouldin.
+Jeżeli metryka nie może zostać obliczona, raport powinien jawnie wskazać
+przyczynę.
+
+\subsubsection{9.2. Matching}\label{92-matching}
+
+Matching jest osobnym klockiem. Strategie:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{similar};
+\item
+  \texttt{complementary};
+\item
+  \texttt{mixed}.
+\end{itemize}
+
+Wynik zawiera źródło, kandydata, ranking, podobieństwo,
+komplementarność, wynik końcowy, cechy wspólne, cechy uzupełniające oraz
+wyjaśnienie. Kontakt lub zaproszenie jest kolejnym niezależnym klockiem
+i wymaga prawidłowej podstawy oraz danych kontaktowych.
+
+\subsection{10. Chart Design Studio}\label{10-chart-design-studio}
+
+Chart przyjmuje dataset i tworzy jeden artefakt zawierający wiele
+wizualizacji. Każdy wykres ma typ, X, Y, serię, agregację, orientację,
+Top N, legendę, paletę, wysokość, opis i interpretację.
+
+AI lub lokalny asystent może zaproponować zestaw wykresów, lecz
+obowiązuje
+\texttt{Generate\ -\textgreater{}\ Review\ -\textgreater{}\ Apply\ -\textgreater{}\ Save}.
+Propozycja jest prezentowana w edytowalnej tabeli i kartach WYSIWYG, a
+nie jako surowy JSON. Parametry są edytowalne zarówno w tabeli szybkiej,
+jak i w rozwijanym edytorze konkretnego wykresu.
+
+Podgląd, galeria projektu i przenośny HTML używają tych samych
+\texttt{figures\_json}. Wykresy mają sensowne wysokości, legendy
+kategorii lub podpisane skale ciągłe i nie są wciskane w zagnieżdżone
+iframe\textquotesingle y z własnymi scrollbarami.
+
+\subsection{11. Raporty evidence-based}\label{11-raporty-evidence-based}
+
+Report może przyjąć 0..N datasetów, chartów, modeli, formularzy i
+tekstów. Główny dataset dla podglądu, AI i runtime jest wybierany
+deterministycznie. Dla raportu klasteryzacji preferowany jest
+\texttt{grouped\_dataset} z metadanym \texttt{group\_column}, np.
+\texttt{\_group\_id}.
+
+\texttt{SharedVar} przechowuje \texttt{primary\_dataset\_ref} oraz
+bezpieczny deskryptor artefaktu. Surowy DataFrame pozostaje w
+repozytorium artefaktów. Dzięki temu AI Studio, podgląd i executor nie
+analizują różnych datasetów.
+
+\subsubsection{11.1. Report Quality
+Preflight}\label{111-report-quality-preflight}
+
+Kontrola jakości ocenia, czy sekcje raportu mają jawne instrukcje
+rozdzielające:
+
+\begin{itemize}
+\tightlist
+\item
+  fakty potwierdzone danymi;
+\item
+  interpretacje i hipotezy;
+\item
+  ryzyka, ograniczenia i kontrargumenty;
+\item
+  rekomendacje powiązane z dowodem.
+\end{itemize}
+
+Preflight wskazuje dokładną sekcję, poziom problemu, przyczynę i
+zalecenie. Może uzupełnić wyłącznie braki albo zastosować pełny preset
+evidence-based. Wynik audytu jest zapisany w metadanych i może zostać
+pokazany w finalnym HTML.
+
+\subsubsection{11.2. AI disclosure}\label{112-ai-disclosure}
+
+Raport zapisuje, czy AI zostało zażądane i czy rzeczywiście zadziałało.
+Rozróżnia sukces zewnętrznego modelu, lokalną metodę wybraną świadomie,
+fallback z powodu braku konfiguracji, fallback po błędzie, pracę ręczną
+i brak użycia. Klucze API i pełne prompty nie są zapisywane.
+
+\subsection{12. AI assistance}\label{12-ai-assistance}
+
+Każdy natywny edytor może udostępniać zwijaną sekcję AI. Tryby:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Manual};
+\item
+  \texttt{Local\ deterministic};
+\item
+  \texttt{AI\ preferred};
+\item
+  \texttt{AI\ required}.
+\end{itemize}
+
+Model nie zapisuje konfiguracji bezpośrednio. Odpowiedź jest
+normalizowana do kontraktu danego klocka, walidowana na kopii bieżącego
+draftu, prezentowana w przyjaznym podglądzie i dopiero po \texttt{Apply}
+przenoszona do normalnych pól edytora. Użytkownik może poprawić
+parametry przed \texttt{Save\ parameters}.
+
+Błędy AI i fallbacki są zapisywane w historii pomocy. Problemy
+diagnostycznego \texttt{llm\_trace} nie unieważniają prawidłowej
+odpowiedzi modelu. Provider nie może wysyłać nieobsługiwanych
+parametrów, a wartości nagłówków HTTP są walidowane bez blokowania
+Unicode w promptach.
+
+\includegraphics{docs/images/runtime_3.3.52.png}
+
+\emph{Rysunek 2. Preflight, plan topologiczny, wykonanie, WAITING, zapis
+i kontynuacja.}
+
+\subsection{13. Silnik wykonawczy}\label{13-silnik-wykonawczy}
+
+Przed wykonaniem runtime:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  waliduje DAG i porty;
+\item
+  sprawdza wymagane wejścia i źródła;
+\item
+  rozwiązuje wersje definicji;
+\item
+  sprawdza pakiety opcjonalne;
+\item
+  buduje plan topologiczny;
+\item
+  porównuje fingerprint konfiguracji i wejść z istniejącymi artefaktami.
+\end{enumerate}
+
+Akcje:
+
+\begin{itemize}
+\tightlist
+\item
+  Run whole project;
+\item
+  Run PENDING and STALE;
+\item
+  Run selected block with prerequisites;
+\item
+  Run from selected step;
+\item
+  Retry failures.
+\end{itemize}
+
+Aktualny artefakt \texttt{READY} może zostać użyty ponownie. Zmiana
+konfiguracji lub wejścia oznacza właściwy fragment jako \texttt{STALE}.
+Przy uruchomieniu celu wszystkie wymagane upstream są automatycznie
+dołączane do planu.
+
+Zapis outputów i lineage jest atomowy. Postęp nie może blokować runtime.
+Awaria callbacku UI odłącza podgląd postępu, ale wykonanie trwa dalej.
+Po zapisaniu artefaktów krok przechodzi do \texttt{READY}, a downstream
+jest kontynuowany bez ręcznego odświeżania.
+
+\subsection{14. Artefakty, lineage i
+SharedVar}\label{14-artefakty-lineage-i-sharedvar}
+
+Każdy artefakt zapisuje:
+
+\begin{itemize}
+\tightlist
+\item
+  projekt, instancję, definicję i wersję;
+\item
+  wykonanie i port wyjściowy;
+\item
+  input artifact IDs;
+\item
+  fingerprint SHA-256;
+\item
+  liczbę rekordów, kolumny i schemat;
+\item
+  zamaskowaną konfigurację;
+\item
+  widoczność, publikację i miejsca użycia;
+\item
+  czas utworzenia i czas zapisu.
+\end{itemize}
+
+Lineage jest kierunkowe i nie wymaga przepisywania wszystkich artefaktów
+upstream przy każdym kroku. Miejsca użycia mogą być obliczane na
+żądanie.
+
+\texttt{SharedVar} synchronizuje aktywny projekt, wybraną instancję,
+wybór głównego datasetu i bezpieczne deskryptory. Nie jest drugim
+repozytorium artefaktów. \texttt{AppState} utrzymuje trwałe ustawienia
+aplikacji, a \texttt{session\_state} przechowuje wyłącznie stan bieżącej
+sesji i widgetów.
+
+\subsection{15. Graficzny edytor
+projektu}\label{15-graficzny-edytor-projektu}
+
+Graf, drzewo, inspektor i formularzowy edytor połączeń pokazują ten sam
+\texttt{ProjectGraph}. Kliknięcie węzła synchronizuje wybór w drzewie.
+Callback zawiera project\_id, instance\_id i token rewizji, dzięki czemu
+opóźnione zdarzenie nie nadpisuje nowszego wyboru.
+
+Węzeł pokazuje nazwę instancji, reusable definition, wersję,
+PINNED/LATEST, status, wejścia, outputy, artefakty, użycia, ostrzeżenie
+i lokalne nadpisanie. Kolor nie jest jedynym nośnikiem znaczenia;
+używane są ikony i etykiety.
+
+\subsubsection{15.1. Przesuwanie i Auto
+spread}\label{151-przesuwanie-i-auto-spread}
+
+Karta ma widoczny uchwyt \texttt{DRAG}, niższy próg rozpoczęcia
+przeciągania i niezależny zapis pozycji. \texttt{Auto\ spread} układa
+węzły warstwowo z większym odstępem i wielokrotnymi przejściami
+barycentrycznymi, aby ograniczyć krzyżowanie połączeń. Krawędzie
+wychodzą z rzeczywistych portów, a ścieżki zaznaczonego węzła są
+podświetlane.
+
+Usunięcie \texttt{view.json} nie uszkadza projektu. Automatyczny layout
+może odtworzyć diagram. Ręczne położenia są zachowywane po rerunie i
+restarcie.
+
+\subsubsection{15.2. Tryb awaryjny}\label{152-tryb-awaryjny}
+
+Graficzny komponent nie jest jedyną metodą obsługi. Projekt pozostaje
+edytowalny przez:
+
+\begin{itemize}
+\tightlist
+\item
+  drzewo;
+\item
+  tabelę kroków;
+\item
+  formularze instancji;
+\item
+  oddzielne Input connections i Output connections;
+\item
+  tekstowe statusy i diagnostykę.
+\end{itemize}
+
+\subsection{16. Nawigacja, i18n, statusy, eventy i
+debug}\label{16-nawigacja-i18n-statusy-eventy-i-debug}
+
+Platforma wykorzystuje centralne i18n. Interfejs może być automatycznie
+lokalizowany zgodnie z profilem, organizacją albo przeglądarką, ale
+użytkownik może wybrać język ręcznie. Graf nie zmienia języka ani
+motywu.
+
+Layout może różnić się dla respondenta, operatora, analityka, menedżera
+i administratora. Role mają inny zakres paneli, lecz pracują na tym
+samym projekcie i artefaktach.
+
+Statusy obejmują \texttt{DRAFT}, \texttt{PENDING}, \texttt{RUNNING},
+\texttt{READY}, \texttt{STALE}, \texttt{WAITING\_FOR\_INPUT},
+\texttt{BLOCKED}, \texttt{FAILED} i \texttt{ARCHIVED}. EventBus zapisuje
+zdarzenia biznesowe, a debug jest mechanizmem diagnostycznym. Wyłączenie
+debug zatrzymuje kolekcję nowych wpisów, ale nie wyłącza statusów,
+eventów, historii ani błędów biznesowych.
+
+\includegraphics{docs/images/admin_3.3.52.png}
+
+\emph{Rysunek 3. Trzy niezależne audyty oraz wspólny raport
+administracyjny.}
+
+\subsection{17. Panel administratora i oryginalność
+instalacji}\label{17-panel-administratora-i-oryginalnoux15bux107-instalacji}
+
+W układzie Admin znajduje się panel \textbf{System integrity and
+documentation}.
+
+\subsubsection{17.1.
+original\_ui\_manifest}\label{171-original_ui_manifest}
+
+\texttt{config/original\_ui\_manifest.json} zawiera SHA-256 plików
+bazowego UI. Audyt rozróżnia:
+
+\begin{itemize}
+\tightlist
+\item
+  ORIGINAL - byte-identical;
+\item
+  APPROVED\_CHANGE - celowa modyfikacja zapisana w
+  \texttt{original\_ui\_exceptions.json};
+\item
+  UNEXPECTED\_CHANGE - różnica bez zatwierdzenia;
+\item
+  MISSING - brak pliku.
+\end{itemize}
+
+Administrator widzi, co jest nadal oryginalne, co świadomie zmieniono i
+co wymaga analizy.
+
+\subsubsection{17.2. Current release
+integrity}\label{172-current-release-integrity}
+
+\texttt{FILE\_MANIFEST\_SHA256.txt} opisuje certyfikowane pliki wydania.
+Katalogi użytkownika, logi, cache i odpowiedzi są wykluczone. Statusy
+EXACT, MODIFIED, MISSING i UNTRACKED pozwalają odróżnić zmianę kodu od
+normalnego stanu aplikacji.
+
+\subsubsection{17.3. Documentation
+validation}\label{173-documentation-validation}
+
+\texttt{config/documentation\_registry.json} definiuje bieżące
+dokumenty, minimalną treść, wymagane frazy, politykę wersji, źródła
+sidecar PDF/DOCX, dokumenty historyczne i starą terminologię. Walidacja
+pokazuje CURRENT, INVALID, MISSING, OUTDATED, HISTORICAL i UNREGISTERED.
+Sprawdza również spójność nazwy produktu, wersji, autora i kontaktu w
+metadanych.
+
+Ta sama implementacja \texttt{core.system\_integrity} jest używana w
+panelu, skryptach i testach. Nie istnieją dwie różne definicje poprawnej
+instalacji.
+
+\subsection{18. Bezpieczeństwo}\label{18-bezpieczeux144stwo}
+
+Sekrety nie są zapisywane w definicjach, projektach, raportach ani
+eksportach. Ustawienia providera AI przechowują tylko bezpieczne
+metadane, a klucz pochodzi z \texttt{.env} albo magazynu globalnego.
+Konfiguracje i logi są maskowane.
+
+Formularze, odpowiedzi i dataset mogą zawierać dane osobowe, dlatego
+publikacja oraz eksport wymagają jawnej decyzji. Diagram projektu
+pokazuje nazwy i metadane artefaktów, a nie próbki danych. Operacje
+kontaktowe są oddzielnymi klockami i muszą weryfikować zgodę lub
+podstawę prawną.
+
+\subsection{19. Gotowe projekty}\label{19-gotowe-projekty}
+
+Wydanie dostarcza między innymi:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  „Ankieter - pełny przepływ'';
+\item
+  „Klasteryzacja i podobieństwo'';
+\item
+  „Połączenie odpowiedzi z CRM'';
+\item
+  „PyCaret z lekcji'';
+\item
+  „Dopasowanie klienta do uczestników'';
+\item
+  „Dopasowanie podanego klienta''.
+\end{enumerate}
+
+Każdy jest zwykłym \texttt{ProjectGraph}. Instalacja przykładów jest
+idempotentna. Definicje pozostają edytowalne i reusable.
+
+\subsection{20. Testowanie i brama
+wydania}\label{20-testowanie-i-brama-wydania}
+
+Brama wydania obejmuje:
+
+\begin{itemize}
+\tightlist
+\item
+  testy jednostkowe i regresyjne;
+\item
+  wykonanie przykładowych projektów;
+\item
+  wygenerowanie bogatych raportów HTML;
+\item
+  kontrolę typowanych portów i cykli;
+\item
+  synchronizację grafu, drzewa i edytora;
+\item
+  i18n, compileall i JavaScript;
+\item
+  admin System integrity;
+\item
+  Documentation validation;
+\item
+  manifest plików i SHA-256;
+\item
+  test dokładnie świeżo rozpakowanego finalnego ZIP-a.
+\end{itemize}
+
+Pominięty test jest jawnie oznaczany jako SKIP, a nie zaliczany. Wydanie
+nie jest uznawane za gotowe wyłącznie na podstawie kompilacji źródeł.
+
+\subsection{21. Uruchomienie}\label{21-uruchomienie}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ venv .venv}
+\BuiltInTok{source}\NormalTok{ .venv/bin/activate             }\CommentTok{\# Ubuntu / Linux / macOS}
+\CommentTok{\# .\textbackslash{}\textbackslash{}.venv\textbackslash{}\textbackslash{}Scripts\textbackslash{}\textbackslash{}Activate.ps1   \# Windows PowerShell}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ pip install }\AttributeTok{{-}r}\NormalTok{ requirements.txt}
+\FunctionTok{cp}\NormalTok{ .env.example .env}
+\ExtensionTok{streamlit}\NormalTok{ run app.py}
+\end{Highlighting}
+\end{Shaded}
+
+Po uruchomieniu administrator powinien wykonać System integrity,
+otworzyć projekt demonstracyjny, sprawdzić \texttt{Run\ project},
+wygenerować wynik i zweryfikować lineage.
+
+\subsection{22. Podsumowanie}\label{22-podsumowanie}
+
+Ankieterm Block Platform 3.3.52 jest biblioteką niezależnych,
+wersjonowanych klocków z typowanymi portami. Projekt jest wyłącznie
+grafem ich instancji. Interfejs, runtime, artefakty, AI i administracja
+korzystają z jednego modelu oraz zachowanych mechanizmów
+\texttt{SharedVar}, AppState, Status i EventBus. Oryginalność powłoki
+jest mierzalna przez \texttt{original\_ui\_manifest}, a
+\textbf{Documentation validation} zapewnia, że instrukcje odpowiadają
+rzeczywistemu wydaniu.
+
+\subsection{23. Zasady rozszerzania
+platformy}\label{23-zasady-rozszerzania-platformy}
+
+Nowy typ klocka powinien być dodawany jako niezależna definicja z
+własnym kontraktem portów, walidacją, wykonawcą i przyjaznym edytorem.
+Nie należy tworzyć specjalnego typu projektu, drugiego routera ani
+osobnego magazynu stanu tylko dlatego, że nowy przypadek biznesowy ma
+inną nazwę. Jeżeli nowy element potrzebuje informacji o aktywnym
+artefakcie, powinien korzystać z repozytorium artefaktów oraz
+bezpiecznego deskryptora w SharedVar. Jeżeli potrzebuje komunikacji z
+interfejsem, powinien używać istniejącego EventBus, Status i centralnego
+i18n.
+
+Każde rozszerzenie musi określić: kompatybilne wejścia, wyjścia,
+krotność portów, strategię fingerprintu, sposób maskowania sekretów,
+zachowanie przy braku pakietu opcjonalnego, historię AI i fallbacku oraz
+testy regresyjne. Edytor powinien umożliwiać pracę bez surowego JSON-a;
+JSON pozostaje narzędziem eksperckim. Dokumentację nowego typu należy
+dopisać do rejestru dokumentacji albo świadomie sklasyfikować jako
+historyczną. Dzięki temu panel Admin może wykryć sytuację, w której kod
+został rozszerzony, lecz instrukcja lub manifest nadal opisuje starszy
+produkt.
+
+\end{document}

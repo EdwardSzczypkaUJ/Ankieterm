@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_form_schema_client_profile_no_consent",
+    "block_type": "form_schema",
+    "category": "form_schemas",
+    "name": "Profil klienta do dopasowania — bez pola zgody",
+    "description": "Krótki formularz, w którym klient wybiera cechy obecne w przekazanym CSV. Nie zbiera danych kontaktowych ani zgody marketingowej.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "source_schema",
+        "artifact_type": "data_schema",
+        "description": "",
+        "required": false,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "form_schema",
+        "artifact_type": "form_schema",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "form_schema": {
+        "schema_id": "client-profile-welcome-v2",
+        "name": "Profil klienta do dopasowania",
+        "description": "Wybierz wartości, a system zwróci podobne rekordy z bazy uczestników.",
+        "purpose": "Jednorazowe dopasowanie profilu klienta do anonimowych rekordów uczestników.",
+        "sections": [
+          {
+            "section_id": "profile",
+            "title": "Twój profil",
+            "description": "Pola odpowiadają kolumnom z welcome_survey_simple_v2.csv.",
+            "order": 10,
+            "enabled": true,
+            "fields": [
+              {
+                "field_id": "client_label",
+                "section_id": "profile",
+                "label": "Nazwa profilu (opcjonalnie)",
+                "field_type": "text",
+                "required": false,
+                "options": [],
+                "default": "Bieżący klient",
+                "help_text": "Etykieta widoczna tylko w wyniku dopasowania.",
+                "order": 10,
+                "metadata": {}
+              },
+              {
+                "field_id": "age",
+                "section_id": "profile",
+                "label": "Przedział wieku",
+                "field_type": "select",
+                "required": true,
+                "options": [
+                  "<18",
+                  "18-24",
+                  "25-34",
+                  "35-44",
+                  "45-54",
+                  "55-64",
+                  ">=65",
+                  "unknown"
+                ],
+                "default": "35-44",
+                "help_text": "Wartości zgodne z kolumną age w CSV.",
+                "order": 20,
+                "metadata": {}
+              },
+              {
+                "field_id": "edu_level",
+                "section_id": "profile",
+                "label": "Poziom wykształcenia",
+                "field_type": "select",
+                "required": true,
+                "options": [
+                  "Podstawowe",
+                  "Średnie",
+                  "Wyższe"
+                ],
+                "default": "Wyższe",
+                "help_text": "Wartości zgodne z kolumną edu_level.",
+                "order": 30,
+                "metadata": {}
+              },
+              {
+                "field_id": "fav_animals",
+                "section_id": "profile",
+                "label": "Ulubione zwierzęta",
+                "field_type": "select",
+                "required": true,
+                "options": [
+                  "Brak ulubionych",
+                  "Psy",
+                  "Koty",
+                  "Koty i Psy",
+                  "Inne"
+                ],
+                "default": "Psy",
+                "help_text": "Wartości zgodne z kolumną fav_animals.",
+                "order": 40,
+                "metadata": {}
+              },
+              {
+                "field_id": "fav_place",
+                "section_id": "profile",
+                "label": "Ulubione miejsce",
+                "field_type": "select",
+                "required": true,
+                "options": [
+                  "Nad wodą",
+                  "W górach",
+                  "W lesie",
+                  "Inne",
+                  "Brak odpowiedzi"
+                ],
+                "default": "W górach",
+                "help_text": "Braki z CSV są wcześniej mapowane na Brak odpowiedzi.",
+                "order": 50,
+                "metadata": {}
+              }
+            ]
+          }
+        ],
+        "anonymous": true,
+        "consent_text": "",
+        "version": 1,
+        "metadata": {
+          "contains_contact_data": false,
+          "consent_required_for_matching": false,
+          "source_columns": [
+            "age",
+            "edu_level",
+            "fav_animals",
+            "fav_place"
+          ]
+        }
+      },
+      "ai_goal": ""
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "form_schema",
+    "author": "Ankieterm built-in tutorial 3.3.4",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Client-selected profile matching from the user-provided CSV without a consent column.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "field_count": 5,
+      "section_count": 1,
+      "source_project_ids": [
+        "project_client_matching_welcome_v2"
+      ]
+    }
+  }
+}

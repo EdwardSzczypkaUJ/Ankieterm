@@ -1,0 +1,153 @@
+{
+  "author": "Ankieterm built-in tutorial 3.3.4",
+  "block_type": "chart",
+  "category": "charts",
+  "change_note": "",
+  "created_at": "2026-07-28T21:06:43.616271+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "ai_goal": "Zaproponuj zestaw kilku czytelnych, zróżnicowanych wizualizacji z poprawnymi osiami i krótką interpretacją.",
+    "auto_recommend": true,
+    "chart_height": 520,
+    "dashboard_columns": 2,
+    "dashboard_title": "Dopasowanie klienta — ranking i jakość",
+    "maximum_chart_count": 6,
+    "minimum_chart_count": 4,
+    "spec": {
+      "aggregation": "max",
+      "chart_type": "horizontal_bar",
+      "color_mode": "auto",
+      "explanation": "Ranking final_score dla profilu podanego przez klienta.",
+      "legend_mode": "auto",
+      "legend_position": "bottom",
+      "legend_title": "Wynik dopasowania",
+      "orientation": "h",
+      "title": "Top 10 najlepiej dopasowanych rekordów",
+      "top_n": 10,
+      "x": "candidate_record",
+      "x_axis_title": "Wynik dopasowania",
+      "y": "final_score",
+      "y_axis_title": "Kandydat"
+    },
+    "specs": [
+      {
+        "aggregation": "max",
+        "chart_type": "horizontal_bar",
+        "color_mode": "auto",
+        "explanation": "Ranking final_score dla profilu podanego przez klienta.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Wynik dopasowania",
+        "orientation": "h",
+        "title": "Top 10 najlepiej dopasowanych rekordów",
+        "top_n": 10,
+        "x": "candidate_record",
+        "x_axis_title": "Wynik dopasowania",
+        "y": "final_score",
+        "y_axis_title": "Kandydat"
+      },
+      {
+        "aggregation": "none",
+        "chart_type": "scatter",
+        "color": "final_score",
+        "color_mode": "auto",
+        "explanation": "Położenie kandydatów pokazuje kompromis między podobieństwem i uzupełnianiem cech.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Wynik końcowy",
+        "title": "Podobieństwo a komplementarność kandydatów",
+        "x": "similarity",
+        "x_axis_title": "Podobieństwo",
+        "y": "complementarity",
+        "y_axis_title": "Komplementarność"
+      },
+      {
+        "aggregation": "none",
+        "chart_type": "histogram",
+        "color_mode": "auto",
+        "explanation": "Histogram pomaga ocenić, czy najlepsze dopasowania wyraźnie odróżniają się od pozostałych.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "title": "Rozkład końcowych wyników dopasowania",
+        "x": "final_score",
+        "x_axis_title": "Final score",
+        "y_axis_title": "Liczba kandydatów"
+      },
+      {
+        "aggregation": "max",
+        "chart_type": "line",
+        "color_mode": "auto",
+        "explanation": "Spadek podobieństwa wraz z pozycją rankingu.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "title": "Podobieństwo kandydatów w rankingu",
+        "x": "ranking",
+        "x_axis_title": "Pozycja rankingu",
+        "y": "similarity",
+        "y_axis_title": "Podobieństwo"
+      }
+    ],
+    "visual_style": "ocean"
+  },
+  "definition_id": "def_chart_client_matching_welcome_v2",
+  "description": "Poziomy wykres Top 10 wyników final_score dla bieżącego klienta. Definicja generuje wielowykresowy, kolorowy panel HTML.",
+  "implementation": "chart",
+  "input_ports": [
+    {
+      "accepts": [
+        "matching_result"
+      ],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_chart_client_matching_welcome_v2.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_matching_client_welcome_v2",
+    "sample": true,
+    "source_project_ids": [
+      "project_client_matching_welcome_v2"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.624686+00:00",
+  "name": "Ranking dopasowanych rekordów — klient",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "chart",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "chart",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_chart_client_matching_welcome_v2",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

@@ -1,0 +1,23 @@
+digraph Project {
+  rankdir=TB;
+  graph [fontname=Helvetica];
+  node [shape=box, style=rounded, fontname=Helvetica];
+  "cl_chart" [label="Wykres grup\nPINNED v1 · READY"];
+  "cl_group" [label="Grupowanie\nPINNED v1 · READY"];
+  "cl_map" [label="Standaryzacja pól\nPINNED v1 · READY"];
+  "cl_match" [label="Dopasowanie rekordów\nPINNED v1 · READY"];
+  "cl_model" [label="Model danych\nPINNED v1 · READY"];
+  "cl_prepare" [label="Przygotowanie\nPINNED v1 · READY"];
+  "cl_report" [label="Raport klasteryzacji\nPINNED v1 · READY"];
+  "cl_source" [label="Źródło danych przykładowych\nPINNED v1 · READY"];
+  "cl_source" -> "cl_model" [label="dataset → dataset · LATEST"];
+  "cl_model" -> "cl_map" [label="dataset → dataset · LATEST"];
+  "cl_map" -> "cl_prepare" [label="dataset → dataset · LATEST"];
+  "cl_prepare" -> "cl_group" [label="dataset → dataset · LATEST"];
+  "cl_group" -> "cl_match" [label="grouped_dataset → dataset · LATEST"];
+  "cl_group" -> "cl_chart" [label="grouped_dataset → dataset · LATEST"];
+  "cl_group" -> "cl_report" [label="grouped_dataset → datasets · LATEST"];
+  "cl_match" -> "cl_report" [label="matching → datasets · LATEST"];
+  "cl_chart" -> "cl_report" [label="chart → charts · LATEST"];
+  "cl_group" -> "cl_report" [label="model → models · LATEST"];
+}

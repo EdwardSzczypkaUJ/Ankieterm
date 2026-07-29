@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "platform_version": "3.3.52",
+  "catalog_id": "ankieterm_builtin_examples",
+  "purpose": "Preinstalled reusable BlockLibrary and ready example ProjectGraph documents.",
+  "definitions": 46,
+  "projects": 6,
+  "portable_paths": true,
+  "source_catalog": "examples/block_platform/catalog",
+  "notes": [
+    "BlockLibrary and Projects_Graph are starter state and remain editable.",
+    "The immutable declarative source catalog remains under examples/block_platform/catalog.",
+    "Deleting starter state does not delete the source catalog; it can be restored with scripts/bootstrap_block_platform.py."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_chart_groups",
+    "block_type": "chart",
+    "category": "charts",
+    "name": "Liczebność grup KMeans",
+    "description": "Gotowy wykres słupkowy liczebności rekordów według _group_id. Definicja generuje wielowykresowy, kolorowy panel HTML.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [
+          "grouped_dataset",
+          "grouping_result",
+          "matching_result"
+        ],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "chart",
+        "artifact_type": "chart",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "spec": {
+        "title": "Liczebność grup KMeans",
+        "chart_type": "bar",
+        "x": "_group_id",
+        "aggregation": "count",
+        "x_axis_title": "Grupa",
+        "y_axis_title": "Liczba rekordów",
+        "explanation": "Podstawowe porównanie liczebności segmentów.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "color_mode": "auto",
+        "legend_title": "Grupa"
+      },
+      "specs": [
+        {
+          "title": "Liczebność grup KMeans",
+          "chart_type": "bar",
+          "x": "_group_id",
+          "aggregation": "count",
+          "x_axis_title": "Grupa",
+          "y_axis_title": "Liczba rekordów",
+          "explanation": "Podstawowe porównanie liczebności segmentów.",
+          "legend_mode": "auto",
+          "legend_position": "bottom",
+          "color_mode": "auto",
+          "legend_title": "Grupa"
+        },
+        {
+          "title": "Grupy według przedziału wieku",
+          "chart_type": "bar",
+          "x": "age_band",
+          "color": "_group_id",
+          "aggregation": "count",
+          "top_n": 30,
+          "x_axis_title": "Grupa wieku",
+          "y_axis_title": "Liczba rekordów",
+          "legend_title": "Grupa KMeans",
+          "explanation": "Struktura wieku w poszczególnych grupach.",
+          "legend_mode": "auto",
+          "legend_position": "bottom",
+          "color_mode": "auto"
+        },
+        {
+          "title": "Grupy według poziomu wykształcenia",
+          "chart_type": "bar",
+          "x": "education_level",
+          "color": "_group_id",
+          "aggregation": "count",
+          "top_n": 30,
+          "x_axis_title": "Wykształcenie",
+          "y_axis_title": "Liczba rekordów",
+          "legend_title": "Grupa KMeans",
+          "explanation": "Porównanie profili edukacyjnych segmentów.",
+          "legend_mode": "auto",
+          "legend_position": "bottom",
+          "color_mode": "auto"
+        },
+        {
+          "title": "Preferowane miejsca w grupach",
+          "chart_type": "bar",
+          "x": "fav_place",
+          "color": "_group_id",
+          "aggregation": "count",
+          "top_n": 30,
+          "x_axis_title": "Preferowane miejsce",
+          "y_axis_title": "Liczba rekordów",
+          "legend_title": "Grupa KMeans",
+          "explanation": "Rozkład preferencji miejsca według segmentu.",
+          "legend_mode": "auto",
+          "legend_position": "bottom",
+          "color_mode": "auto"
+        }
+      ],
+      "ai_goal": "Zaproponuj zestaw kilku czytelnych, zróżnicowanych wizualizacji z poprawnymi osiami i krótką interpretacją.",
+      "auto_recommend": true,
+      "minimum_chart_count": 4,
+      "maximum_chart_count": 6,
+      "dashboard_title": "Klasteryzacja — profil grup",
+      "dashboard_columns": 2,
+      "visual_style": "forest"
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "chart",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_clustering_similarity"
+      ],
+      "recommended_input_definition_id": "def_grouping"
+    }
+  }
+}

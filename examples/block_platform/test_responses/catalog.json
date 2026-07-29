@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "test_response_catalog",
+  "description": "Syntetyczne, oznaczone is_test dane do kontrolowanego testowania formularzy. Nie zawierają realnych osób ani adresów kontaktowych.",
+  "datasets": [
+    {
+      "dataset_id": "ankieter_training_40_csv",
+      "schema_id": "training-participants-v1",
+      "name": "40 testowych odpowiedzi — Ankieter / ocena pracy",
+      "description": "Syntetyczne odpowiedzi do pełnego przepływu Ankieter. Wszystkie wymagane pola są poprawne, a rekordy są oznaczane is_test=true podczas importu.",
+      "file": "ankieter_training_test_responses_40.csv",
+      "format": "csv",
+      "rows": 40
+    },
+    {
+      "dataset_id": "ankieter_training_10_jsonl",
+      "schema_id": "training-participants-v1",
+      "name": "10 testowych odpowiedzi — Ankieter (JSONL)",
+      "description": "Mniejszy wariant JSONL do testów importu i automatyzacji.",
+      "file": "ankieter_training_test_responses_10.jsonl",
+      "format": "jsonl",
+      "rows": 10
+    },
+    {
+      "dataset_id": "client_matching_24_csv",
+      "schema_id": "client-profile-welcome-v2",
+      "name": "24 testowe profile klientów do dopasowania",
+      "description": "Syntetyczne profile wybierające wartości zgodne z formularzem dopasowania klienta; bez danych kontaktowych.",
+      "file": "client_matching_test_profiles_24.csv",
+      "format": "csv",
+      "rows": 24
+    },
+    {
+      "dataset_id": "client_matching_10_jsonl",
+      "schema_id": "client-profile-welcome-v2",
+      "name": "10 testowych profili klientów (JSONL)",
+      "description": "Mniejszy wariant JSONL do testów przepływu dopasowania.",
+      "file": "client_matching_test_profiles_10.jsonl",
+      "format": "jsonl",
+      "rows": 10
+    }
+  ]
+}

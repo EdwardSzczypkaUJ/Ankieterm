@@ -1,0 +1,137 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "grouping",
+  "category": "grouping",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.366065+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "algorithm": "kmeans",
+    "auto_select_clusters": false,
+    "batch_size": 256,
+    "birch_branching_factor": 50,
+    "birch_threshold": 0.5,
+    "categorical_encoding": "one_hot",
+    "categorical_missing_strategy": "constant",
+    "categorical_missing_value": "<missing>",
+    "distance_metric": "euclidean",
+    "eps": 0.5,
+    "evaluation_distance_metric": "euclidean",
+    "evaluation_metrics": [
+      "silhouette",
+      "calinski_harabasz",
+      "davies_bouldin"
+    ],
+    "exclude_columns": [],
+    "fallback_to_kmeans": true,
+    "feature_columns": [
+      "score",
+      "customer_value",
+      "department",
+      "crm_segment"
+    ],
+    "group_column": "_group_id",
+    "initialization": "k-means++",
+    "linkage": "ward",
+    "max_clusters": 10,
+    "max_iter": 200,
+    "min_clusters": 2,
+    "min_samples": 5,
+    "minkowski_p": 2.0,
+    "n_clusters": 3,
+    "n_init": 10,
+    "numeric_missing_strategy": "median",
+    "pycaret_estimator": "kmeans",
+    "scale": true,
+    "scaling_method": "standard",
+    "seed": 42,
+    "selection_metric": "silhouette",
+    "tolerance": 0.0001
+  },
+  "definition_id": "def_grouping_crm",
+  "description": "Gotowa konfiguracja trzech grup na score, customer_value, department i crm_segment. Parametry algorytmu, odległości, preprocessingu i jakości są edytowane w Record Grouping Studio.",
+  "implementation": "grouping",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "model",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "model",
+      "required": false
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_grouping_crm.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_filter_active_customers",
+    "sample": true,
+    "source_project_ids": [
+      "project_responses_crm"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.371383+00:00",
+  "name": "Segmentacja odpowiedzi połączonych z CRM",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "grouped_dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "grouped_dataset",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "model",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "model",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "statistics",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "statistics",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

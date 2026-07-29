@@ -1,0 +1,21 @@
+{
+  "block_type": "report",
+  "category": "reports",
+  "definition_id": "def_report_client_manual_welcome_v2",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.718919+00:00",
+  "name": "Raport podanego klienta — wybór wartości",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.714562+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.716565+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

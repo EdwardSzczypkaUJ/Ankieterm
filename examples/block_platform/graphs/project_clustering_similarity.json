@@ -1,0 +1,405 @@
+{
+  "project": {
+    "connections": [
+      {
+        "connection_id": "cl_c01",
+        "created_at": "2026-07-28T21:50:32.317901+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_source",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_model",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cl_c02",
+        "created_at": "2026-07-28T21:50:32.317905+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_model",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_map",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cl_c03",
+        "created_at": "2026-07-28T21:50:32.317908+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_map",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_prepare",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cl_c04",
+        "created_at": "2026-07-28T21:50:32.317911+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_prepare",
+        "source_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_group",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cl_c05",
+        "created_at": "2026-07-28T21:50:32.317914+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_group",
+        "source_port": "grouped_dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_match",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cl_c06",
+        "created_at": "2026-07-28T21:50:32.317917+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_group",
+        "source_port": "grouped_dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_chart",
+        "target_port": "dataset",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cl_c07",
+        "created_at": "2026-07-28T21:50:32.317920+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_group",
+        "source_port": "grouped_dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_report",
+        "target_port": "datasets",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cl_c08",
+        "created_at": "2026-07-28T21:50:32.317923+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_match",
+        "source_port": "matching",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_report",
+        "target_port": "datasets",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cl_c09",
+        "created_at": "2026-07-28T21:50:32.317927+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_chart",
+        "source_port": "chart",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_report",
+        "target_port": "charts",
+        "version_mode": "LATEST"
+      },
+      {
+        "connection_id": "cl_c10",
+        "created_at": "2026-07-28T21:50:32.317930+00:00",
+        "metadata": {},
+        "pinned_artifact_id": null,
+        "source_instance_id": "cl_group",
+        "source_port": "model",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "status": "PENDING",
+        "target_instance_id": "cl_report",
+        "target_port": "models",
+        "version_mode": "LATEST"
+      }
+    ],
+    "created_at": "2026-07-28T21:50:32.846431+00:00",
+    "description": "Dowolny dataset → model → mapowanie → przygotowanie → grupowanie → dopasowanie → raport.",
+    "execution_history": [
+      "run_66d23d9e7f0f"
+    ],
+    "final_artifact_ids": [
+      "artifact_daf7007ba403"
+    ],
+    "graph_revision": 0,
+    "icon": "🧠",
+    "instances": {
+      "cl_chart": {
+        "created_at": "2026-07-28T21:50:32.317889+00:00",
+        "definition_id": "def_chart_groups",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cl_chart",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.317891+00:00",
+        "name": "Wykres grup",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cl_group": {
+        "created_at": "2026-07-28T21:50:32.317880+00:00",
+        "definition_id": "def_grouping",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cl_group",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.317882+00:00",
+        "name": "Grupowanie",
+        "notes": "",
+        "public_output_ports": [
+          "grouped_dataset"
+        ],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cl_map": {
+        "created_at": "2026-07-28T21:50:32.317871+00:00",
+        "definition_id": "def_column_mapping_clustering",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cl_map",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.317872+00:00",
+        "name": "Standaryzacja pól",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cl_match": {
+        "created_at": "2026-07-28T21:50:32.317885+00:00",
+        "definition_id": "def_matching",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cl_match",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.317886+00:00",
+        "name": "Dopasowanie rekordów",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cl_model": {
+        "created_at": "2026-07-28T21:50:32.317866+00:00",
+        "definition_id": "def_data_model_clustering",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cl_model",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.317867+00:00",
+        "name": "Model danych",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cl_prepare": {
+        "created_at": "2026-07-28T21:50:32.317876+00:00",
+        "definition_id": "def_transform",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cl_prepare",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.317877+00:00",
+        "name": "Przygotowanie",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cl_report": {
+        "created_at": "2026-07-28T21:50:32.317894+00:00",
+        "definition_id": "def_report_clustering",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cl_report",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.317895+00:00",
+        "name": "Raport klasteryzacji",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      },
+      "cl_source": {
+        "created_at": "2026-07-28T21:50:32.317859+00:00",
+        "definition_id": "def_data_source_v2",
+        "definition_version": 1,
+        "disabled": false,
+        "instance_id": "cl_source",
+        "local_overrides": {},
+        "local_revision": 0,
+        "modified_at": "2026-07-28T21:50:32.317861+00:00",
+        "name": "Źródło danych przykładowych",
+        "notes": "",
+        "public_output_ports": [],
+        "resolved_version": 1,
+        "status": "READY",
+        "version_mode": "PINNED"
+      }
+    },
+    "metadata": {
+      "catalog_content": "ready_reusable_definitions",
+      "catalog_file": "projects/project_clustering_similarity.json",
+      "catalog_id": "ankieterm_builtin_examples",
+      "catalog_schema_version": 1,
+      "local_override_count": 0,
+      "ready_project": true,
+      "sample": true
+    },
+    "modified_at": "2026-07-28T21:50:38.407760+00:00",
+    "name": "Klasteryzacja i podobieństwo",
+    "project_id": "project_clustering_similarity",
+    "public_outputs": {
+      "public_clustered_records": {
+        "artifact_id": "artifact_0238c3598f2f",
+        "artifact_type": "grouped_dataset",
+        "artifact_version": 1,
+        "created_at": "2026-07-28T21:50:32.317936+00:00",
+        "description": "",
+        "instance_id": "cl_group",
+        "modified_at": "2026-07-28T21:50:36.714049+00:00",
+        "name": "Rekordy z grupami",
+        "output_id": "public_clustered_records",
+        "port": "grouped_dataset",
+        "publication_revision": 1,
+        "published_at": "2026-07-28T21:50:32.317934+00:00",
+        "published_by": "",
+        "release_note": "",
+        "slug": "",
+        "version_mode": "LATEST",
+        "visibility": "PUBLIC"
+      }
+    },
+    "publication_note": "",
+    "publication_status": "DRAFT",
+    "published_at": null,
+    "published_by": "",
+    "published_graph_revision": null,
+    "release_label": "",
+    "release_revision": 0,
+    "status": "READY",
+    "tags": [
+      "gotowy",
+      "grupowanie",
+      "matching"
+    ],
+    "template_key": "clustering_similarity",
+    "visibility": "PRIVATE"
+  },
+  "security": {
+    "data_samples_exported": false,
+    "note": "Only graph metadata and artifact names are included.",
+    "secrets_exported": false
+  },
+  "view": {
+    "graph_revision": 0,
+    "layout_version": 4,
+    "mode": "DESIGN",
+    "modified_at": "2026-07-28T21:50:32.849699+00:00",
+    "nodes": {
+      "cl_chart": {
+        "collapsed": false,
+        "manual": false,
+        "x": 520.0,
+        "y": 1430.0
+      },
+      "cl_group": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 1160.0
+      },
+      "cl_map": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 620.0
+      },
+      "cl_match": {
+        "collapsed": false,
+        "manual": false,
+        "x": 80.0,
+        "y": 1430.0
+      },
+      "cl_model": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 350.0
+      },
+      "cl_prepare": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 890.0
+      },
+      "cl_report": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 1700.0
+      },
+      "cl_source": {
+        "collapsed": false,
+        "manual": false,
+        "x": 300.0,
+        "y": 80.0
+      }
+    },
+    "project_id": "project_clustering_similarity",
+    "simplified": false,
+    "view_revision": 2,
+    "viewport": {
+      "x": 0.0,
+      "y": 0.0,
+      "zoom": 1.0
+    }
+  }
+}

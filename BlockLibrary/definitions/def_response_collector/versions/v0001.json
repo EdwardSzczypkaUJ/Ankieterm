@@ -1,0 +1,95 @@
+{
+  "author": "Ankieterm built-in interactive workflows 3.3.13",
+  "block_type": "response_collector",
+  "category": "response_collectors",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.302991+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "collection_mode": "submitted_only",
+    "deduplicate_by_token": true,
+    "demo_response_count": 1,
+    "generate_demo_responses": false,
+    "include_test_responses": false,
+    "minimum_submitted_responses": 1,
+    "require_new_submission": false,
+    "responses": [],
+    "use_latest_submitted_response_only": false,
+    "wait_for_submitted_responses": true
+  },
+  "definition_id": "def_response_collector",
+  "description": "Kolektor interaktywny: po publikacji formularza zatrzymuje przepływ do czasu zapisania co najmniej jednej rzeczywistej odpowiedzi.",
+  "implementation": "response_collector",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "form_publication",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "publication",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_response_collector.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "collection_mode": "submitted_only",
+    "interactive_gate": true,
+    "minimum_submitted_responses": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_form_publisher",
+    "require_new_submission": false,
+    "response_count": 0,
+    "sample": true,
+    "source_project_ids": [
+      "project_ankieter_full"
+    ],
+    "use_latest_submitted_response_only": false,
+    "wait_for_submitted_responses": true
+  },
+  "modified_at": "2026-07-28T21:06:43.307397+00:00",
+  "name": "Kolektor odpowiedzi na żywo — szkolenie",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "responses",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "responses",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "response_statuses",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "statuses",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

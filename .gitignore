@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Runtime state and logs
+.cache/
+cache/*
+!cache/.gitkeep
+logs/
+*.log
+*.jsonl
+
+# Per-analysis generated/runtime artifacts
+Projects/**/.workflow/studio/
+Projects/**/.workflow/reports/
+Projects/**/.workflow/llm_traces/
+Projects/**/.workflow/profiling/
+Projects/**/.workflow/filters/
+Projects/**/.workflow/charts/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

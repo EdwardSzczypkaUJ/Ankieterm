@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_form_schema",
+    "block_type": "form_schema",
+    "category": "form_schemas",
+    "name": "Badanie i wstępna ocena pracy uczestnika",
+    "description": "Gotowy formularz szkoleniowy z oceną szkolenia oraz polami dowodowymi do automatycznej oceny wstępnej pracy.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "source_schema",
+        "artifact_type": "data_schema",
+        "description": "",
+        "required": false,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "form_schema",
+        "artifact_type": "form_schema",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "form_schema": {
+        "schema_id": "training-participants-v1",
+        "name": "Badanie i wstępna ocena pracy uczestnika",
+        "description": "Wypełnij ocenę szkolenia oraz krótko opisz wykonaną pracę, rezultat i kolejny krok.",
+        "purpose": "Ocena szkolenia i zebranie dowodów do wstępnej, niekońcowej oceny pracy",
+        "sections": [
+          {
+            "section_id": "main",
+            "title": "Ocena szkolenia i wykonanej pracy",
+            "description": "Ocena automatyczna po wysłaniu jest tylko wstępna i wymaga weryfikacji prowadzącego.",
+            "order": 10,
+            "enabled": true,
+            "fields": [
+              {
+                "field_id": "respondent_id",
+                "label": "Identyfikator",
+                "section_id": "main",
+                "field_type": "text",
+                "required": true,
+                "options": [],
+                "default": null,
+                "help_text": "",
+                "order": 10,
+                "metadata": {}
+              },
+              {
+                "field_id": "satisfaction",
+                "label": "Ocena 1–5",
+                "section_id": "main",
+                "field_type": "number",
+                "required": true,
+                "options": [],
+                "default": null,
+                "help_text": "",
+                "order": 20,
+                "metadata": {
+                  "min_value": 1,
+                  "max_value": 5
+                }
+              },
+              {
+                "field_id": "department",
+                "label": "Dział",
+                "section_id": "main",
+                "field_type": "select",
+                "required": true,
+                "options": [
+                  "Sprzedaż",
+                  "Operacje",
+                  "IT"
+                ],
+                "default": null,
+                "help_text": "",
+                "order": 30,
+                "metadata": {}
+              },
+              {
+                "field_id": "recommend",
+                "label": "Polecisz szkolenie?",
+                "section_id": "main",
+                "field_type": "select",
+                "required": true,
+                "options": [
+                  "Tak",
+                  "Nie"
+                ],
+                "default": null,
+                "help_text": "",
+                "order": 40,
+                "metadata": {}
+              },
+              {
+                "field_id": "comment",
+                "label": "Komentarz",
+                "section_id": "main",
+                "field_type": "textarea",
+                "required": false,
+                "options": [],
+                "default": null,
+                "help_text": "",
+                "order": 50,
+                "metadata": {}
+              },
+              {
+                "field_id": "work_summary",
+                "label": "Opisz krótko wykonaną pracę",
+                "section_id": "main",
+                "field_type": "textarea",
+                "required": true,
+                "options": [],
+                "default": null,
+                "help_text": "Napisz, co zostało wykonane, jaki był cel i jaki rezultat powstał.",
+                "order": 60,
+                "metadata": {
+                  "min_length": 40
+                }
+              },
+              {
+                "field_id": "work_evidence",
+                "label": "Podaj rezultat lub dowód wykonania",
+                "section_id": "main",
+                "field_type": "textarea",
+                "required": true,
+                "options": [],
+                "default": null,
+                "help_text": "Wskaż konkretny wynik, plik, działający element, obserwację albo sposób sprawdzenia pracy.",
+                "order": 70,
+                "metadata": {
+                  "min_length": 30
+                }
+              },
+              {
+                "field_id": "next_step",
+                "label": "Co poprawisz albo zrobisz jako następny krok?",
+                "section_id": "main",
+                "field_type": "textarea",
+                "required": true,
+                "options": [],
+                "default": null,
+                "help_text": "Podaj jedno konkretne usprawnienie lub kolejny etap.",
+                "order": 80,
+                "metadata": {
+                  "min_length": 20
+                }
+              }
+            ]
+          }
+        ],
+        "anonymous": false,
+        "consent_text": "",
+        "version": 1,
+        "metadata": {}
+      },
+      "ai_goal": ""
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "form_schema",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Interactive form gate and evidence fields for a transparent preliminary assessment.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_ankieter_full"
+      ],
+      "question_count": 8,
+      "section_count": 1,
+      "preliminary_assessment_fields": [
+        "work_summary",
+        "work_evidence",
+        "next_step"
+      ]
+    }
+  }
+}

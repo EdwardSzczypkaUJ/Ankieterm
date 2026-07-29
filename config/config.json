@@ -1,0 +1,27 @@
+{
+  "app": {
+    "title": "Ankieterm Block Platform"
+  },
+  "layout": {
+    "path": "config/layout.json",
+    "layouts_dir": "config/layouts",
+    "default": "admin"
+  },
+  "state": {
+    "persist_path": "./cache/state.json"
+  },
+  "sac": {
+    "open_all": false
+  },
+  "theme": {
+    "default": "Dark"
+  },
+  "i18n": {
+    "default_locale": "english"
+  },
+  "mml": {
+    "providers_package": "mml.providers",
+    "env_root": ".",
+    "env_name": ".env"
+  }
+}

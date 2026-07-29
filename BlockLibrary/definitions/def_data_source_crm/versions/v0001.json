@@ -1,0 +1,109 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "data_source",
+  "category": "data_sources",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.154893+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "column_types": {
+      "account_manager": "string",
+      "active_customer": "boolean",
+      "crm_segment": "string",
+      "customer_value": "integer",
+      "respondent_id": "string"
+    },
+    "content_sha256": "",
+    "decimal": ".",
+    "detected_schema": {
+      "column_count": 5,
+      "columns": [
+        "respondent_id",
+        "crm_segment",
+        "customer_value",
+        "account_manager",
+        "active_customer"
+      ],
+      "record_count": 12
+    },
+    "encoding": "utf-8",
+    "format": "csv",
+    "header": true,
+    "lines": false,
+    "managed_upload": false,
+    "name": "CRM demonstracyjny",
+    "original_filename": "demo_crm.csv",
+    "path": "${APP_ROOT}/examples/block_platform/data/demo_crm.csv",
+    "quotechar": "\"",
+    "records": [],
+    "separator": ",",
+    "sheet_name": 0,
+    "source_mode": "existing_path",
+    "url": ""
+  },
+  "definition_id": "def_data_source_crm",
+  "description": "Gotowe źródło CRM z segmentem, wartością klienta, opiekunem i statusem aktywności.",
+  "implementation": "data_source",
+  "input_ports": [],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_data_source_crm.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "column_count": 5,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_for": [
+      "join",
+      "filter",
+      "grouping"
+    ],
+    "record_count": 12,
+    "sample": true,
+    "source_project_ids": [
+      "project_responses_crm"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.161638+00:00",
+  "name": "CRM demonstracyjny — 12 klientów",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {
+    "properties": {
+      "path": {
+        "type": "string"
+      },
+      "records": {
+        "type": "array"
+      }
+    },
+    "type": "object"
+  },
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

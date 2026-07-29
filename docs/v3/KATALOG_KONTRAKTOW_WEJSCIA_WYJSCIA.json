@@ -1,0 +1,2743 @@
+{
+  "format": "ankieterm.port-contract-catalog.v1",
+  "version": "3.3.52",
+  "definition_count": 46,
+  "definitions": [
+    {
+      "definition_id": "def_aggregation",
+      "name": "Liczba odpowiedzi i średnia ocena według działu",
+      "block_type": "aggregation",
+      "category": "aggregations",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "aggregation",
+      "description": "Gotowa agregacja odpowiedzi szkoleniowych po kolumnie department.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "aggregations",
+        "count_name",
+        "group_by",
+        "output_aliases"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_aggregation.json"
+    },
+    {
+      "definition_id": "def_chart",
+      "name": "Liczba odpowiedzi według działu",
+      "block_type": "chart",
+      "category": "charts",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "chart",
+      "description": "Gotowy wykres słupkowy odpowiedzi szkoleniowych według department. Definicja generuje wielowykresowy, kolorowy panel HTML.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result",
+            "matching_result"
+          ],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "chart",
+          "artifact_type": "chart",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_goal",
+        "auto_recommend",
+        "dashboard_columns",
+        "dashboard_title",
+        "maximum_chart_count",
+        "minimum_chart_count",
+        "spec",
+        "specs",
+        "visual_style"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_chart.json"
+    },
+    {
+      "definition_id": "def_chart_client_matching_welcome_v2",
+      "name": "Ranking dopasowanych rekordów — klient",
+      "block_type": "chart",
+      "category": "charts",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "chart",
+      "description": "Poziomy wykres Top 10 wyników final_score dla bieżącego klienta. Definicja generuje wielowykresowy, kolorowy panel HTML.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [
+            "matching_result"
+          ],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "chart",
+          "artifact_type": "chart",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_goal",
+        "auto_recommend",
+        "dashboard_columns",
+        "dashboard_title",
+        "maximum_chart_count",
+        "minimum_chart_count",
+        "spec",
+        "specs",
+        "visual_style"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_chart_client_matching_welcome_v2.json"
+    },
+    {
+      "definition_id": "def_chart_groups",
+      "name": "Liczebność grup KMeans",
+      "block_type": "chart",
+      "category": "charts",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "chart",
+      "description": "Gotowy wykres słupkowy liczebności rekordów według _group_id. Definicja generuje wielowykresowy, kolorowy panel HTML.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result",
+            "matching_result"
+          ],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "chart",
+          "artifact_type": "chart",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_goal",
+        "auto_recommend",
+        "dashboard_columns",
+        "dashboard_title",
+        "maximum_chart_count",
+        "minimum_chart_count",
+        "spec",
+        "specs",
+        "visual_style"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_chart_groups.json"
+    },
+    {
+      "definition_id": "def_chart_pycaret",
+      "name": "Liczebność grup PyCaret",
+      "block_type": "chart",
+      "category": "charts",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "chart",
+      "description": "Gotowy wykres grup z projektu demonstracyjnego PyCaret. Definicja generuje wielowykresowy, kolorowy panel HTML.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result",
+            "matching_result"
+          ],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "chart",
+          "artifact_type": "chart",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_goal",
+        "auto_recommend",
+        "dashboard_columns",
+        "dashboard_title",
+        "maximum_chart_count",
+        "minimum_chart_count",
+        "spec",
+        "specs",
+        "visual_style"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_chart_pycaret.json"
+    },
+    {
+      "definition_id": "def_column_mapping",
+      "name": "Odpowiedzi szkoleniowe: satisfaction → score",
+      "block_type": "column_mapping",
+      "category": "column_mappings",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "column_mapping",
+      "description": "Gotowe mapowanie nazwy kolumny oceny formularza na neutralne pole score.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "mapping",
+        "strict"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_column_mapping.json"
+    },
+    {
+      "definition_id": "def_column_mapping_clustering",
+      "name": "Standaryzacja pól klasteryzacji",
+      "block_type": "column_mapping",
+      "category": "column_mappings",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "column_mapping",
+      "description": "Gotowe mapowanie age → age_band oraz edu_level → education_level.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "mapping",
+        "strict"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_column_mapping_clustering.json"
+    },
+    {
+      "definition_id": "def_data_model",
+      "name": "Model danych respondentów demonstracyjnych",
+      "block_type": "data_model",
+      "category": "data_models",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "data_model",
+      "description": "Gotowy model 13 pól respondentów, z rolami identyfikatora, cech, statusu aktywności i zgody.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "schema",
+          "artifact_type": "data_schema",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "nullable",
+        "roles",
+        "strict",
+        "types"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_data_model.json"
+    },
+    {
+      "definition_id": "def_data_model_client_matching_v2",
+      "name": "Model danych dopasowania klienta V2",
+      "block_type": "data_model",
+      "category": "data_models",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "data_model",
+      "description": "Typy i role dla anonimowych cech uczestników. participant_id jest identyfikatorem, gender domyślnie nie uczestniczy w rankingu.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "schema",
+          "artifact_type": "data_schema",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "nullable",
+        "roles",
+        "strict",
+        "types"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_data_model_client_matching_v2.json"
+    },
+    {
+      "definition_id": "def_data_model_clustering",
+      "name": "Model cech klasteryzacji V2",
+      "block_type": "data_model",
+      "category": "data_models",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "data_model",
+      "description": "Gotowy model pięciu cech kategorycznych używanych przez projekt klasteryzacji.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "schema",
+          "artifact_type": "data_schema",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "nullable",
+        "roles",
+        "strict",
+        "types"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_data_model_clustering.json"
+    },
+    {
+      "definition_id": "def_data_source_client_matching_v2",
+      "name": "Uczestnicy V2 z identyfikatorem — 229 rekordów",
+      "block_type": "data_source",
+      "category": "data_sources",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "data_source",
+      "description": "Rzeczywisty zestaw welcome_survey_simple_v2 z dodanym technicznym participant_id; bez e-maila i bez zgody kontaktowej.",
+      "input_ports": [],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "column_types",
+        "content_sha256",
+        "decimal",
+        "detected_schema",
+        "encoding",
+        "format",
+        "header",
+        "lines",
+        "managed_upload",
+        "name",
+        "original_filename",
+        "path",
+        "quotechar",
+        "records",
+        "separator",
+        "sheet_name",
+        "source_mode",
+        "url"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_data_source_client_matching_v2.json"
+    },
+    {
+      "definition_id": "def_data_source_crm",
+      "name": "CRM demonstracyjny — 12 klientów",
+      "block_type": "data_source",
+      "category": "data_sources",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "data_source",
+      "description": "Gotowe źródło CRM z segmentem, wartością klienta, opiekunem i statusem aktywności.",
+      "input_ports": [],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "column_types",
+        "content_sha256",
+        "decimal",
+        "detected_schema",
+        "encoding",
+        "format",
+        "header",
+        "lines",
+        "managed_upload",
+        "name",
+        "original_filename",
+        "path",
+        "quotechar",
+        "records",
+        "separator",
+        "sheet_name",
+        "source_mode",
+        "url"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_data_source_crm.json"
+    },
+    {
+      "definition_id": "def_data_source_csv",
+      "name": "Respondenci demonstracyjni — 480 rekordów",
+      "block_type": "data_source",
+      "category": "data_sources",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "data_source",
+      "description": "Gotowe źródło respondentów z identyfikatorami, segmentami, zgodami i cechami do publikacji formularza.",
+      "input_ports": [],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "column_types",
+        "content_sha256",
+        "decimal",
+        "detected_schema",
+        "encoding",
+        "format",
+        "header",
+        "lines",
+        "managed_upload",
+        "name",
+        "original_filename",
+        "path",
+        "quotechar",
+        "records",
+        "separator",
+        "sheet_name",
+        "source_mode",
+        "url"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_data_source_csv.json"
+    },
+    {
+      "definition_id": "def_data_source_v1",
+      "name": "DANE_PRZYKŁADOWE_V1 — 140 rekordów",
+      "block_type": "data_source",
+      "category": "data_sources",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "data_source",
+      "description": "Pierwszy rzeczywisty zestaw przykładowy użytkownika: wiek, wykształcenie, ulubione zwierzęta, miejsce i płeć.",
+      "input_ports": [],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "column_types",
+        "content_sha256",
+        "decimal",
+        "detected_schema",
+        "encoding",
+        "format",
+        "header",
+        "lines",
+        "managed_upload",
+        "name",
+        "original_filename",
+        "path",
+        "quotechar",
+        "records",
+        "separator",
+        "sheet_name",
+        "source_mode",
+        "url"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_data_source_v1.json"
+    },
+    {
+      "definition_id": "def_data_source_v2",
+      "name": "DANE_PRZYKŁADOWE_V2 — 229 rekordów",
+      "block_type": "data_source",
+      "category": "data_sources",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "data_source",
+      "description": "Drugi rzeczywisty zestaw przykładowy użytkownika do klasteryzacji i wyszukiwania podobieństwa.",
+      "input_ports": [],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "column_types",
+        "content_sha256",
+        "decimal",
+        "detected_schema",
+        "encoding",
+        "format",
+        "header",
+        "lines",
+        "managed_upload",
+        "name",
+        "original_filename",
+        "path",
+        "quotechar",
+        "records",
+        "separator",
+        "sheet_name",
+        "source_mode",
+        "url"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_data_source_v2.json"
+    },
+    {
+      "definition_id": "def_export",
+      "name": "Eksport odpowiedzi z oceną 3+ do CSV",
+      "block_type": "export",
+      "category": "exports",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "export",
+      "description": "Gotowa konfiguracja eksportu filtrowanego datasetu odpowiedzi.",
+      "input_ports": [
+        {
+          "name": "artifact",
+          "artifact_type": "*",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [
+            "dataset",
+            "report",
+            "chart",
+            "text",
+            "configuration"
+          ],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "file",
+          "artifact_type": "file",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "file_name",
+        "format",
+        "include_index"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_export.json"
+    },
+    {
+      "definition_id": "def_filter",
+      "name": "Ocena szkolenia co najmniej 3",
+      "block_type": "filter",
+      "category": "filters",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "filter",
+      "description": "Gotowy filtr Condition Tree / SQL / NL wybierający odpowiedzi z score ≥ 3.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "condition_tree",
+        "natural_language",
+        "sql"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_filter.json"
+    },
+    {
+      "definition_id": "def_filter_active_customers",
+      "name": "Tylko aktywni klienci CRM",
+      "block_type": "filter",
+      "category": "filters",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "filter",
+      "description": "Gotowy filtr Condition Tree / SQL / NL wybierający active_customer = TRUE.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "condition_tree",
+        "natural_language",
+        "sql"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_filter_active_customers.json"
+    },
+    {
+      "definition_id": "def_form_publisher",
+      "name": "Publikacja badania uczestników szkolenia",
+      "block_type": "form_publisher",
+      "category": "form_publishers",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "form_publisher",
+      "description": "Gotowy publikator formularza z opcjonalnymi tokenami i pojedynczą odpowiedzią.",
+      "input_ports": [
+        {
+          "name": "form",
+          "artifact_type": "validated_form_definition",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "recipients",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": false,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "publication",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "form_html",
+          "artifact_type": "file",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "allow_anonymous",
+        "base_url",
+        "expires_after_days",
+        "single_response",
+        "success_message",
+        "token_mode"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_form_publisher.json"
+    },
+    {
+      "definition_id": "def_form_publisher_client_profile_no_consent",
+      "name": "Publikacja formularza profilu klienta",
+      "block_type": "form_publisher",
+      "category": "form_publishers",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "form_publisher",
+      "description": "Anonimowa publikacja jednorazowego formularza profilu. Nie zbiera e-maila ani zgody na kontakt.",
+      "input_ports": [
+        {
+          "name": "form",
+          "artifact_type": "validated_form_definition",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "recipients",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": false,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "publication",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "form_html",
+          "artifact_type": "file",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "allow_anonymous",
+        "base_url",
+        "expires_after_days",
+        "single_response",
+        "success_message",
+        "token_mode"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_form_publisher_client_profile_no_consent.json"
+    },
+    {
+      "definition_id": "def_form_rules",
+      "name": "Walidacja oceny szkolenia 1–5",
+      "block_type": "form_rules",
+      "category": "form_rules",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "form_rules",
+      "description": "Gotowe reguły minimalnej i maksymalnej oceny formularza.",
+      "input_ports": [
+        {
+          "name": "form_schema",
+          "artifact_type": "form_schema",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "validated_form",
+          "artifact_type": "validated_form_definition",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "metadata",
+        "rules"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_form_rules.json"
+    },
+    {
+      "definition_id": "def_form_rules_client_profile_no_consent",
+      "name": "Walidacja profilu klienta",
+      "block_type": "form_rules",
+      "category": "form_rules",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "form_rules",
+      "description": "Wymaga czterech cech dopasowania i nie dodaje pola zgody, ponieważ projekt nie wysyła wiadomości.",
+      "input_ports": [
+        {
+          "name": "form_schema",
+          "artifact_type": "form_schema",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "validated_form",
+          "artifact_type": "validated_form_definition",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "metadata",
+        "rules"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_form_rules_client_profile_no_consent.json"
+    },
+    {
+      "definition_id": "def_form_schema",
+      "name": "Badanie i wstępna ocena pracy uczestnika",
+      "block_type": "form_schema",
+      "category": "form_schemas",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "form_schema",
+      "description": "Gotowy formularz szkoleniowy z oceną szkolenia oraz polami dowodowymi do automatycznej oceny wstępnej pracy.",
+      "input_ports": [
+        {
+          "name": "source_schema",
+          "artifact_type": "data_schema",
+          "description": "",
+          "required": false,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "form_schema",
+          "artifact_type": "form_schema",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_goal",
+        "form_schema"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_form_schema.json"
+    },
+    {
+      "definition_id": "def_form_schema_client_profile_no_consent",
+      "name": "Profil klienta do dopasowania — bez pola zgody",
+      "block_type": "form_schema",
+      "category": "form_schemas",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "form_schema",
+      "description": "Krótki formularz, w którym klient wybiera cechy obecne w przekazanym CSV. Nie zbiera danych kontaktowych ani zgody marketingowej.",
+      "input_ports": [
+        {
+          "name": "source_schema",
+          "artifact_type": "data_schema",
+          "description": "",
+          "required": false,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "form_schema",
+          "artifact_type": "form_schema",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_goal",
+        "form_schema"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_form_schema_client_profile_no_consent.json"
+    },
+    {
+      "definition_id": "def_grouping",
+      "name": "KMeans — 5 grup respondentów",
+      "block_type": "grouping",
+      "category": "grouping",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "grouping",
+      "description": "Gotowa konfiguracja KMeans dla pięciu cech po standaryzacji kolumn. Parametry algorytmu, odległości, preprocessingu i jakości są edytowane w Record Grouping Studio.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "model",
+          "artifact_type": "model",
+          "description": "",
+          "required": false,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "grouped_dataset",
+          "artifact_type": "grouped_dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "model",
+          "artifact_type": "model",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "statistics",
+          "artifact_type": "statistics",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "algorithm",
+        "auto_select_clusters",
+        "batch_size",
+        "birch_branching_factor",
+        "birch_threshold",
+        "categorical_encoding",
+        "categorical_missing_strategy",
+        "categorical_missing_value",
+        "distance_metric",
+        "eps",
+        "evaluation_distance_metric",
+        "evaluation_metrics",
+        "exclude_columns",
+        "fallback_to_kmeans",
+        "feature_columns",
+        "group_column",
+        "initialization",
+        "linkage",
+        "max_clusters",
+        "max_iter",
+        "min_clusters",
+        "min_samples",
+        "minkowski_p",
+        "n_clusters",
+        "n_init",
+        "numeric_missing_strategy",
+        "pycaret_estimator",
+        "scale",
+        "scaling_method",
+        "seed",
+        "selection_metric",
+        "tolerance"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_grouping.json"
+    },
+    {
+      "definition_id": "def_grouping_crm",
+      "name": "Segmentacja odpowiedzi połączonych z CRM",
+      "block_type": "grouping",
+      "category": "grouping",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "grouping",
+      "description": "Gotowa konfiguracja trzech grup na score, customer_value, department i crm_segment. Parametry algorytmu, odległości, preprocessingu i jakości są edytowane w Record Grouping Studio.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "model",
+          "artifact_type": "model",
+          "description": "",
+          "required": false,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "grouped_dataset",
+          "artifact_type": "grouped_dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "model",
+          "artifact_type": "model",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "statistics",
+          "artifact_type": "statistics",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "algorithm",
+        "auto_select_clusters",
+        "batch_size",
+        "birch_branching_factor",
+        "birch_threshold",
+        "categorical_encoding",
+        "categorical_missing_strategy",
+        "categorical_missing_value",
+        "distance_metric",
+        "eps",
+        "evaluation_distance_metric",
+        "evaluation_metrics",
+        "exclude_columns",
+        "fallback_to_kmeans",
+        "feature_columns",
+        "group_column",
+        "initialization",
+        "linkage",
+        "max_clusters",
+        "max_iter",
+        "min_clusters",
+        "min_samples",
+        "minkowski_p",
+        "n_clusters",
+        "n_init",
+        "numeric_missing_strategy",
+        "pycaret_estimator",
+        "scale",
+        "scaling_method",
+        "seed",
+        "selection_metric",
+        "tolerance"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_grouping_crm.json"
+    },
+    {
+      "definition_id": "def_grouping_pycaret",
+      "name": "PyCaret / KMeans fallback — 4 grupy",
+      "block_type": "grouping",
+      "category": "grouping",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "grouping",
+      "description": "Gotowa konfiguracja demonstracyjna PyCaret z jawnym fallbackiem do KMeans. Parametry algorytmu, odległości, preprocessingu i jakości są edytowane w Record Grouping Studio.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "model",
+          "artifact_type": "model",
+          "description": "",
+          "required": false,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "grouped_dataset",
+          "artifact_type": "grouped_dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "model",
+          "artifact_type": "model",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "statistics",
+          "artifact_type": "statistics",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "algorithm",
+        "auto_select_clusters",
+        "batch_size",
+        "birch_branching_factor",
+        "birch_threshold",
+        "categorical_encoding",
+        "categorical_missing_strategy",
+        "categorical_missing_value",
+        "distance_metric",
+        "eps",
+        "evaluation_distance_metric",
+        "evaluation_metrics",
+        "exclude_columns",
+        "fallback_to_kmeans",
+        "feature_columns",
+        "group_column",
+        "initialization",
+        "linkage",
+        "max_clusters",
+        "max_iter",
+        "min_clusters",
+        "min_samples",
+        "minkowski_p",
+        "n_clusters",
+        "n_init",
+        "numeric_missing_strategy",
+        "pycaret_estimator",
+        "scale",
+        "scaling_method",
+        "seed",
+        "selection_metric",
+        "tolerance"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_grouping_pycaret.json"
+    },
+    {
+      "definition_id": "def_join",
+      "name": "LEFT JOIN odpowiedzi szkoleniowe + CRM",
+      "block_type": "join",
+      "category": "joins",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "join",
+      "description": "Gotowe połączenie publicznego datasetu odpowiedzi z CRM po respondent_id.",
+      "input_ports": [
+        {
+          "name": "datasets",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "join_steps",
+        "left_dataset"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_join.json"
+    },
+    {
+      "definition_id": "def_matching",
+      "name": "Dopasowanie mixed w obrębie grup",
+      "block_type": "matching",
+      "category": "matching",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "matching",
+      "description": "Gotowe wyszukiwanie podobnych i uzupełniających się rekordów w tej samej grupie.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result"
+          ],
+          "contract_schema": {}
+        },
+        {
+          "name": "queries",
+          "artifact_type": "dataset",
+          "description": "Optional client/query dataset.",
+          "required": false,
+          "multiple": false,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result"
+          ],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "matching",
+          "artifact_type": "matching_result",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "anchor_features",
+        "carry_columns",
+        "complementary_features",
+        "exclude_self",
+        "feature_columns",
+        "group_column",
+        "id_column",
+        "manual_profile",
+        "manual_profile_id",
+        "manual_profile_name",
+        "max_queries",
+        "max_records",
+        "minimum_score",
+        "mixed_similarity_weight",
+        "name_column",
+        "query_id_column",
+        "query_mode",
+        "query_name_column",
+        "same_group_only",
+        "selected_record_value",
+        "similar_features",
+        "strategy",
+        "top_n_per_record"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_matching.json"
+    },
+    {
+      "definition_id": "def_matching_client_manual_welcome_v2",
+      "name": "Dopasowanie podanego klienta — wybór wartości",
+      "block_type": "matching",
+      "category": "matching",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "matching",
+      "description": "Klient lub operator wybiera wartości bezpośrednio w dedykowanym edytorze Matching; system zwraca podobne anonimowe rekordy z CSV V2.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "Kandydaci z CSV",
+          "required": true,
+          "multiple": false,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result"
+          ],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "matching",
+          "artifact_type": "matching_result",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "anchor_features",
+        "carry_columns",
+        "complementary_features",
+        "exclude_self",
+        "feature_columns",
+        "group_column",
+        "id_column",
+        "manual_profile",
+        "manual_profile_id",
+        "manual_profile_name",
+        "max_queries",
+        "max_records",
+        "minimum_score",
+        "mixed_similarity_weight",
+        "name_column",
+        "query_id_column",
+        "query_mode",
+        "query_name_column",
+        "same_group_only",
+        "selected_record_value",
+        "similar_features",
+        "strategy",
+        "top_n_per_record"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_matching_client_manual_welcome_v2.json"
+    },
+    {
+      "definition_id": "def_matching_client_welcome_v2",
+      "name": "Dopasowanie klienta do uczestników z CSV V2",
+      "block_type": "matching",
+      "category": "matching",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "matching",
+      "description": "Porównuje profil wybrany przez klienta z 229 anonimowymi rekordami. Nie wymaga kolumny zgody i nie wykonuje kontaktu.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "Kandydaci z CSV",
+          "required": true,
+          "multiple": false,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result"
+          ],
+          "contract_schema": {}
+        },
+        {
+          "name": "queries",
+          "artifact_type": "dataset",
+          "description": "Profile klientów",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "matching",
+          "artifact_type": "matching_result",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "anchor_features",
+        "carry_columns",
+        "complementary_features",
+        "exclude_self",
+        "feature_columns",
+        "group_column",
+        "id_column",
+        "manual_profile",
+        "manual_profile_id",
+        "manual_profile_name",
+        "max_queries",
+        "max_records",
+        "minimum_score",
+        "mixed_similarity_weight",
+        "name_column",
+        "query_id_column",
+        "query_mode",
+        "query_name_column",
+        "same_group_only",
+        "selected_record_value",
+        "similar_features",
+        "strategy",
+        "top_n_per_record"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_matching_client_welcome_v2.json"
+    },
+    {
+      "definition_id": "def_preliminary_assessment",
+      "name": "Wstępna ocena pracy uczestnika",
+      "block_type": "preliminary_assessment",
+      "category": "assessments",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "preliminary_assessment",
+      "description": "Deterministyczna ocena wstępna według jawnej rubryki. Pokazuje wynik, mocne strony, braki dowodów i wymaga oceny człowieka.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "Dataset rzeczywistych odpowiedzi formularza.",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "assessment",
+          "artifact_type": "preliminary_assessment",
+          "description": "Strukturalna ocena wstępna i rubryka.",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "Tabela ocen wstępnych.",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "feedback",
+          "artifact_type": "text",
+          "description": "Tekst informacji zwrotnej do raportu i widoku respondenta.",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "criteria",
+        "disclaimer",
+        "human_review_required",
+        "include_source_values",
+        "max_improvements",
+        "max_strengths",
+        "missing_value_policy",
+        "publish_to_respondent",
+        "rubric_version",
+        "score_max",
+        "score_min",
+        "strict_columns",
+        "subject_id_column",
+        "subject_name_column",
+        "thresholds",
+        "title"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_preliminary_assessment.json"
+    },
+    {
+      "definition_id": "def_report",
+      "name": "Raport uczestników szkolenia",
+      "block_type": "report",
+      "category": "reports",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "report",
+      "description": "Gotowy bogaty raport HTML dla projektu Ankieter.",
+      "input_ports": [
+        {
+          "name": "datasets",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": true,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result",
+            "matching_result"
+          ],
+          "contract_schema": {}
+        },
+        {
+          "name": "charts",
+          "artifact_type": "chart",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "forms",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "models",
+          "artifact_type": "model",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "texts",
+          "artifact_type": "text",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "report",
+          "artifact_type": "report",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_focus",
+        "author",
+        "auto_visualizations",
+        "caveats",
+        "charts",
+        "custom_blocks",
+        "dashboard_columns",
+        "data_quality",
+        "decision_context",
+        "description",
+        "evaluator_assessment",
+        "evaluator_profile",
+        "evaluator_tone",
+        "evidence",
+        "executive_summary",
+        "findings",
+        "follow_up_questions",
+        "footer",
+        "include_filters",
+        "include_methodology",
+        "include_raw_table",
+        "input_text_blocks",
+        "interpretation",
+        "key_metrics",
+        "language",
+        "maximum_chart_count",
+        "methodology",
+        "minimum_chart_count",
+        "narrative_model",
+        "narrative_provider",
+        "narrative_source",
+        "project_graph_description",
+        "project_graph_title",
+        "recommendations",
+        "report_type",
+        "risks",
+        "sections",
+        "style",
+        "target_audience",
+        "template_id",
+        "template_name",
+        "theme",
+        "title",
+        "use_ai",
+        "visualizations"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_report.json"
+    },
+    {
+      "definition_id": "def_report_client_manual_welcome_v2",
+      "name": "Raport podanego klienta — wybór wartości",
+      "block_type": "report",
+      "category": "reports",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "report",
+      "description": "Bogaty raport HTML z profilem wybranym w edytorze Matching, rankingiem i ograniczeniami anonimowego CSV.",
+      "input_ports": [
+        {
+          "name": "datasets",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": true,
+          "accepts": [
+            "matching_result"
+          ],
+          "contract_schema": {}
+        },
+        {
+          "name": "charts",
+          "artifact_type": "chart",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "forms",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "models",
+          "artifact_type": "model",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "texts",
+          "artifact_type": "text",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "report",
+          "artifact_type": "report",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_focus",
+        "author",
+        "auto_visualizations",
+        "caveats",
+        "charts",
+        "custom_blocks",
+        "dashboard_columns",
+        "data_quality",
+        "decision_context",
+        "description",
+        "evaluator_assessment",
+        "evaluator_profile",
+        "evaluator_tone",
+        "evidence",
+        "executive_summary",
+        "findings",
+        "follow_up_questions",
+        "footer",
+        "include_filters",
+        "include_methodology",
+        "include_raw_table",
+        "input_text_blocks",
+        "interpretation",
+        "key_metrics",
+        "language",
+        "maximum_chart_count",
+        "methodology",
+        "minimum_chart_count",
+        "narrative_model",
+        "narrative_provider",
+        "narrative_source",
+        "project_graph_description",
+        "project_graph_title",
+        "recommendations",
+        "report_type",
+        "risks",
+        "sections",
+        "style",
+        "target_audience",
+        "template_id",
+        "template_name",
+        "theme",
+        "title",
+        "use_ai",
+        "visualizations"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_report_client_manual_welcome_v2.json"
+    },
+    {
+      "definition_id": "def_report_client_matching_welcome_v2",
+      "name": "Raport dopasowania klienta — CSV bez zgody",
+      "block_type": "report",
+      "category": "reports",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "report",
+      "description": "Bogaty raport HTML z profilem klienta, rankingiem, metodologią i ograniczeniami wynikającymi z anonimowego CSV.",
+      "input_ports": [
+        {
+          "name": "datasets",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": true,
+          "accepts": [
+            "matching_result"
+          ],
+          "contract_schema": {}
+        },
+        {
+          "name": "charts",
+          "artifact_type": "chart",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "forms",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "models",
+          "artifact_type": "model",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "texts",
+          "artifact_type": "text",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "report",
+          "artifact_type": "report",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_focus",
+        "author",
+        "auto_visualizations",
+        "caveats",
+        "charts",
+        "custom_blocks",
+        "dashboard_columns",
+        "data_quality",
+        "decision_context",
+        "description",
+        "evaluator_assessment",
+        "evaluator_profile",
+        "evaluator_tone",
+        "evidence",
+        "executive_summary",
+        "findings",
+        "follow_up_questions",
+        "footer",
+        "include_filters",
+        "include_methodology",
+        "include_raw_table",
+        "input_text_blocks",
+        "interpretation",
+        "key_metrics",
+        "language",
+        "maximum_chart_count",
+        "methodology",
+        "minimum_chart_count",
+        "narrative_model",
+        "narrative_provider",
+        "narrative_source",
+        "project_graph_description",
+        "project_graph_title",
+        "recommendations",
+        "report_type",
+        "risks",
+        "sections",
+        "style",
+        "target_audience",
+        "template_id",
+        "template_name",
+        "theme",
+        "title",
+        "use_ai",
+        "visualizations"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_report_client_matching_welcome_v2.json"
+    },
+    {
+      "definition_id": "def_report_clustering",
+      "name": "Raport klasteryzacji i podobieństwa",
+      "block_type": "report",
+      "category": "reports",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "report",
+      "description": "Gotowy bogaty raport HTML dla wyników grupowania i dopasowania.",
+      "input_ports": [
+        {
+          "name": "datasets",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": true,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result",
+            "matching_result"
+          ],
+          "contract_schema": {}
+        },
+        {
+          "name": "charts",
+          "artifact_type": "chart",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "forms",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "models",
+          "artifact_type": "model",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "texts",
+          "artifact_type": "text",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "report",
+          "artifact_type": "report",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_focus",
+        "author",
+        "auto_visualizations",
+        "caveats",
+        "charts",
+        "custom_blocks",
+        "dashboard_columns",
+        "data_quality",
+        "decision_context",
+        "description",
+        "evaluator_assessment",
+        "evaluator_profile",
+        "evaluator_tone",
+        "evidence",
+        "executive_summary",
+        "findings",
+        "follow_up_questions",
+        "footer",
+        "include_filters",
+        "include_methodology",
+        "include_raw_table",
+        "input_text_blocks",
+        "interpretation",
+        "key_metrics",
+        "language",
+        "maximum_chart_count",
+        "methodology",
+        "minimum_chart_count",
+        "narrative_model",
+        "narrative_provider",
+        "narrative_source",
+        "project_graph_description",
+        "project_graph_title",
+        "recommendations",
+        "report_type",
+        "risks",
+        "sections",
+        "style",
+        "target_audience",
+        "template_id",
+        "template_name",
+        "theme",
+        "title",
+        "use_ai"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_report_clustering.json"
+    },
+    {
+      "definition_id": "def_report_crm",
+      "name": "Raport odpowiedzi połączonych z CRM",
+      "block_type": "report",
+      "category": "reports",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "report",
+      "description": "Gotowy raport wieloprojektowy dla JOIN, filtra aktywnych klientów i segmentacji.",
+      "input_ports": [
+        {
+          "name": "datasets",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": true,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result",
+            "matching_result"
+          ],
+          "contract_schema": {}
+        },
+        {
+          "name": "charts",
+          "artifact_type": "chart",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "forms",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "models",
+          "artifact_type": "model",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "texts",
+          "artifact_type": "text",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "report",
+          "artifact_type": "report",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_focus",
+        "author",
+        "auto_visualizations",
+        "caveats",
+        "charts",
+        "custom_blocks",
+        "dashboard_columns",
+        "data_quality",
+        "decision_context",
+        "description",
+        "evaluator_assessment",
+        "evaluator_profile",
+        "evaluator_tone",
+        "evidence",
+        "executive_summary",
+        "findings",
+        "follow_up_questions",
+        "footer",
+        "include_filters",
+        "include_methodology",
+        "include_raw_table",
+        "input_text_blocks",
+        "interpretation",
+        "key_metrics",
+        "language",
+        "maximum_chart_count",
+        "methodology",
+        "minimum_chart_count",
+        "narrative_model",
+        "narrative_provider",
+        "narrative_source",
+        "project_graph_description",
+        "project_graph_title",
+        "recommendations",
+        "report_type",
+        "risks",
+        "sections",
+        "style",
+        "target_audience",
+        "template_id",
+        "template_name",
+        "theme",
+        "title",
+        "use_ai"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_report_crm.json"
+    },
+    {
+      "definition_id": "def_report_pycaret",
+      "name": "Raport demonstracyjny PyCaret",
+      "block_type": "report",
+      "category": "reports",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "report",
+      "description": "Gotowy raport z informacją o lazy import i fallbacku KMeans.",
+      "input_ports": [
+        {
+          "name": "datasets",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": true,
+          "accepts": [
+            "grouped_dataset",
+            "grouping_result",
+            "matching_result"
+          ],
+          "contract_schema": {}
+        },
+        {
+          "name": "charts",
+          "artifact_type": "chart",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "forms",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "models",
+          "artifact_type": "model",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "texts",
+          "artifact_type": "text",
+          "description": "",
+          "required": false,
+          "multiple": true,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "report",
+          "artifact_type": "report",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "ai_focus",
+        "author",
+        "auto_visualizations",
+        "caveats",
+        "charts",
+        "custom_blocks",
+        "dashboard_columns",
+        "data_quality",
+        "decision_context",
+        "description",
+        "evaluator_assessment",
+        "evaluator_profile",
+        "evaluator_tone",
+        "evidence",
+        "executive_summary",
+        "findings",
+        "follow_up_questions",
+        "footer",
+        "include_filters",
+        "include_methodology",
+        "include_raw_table",
+        "input_text_blocks",
+        "interpretation",
+        "key_metrics",
+        "language",
+        "maximum_chart_count",
+        "methodology",
+        "minimum_chart_count",
+        "narrative_model",
+        "narrative_provider",
+        "narrative_source",
+        "project_graph_description",
+        "project_graph_title",
+        "recommendations",
+        "report_type",
+        "risks",
+        "sections",
+        "style",
+        "target_audience",
+        "template_id",
+        "template_name",
+        "theme",
+        "title",
+        "use_ai"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_report_pycaret.json"
+    },
+    {
+      "definition_id": "def_response_adapter",
+      "name": "Odpowiedzi szkoleniowe → dataset",
+      "block_type": "response_adapter",
+      "category": "result_stores",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "response_adapter",
+      "description": "Gotowy adapter materializujący odpowiedzi formularza jako wersjonowany dataset.",
+      "input_ports": [
+        {
+          "name": "responses",
+          "artifact_type": "responses",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "column_prefix",
+        "flatten_answers",
+        "include_metadata"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_response_adapter.json"
+    },
+    {
+      "definition_id": "def_response_adapter_client_profile",
+      "name": "Profil klienta → dataset zapytań",
+      "block_type": "response_adapter",
+      "category": "result_stores",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "response_adapter",
+      "description": "Materializuje odpowiedź formularza jako jeden lub wiele rekordów wejściowych portu queries.",
+      "input_ports": [
+        {
+          "name": "responses",
+          "artifact_type": "responses",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "column_prefix",
+        "flatten_answers",
+        "include_metadata"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_response_adapter_client_profile.json"
+    },
+    {
+      "definition_id": "def_response_collector",
+      "name": "Kolektor odpowiedzi na żywo — szkolenie",
+      "block_type": "response_collector",
+      "category": "response_collectors",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "response_collector",
+      "description": "Kolektor interaktywny: po publikacji formularza zatrzymuje przepływ do czasu zapisania co najmniej jednej rzeczywistej odpowiedzi.",
+      "input_ports": [
+        {
+          "name": "publication",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "responses",
+          "artifact_type": "responses",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "statuses",
+          "artifact_type": "response_statuses",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "collection_mode",
+        "deduplicate_by_token",
+        "demo_response_count",
+        "generate_demo_responses",
+        "include_test_responses",
+        "minimum_submitted_responses",
+        "require_new_submission",
+        "responses",
+        "use_latest_submitted_response_only",
+        "wait_for_submitted_responses"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_response_collector.json"
+    },
+    {
+      "definition_id": "def_response_collector_client_profile_demo",
+      "name": "Bieżący profil klienta — formularz na żywo",
+      "block_type": "response_collector",
+      "category": "response_collectors",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "response_collector",
+      "description": "Interaktywny kolektor profilu klienta. Zatrzymuje wykonanie projektu po publikacji formularza i czeka na rzeczywiście wpisaną odpowiedź przed dopasowaniem.",
+      "input_ports": [
+        {
+          "name": "publication",
+          "artifact_type": "form_publication",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "responses",
+          "artifact_type": "responses",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        },
+        {
+          "name": "statuses",
+          "artifact_type": "response_statuses",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "collection_mode",
+        "deduplicate_by_token",
+        "demo_response_count",
+        "generate_demo_responses",
+        "include_test_responses",
+        "minimum_submitted_responses",
+        "require_new_submission",
+        "responses",
+        "use_latest_submitted_response_only",
+        "wait_for_submitted_responses"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_response_collector_client_profile_demo.json"
+    },
+    {
+      "definition_id": "def_result_store",
+      "name": "Materializacja przetworzonego datasetu odpowiedzi",
+      "block_type": "result_store",
+      "category": "result_stores",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "passthrough",
+      "description": "Gotowy punkt trwałego wyniku i lineage dla datasetu odpowiedzi.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "include_metadata",
+        "name"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_result_store.json"
+    },
+    {
+      "definition_id": "def_transform",
+      "name": "Uzupełnienie braków w ulubionym miejscu",
+      "block_type": "transform",
+      "category": "transformations",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "transform",
+      "description": "Gotowa transformacja uzupełniająca brakujące wartości w fav_place i zapisująca wskaźnik braków. Data Transformation Studio obsługuje również statystyki, forward/back fill, interpolację, czyszczenie tekstu, typy i daty, skalowanie, wyliczenia oraz operacje na wierszach i kolumnach.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "on_error",
+        "operations",
+        "reset_index",
+        "strict"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_transform.json"
+    },
+    {
+      "definition_id": "def_value_mapping",
+      "name": "Rekomendacja szkolenia: Tak/Nie → YES/NO",
+      "block_type": "value_mapping",
+      "category": "value_mappings",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "value_mapping",
+      "description": "Gotowe mapowanie rzeczywistych wartości odpowiedzi w kolumnie recommend.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "mappings",
+        "strict"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_value_mapping.json"
+    },
+    {
+      "definition_id": "def_value_mapping_client_matching_v2",
+      "name": "Braki odpowiedzi → jawna kategoria",
+      "block_type": "value_mapping",
+      "category": "value_mappings",
+      "version": 1,
+      "status": "DRAFT",
+      "implementation": "value_mapping",
+      "description": "Zamienia braki w fav_place i gender na czytelną kategorię Brak odpowiedzi bez dopisywania zgód ani danych kontaktowych.",
+      "input_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "output_ports": [
+        {
+          "name": "dataset",
+          "artifact_type": "dataset",
+          "description": "",
+          "required": true,
+          "multiple": false,
+          "accepts": [],
+          "contract_schema": {}
+        }
+      ],
+      "default_config_keys": [
+        "mappings",
+        "strict"
+      ],
+      "ready_to_use": true,
+      "source_file": "examples/block_platform/catalog/definitions/def_value_mapping_client_matching_v2.json"
+    }
+  ],
+  "product": "Ankieterm Block Platform",
+  "author": "Edward Szczypka",
+  "author_email": "edward@szczypka.guru"
+}

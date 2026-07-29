@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_data_source_client_matching_v2",
+    "block_type": "data_source",
+    "category": "data_sources",
+    "name": "Uczestnicy V2 z identyfikatorem — 229 rekordów",
+    "description": "Rzeczywisty zestaw welcome_survey_simple_v2 z dodanym technicznym participant_id; bez e-maila i bez zgody kontaktowej.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "source_mode": "existing_path",
+      "name": "Uczestnicy V2 z ID",
+      "format": "csv",
+      "path": "${APP_ROOT}/examples/block_platform/data/DANE_PRZYKLADOWE_V2_Z_ID.csv",
+      "url": "",
+      "records": [],
+      "separator": ";",
+      "encoding": "utf-8",
+      "header": true,
+      "decimal": ".",
+      "quotechar": "\"",
+      "sheet_name": 0,
+      "lines": false,
+      "original_filename": "DANE_PRZYKLADOWE_V2_Z_ID.csv",
+      "content_sha256": "3b3550f5e5e7e3ada7c707491e9d3ac4f6ff80ae8caf08a130422fa4395d2d5c",
+      "managed_upload": false,
+      "column_types": {
+        "participant_id": "string",
+        "age": "string",
+        "edu_level": "string",
+        "fav_animals": "string",
+        "fav_place": "string",
+        "gender": "string"
+      },
+      "detected_schema": {
+        "record_count": 229,
+        "column_count": 6,
+        "columns": [
+          "participant_id",
+          "age",
+          "edu_level",
+          "fav_animals",
+          "fav_place",
+          "gender"
+        ]
+      }
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "data_source",
+    "author": "Ankieterm built-in tutorial 3.3.4",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Gotowy przykład dopasowania klienta z rzeczywistego CSV bez danych kontaktowych.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_client_matching_v2"
+      ],
+      "record_count": 229,
+      "column_count": 6,
+      "contains_contact_data": false,
+      "contains_consent": false
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_chart_pycaret",
+    "block_type": "chart",
+    "category": "charts",
+    "name": "Liczebność grup PyCaret",
+    "description": "Gotowy wykres grup z projektu demonstracyjnego PyCaret. Definicja generuje wielowykresowy, kolorowy panel HTML.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [
+          "grouped_dataset",
+          "grouping_result",
+          "matching_result"
+        ],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "chart",
+        "artifact_type": "chart",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "spec": {
+        "title": "Grupy z lekcji PyCaret — liczebność",
+        "chart_type": "bar",
+        "x": "_group_id",
+        "aggregation": "count",
+        "x_axis_title": "Grupa",
+        "y_axis_title": "Liczba rekordów",
+        "explanation": "Porównanie liczebności grup wygenerowanych przez algorytm.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "color_mode": "auto",
+        "legend_title": "Grupa"
+      },
+      "specs": [
+        {
+          "title": "Grupy z lekcji PyCaret — liczebność",
+          "chart_type": "bar",
+          "x": "_group_id",
+          "aggregation": "count",
+          "x_axis_title": "Grupa",
+          "y_axis_title": "Liczba rekordów",
+          "explanation": "Porównanie liczebności grup wygenerowanych przez algorytm.",
+          "legend_mode": "auto",
+          "legend_position": "bottom",
+          "color_mode": "auto",
+          "legend_title": "Grupa"
+        },
+        {
+          "title": "Wiek w grupach",
+          "chart_type": "bar",
+          "x": "age",
+          "color": "_group_id",
+          "aggregation": "count",
+          "top_n": 30,
+          "x_axis_title": "Wiek",
+          "y_axis_title": "Liczba rekordów",
+          "legend_title": "Grupa",
+          "explanation": "Struktura wieku w grupach modelu.",
+          "legend_mode": "auto",
+          "legend_position": "bottom",
+          "color_mode": "auto"
+        },
+        {
+          "title": "Wykształcenie w grupach",
+          "chart_type": "bar",
+          "x": "edu_level",
+          "color": "_group_id",
+          "aggregation": "count",
+          "top_n": 30,
+          "x_axis_title": "Poziom wykształcenia",
+          "y_axis_title": "Liczba rekordów",
+          "legend_title": "Grupa",
+          "explanation": "Profil edukacyjny poszczególnych grup.",
+          "legend_mode": "auto",
+          "legend_position": "bottom",
+          "color_mode": "auto"
+        },
+        {
+          "title": "Preferowane zwierzęta w grupach",
+          "chart_type": "bar",
+          "x": "fav_animals",
+          "color": "_group_id",
+          "aggregation": "count",
+          "top_n": 30,
+          "x_axis_title": "Preferencja",
+          "y_axis_title": "Liczba rekordów",
+          "legend_title": "Grupa",
+          "explanation": "Porównanie jednej z cech jakościowych między grupami.",
+          "legend_mode": "auto",
+          "legend_position": "bottom",
+          "color_mode": "auto"
+        }
+      ],
+      "ai_goal": "Zaproponuj zestaw kilku czytelnych, zróżnicowanych wizualizacji z poprawnymi osiami i krótką interpretacją.",
+      "auto_recommend": true,
+      "minimum_chart_count": 4,
+      "maximum_chart_count": 6,
+      "dashboard_title": "PyCaret / KMeans — profil grup",
+      "dashboard_columns": 2,
+      "visual_style": "pastel"
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "chart",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_pycaret_lesson"
+      ],
+      "recommended_input_definition_id": "def_grouping_pycaret"
+    }
+  }
+}

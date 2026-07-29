@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ankieterm-block-platform"
+version = "3.3.52"
+description = "Generic Streamlit platform for reusable versioned blocks, typed ProjectGraphs, data workflows, forms, AI assistance, visualisations and evidence-based reports."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Proprietary"}
+authors = [{name = "Edward Szczypka", email = "edward@szczypka.guru"}]
+maintainers = [{name = "Edward Szczypka", email = "edward@szczypka.guru"}]
+dependencies = [
+  "streamlit==1.54.0",
+  "streamlit-antd-components==0.3.2",
+  "streamlit-tree-select==0.0.5",
+  "streamlit-condition-tree==0.3.0",
+  "python-dotenv>=1.1,<2.0",
+  "pydantic>=2.11,<3.0",
+  "filelock>=3.16,<4.0",
+  "requests>=2.32,<3.0",
+  "openai>=2.0,<3.0",
+  "pandas>=2.2,<3.0",
+  "numpy>=1.26,<3.0",
+  "scikit-learn>=1.5,<2.0",
+  "SQLAlchemy>=2.0,<3.0",
+  "openpyxl>=3.1,<4.0",
+  "pyarrow>=18,<27",
+  "plotly>=6.8,<7.0",
+  "matplotlib>=3.9,<4.0",
+  "kaleido>=1.3,<2.0",
+  "Jinja2>=3.1,<4.0",
+  "python-docx>=1.1,<2.0",
+  "reportlab>=4.2,<5.0",
+  "weasyprint>=65,<70",
+]
+
+[project.optional-dependencies]
+yaml = [
+  "PyYAML>=6.0,<7.0",
+]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.12,<1.0",
+  "mypy>=1.15,<2.0",
+  "pandas-stubs>=2.2,<3.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["survey_studio*", "core*", "ui*", "mml*", "logging_core*", "ankieterm_blocks*"]
+
+[tool.setuptools.package-data]
+"survey_studio.condition_tree" = [
+  "frontend/*.md",
+  "frontend/*.txt",
+  "frontend/build/*.html",
+  "frontend/build/*.json",
+  "frontend/build/*.css",
+  "frontend/build/static/css/*.css",
+  "frontend/build/static/js/*.js",
+  "frontend/build/static/js/*.txt",
+]
+"ankieterm_blocks.graph_component" = ["frontend/build/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["docs/legacy", "demo", "instrument_get_set.py", "instrument_widget.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"ui/panels/*.py" = ["E402"]
+"tests/*.py" = ["S101"]

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "kind": "project_graph",
+  "project": {
+    "project_id": "project_pycaret_lesson",
+    "name": "PyCaret z lekcji",
+    "description": "Demonstracja opcjonalnego lazy import PyCaret z działającym fallbackiem.",
+    "status": "DRAFT",
+    "tags": [
+      "gotowy",
+      "pycaret",
+      "lekcja"
+    ],
+    "icon": "🧪",
+    "template_key": "pycaret_lesson",
+    "instances": {
+      "py_source": {
+        "instance_id": "py_source",
+        "definition_id": "def_data_source_v1",
+        "name": "Dane z lekcji",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "local_revision": 0,
+        "notes": ""
+      },
+      "py_group": {
+        "instance_id": "py_group",
+        "definition_id": "def_grouping_pycaret",
+        "name": "PyCaret / fallback KMeans",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "local_revision": 0,
+        "notes": ""
+      },
+      "py_chart": {
+        "instance_id": "py_chart",
+        "definition_id": "def_chart_pycaret",
+        "name": "Wykres grup PyCaret",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "local_revision": 0,
+        "notes": ""
+      },
+      "py_report": {
+        "instance_id": "py_report",
+        "definition_id": "def_report_pycaret",
+        "name": "Raport PyCaret",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "local_revision": 0,
+        "notes": ""
+      }
+    },
+    "connections": [
+      {
+        "connection_id": "py_c01",
+        "source_instance_id": "py_source",
+        "source_port": "dataset",
+        "target_instance_id": "py_group",
+        "target_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      },
+      {
+        "connection_id": "py_c02",
+        "source_instance_id": "py_group",
+        "source_port": "grouped_dataset",
+        "target_instance_id": "py_chart",
+        "target_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      },
+      {
+        "connection_id": "py_c03",
+        "source_instance_id": "py_group",
+        "source_port": "grouped_dataset",
+        "target_instance_id": "py_report",
+        "target_port": "datasets",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      },
+      {
+        "connection_id": "py_c04",
+        "source_instance_id": "py_chart",
+        "source_port": "chart",
+        "target_instance_id": "py_report",
+        "target_port": "charts",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      },
+      {
+        "connection_id": "py_c05",
+        "source_instance_id": "py_group",
+        "source_port": "model",
+        "target_instance_id": "py_report",
+        "target_port": "models",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "metadata": {}
+      }
+    ],
+    "public_outputs": {},
+    "final_artifact_ids": [],
+    "execution_history": [],
+    "graph_revision": 0,
+    "metadata": {
+      "sample": true,
+      "ready_project": true,
+      "catalog_schema_version": 1,
+      "catalog_content": "ready_reusable_definitions",
+      "local_override_count": 0
+    }
+  }
+}

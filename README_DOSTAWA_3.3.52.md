@@ -1,0 +1,43 @@
+# Dostawa Ankieterm Block Platform 3.3.52
+
+**Autor:** Edward Szczypka  
+**Kontakt:** edward@szczypka.guru
+
+Wydanie 3.3.52 porządkuje produkt, dokumentację i administracyjną kontrolę instalacji. Zachowuje tylko jeden model projektu - `ProjectGraph` - oraz istniejące mechanizmy i18n, Status, EventBus, AppState i SharedVar.
+
+## Najważniejsze elementy wydania
+
+- **Lokalizacja bez cofania rozwoju:** jawne `_tr()` w About, pełny katalog EN/PL, krytyczna brama lokalizacji i osobna zakładka Admin -> Localization.
+- **Rozliczenie wszystkich pakietów:** `Total = OK + Missing + Version mismatch + Unknown + Not applicable + Invalid`, wraz z listą każdej pozycji niezaliczonej do `OK`.
+- **Starter do natychmiastowej pracy:** gotowe `BlockLibrary`, `Projects_Graph` i katalog `examples` są zachowane w dostarczanej paczce.
+
+
+1. **System integrity** w panelu administratora:
+   - Original UI baseline z `config/original_ui_manifest.json`;
+   - approved platform changes z `config/original_ui_exceptions.json`;
+   - Current release integrity względem `FILE_MANIFEST_SHA256.txt`;
+   - Documentation validation względem `config/documentation_registry.json`.
+2. **Report Quality Preflight**, który pokazuje dokładnie, w których sekcjach brakuje instrukcji oddzielających fakty, interpretacje, ryzyka i rekomendacje.
+3. Ulepszony graf projektu: widoczny uchwyt przeciągania, większe porty, `Auto spread`, czytelniejsze krawędzie i podświetlanie ścieżek wybranego węzła.
+4. Spójny branding Ankieterm Block Platform 3.3.52 z informacją o bazowej powłoce 2.6.23.
+5. Aktualna dokumentacja architektury i tutorial klasteryzacji zgodny z faktycznym interfejsem.
+6. **Pełne rozliczenie pakietów**: każda linia wymagań jest widoczna i zaklasyfikowana; suma kategorii zawsze wyjaśnia `Total`.
+7. **Ochrona lokalizacji**: wszystkie stabilne teksty panelu About i nowych ekranów przechodzą przez `_tr()`, a panel administratora oraz release gate wykrywają braki katalogów i teksty omijające i18n.
+8. **Starter**: paczka zachowuje `BlockLibrary`, sześć gotowych `Projects_Graph` oraz deklaratywne przykłady.
+
+## Najważniejsze pliki
+
+- `ANKIETERM_BLOCK_PLATFORM_V3.pdf` - pełna architektura;
+- `ANKIETERM_3.3.52_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf` - instrukcja praktyczna;
+- `ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.52.md` - panel administracyjny;
+- `REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.52.md` - jakość raportów i graf;
+- `RELEASE_VALIDATION_REPORT_3.3.52.md` - końcowa walidacja;
+- `RELEASE_MANIFEST_3.3.52.json` i `SHA256SUMS.txt` - integralność dostawy.
+
+## Pierwsze uruchomienie
+
+Po rozpakowaniu do nowego katalogu wykonaj kroki z `INSTALLATION_3.3.52.md`, a następnie uruchom `streamlit run app.py`. Administrator powinien wejść do `Configuration -> System integrity and documentation`, wykonać ponowny audyt i sprawdzić, czy wszystkie trzy kontrole mają status PASS.
+
+## Zawartość startera
+
+Paczka zawiera edytowalny `BlockLibrary`, sześć gotowych katalogów w `Projects_Graph` oraz pełny deklaratywny katalog `examples`. Szczegółowy wykaz znajduje się w `STARTER_CONTENT_3.3.52.json`. Starter jest celowo traktowany jako zmienny stan roboczy: można go modyfikować, a audyt integralności kodu nie zgłasza tych świadomych zmian jako uszkodzenia aplikacji.

@@ -1,0 +1,31 @@
+{
+  "title": "Satysfakcja z usługi",
+  "description": "Krótka ankieta demonstracyjna",
+  "consent_text": "Wyrażam zgodę na analizę anonimowych odpowiedzi.",
+  "questions": [
+    {
+      "question_id": "q_rating",
+      "label": "Jak oceniasz usługę?",
+      "question_type": "rating",
+      "required": true,
+      "min_value": 1,
+      "max_value": 10,
+      "order": 1
+    },
+    {
+      "question_id": "q_recommend",
+      "label": "Czy polecisz ją innym?",
+      "question_type": "single_choice",
+      "required": true,
+      "options": ["Tak", "Nie", "Nie wiem"],
+      "order": 2
+    },
+    {
+      "question_id": "q_comment",
+      "label": "Co warto poprawić?",
+      "question_type": "textarea",
+      "required": false,
+      "order": 3
+    }
+  ]
+}

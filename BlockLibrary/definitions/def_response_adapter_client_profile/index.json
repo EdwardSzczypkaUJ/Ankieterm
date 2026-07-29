@@ -1,0 +1,21 @@
+{
+  "block_type": "response_adapter",
+  "category": "result_stores",
+  "definition_id": "def_response_adapter_client_profile",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.606238+00:00",
+  "name": "Profil klienta → dataset zapytań",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.602941+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.604526+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

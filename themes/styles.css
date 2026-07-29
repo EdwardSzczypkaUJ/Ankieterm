@@ -1,0 +1,372 @@
+/* ===========================
+   GLOBAL / ROOT
+   =========================== */
+
+html, body, .stApp {{
+  background-color: {main_bg} !important;
+  color: {main_text} !important;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+  letter-spacing: .1px;
+}}
+
+.block-container {{
+  max-width: 1200px;
+}}
+
+/* ===========================
+   SIDEBAR + HEADER
+   =========================== */
+
+header[data-testid="stHeader"], header {{
+  background-color: {sidebar_bg} !important;
+  color: {sidebar_text} !important;
+  border-bottom: 1px solid {border_muted} !important;
+}}
+
+section[data-testid="stSidebar"] {{
+  background-color: {sidebar_bg} !important;
+  color: {sidebar_text} !important;
+  border-right: 1px solid {border_muted};
+}}
+
+section[data-testid="stSidebar"] * {{
+  color: {sidebar_text} !important;
+}}
+
+/* ===========================
+   SIDEBAR MENU (AntD / SAC)
+   =========================== */
+
+/* Make the menu itself transparent – sidebar_bg will show through */
+section[data-testid="stSidebar"] .ant-menu,
+section[data-testid="stSidebar"] .ant-menu-root,
+section[data-testid="stSidebar"] .ant-menu-inline,
+section[data-testid="stSidebar"] .ant-menu-sub,
+section[data-testid="stSidebar"] .ant-menu-dark,
+section[data-testid="stSidebar"] .ant-menu-dark.ant-menu-root,
+section[data-testid="stSidebar"] .ant-menu-dark .ant-menu-sub {{
+  background-color: transparent !important;
+  color: {sidebar_text} !important;
+}}
+
+section[data-testid="stSidebar"] .ant-menu-item,
+section[data-testid="stSidebar"] .ant-menu-submenu-title {{
+  background-color: transparent !important;
+  color: {sidebar_text} !important;
+}}
+
+/* Active menu item */
+section[data-testid="stSidebar"] .ant-menu-item-selected,
+section[data-testid="stSidebar"] .ant-menu-item-selected .ant-menu-title-content {{
+  background-color: {sidebar_active_bg} !important;
+  color: {sidebar_active_text} !important;
+  border-radius: 6px !important;
+}}
+
+/* Hover state */
+section[data-testid="stSidebar"] .ant-menu-item:hover,
+section[data-testid="stSidebar"] .ant-menu-submenu-title:hover {{
+  background-color: {sidebar_hover_bg} !important;
+  color: {sidebar_text} !important;
+}}
+
+/* ===========================
+   INPUTS
+   =========================== */
+
+:root {{
+  --inp-bg: {input_bg};
+  --inp-text: {input_text};
+  --inp-border: {input_border};
+  --inp-placeholder: {input_placeholder};
+}}
+
+div[data-baseweb="input"] input,
+div[data-baseweb="textarea"] textarea,
+div[data-baseweb="select"] > div,
+div[role="combobox"] input,
+textarea {{
+  background: var(--inp-bg) !important;
+  color: var(--inp-text) !important;
+  border: 1.5px solid var(--inp-border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}}
+
+input::placeholder,
+textarea::placeholder,
+div[role="combobox"] input::placeholder {{
+  color: var(--inp-placeholder) !important;
+}}
+
+/* ===========================
+   DROPDOWNS / POPOVERS (global)
+   =========================== */
+
+div[data-baseweb="popover"] {{
+  background: {container_bg} !important;
+  color: {container_text} !important;
+}}
+
+div[data-baseweb="popover"] ul,
+div[role="listbox"],
+div[data-baseweb="menu"] {{
+  background: {container_bg} !important;
+  color: {container_text} !important;
+  border: 1.5px solid {border_muted} !important;
+  border-radius: 10px !important;
+}}
+
+div[data-baseweb="popover"] li[role="option"],
+div[data-baseweb="popover"] div[role="option"] {{
+  background: transparent !important;
+  color: {container_text} !important;
+}}
+
+div[data-baseweb="popover"] li[role="option"][aria-selected="true"],
+div[data-baseweb="popover"] div[role="option"][aria-selected="true"],
+div[data-baseweb="popover"] li[role="option"]:hover,
+div[data-baseweb="popover"] div[role="option"]:hover {{
+  background: {table_row_alt} !important;
+  color: {container_text} !important;
+}}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+
+.stButton > button {{
+  background: {btn_bg} !important;
+  color: {btn_text} !important;
+  border: 1.5px solid {btn_border} !important;
+  border-radius: 999px !important;
+  padding: 8px 22px !important;
+  font-weight: 600;
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}}
+
+.stButton > button:hover {{
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}}
+
+/* ===========================
+   CONTAINERS (BODY)
+   =========================== */
+
+.my-container,
+.stDataFrame,
+.stTable,
+.ev-table {{
+  background: {container_bg} !important;
+  color: {container_text} !important;
+  border-radius: 12px !important;
+  border: 1.5px solid {border_muted};
+  box-shadow: 0 3px 10px rgba(0,0,0,.06);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}}
+
+.block-container .my-container:hover,
+.block-container .stDataFrame:hover,
+.block-container .stTable:hover,
+.block-container .ev-table:hover {{
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.10);
+}}
+
+/* ===========================
+   EXPANDERS
+   =========================== */
+
+/* Body expanders */
+.st-expander {{
+  background: {container_bg} !important;
+  border: 1.5px solid {border_muted} !important;
+  border-radius: 12px !important;
+}}
+
+.streamlit-expanderHeader {{
+  background: {container_bg} !important;
+  color: {container_text} !important;
+  border-bottom: 1px solid {border_muted} !important;
+}}
+
+.streamlit-expanderHeader:hover {{
+  background: {table_row_alt} !important;
+}}
+
+/* Sidebar expanders (e.g. "Panels") */
+section[data-testid="stSidebar"] .st-expander {{
+  background: {sidebar_bg} !important;
+  border-color: {border_muted} !important;
+}}
+
+section[data-testid="stSidebar"] .streamlit-expanderHeader {{
+  background: {sidebar_bg} !important;
+  color: {sidebar_text} !important;
+  border-bottom: 1px solid {border_muted} !important;
+}}
+
+section[data-testid="stSidebar"] .streamlit-expanderHeader:hover {{
+  background: {sidebar_hover_bg} !important;
+}}
+
+/* ===========================
+   TABLES
+   =========================== */
+
+.ev-table table {{
+  width: 100%;
+  border-collapse: collapse;
+}}
+
+.ev-table td, .ev-table th {{
+  border-bottom: 1px solid {border_muted} !important;
+  padding: 8px 10px;
+}}
+
+.ev-table tr:nth-child(even) {{
+  background-color: {table_row_alt} !important;
+}}
+
+.ev-table.ev-table--compact td,
+.ev-table.ev-table--compact th {{
+  padding: 4px 6px;
+  font-size: 12px;
+}}
+
+/* ===========================
+   PRIORITY COLORS
+   =========================== */
+
+.priority-DEBUG {{ color: {level_debug} !important; }}
+.priority-INFO {{ color: {level_info} !important; }}
+.priority-WARNING {{ color: {level_warning} !important; }}
+.priority-ERROR {{ color: {level_error} !important; }}
+.priority-CRITICAL {{ color: {level_critical} !important; }}
+
+/* ===========================
+   CHIPS
+   =========================== */
+
+.chip {{
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .75rem;
+  border: 1px solid {chip_border};
+  background: {chip_bg};
+  color: {chip_text};
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}}
+
+.chip.DEBUG   {{ border-color: {level_debug};   color: {level_debug}; }}
+.chip.INFO    {{ border-color: {level_info};    color: {level_info}; }}
+.chip.WARNING {{ border-color: {level_warning}; color: {level_warning}; }}
+.chip.ERROR   {{ border-color: {level_error};   color: {level_error}; }}
+.chip.CRITICAL {{
+  background: {level_critical_bg};
+  border-color: {level_critical_bg};
+  color: {level_critical};
+}}
+
+/* ===========================
+   LINKS
+   =========================== */
+
+a, .stLink, .stMarkdown a {{
+  color: {accent} !important;
+}}
+
+/* ===========================
+   SIDEBAR SELECTBOX / THEME DROPDOWN
+   =========================== */
+
+section[data-testid="stSidebar"] .stSelectbox label,
+section[data-testid="stSidebar"] span {{
+  color: {sidebar_text} !important;
+}}
+
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div {{
+  background: {sidebar_bg} !important;
+  color: {sidebar_text} !important;
+}}
+
+section[data-testid="stSidebar"] div[data-baseweb="popover"] {{
+  background-color: {sidebar_bg} !important;
+  color: {sidebar_text} !important;
+}}
+
+section[data-testid="stSidebar"] div[data-baseweb="popover"] ul,
+section[data-testid="stSidebar"] div[role="listbox"] {{
+  background-color: {sidebar_bg} !important;
+  color: {sidebar_text} !important;
+  border: 1.5px solid {btn_border} !important;
+  border-radius: 10px !important;
+}}
+
+section[data-testid="stSidebar"] div[data-baseweb="popover"] li[role="option"],
+section[data-testid="stSidebar"] div[data-baseweb="popover"] div[role="option"] {{
+  background-color: transparent !important;
+  color: {sidebar_text} !important;
+}}
+
+section[data-testid="stSidebar"] div[data-baseweb="popover"] li[role="option"][aria-selected="true"],
+section[data-testid="stSidebar"] div[data-baseweb="popover"] div[role="option"][aria-selected="true"],
+section[data-testid="stSidebar"] div[data-baseweb="popover"] li[role="option"]:hover,
+section[data-testid="stSidebar"] div[data-baseweb="popover"] div[role="option"]:hover {{
+  background-color: {table_row_alt} !important;
+  color: {sidebar_text} !important;
+}}
+
+
+
+/* ============================================================
+   FINAL FIX — STREAMLIT 1.50 + ANT-MENU (hashed classnames)
+   ============================================================ */
+
+/* wszystkie menu w sidebarze, z pominięciem hashed nazw */
+section[data-testid="stSidebar"] .ant-menu,
+section[data-testid="stSidebar"] .ant-menu-root,
+section[data-testid="stSidebar"] .ant-menu-inline,
+section[data-testid="stSidebar"] ul[class*="ant-menu"],
+section[data-testid="stSidebar"] li[class*="ant-menu"],
+section[data-testid="stSidebar"] .ant-menu-submenu-title,
+section[data-testid="stSidebar"] .ant-menu-item {{
+    background-color: {sidebar_bg} !important;
+    color: {sidebar_text} !important;
+}}
+
+/* Hover */
+section[data-testid="stSidebar"] .ant-menu-item:hover,
+section[data-testid="stSidebar"] .ant-menu-submenu-title:hover {{
+    background-color: {sidebar_hover_bg} !important;
+    color: {sidebar_text} !important;
+}}
+
+/* Selected item */
+section[data-testid="stSidebar"] .ant-menu-item-selected,
+section[data-testid="stSidebar"] li[class*="ant-menu-item-selected"] {{
+    background-color: {sidebar_active_bg} !important;
+    color: {sidebar_active_text} !important;
+}}
+
+/* tekst w menu */
+section[data-testid="stSidebar"] .ant-menu-title-content,
+section[data-testid="stSidebar"] .ant-menu-item *,
+section[data-testid="stSidebar"] .ant-menu-submenu-title * {{
+    color: {sidebar_text} !important;
+}}
+
+/* tło dla submenu */
+section[data-testid="stSidebar"] ul[class*="ant-menu-sub"] {{
+    background-color: {sidebar_bg} !important;
+}}
+
+/* fix dropdown (theme select) */
+section[data-testid="stSidebar"] div[data-baseweb="popover"],
+section[data-testid="stSidebar"] div[data-baseweb="popover"] ul,
+section[data-testid="stSidebar"] div[data-baseweb="popover"] li {{
+    background-color: {sidebar_bg} !important;
+    color: {sidebar_text} !important;
+}}

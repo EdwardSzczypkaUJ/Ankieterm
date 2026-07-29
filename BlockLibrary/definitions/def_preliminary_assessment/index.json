@@ -1,0 +1,21 @@
+{
+  "block_type": "preliminary_assessment",
+  "category": "assessments",
+  "definition_id": "def_preliminary_assessment",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.333613+00:00",
+  "name": "Wstępna ocena pracy uczestnika",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.328948+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.330940+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

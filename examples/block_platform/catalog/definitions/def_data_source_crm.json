@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_data_source_crm",
+    "block_type": "data_source",
+    "category": "data_sources",
+    "name": "CRM demonstracyjny — 12 klientów",
+    "description": "Gotowe źródło CRM z segmentem, wartością klienta, opiekunem i statusem aktywności.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array"
+        }
+      }
+    },
+    "default_config": {
+      "source_mode": "existing_path",
+      "name": "CRM demonstracyjny",
+      "format": "csv",
+      "path": "${APP_ROOT}/examples/block_platform/data/demo_crm.csv",
+      "url": "",
+      "records": [],
+      "separator": ",",
+      "encoding": "utf-8",
+      "header": true,
+      "decimal": ".",
+      "quotechar": "\"",
+      "sheet_name": 0,
+      "lines": false,
+      "original_filename": "demo_crm.csv",
+      "content_sha256": "",
+      "managed_upload": false,
+      "column_types": {
+        "respondent_id": "string",
+        "crm_segment": "string",
+        "customer_value": "integer",
+        "account_manager": "string",
+        "active_customer": "boolean"
+      },
+      "detected_schema": {
+        "record_count": 12,
+        "column_count": 5,
+        "columns": [
+          "respondent_id",
+          "crm_segment",
+          "customer_value",
+          "account_manager",
+          "active_customer"
+        ]
+      }
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "data_source",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "record_count": 12,
+      "column_count": 5,
+      "source_project_ids": [
+        "project_responses_crm"
+      ],
+      "recommended_for": [
+        "join",
+        "filter",
+        "grouping"
+      ]
+    }
+  }
+}

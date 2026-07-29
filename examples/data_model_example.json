@@ -1,0 +1,70 @@
+{
+  "model_id": "dm_customers_orders_products",
+  "model_name": "customers_orders_products",
+  "description": "Model łączący klientów, zamówienia i produkty",
+  "base_dataset_id": "customers",
+  "input_dataset_ids": [
+    "customers",
+    "orders",
+    "order_items",
+    "products"
+  ],
+  "joins": [
+    {
+      "join_id": "j1",
+      "left_dataset_id": "customers",
+      "right_dataset_id": "orders",
+      "join_type": "left",
+      "condition_mode": "column_match",
+      "column_pairs": [
+        [
+          "customer_id",
+          "customer_id"
+        ]
+      ]
+    },
+    {
+      "join_id": "j2",
+      "left_dataset_id": "orders",
+      "right_dataset_id": "order_items",
+      "join_type": "left",
+      "condition_mode": "column_match",
+      "column_pairs": [
+        [
+          "order_id",
+          "order_id"
+        ]
+      ]
+    },
+    {
+      "join_id": "j3",
+      "left_dataset_id": "order_items",
+      "right_dataset_id": "products",
+      "join_type": "left",
+      "condition_mode": "column_match",
+      "column_pairs": [
+        [
+          "product_id",
+          "product_id"
+        ]
+      ]
+    }
+  ],
+  "projection": [
+    {
+      "source": "customers.customer_id",
+      "output_name": "customer_id",
+      "include": true
+    },
+    {
+      "source": "orders.order_id",
+      "output_name": "order_id",
+      "include": true
+    },
+    {
+      "source": "products.product_name",
+      "output_name": "product_name",
+      "include": true
+    }
+  ]
+}

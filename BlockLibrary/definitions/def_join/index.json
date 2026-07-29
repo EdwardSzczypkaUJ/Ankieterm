@@ -1,0 +1,21 @@
+{
+  "block_type": "join",
+  "category": "joins",
+  "definition_id": "def_join",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.267695+00:00",
+  "name": "LEFT JOIN odpowiedzi szkoleniowe + CRM",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.262539+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.265362+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

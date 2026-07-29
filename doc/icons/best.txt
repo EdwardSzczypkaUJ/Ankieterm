@@ -1,0 +1,12 @@
+| Purpose          | Best Icon           | Alternatives                       |
+| ---------------- | ------------------- | ---------------------------------- |
+| **Setup**        | `settings`          | `sliders`, `tool`, `wrench`, `cog` |
+| **About**        | `info`              | `help-circle`, `book-open-text`    |
+| **Projects**     | `folder-open`       | `folder-tree`, `layers`, `boxes`   |
+| **Tests**        | `flask-round`       | `bug`, `beaker`, `test-tube`       |
+| **Logs**         | `list`, `file-text` | `scroll-text`, `align-left`        |
+| **Status**       | `activity`          | `pulse`, `heartbeat`               |
+| **Data**         | `database`          | `table`, `grid`, `file-chart`      |
+| **AI / Models**  | `bot`               | `brain`, `cpu`, `sparkles`         |
+| **User Account** | `user`              | `user-circle`, `id-card`           |
+| **Security**     | `lock`              | `shield`, `shield-check`           |

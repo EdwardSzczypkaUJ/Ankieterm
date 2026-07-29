@@ -1,0 +1,21 @@
+{
+  "block_type": "value_mapping",
+  "category": "value_mappings",
+  "definition_id": "def_value_mapping_client_matching_v2",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.535248+00:00",
+  "name": "Braki odpowiedzi → jawna kategoria",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.530126+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.532271+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "data_source",
+  "category": "data_sources",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.127062+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "column_types": {
+      "active": "boolean",
+      "age": "string",
+      "availability": "string",
+      "consent_match": "boolean",
+      "contact_style": "string",
+      "display_name": "string",
+      "edu_level": "string",
+      "fav_animals": "string",
+      "fav_place": "string",
+      "gender": "string",
+      "goal": "string",
+      "respondent_id": "string",
+      "segment_id": "string"
+    },
+    "content_sha256": "",
+    "decimal": ".",
+    "detected_schema": {
+      "column_count": 13,
+      "columns": [
+        "respondent_id",
+        "display_name",
+        "segment_id",
+        "consent_match",
+        "active",
+        "age",
+        "edu_level",
+        "fav_animals",
+        "fav_place",
+        "goal",
+        "contact_style",
+        "availability",
+        "gender"
+      ],
+      "record_count": 480
+    },
+    "encoding": "utf-8",
+    "format": "csv",
+    "header": true,
+    "lines": false,
+    "managed_upload": false,
+    "name": "Respondenci demonstracyjni",
+    "original_filename": "demo_respondents.csv",
+    "path": "${APP_ROOT}/examples/block_platform/data/demo_respondents.csv",
+    "quotechar": "\"",
+    "records": [],
+    "separator": ",",
+    "sheet_name": 0,
+    "source_mode": "existing_path",
+    "url": ""
+  },
+  "definition_id": "def_data_source_csv",
+  "description": "Gotowe źródło respondentów z identyfikatorami, segmentami, zgodami i cechami do publikacji formularza.",
+  "implementation": "data_source",
+  "input_ports": [],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_data_source_csv.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "column_count": 13,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_for": [
+      "form_publisher",
+      "data_model",
+      "filter"
+    ],
+    "record_count": 480,
+    "sample": true,
+    "source_project_ids": [
+      "project_ankieter_full"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.131262+00:00",
+  "name": "Respondenci demonstracyjni — 480 rekordów",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {
+    "properties": {
+      "path": {
+        "type": "string"
+      },
+      "records": {
+        "type": "array"
+      }
+    },
+    "type": "object"
+  },
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

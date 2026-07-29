@@ -1,0 +1,159 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "chart",
+  "category": "charts",
+  "change_note": "",
+  "created_at": "2026-07-28T21:06:43.390018+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "ai_goal": "Zaproponuj kilka czytelnych wizualizacji odpowiedzi formularza, opartych na kolumnach department, score, recommend, consent i status.",
+    "auto_recommend": true,
+    "chart_height": 520,
+    "dashboard_columns": 2,
+    "dashboard_title": "Ankieter — przegląd odpowiedzi",
+    "maximum_chart_count": 6,
+    "minimum_chart_count": 5,
+    "spec": {
+      "aggregation": "count",
+      "chart_type": "bar",
+      "color_mode": "auto",
+      "explanation": "Porównanie liczby odpowiedzi między działami.",
+      "legend_mode": "auto",
+      "legend_position": "bottom",
+      "legend_title": "Dział",
+      "title": "Liczba odpowiedzi według działu",
+      "top_n": 20,
+      "x": "department",
+      "x_axis_title": "Dział",
+      "y_axis_title": "Liczba odpowiedzi"
+    },
+    "specs": [
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "color_mode": "auto",
+        "explanation": "Porównanie liczby odpowiedzi między działami.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Dział",
+        "title": "Liczba odpowiedzi według działu",
+        "top_n": 20,
+        "x": "department",
+        "x_axis_title": "Dział",
+        "y_axis_title": "Liczba odpowiedzi"
+      },
+      {
+        "aggregation": "none",
+        "chart_type": "histogram",
+        "color_mode": "auto",
+        "explanation": "Histogram pokazuje rozkład ocen po mapowaniu kolumn.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "title": "Rozkład ocen szkolenia",
+        "x": "score",
+        "x_axis_title": "Ocena",
+        "y_axis_title": "Liczba odpowiedzi"
+      },
+      {
+        "aggregation": "mean",
+        "chart_type": "bar",
+        "color_mode": "auto",
+        "explanation": "Porównanie średniej satysfakcji w działach.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Dział",
+        "title": "Średnia ocena według działu",
+        "x": "department",
+        "x_axis_title": "Dział",
+        "y": "score",
+        "y_axis_title": "Średnia ocena"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "pie",
+        "color_mode": "auto",
+        "explanation": "Udział odpowiedzi YES/NO po mapowaniu wartości.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Rekomendacja",
+        "title": "Czy uczestnicy poleciliby szkolenie?",
+        "x": "recommend"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "pie",
+        "color_mode": "auto",
+        "explanation": "Udział odpowiedzi zapisanych z potwierdzeniem zgody formularza.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Zgoda",
+        "title": "Status zgody w przesłanych odpowiedziach",
+        "x": "consent"
+      }
+    ],
+    "visual_style": "sunset"
+  },
+  "definition_id": "def_chart",
+  "description": "Gotowy wykres słupkowy odpowiedzi szkoleniowych według department. Definicja generuje wielowykresowy, kolorowy panel HTML.",
+  "implementation": "chart",
+  "input_ports": [
+    {
+      "accepts": [
+        "grouped_dataset",
+        "grouping_result",
+        "matching_result"
+      ],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_chart.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_filter",
+    "sample": true,
+    "source_project_ids": [
+      "project_ankieter_full"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.404504+00:00",
+  "name": "Liczba odpowiedzi według działu",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "chart",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "chart",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_chart",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_preliminary_assessment",
+    "block_type": "preliminary_assessment",
+    "category": "assessments",
+    "name": "Wstępna ocena pracy uczestnika",
+    "description": "Deterministyczna ocena wstępna według jawnej rubryki. Pokazuje wynik, mocne strony, braki dowodów i wymaga oceny człowieka.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "Dataset rzeczywistych odpowiedzi formularza.",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "assessment",
+        "artifact_type": "preliminary_assessment",
+        "description": "Strukturalna ocena wstępna i rubryka.",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "Tabela ocen wstępnych.",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      },
+      {
+        "name": "feedback",
+        "artifact_type": "text",
+        "description": "Tekst informacji zwrotnej do raportu i widoku respondenta.",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "title": "Wstępna ocena pracy uczestnika",
+      "rubric_version": "training-work-v1",
+      "subject_id_column": "response_id",
+      "subject_name_column": "respondent_id",
+      "criteria": [
+        {
+          "criterion_id": "work_summary",
+          "label": "Opis wykonanej pracy",
+          "source_column": "work_summary",
+          "criterion_type": "text_length",
+          "weight": 0.35,
+          "required": true,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "target_length": 180,
+          "score_map": {},
+          "pass_score": 0.6,
+          "strength_message": "Opis pracy przedstawia cel, wykonane działania lub rezultat.",
+          "improvement_message": "Rozwiń opis pracy: wskaż cel, wykonane działania i osiągnięty rezultat."
+        },
+        {
+          "criterion_id": "work_evidence",
+          "label": "Dowód lub rezultat",
+          "source_column": "work_evidence",
+          "criterion_type": "text_length",
+          "weight": 0.4,
+          "required": true,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "target_length": 140,
+          "score_map": {},
+          "pass_score": 0.6,
+          "strength_message": "Wskazano konkretny rezultat lub sposób sprawdzenia wykonanej pracy.",
+          "improvement_message": "Dodaj konkretny rezultat, dowód, plik, obserwację albo sposób weryfikacji pracy."
+        },
+        {
+          "criterion_id": "next_step",
+          "label": "Plan dalszej poprawy",
+          "source_column": "next_step",
+          "criterion_type": "text_length",
+          "weight": 0.2,
+          "required": true,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "target_length": 90,
+          "score_map": {},
+          "pass_score": 0.55,
+          "strength_message": "Podano konkretny kolejny krok lub usprawnienie.",
+          "improvement_message": "Sprecyzuj jeden możliwy do wykonania kolejny krok i oczekiwany efekt."
+        },
+        {
+          "criterion_id": "comment",
+          "label": "Dodatkowa refleksja",
+          "source_column": "comment",
+          "criterion_type": "presence",
+          "weight": 0.05,
+          "required": false,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "target_length": 40,
+          "score_map": {},
+          "pass_score": 1.0,
+          "strength_message": "Dodano dodatkową refleksję lub informację zwrotną.",
+          "improvement_message": "Opcjonalnie dodaj refleksję, która pomoże prowadzącemu zrozumieć kontekst pracy."
+        }
+      ],
+      "score_min": 0.0,
+      "score_max": 100.0,
+      "thresholds": [
+        {
+          "min_score": 0,
+          "label": "Wymaga uzupełnienia",
+          "summary": "Brakuje wymaganych dowodów albo odpowiedzi są zbyt ogólne."
+        },
+        {
+          "min_score": 50,
+          "label": "Do dalszej weryfikacji",
+          "summary": "Praca ma podstawowy opis, ale wymaga rozwinięcia lub sprawdzenia przez prowadzącego."
+        },
+        {
+          "min_score": 75,
+          "label": "Wstępnie spełnia kryteria",
+          "summary": "Dostępne dowody wstępnie spełniają większość jawnych kryteriów."
+        },
+        {
+          "min_score": 90,
+          "label": "Wstępnie bardzo dobra",
+          "summary": "Opis i dowody są kompletne względem rubryki, ale nadal wymagają oceny merytorycznej."
+        }
+      ],
+      "missing_value_policy": "zero",
+      "strict_columns": true,
+      "include_source_values": false,
+      "max_strengths": 3,
+      "max_improvements": 3,
+      "publish_to_respondent": true,
+      "human_review_required": true,
+      "disclaimer": "To automatyczna ocena wstępna oparta wyłącznie na jawnej rubryce, długości i kompletności odpowiedzi. Nie ocenia prawdziwości ani jakości merytorycznej dowodu i nie zastępuje oceny prowadzącego."
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "preliminary_assessment",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Interactive form gate and transparent first assessment.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "source_project_ids": [
+        "project_ankieter_full"
+      ],
+      "assessment_type": "PRELIMINARY",
+      "human_review_required": true,
+      "recommended_input_definition_id": "def_response_adapter"
+    }
+  }
+}

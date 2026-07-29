@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_data_source_csv",
+    "block_type": "data_source",
+    "category": "data_sources",
+    "name": "Respondenci demonstracyjni — 480 rekordów",
+    "description": "Gotowe źródło respondentów z identyfikatorami, segmentami, zgodami i cechami do publikacji formularza.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array"
+        }
+      }
+    },
+    "default_config": {
+      "source_mode": "existing_path",
+      "name": "Respondenci demonstracyjni",
+      "format": "csv",
+      "path": "${APP_ROOT}/examples/block_platform/data/demo_respondents.csv",
+      "url": "",
+      "records": [],
+      "separator": ",",
+      "encoding": "utf-8",
+      "header": true,
+      "decimal": ".",
+      "quotechar": "\"",
+      "sheet_name": 0,
+      "lines": false,
+      "original_filename": "demo_respondents.csv",
+      "content_sha256": "",
+      "managed_upload": false,
+      "column_types": {
+        "respondent_id": "string",
+        "display_name": "string",
+        "segment_id": "string",
+        "consent_match": "boolean",
+        "active": "boolean",
+        "age": "string",
+        "edu_level": "string",
+        "fav_animals": "string",
+        "fav_place": "string",
+        "goal": "string",
+        "contact_style": "string",
+        "availability": "string",
+        "gender": "string"
+      },
+      "detected_schema": {
+        "record_count": 480,
+        "column_count": 13,
+        "columns": [
+          "respondent_id",
+          "display_name",
+          "segment_id",
+          "consent_match",
+          "active",
+          "age",
+          "edu_level",
+          "fav_animals",
+          "fav_place",
+          "goal",
+          "contact_style",
+          "availability",
+          "gender"
+        ]
+      }
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "data_source",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "record_count": 480,
+      "column_count": 13,
+      "source_project_ids": [
+        "project_ankieter_full"
+      ],
+      "recommended_for": [
+        "form_publisher",
+        "data_model",
+        "filter"
+      ]
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "chart",
+  "category": "charts",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.409784+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "ai_goal": "Zaproponuj zestaw kilku czytelnych, zróżnicowanych wizualizacji z poprawnymi osiami i krótką interpretacją.",
+    "auto_recommend": true,
+    "chart_height": 520,
+    "dashboard_columns": 2,
+    "dashboard_title": "Klasteryzacja — profil grup",
+    "maximum_chart_count": 6,
+    "minimum_chart_count": 4,
+    "spec": {
+      "aggregation": "count",
+      "chart_type": "bar",
+      "color_mode": "auto",
+      "explanation": "Podstawowe porównanie liczebności segmentów.",
+      "legend_mode": "auto",
+      "legend_position": "bottom",
+      "legend_title": "Grupa",
+      "title": "Liczebność grup KMeans",
+      "x": "_group_id",
+      "x_axis_title": "Grupa",
+      "y_axis_title": "Liczba rekordów"
+    },
+    "specs": [
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "color_mode": "auto",
+        "explanation": "Podstawowe porównanie liczebności segmentów.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Grupa",
+        "title": "Liczebność grup KMeans",
+        "x": "_group_id",
+        "x_axis_title": "Grupa",
+        "y_axis_title": "Liczba rekordów"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "color": "_group_id",
+        "color_mode": "auto",
+        "explanation": "Struktura wieku w poszczególnych grupach.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Grupa KMeans",
+        "title": "Grupy według przedziału wieku",
+        "top_n": 30,
+        "x": "age_band",
+        "x_axis_title": "Grupa wieku",
+        "y_axis_title": "Liczba rekordów"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "color": "_group_id",
+        "color_mode": "auto",
+        "explanation": "Porównanie profili edukacyjnych segmentów.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Grupa KMeans",
+        "title": "Grupy według poziomu wykształcenia",
+        "top_n": 30,
+        "x": "education_level",
+        "x_axis_title": "Wykształcenie",
+        "y_axis_title": "Liczba rekordów"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "color": "_group_id",
+        "color_mode": "auto",
+        "explanation": "Rozkład preferencji miejsca według segmentu.",
+        "legend_mode": "auto",
+        "legend_position": "bottom",
+        "legend_title": "Grupa KMeans",
+        "title": "Preferowane miejsca w grupach",
+        "top_n": 30,
+        "x": "fav_place",
+        "x_axis_title": "Preferowane miejsce",
+        "y_axis_title": "Liczba rekordów"
+      }
+    ],
+    "visual_style": "forest"
+  },
+  "definition_id": "def_chart_groups",
+  "description": "Gotowy wykres słupkowy liczebności rekordów według _group_id. Definicja generuje wielowykresowy, kolorowy panel HTML.",
+  "implementation": "chart",
+  "input_ports": [
+    {
+      "accepts": [
+        "grouped_dataset",
+        "grouping_result",
+        "matching_result"
+      ],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_chart_groups.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_id": "def_grouping",
+    "sample": true,
+    "source_project_ids": [
+      "project_clustering_similarity"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.415743+00:00",
+  "name": "Liczebność grup KMeans",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "chart",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "chart",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

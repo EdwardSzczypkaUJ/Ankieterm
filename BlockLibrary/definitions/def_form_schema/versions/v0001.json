@@ -1,0 +1,210 @@
+{
+  "author": "Ankieterm built-in ready catalog",
+  "block_type": "form_schema",
+  "category": "form_schemas",
+  "change_note": "Installed from declarative catalog ankieterm_builtin_examples",
+  "created_at": "2026-07-28T21:06:43.269345+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "ai_goal": "",
+    "form_schema": {
+      "anonymous": false,
+      "consent_text": "",
+      "description": "Wypełnij ocenę szkolenia oraz krótko opisz wykonaną pracę, rezultat i kolejny krok.",
+      "metadata": {},
+      "name": "Badanie i wstępna ocena pracy uczestnika",
+      "purpose": "Ocena szkolenia i zebranie dowodów do wstępnej, niekońcowej oceny pracy",
+      "schema_id": "training-participants-v1",
+      "sections": [
+        {
+          "description": "Ocena automatyczna po wysłaniu jest tylko wstępna i wymaga weryfikacji prowadzącego.",
+          "enabled": true,
+          "fields": [
+            {
+              "default": null,
+              "field_id": "respondent_id",
+              "field_type": "text",
+              "help_text": "",
+              "label": "Identyfikator",
+              "metadata": {},
+              "options": [],
+              "order": 10,
+              "required": true,
+              "section_id": "main"
+            },
+            {
+              "default": null,
+              "field_id": "satisfaction",
+              "field_type": "number",
+              "help_text": "",
+              "label": "Ocena 1–5",
+              "metadata": {
+                "max_value": 5,
+                "min_value": 1
+              },
+              "options": [],
+              "order": 20,
+              "required": true,
+              "section_id": "main"
+            },
+            {
+              "default": null,
+              "field_id": "department",
+              "field_type": "select",
+              "help_text": "",
+              "label": "Dział",
+              "metadata": {},
+              "options": [
+                "Sprzedaż",
+                "Operacje",
+                "IT"
+              ],
+              "order": 30,
+              "required": true,
+              "section_id": "main"
+            },
+            {
+              "default": null,
+              "field_id": "recommend",
+              "field_type": "select",
+              "help_text": "",
+              "label": "Polecisz szkolenie?",
+              "metadata": {},
+              "options": [
+                "Tak",
+                "Nie"
+              ],
+              "order": 40,
+              "required": true,
+              "section_id": "main"
+            },
+            {
+              "default": null,
+              "field_id": "comment",
+              "field_type": "textarea",
+              "help_text": "",
+              "label": "Komentarz",
+              "metadata": {},
+              "options": [],
+              "order": 50,
+              "required": false,
+              "section_id": "main"
+            },
+            {
+              "default": null,
+              "field_id": "work_summary",
+              "field_type": "textarea",
+              "help_text": "Napisz, co zostało wykonane, jaki był cel i jaki rezultat powstał.",
+              "label": "Opisz krótko wykonaną pracę",
+              "metadata": {
+                "min_length": 40
+              },
+              "options": [],
+              "order": 60,
+              "required": true,
+              "section_id": "main"
+            },
+            {
+              "default": null,
+              "field_id": "work_evidence",
+              "field_type": "textarea",
+              "help_text": "Wskaż konkretny wynik, plik, działający element, obserwację albo sposób sprawdzenia pracy.",
+              "label": "Podaj rezultat lub dowód wykonania",
+              "metadata": {
+                "min_length": 30
+              },
+              "options": [],
+              "order": 70,
+              "required": true,
+              "section_id": "main"
+            },
+            {
+              "default": null,
+              "field_id": "next_step",
+              "field_type": "textarea",
+              "help_text": "Podaj jedno konkretne usprawnienie lub kolejny etap.",
+              "label": "Co poprawisz albo zrobisz jako następny krok?",
+              "metadata": {
+                "min_length": 20
+              },
+              "options": [],
+              "order": 80,
+              "required": true,
+              "section_id": "main"
+            }
+          ],
+          "metadata": {},
+          "order": 10,
+          "section_id": "main",
+          "title": "Ocena szkolenia i wykonanej pracy"
+        }
+      ],
+      "version": 1
+    }
+  },
+  "definition_id": "def_form_schema",
+  "description": "Gotowy formularz szkoleniowy z oceną szkolenia oraz polami dowodowymi do automatycznej oceny wstępnej pracy.",
+  "implementation": "form_schema",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "data_schema",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "source_schema",
+      "required": false
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_form_schema.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "preliminary_assessment_fields": [
+      "work_summary",
+      "work_evidence",
+      "next_step"
+    ],
+    "question_count": 8,
+    "ready_to_use": true,
+    "sample": true,
+    "section_count": 1,
+    "source_project_ids": [
+      "project_ankieter_full"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.275464+00:00",
+  "name": "Badanie i wstępna ocena pracy uczestnika",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "form_schema",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "form_schema",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

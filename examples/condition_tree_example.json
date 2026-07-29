@@ -1,0 +1,69 @@
+{
+  "type": "group",
+  "id": "g-3",
+  "children1": {
+    "g-1": {
+      "type": "group",
+      "id": "g-1",
+      "children1": {
+        "r-1": {
+          "type": "rule",
+          "id": "r-1",
+          "properties": {
+            "field": "Age",
+            "operator": "between",
+            "value": [
+              15,
+              70
+            ]
+          }
+        },
+        "r-2": {
+          "type": "rule",
+          "id": "r-2",
+          "properties": {
+            "field": "First Name",
+            "operator": "contains",
+            "value": "M"
+          }
+        }
+      },
+      "properties": {
+        "conjunction": "AND",
+        "not": false
+      }
+    },
+    "g-2": {
+      "type": "group",
+      "id": "g-2",
+      "children1": {
+        "r-3": {
+          "type": "rule",
+          "id": "r-3",
+          "properties": {
+            "field": "Sex",
+            "operator": "equal",
+            "value": "Female"
+          }
+        },
+        "r-4": {
+          "type": "rule",
+          "id": "r-4",
+          "properties": {
+            "field": "Likes tomatoes",
+            "operator": "equal",
+            "value": true
+          }
+        }
+      },
+      "properties": {
+        "conjunction": "AND",
+        "not": false
+      }
+    }
+  },
+  "properties": {
+    "conjunction": "OR",
+    "not": false
+  }
+}

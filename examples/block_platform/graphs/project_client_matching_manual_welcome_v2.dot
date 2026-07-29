@@ -1,0 +1,17 @@
+digraph Project {
+  rankdir=TB;
+  graph [fontname=Helvetica];
+  node [shape=box, style=rounded, fontname=Helvetica];
+  "cm_chart" [label="Wykres rankingu\nPINNED v1 · READY"];
+  "cm_clean" [label="Jawne braki odpowiedzi\nPINNED v1 · READY"];
+  "cm_match" [label="Podaj profil i dopasuj klienta\nPINNED v1 · READY"];
+  "cm_model" [label="Model danych uczestników\nPINNED v1 · READY"];
+  "cm_report" [label="Raport podanego klienta\nPINNED v1 · READY"];
+  "cm_source" [label="Uczestnicy V2 z identyfikatorem\nPINNED v1 · READY"];
+  "cm_source" -> "cm_model" [label="dataset → dataset · LATEST"];
+  "cm_model" -> "cm_clean" [label="dataset → dataset · LATEST"];
+  "cm_clean" -> "cm_match" [label="dataset → dataset · LATEST"];
+  "cm_match" -> "cm_chart" [label="matching → dataset · LATEST"];
+  "cm_match" -> "cm_report" [label="matching → datasets · LATEST"];
+  "cm_chart" -> "cm_report" [label="chart → charts · LATEST"];
+}

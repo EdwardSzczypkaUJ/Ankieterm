@@ -1,0 +1,21 @@
+{
+  "block_type": "response_collector",
+  "category": "response_collectors",
+  "definition_id": "def_response_collector_client_profile_demo",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.596765+00:00",
+  "name": "Bieżący profil klienta — formularz na żywo",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.593526+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.594975+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

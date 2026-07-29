@@ -1,0 +1,116 @@
+{
+  "author": "Ankieterm built-in tutorial 3.3.4",
+  "block_type": "matching",
+  "category": "matching",
+  "change_note": "",
+  "created_at": "2026-07-28T21:06:43.637074+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "anchor_features": [
+      "age",
+      "edu_level"
+    ],
+    "carry_columns": [
+      "age",
+      "edu_level",
+      "fav_animals",
+      "fav_place",
+      "gender"
+    ],
+    "complementary_features": [],
+    "exclude_self": true,
+    "feature_columns": [
+      "age",
+      "edu_level",
+      "fav_animals",
+      "fav_place"
+    ],
+    "group_column": "",
+    "id_column": "participant_id",
+    "manual_profile": {
+      "age": "35-44",
+      "edu_level": "Wyższe",
+      "fav_animals": "Psy",
+      "fav_place": "W górach"
+    },
+    "manual_profile_id": "CLIENT-001",
+    "manual_profile_name": "Klient testowy",
+    "max_queries": 100,
+    "max_records": 1000,
+    "minimum_score": 0.5,
+    "mixed_similarity_weight": 0.7,
+    "name_column": "",
+    "query_id_column": "response_id",
+    "query_mode": "manual_profile",
+    "query_name_column": "client_label",
+    "same_group_only": false,
+    "selected_record_value": "",
+    "similar_features": [],
+    "strategy": "similar",
+    "top_n_per_record": 10
+  },
+  "definition_id": "def_matching_client_manual_welcome_v2",
+  "description": "Klient lub operator wybiera wartości bezpośrednio w dedykowanym edytorze Matching; system zwraca podobne anonimowe rekordy z CSV V2.",
+  "implementation": "matching",
+  "input_ports": [
+    {
+      "accepts": [
+        "grouped_dataset",
+        "grouping_result"
+      ],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "Kandydaci z CSV",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "catalog_file": "definitions/def_matching_client_manual_welcome_v2.json",
+    "catalog_id": "ankieterm_builtin_examples",
+    "catalog_role": "ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "recommended_input_definition_ids": [
+      "def_value_mapping_client_matching_v2"
+    ],
+    "sample": true,
+    "source_project_ids": [
+      "project_client_matching_manual_welcome_v2"
+    ]
+  },
+  "modified_at": "2026-07-28T21:06:43.641733+00:00",
+  "name": "Dopasowanie podanego klienta — wybór wartości",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "matching_result",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "matching",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_matching_client_manual_welcome_v2",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

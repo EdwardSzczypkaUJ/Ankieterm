@@ -1,0 +1,241 @@
+% Ankieterm Block Platform 3.3.52
+% Specyfikacja graficznego edytora ProjectGraph
+% ProjectGraph; Autor: Edward Szczypka; Kontakt: edward@szczypka.guru
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Specyfikacja graficznego edytora
+projektu}\label{specyfikacja-graficznego-edytora-projektu}
+
+\subsection{Źródło stanu}\label{ux17aruxf3dux142o-stanu}
+
+Frontend otrzymuje projekcję kanonicznego \texttt{ProjectGraph},
+\texttt{GraphViewState}, rejestru artefaktów i opcjonalnego
+\texttt{ProjectExecution}. Nie utrzymuje drugiego grafu biznesowego.
+Zdarzenia przeglądarki są intencjami, które serwer waliduje i zapisuje
+przez \texttt{GraphEditorService} albo
+\texttt{ProjectRepository.save\_view()}.
+
+\subsection{Układ}\label{ukux142ad}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Paleta} - kategorie i reusable definicje, wyszukiwanie, wybór
+  istniejącej lub utworzenie nowej definicji;
+\item
+  \textbf{Płótno} - węzły, typowane porty, krawędzie, zoom, pan, fit,
+  auto-layout, minimapa i wyszukiwanie;
+\item
+  \textbf{Inspektor} - definicja, wersja, status, porty, zależności,
+  konfiguracja, użycia, ostatnie wykonanie i akcje.
+\end{itemize}
+
+Na małym ekranie panel inspektora może zostać przeniesiony pod płótno.
+Tekstowy tryb drzewa i formularzy pozostaje pełnoprawny.
+
+\subsection{Tryby}\label{tryby}
+
+\subsubsection{Projektowanie}\label{projektowanie}
+
+Pokazuje konfigurację, wersję, \texttt{PINNED/LATEST}, lokalne
+nadpisanie i kompatybilne porty. Serwer wykonuje końcową walidację
+każdego połączenia oraz blokuje cykl.
+
+\subsubsection{Wykonanie}\label{wykonanie}
+
+\texttt{GraphProjectionBuilder} nakłada \texttt{StepExecution} na węzły.
+Węzeł otrzymuje status, progress, message/error i aktualne wyjścia.
+Tabela wykonania pokazuje attempt, czas oraz liczby rekordów. Informacja
+konfiguracyjna nie znika.
+
+\subsubsection{Lineage}\label{lineage}
+
+Pokazuje wersje artefaktów, fingerprint, wejścia, publiczne wyjścia,
+zależności między projektami i propagację \texttt{STALE}.
+
+\subsection{Kontrakt callbacku}\label{kontrakt-callbacku}
+
+Każde zdarzenie musi zawierać:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"project\_id"}\FunctionTok{:} \StringTok{"project{-}001"}\FunctionTok{,}
+  \DataTypeTok{"graph\_revision"}\FunctionTok{:} \DecValTok{17}\FunctionTok{,}
+  \DataTypeTok{"view\_revision"}\FunctionTok{:} \DecValTok{4}\FunctionTok{,}
+  \DataTypeTok{"selection\_epoch"}\FunctionTok{:} \DecValTok{31}\FunctionTok{,}
+  \DataTypeTok{"event"}\FunctionTok{:} \StringTok{"select|move|connect|disconnect|viewport|..."}\FunctionTok{,}
+  \DataTypeTok{"node\_id"}\FunctionTok{:} \StringTok{"instance{-}001"}\FunctionTok{,}
+  \DataTypeTok{"nonce"}\FunctionTok{:} \StringTok{"unikalny{-}id{-}zdarzenia"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Serwer odrzuca zdarzenie, gdy projekt, rewizja grafu, rewizja widoku
+albo epoch nie odpowiadają bieżącemu wyborowi. \texttt{nonce}
+zabezpiecza przed ponownym przetworzeniem tego samego wyniku komponentu
+po rerunie.
+
+\subsection{Model węzła projekcji}\label{model-wux119zux142a-projekcji}
+
+Węzeł zawiera \texttt{id}, \texttt{kind}, pozycję, nazwę instancji,
+definicję, typ, kategorię, wersję, tryb wersji, status, liczbę
+wejść/wyjść, flagę override/public/disabled, liczbę konsumentów,
+komunikat, postęp i kontrakty portów.
+
+\texttt{kind} rozróżnia co najmniej instancję oraz referencję do innego
+projektu. Artefakty są prezentowane w lineage i inspektorze, nie są
+mylone z instancjami.
+
+\subsection{Model krawędzi
+projekcji}\label{model-krawux119dzi-projekcji}
+
+Krawędź zawiera źródło/cel, nazwy portów, typ artefaktu, wersję,
+\texttt{PINNED/LATEST}, status, \texttt{STALE}, flagę external,
+artifact\_id i liczbę rekordów. Etykieta jest obliczana z rzeczywistego
+artefaktu.
+
+\subsection{Stan widoku}\label{stan-widoku}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"project\_id"}\FunctionTok{:} \StringTok{"project{-}001"}\FunctionTok{,}
+  \DataTypeTok{"graph\_revision"}\FunctionTok{:} \DecValTok{17}\FunctionTok{,}
+  \DataTypeTok{"view\_revision"}\FunctionTok{:} \DecValTok{5}\FunctionTok{,}
+  \DataTypeTok{"viewport"}\FunctionTok{:} \FunctionTok{\{}\DataTypeTok{"x"}\FunctionTok{:} \DecValTok{120}\FunctionTok{,} \DataTypeTok{"y"}\FunctionTok{:} \DecValTok{40}\FunctionTok{,} \DataTypeTok{"zoom"}\FunctionTok{:} \DecValTok{0}\ErrorTok{.}\DecValTok{85}\FunctionTok{\},}
+  \DataTypeTok{"nodes"}\FunctionTok{:} \FunctionTok{\{}
+    \DataTypeTok{"instance{-}source"}\FunctionTok{:} \FunctionTok{\{}\DataTypeTok{"x"}\FunctionTok{:} \DecValTok{100}\FunctionTok{,} \DataTypeTok{"y"}\FunctionTok{:} \DecValTok{140}\FunctionTok{,} \DataTypeTok{"collapsed"}\FunctionTok{:} \KeywordTok{false}\FunctionTok{\}}
+  \FunctionTok{\}}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{view\_revision} rośnie niezależnie. Usunięcie pliku uruchamia
+\texttt{GraphExporter.auto\_layout()}.
+
+\subsection{Dostępność i awaria}\label{dostux119pnoux15bux107-i-awaria}
+
+Komponent używa SVG DOM i \texttt{textContent}, nie \texttt{innerHTML}.
+Węzły mają role i etykiety tekstowe. Obsługiwana jest klawiatura. Gdy
+komponent nie może zostać zadeklarowany, panel pokazuje diagnostykę i
+nadal udostępnia drzewo, tabelę, formularz połączeń, uruchamianie i
+eksporty.
+
+\subsection{Eksport}\label{eksport}
+
+\begin{itemize}
+\tightlist
+\item
+  JSON: model grafu + widok, ale zredagowane lokalne konfiguracje;
+\item
+  Mermaid: przenośny diagram tekstowy;
+\item
+  DOT: Graphviz;
+\item
+  SVG: kontrolowany diagram z etykietami dostępności;
+\item
+  przykłady dodatkowo zawierają PNG wygenerowany z DOT.
+\end{itemize}
+
+\end{document}
+
+% Autor: Edward Szczypka; Kontakt: edward@szczypka.guru

@@ -1,0 +1,21 @@
+{
+  "block_type": "data_model",
+  "category": "data_models",
+  "definition_id": "def_data_model",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-28T21:06:43.175311+00:00",
+  "name": "Model danych respondentów demonstracyjnych",
+  "versions": [
+    {
+      "modified_at": "2026-07-28T21:06:43.170937+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-28T21:06:43.172927+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ]
+}

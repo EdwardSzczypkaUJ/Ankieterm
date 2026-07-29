@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_response_adapter_client_profile",
+    "block_type": "response_adapter",
+    "category": "result_stores",
+    "name": "Profil klienta → dataset zapytań",
+    "description": "Materializuje odpowiedź formularza jako jeden lub wiele rekordów wejściowych portu queries.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "responses",
+        "artifact_type": "responses",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "include_metadata": false,
+      "flatten_answers": true,
+      "column_prefix": ""
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "response_adapter",
+    "author": "Ankieterm built-in tutorial 3.3.4",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Client-selected profile matching from the user-provided CSV without a consent column.",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input_definition_id": "def_response_collector_client_profile_demo",
+      "source_project_ids": [
+        "project_client_matching_welcome_v2"
+      ]
+    }
+  }
+}

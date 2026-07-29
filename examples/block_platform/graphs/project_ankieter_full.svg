@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="2642" viewBox="0 0 800 2642" role="img" aria-label="Project graph Ankieter — pełny przepływ">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="24" y="32" font-family="sans-serif" font-size="20" font-weight="700">Ankieter — pełny przepływ</text>
+<path d="M 205.0 150.0 C 205.0 367.0, 333.0 385.0, 333.0 602.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="186.7" y="393.2" width="185.0" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="279.2" y="405.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; recipients · LATEST</text>
+<path d="M 553.0 150.0 C 553.0 237.4, 425.0 244.6, 425.0 332.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="372.0" y="236.6" width="213.5" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="478.8" y="248.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">form_schema -&gt; form_schema · LATEST</text>
+<path d="M 379.0 420.0 C 379.0 507.4, 379.0 514.6, 379.0 602.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="283.6" y="506.6" width="190.7" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="518.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">validated_form -&gt; form · LATEST</text>
+<path d="M 379.0 690.0 C 379.0 777.4, 379.0 784.6, 379.0 872.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="272.2" y="776.6" width="213.5" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="788.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">publication -&gt; publication · LATEST</text>
+<path d="M 379.0 960.0 C 379.0 1047.4, 379.0 1054.6, 379.0 1142.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="283.6" y="1046.6" width="190.7" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="1058.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">responses -&gt; responses · LATEST</text>
+<path d="M 333.0 1230.0 C 333.0 1317.4, 205.0 1324.6, 205.0 1412.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="174.8" y="1316.6" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="258.8" y="1328.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; dataset · LATEST</text>
+<path d="M 205.0 1500.0 C 205.0 1587.4, 333.0 1594.6, 333.0 1682.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="195.3" y="1586.6" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="279.2" y="1598.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; dataset · LATEST</text>
+<path d="M 379.0 1770.0 C 379.0 1857.4, 379.0 1864.6, 379.0 1952.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="295.1" y="1856.6" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="1868.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; dataset · LATEST</text>
+<path d="M 379.0 2040.0 C 379.0 2127.4, 379.0 2134.6, 379.0 2222.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="295.1" y="2126.6" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="2138.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; dataset · LATEST</text>
+<path d="M 379.0 2040.0 C 379.0 2257.0, 379.0 2275.0, 379.0 2492.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="292.2" y="2283.2" width="173.6" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="2295.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; datasets · LATEST</text>
+<path d="M 379.0 2310.0 C 379.0 2397.4, 379.0 2404.6, 379.0 2492.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="303.6" y="2396.6" width="150.8" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="2408.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">chart -&gt; charts · LATEST</text>
+<path d="M 379.0 690.0 C 379.0 1555.0, 379.0 1627.0, 379.0 2492.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="289.4" y="1716.2" width="179.3" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="379.0" y="1728.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">publication -&gt; forms · LATEST</text>
+<path d="M 425.0 1230.0 C 425.0 1317.4, 553.0 1324.6, 553.0 1412.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="415.3" y="1316.6" width="167.9" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="499.2" y="1328.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; dataset · LATEST</text>
+<path d="M 541.0 1500.0 C 541.0 1976.2, 413.0 2015.8, 413.0 2492.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="400.4" y="1893.4" width="173.6" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="487.2" y="1905.4" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">dataset -&gt; datasets · LATEST</text>
+<path d="M 565.0 1500.0 C 565.0 1976.2, 437.0 2015.8, 437.0 2492.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="394.3" y="2179.6" width="162.2" height="17" rx="4" fill="white" fill-opacity="0.92"/>
+<text x="475.4" y="2191.6" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">feedback -&gt; texts · LATEST</text>
+<g id="ank_adapter" role="group" aria-label="Dataset odpowiedzi, status READY">
+<rect x="264.0" y="1142.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="1166.0" font-family="sans-serif" font-size="14" font-weight="700">Dataset odpowiedzi</text>
+<text x="276.0" y="1186.0" font-family="sans-serif" font-size="11">def_response_adapter</text>
+<text x="276.0" y="1206.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_assessment" role="group" aria-label="Wstępna ocena pracy, status READY">
+<rect x="484.0" y="1412.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="496.0" y="1436.0" font-family="sans-serif" font-size="14" font-weight="700">Wstępna ocena pracy</text>
+<text x="496.0" y="1456.0" font-family="sans-serif" font-size="11">def_preliminary_assessment</text>
+<text x="496.0" y="1476.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_chart" role="group" aria-label="Oceny według działu, status READY">
+<rect x="264.0" y="2222.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="2246.0" font-family="sans-serif" font-size="14" font-weight="700">Oceny według działu</text>
+<text x="276.0" y="2266.0" font-family="sans-serif" font-size="11">def_chart</text>
+<text x="276.0" y="2286.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_collect" role="group" aria-label="Zbieranie odpowiedzi, status READY">
+<rect x="264.0" y="872.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="896.0" font-family="sans-serif" font-size="14" font-weight="700">Zbieranie odpowiedzi</text>
+<text x="276.0" y="916.0" font-family="sans-serif" font-size="11">def_response_collector</text>
+<text x="276.0" y="936.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_columns" role="group" aria-label="Mapowanie odpowiedzi, status READY">
+<rect x="44.0" y="1412.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="56.0" y="1436.0" font-family="sans-serif" font-size="14" font-weight="700">Mapowanie odpowiedzi</text>
+<text x="56.0" y="1456.0" font-family="sans-serif" font-size="11">def_column_mapping</text>
+<text x="56.0" y="1476.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_filter" role="group" aria-label="Filtr ocen 3+, status READY">
+<rect x="264.0" y="1952.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="1976.0" font-family="sans-serif" font-size="14" font-weight="700">Filtr ocen 3+</text>
+<text x="276.0" y="1996.0" font-family="sans-serif" font-size="11">def_filter</text>
+<text x="276.0" y="2016.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_form" role="group" aria-label="Schemat formularza, status READY">
+<rect x="484.0" y="62.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="496.0" y="86.0" font-family="sans-serif" font-size="14" font-weight="700">Schemat formularza</text>
+<text x="496.0" y="106.0" font-family="sans-serif" font-size="11">def_form_schema</text>
+<text x="496.0" y="126.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_publish" role="group" aria-label="Publikacja formularza, status READY">
+<rect x="264.0" y="602.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="626.0" font-family="sans-serif" font-size="14" font-weight="700">Publikacja formularza</text>
+<text x="276.0" y="646.0" font-family="sans-serif" font-size="11">def_form_publisher</text>
+<text x="276.0" y="666.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_recipients" role="group" aria-label="Źródło respondentów, status READY">
+<rect x="44.0" y="62.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="56.0" y="86.0" font-family="sans-serif" font-size="14" font-weight="700">Źródło respondentów</text>
+<text x="56.0" y="106.0" font-family="sans-serif" font-size="11">def_data_source_csv</text>
+<text x="56.0" y="126.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_report" role="group" aria-label="Raport HTML, status READY">
+<rect x="264.0" y="2492.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="2516.0" font-family="sans-serif" font-size="14" font-weight="700">Raport HTML</text>
+<text x="276.0" y="2536.0" font-family="sans-serif" font-size="11">def_report</text>
+<text x="276.0" y="2556.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_rules" role="group" aria-label="Reguły formularza, status READY">
+<rect x="264.0" y="332.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="356.0" font-family="sans-serif" font-size="14" font-weight="700">Reguły formularza</text>
+<text x="276.0" y="376.0" font-family="sans-serif" font-size="11">def_form_rules</text>
+<text x="276.0" y="396.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+<g id="ank_values" role="group" aria-label="Mapowanie wartości, status READY">
+<rect x="264.0" y="1682.0" width="230" height="88" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="276.0" y="1706.0" font-family="sans-serif" font-size="14" font-weight="700">Mapowanie wartości</text>
+<text x="276.0" y="1726.0" font-family="sans-serif" font-size="11">def_value_mapping</text>
+<text x="276.0" y="1746.0" font-family="sans-serif" font-size="11">v1 · PINNED · READY</text>
+</g>
+</svg>

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "block_definition",
+  "definition": {
+    "definition_id": "def_filter",
+    "block_type": "filter",
+    "category": "filters",
+    "name": "Ocena szkolenia co najmniej 3",
+    "description": "Gotowy filtr Condition Tree / SQL / NL wybierający odpowiedzi z score ≥ 3.",
+    "version": 1,
+    "status": "DRAFT",
+    "input_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "output_ports": [
+      {
+        "name": "dataset",
+        "artifact_type": "dataset",
+        "description": "",
+        "required": true,
+        "multiple": false,
+        "accepts": [],
+        "contract_schema": {}
+      }
+    ],
+    "input_requirements": {},
+    "parameter_schema": {},
+    "default_config": {
+      "condition_tree": {
+        "type": "group",
+        "id": "g-score",
+        "children1": {
+          "r-score": {
+            "type": "rule",
+            "id": "r-score",
+            "properties": {
+              "field": "score",
+              "operator": "greater_or_equal",
+              "value": 3
+            }
+          }
+        },
+        "properties": {
+          "conjunction": "AND",
+          "not": false
+        }
+      },
+      "sql": "SELECT * FROM data WHERE score >= 3",
+      "natural_language": "Ocena jest co najmniej równa 3"
+    },
+    "validation_rules": [],
+    "package_dependencies": [],
+    "implementation": "filter",
+    "author": "Ankieterm built-in ready catalog",
+    "parent_definition_id": null,
+    "parent_version": null,
+    "change_note": "Ready reusable definition from declarative catalog 3.3.2",
+    "latest_test": null,
+    "metadata": {
+      "sample": true,
+      "platform": "generic-blocks-v3",
+      "catalog_schema_version": 1,
+      "catalog_role": "ready_reusable_definition",
+      "ready_to_use": true,
+      "recommended_input": "dataset odpowiedzi po mapowaniu wartości",
+      "source_project_ids": [
+        "project_ankieter_full"
+      ],
+      "filter_summary": "score ≥ 3"
+    }
+  }
+}

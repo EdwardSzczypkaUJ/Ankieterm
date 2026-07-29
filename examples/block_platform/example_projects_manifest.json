@@ -1,0 +1,438 @@
+{
+  "format": "ankieterm.block-platform.examples.v3",
+  "generated_at_utc": "2026-07-28T21:50:45.779162+00:00",
+  "source_data": {
+    "DANE_PRZYKLADOWE_V1.csv": {
+      "path": "examples/block_platform/data/DANE_PRZYKLADOWE_V1.csv",
+      "rows": 140,
+      "columns": [
+        "age",
+        "edu_level",
+        "fav_animals",
+        "fav_place",
+        "gender"
+      ],
+      "separator": ";",
+      "bytes": 5591,
+      "sha256": "37b627581aab164ebf98c08ac1aee5708e02a23f45f6c4d44cb874d2774cf14b"
+    },
+    "DANE_PRZYKLADOWE_V2.csv": {
+      "path": "examples/block_platform/data/DANE_PRZYKLADOWE_V2.csv",
+      "rows": 229,
+      "columns": [
+        "age",
+        "edu_level",
+        "fav_animals",
+        "fav_place",
+        "gender"
+      ],
+      "separator": ";",
+      "bytes": 9031,
+      "sha256": "9fb7d0b91c3601ccddb140101dfe7973484f6e25a0b378598ed7b3a180a3742e"
+    }
+  },
+  "installation": {
+    "first": {
+      "definitions": [
+        "def_data_source_csv",
+        "def_data_source_v1",
+        "def_data_source_v2",
+        "def_data_source_crm",
+        "def_data_model",
+        "def_data_model_clustering",
+        "def_column_mapping",
+        "def_column_mapping_clustering",
+        "def_value_mapping",
+        "def_transform",
+        "def_filter",
+        "def_filter_active_customers",
+        "def_aggregation",
+        "def_join",
+        "def_form_schema",
+        "def_form_rules",
+        "def_form_publisher",
+        "def_response_collector",
+        "def_response_adapter",
+        "def_preliminary_assessment",
+        "def_result_store",
+        "def_grouping",
+        "def_grouping_pycaret",
+        "def_grouping_crm",
+        "def_matching",
+        "def_chart",
+        "def_chart_groups",
+        "def_chart_pycaret",
+        "def_report",
+        "def_report_clustering",
+        "def_report_pycaret",
+        "def_report_crm",
+        "def_export",
+        "def_data_source_client_matching_v2",
+        "def_data_model_client_matching_v2",
+        "def_value_mapping_client_matching_v2",
+        "def_form_schema_client_profile_no_consent",
+        "def_form_rules_client_profile_no_consent",
+        "def_form_publisher_client_profile_no_consent",
+        "def_response_collector_client_profile_demo",
+        "def_response_adapter_client_profile",
+        "def_matching_client_welcome_v2",
+        "def_chart_client_matching_welcome_v2",
+        "def_report_client_matching_welcome_v2",
+        "def_matching_client_manual_welcome_v2",
+        "def_report_client_manual_welcome_v2"
+      ],
+      "projects": [
+        "project_ankieter_full",
+        "project_clustering_similarity",
+        "project_responses_crm",
+        "project_pycaret_lesson",
+        "project_client_matching_welcome_v2",
+        "project_client_matching_manual_welcome_v2"
+      ]
+    },
+    "second": {
+      "definitions": [],
+      "projects": []
+    },
+    "definition_count": 46,
+    "project_count": 6
+  },
+  "projects": [
+    {
+      "key": "ankieter",
+      "project_id": "project_ankieter_full",
+      "name": "Ankieter — pełny przepływ",
+      "status": "READY",
+      "graph_revision": 0,
+      "instances": 12,
+      "connections": 15,
+      "public_outputs": 1,
+      "initial_execution_id": "run_5f069d89823d",
+      "initial_status": "WAITING",
+      "interactive_gate": true,
+      "controlled_response_id": "resp_293f51b011f0487d",
+      "execution_id": "run_25429827d48d",
+      "final_artifact_ids": [
+        "artifact_c165d5ecf244"
+      ],
+      "exports": {
+        "json": {
+          "path": "examples/block_platform/graphs/project_ankieter_full.json",
+          "bytes": 17736,
+          "sha256": "13a83c2eee48ce5ab152dc6a88cc68e3b270cea43de230c85ea94def9b3234c5"
+        },
+        "mermaid": {
+          "path": "examples/block_platform/graphs/project_ankieter_full.mmd",
+          "bytes": 1734,
+          "sha256": "a40d3f4ee419a6d3c497c807044819a1ac1b0662ccf68cd815494d6dee6d37f0"
+        },
+        "dot": {
+          "path": "examples/block_platform/graphs/project_ankieter_full.dot",
+          "bytes": 2041,
+          "sha256": "724fc7d9deb7b826cb6ebfdf293304724f6fd7315f8b4d3c9cae0ffae24c3ea0"
+        },
+        "svg": {
+          "path": "examples/block_platform/graphs/project_ankieter_full.svg",
+          "bytes": 12159,
+          "sha256": "b5557188eeb747236213021840cdf909906dec23b8570d9e5d7595b487374834"
+        },
+        "png": {
+          "path": "examples/block_platform/graphs/project_ankieter_full.png",
+          "bytes": 144599,
+          "sha256": "e114071520a453fce292e4d5a703368cb6ce4da73ef8c9a20beaa3354bb31346"
+        }
+      },
+      "report": {
+        "path": "examples/block_platform/reports/project_ankieter_full_report.html",
+        "bytes": 4929234,
+        "sha256": "6224db2d6f40c89761066720c65caf110c801a162e1ba2d86371bccd92d08feb",
+        "contains": [
+          "Project graph",
+          "Lineage",
+          "Input artifact classes",
+          "plotly"
+        ]
+      }
+    },
+    {
+      "key": "clustering",
+      "project_id": "project_clustering_similarity",
+      "name": "Klasteryzacja i podobieństwo",
+      "status": "READY",
+      "graph_revision": 0,
+      "instances": 8,
+      "connections": 10,
+      "public_outputs": 1,
+      "initial_execution_id": "run_66d23d9e7f0f",
+      "initial_status": "READY",
+      "interactive_gate": false,
+      "controlled_response_id": null,
+      "execution_id": "run_66d23d9e7f0f",
+      "final_artifact_ids": [
+        "artifact_daf7007ba403"
+      ],
+      "exports": {
+        "json": {
+          "path": "examples/block_platform/graphs/project_clustering_similarity.json",
+          "bytes": 12386,
+          "sha256": "dd74f4d2740b6176d0b4597165984aad79160685db76105abb908c777c5901c0"
+        },
+        "mermaid": {
+          "path": "examples/block_platform/graphs/project_clustering_similarity.mmd",
+          "bytes": 1083,
+          "sha256": "da173c31dcb455a6bcfb5c82810b20a043cc12d13eb454e4e125fb463635a12d"
+        },
+        "dot": {
+          "path": "examples/block_platform/graphs/project_clustering_similarity.dot",
+          "bytes": 1323,
+          "sha256": "9919cb2faf46cf61583266c032653cef43257e91e4d2a398ceb0d00930ca9a32"
+        },
+        "svg": {
+          "path": "examples/block_platform/graphs/project_clustering_similarity.svg",
+          "bytes": 8251,
+          "sha256": "8792c0a95e4c2044bae131997fbc914848c9469d26f8d2c37f901b8b8d60d753"
+        },
+        "png": {
+          "path": "examples/block_platform/graphs/project_clustering_similarity.png",
+          "bytes": 98015,
+          "sha256": "0b603d78fd7c56211954c6824fc6cd59bb022e7a9e931cabb19fa484159c7a88"
+        }
+      },
+      "report": {
+        "path": "examples/block_platform/reports/project_clustering_similarity_report.html",
+        "bytes": 4920409,
+        "sha256": "1284f818fa4be65a666783b55dc7b9ea30ef59052e5a383b9a0d91b72c2631d1",
+        "contains": [
+          "Project graph",
+          "Lineage",
+          "Input artifact classes",
+          "plotly"
+        ]
+      }
+    },
+    {
+      "key": "pycaret",
+      "project_id": "project_pycaret_lesson",
+      "name": "PyCaret z lekcji",
+      "status": "READY",
+      "graph_revision": 0,
+      "instances": 4,
+      "connections": 5,
+      "public_outputs": 0,
+      "initial_execution_id": "run_6bad6b43beb0",
+      "initial_status": "READY",
+      "interactive_gate": false,
+      "controlled_response_id": null,
+      "execution_id": "run_6bad6b43beb0",
+      "final_artifact_ids": [
+        "artifact_1003874f5b2e"
+      ],
+      "exports": {
+        "json": {
+          "path": "examples/block_platform/graphs/project_pycaret_lesson.json",
+          "bytes": 6641,
+          "sha256": "458134d649701f2592759fc18f1fee33aa4729fea9f33fcec55b811f58473aaa"
+        },
+        "mermaid": {
+          "path": "examples/block_platform/graphs/project_pycaret_lesson.mmd",
+          "bytes": 554,
+          "sha256": "fc0e4b3154b756ee4935f07f8dce13767e5a2c98e5d1a206c4e7edb173b13753"
+        },
+        "dot": {
+          "path": "examples/block_platform/graphs/project_pycaret_lesson.dot",
+          "bytes": 727,
+          "sha256": "d3e5f979107f236275495d233ce2d1f2a39506ad9dcfe42d7e02a0b786e036c6"
+        },
+        "svg": {
+          "path": "examples/block_platform/graphs/project_pycaret_lesson.svg",
+          "bytes": 4319,
+          "sha256": "77cad41498300aaec9833b9dfedd8c59f62e7b075bf1937bab918506280d551d"
+        },
+        "png": {
+          "path": "examples/block_platform/graphs/project_pycaret_lesson.png",
+          "bytes": 51064,
+          "sha256": "4d502fb95be184ba91fdfd4368949446d85ff43d6c3cd3659f00ab8f2a6b8455"
+        }
+      },
+      "report": {
+        "path": "examples/block_platform/reports/project_pycaret_lesson_report.html",
+        "bytes": 4914335,
+        "sha256": "3d324cc49d88d634161587ed323aa5e8b4ff2e8565ab49da29cf20d90ede0bc1",
+        "contains": [
+          "Project graph",
+          "Lineage",
+          "Input artifact classes",
+          "plotly"
+        ]
+      }
+    },
+    {
+      "key": "crm_join",
+      "project_id": "project_responses_crm",
+      "name": "Połączenie odpowiedzi z CRM",
+      "status": "READY",
+      "graph_revision": 0,
+      "instances": 5,
+      "connections": 6,
+      "public_outputs": 0,
+      "initial_execution_id": "run_8657a4e7e56e",
+      "initial_status": "READY",
+      "interactive_gate": false,
+      "controlled_response_id": null,
+      "execution_id": "run_8657a4e7e56e",
+      "final_artifact_ids": [
+        "artifact_bb8813942568"
+      ],
+      "exports": {
+        "json": {
+          "path": "examples/block_platform/graphs/project_responses_crm.json",
+          "bytes": 7862,
+          "sha256": "f3c92a4999eaa980e686c0db52dd4bf825f3db8aedbf8b98890d93ef1e0745c7"
+        },
+        "mermaid": {
+          "path": "examples/block_platform/graphs/project_responses_crm.mmd",
+          "bytes": 842,
+          "sha256": "8ad00e92331a48ec4a3547a9dbadb117bf60238ff49d90f551bf0a4ee4287152"
+        },
+        "dot": {
+          "path": "examples/block_platform/graphs/project_responses_crm.dot",
+          "bytes": 1040,
+          "sha256": "591bb4a29ecfc28c0568c165426667229d3fd0ebc8a36b6ee78f3190f4564809"
+        },
+        "svg": {
+          "path": "examples/block_platform/graphs/project_responses_crm.svg",
+          "bytes": 4853,
+          "sha256": "d7e5b20c223078a6e139d1ecc22c4ae2b17ae0c30a810d3dfefc37d4f47bb5a4"
+        },
+        "png": {
+          "path": "examples/block_platform/graphs/project_responses_crm.png",
+          "bytes": 52226,
+          "sha256": "d37bc0ab4a12e351c1d5a5d0515227e213725c32862e6cf1b102c46920bd096c"
+        }
+      },
+      "report": {
+        "path": "examples/block_platform/reports/project_responses_crm_report.html",
+        "bytes": 4913308,
+        "sha256": "6056c1d2f247b01023a4d61b7c92c06ff2a52173f028073dc741a710cdd0eb9c",
+        "contains": [
+          "Project graph",
+          "Lineage",
+          "Input artifact classes"
+        ]
+      }
+    },
+    {
+      "key": "client_matching",
+      "project_id": "project_client_matching_welcome_v2",
+      "name": "Dopasowanie klienta do uczestników — CSV bez zgody",
+      "status": "READY",
+      "graph_revision": 0,
+      "instances": 11,
+      "connections": 12,
+      "public_outputs": 1,
+      "initial_execution_id": "run_e93ade711215",
+      "initial_status": "WAITING",
+      "interactive_gate": true,
+      "controlled_response_id": "resp_a0b1c46213554987",
+      "execution_id": "run_62242475280a",
+      "final_artifact_ids": [
+        "artifact_3112e5b8354f"
+      ],
+      "exports": {
+        "json": {
+          "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.json",
+          "bytes": 16568,
+          "sha256": "d11279a4eb966e00a259e8356f964631373bd893c10cb88304cabea01a66d0d1"
+        },
+        "mermaid": {
+          "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.mmd",
+          "bytes": 1454,
+          "sha256": "ec289a8a755467581823291c3b09792a60cd89f71a9e3d0741728bb95180c2ee"
+        },
+        "dot": {
+          "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.dot",
+          "bytes": 1732,
+          "sha256": "4859ae9f7ae3478ce33bf062ff3648a147ee1797106076d5ce50b657a34249eb"
+        },
+        "svg": {
+          "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.svg",
+          "bytes": 10808,
+          "sha256": "1c3165b236aac526a6cab161fc5fe8c58e0927fb285551d1a2dadd044ea99597"
+        },
+        "png": {
+          "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.png",
+          "bytes": 127790,
+          "sha256": "dc40ad7e494d8b6ae1a42800ccae4f96fc0b8d59180d4bc0668225ed6d3359de"
+        }
+      },
+      "report": {
+        "path": "examples/block_platform/reports/project_client_matching_welcome_v2_report.html",
+        "bytes": 4930832,
+        "sha256": "c10139a8da69b70eb7b8d6e4991c02985af2d2c6e85598ca314dbb7096f61069",
+        "contains": [
+          "Project graph",
+          "Lineage",
+          "Input artifact classes",
+          "plotly"
+        ]
+      }
+    },
+    {
+      "key": "client_matching_manual",
+      "project_id": "project_client_matching_manual_welcome_v2",
+      "name": "Dopasowanie podanego klienta — wybór wartości z CSV",
+      "status": "READY",
+      "graph_revision": 0,
+      "instances": 6,
+      "connections": 6,
+      "public_outputs": 1,
+      "initial_execution_id": "run_ac49628d9aa6",
+      "initial_status": "READY",
+      "interactive_gate": false,
+      "controlled_response_id": null,
+      "execution_id": "run_ac49628d9aa6",
+      "final_artifact_ids": [
+        "artifact_d1d11c836a0e"
+      ],
+      "exports": {
+        "json": {
+          "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.json",
+          "bytes": 10867,
+          "sha256": "3f45d004c498ade0abc3153a2c46d10a585558645d7ac14a4fc2693f35559007"
+        },
+        "mermaid": {
+          "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.mmd",
+          "bytes": 752,
+          "sha256": "21dfaedad9dbe79355ac9653a4290f7c62607ace033c2a5fe203abb8c6c7ddf6"
+        },
+        "dot": {
+          "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.dot",
+          "bytes": 948,
+          "sha256": "ad53fe2897efedc300aa594ee11012a94b55f09d0e9600a427b9cce9cbc6cef9"
+        },
+        "svg": {
+          "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.svg",
+          "bytes": 5928,
+          "sha256": "9ee7113e84f7169c96c5b6dc9e39a4a9ec8b25459fe11b14f3d8572ee6f4291e"
+        },
+        "png": {
+          "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.png",
+          "bytes": 69380,
+          "sha256": "3bc0c3968a49b8a0af98dc8cff0a3bcc2c2a43715d3cd65538bcbbce2cf029a8"
+        }
+      },
+      "report": {
+        "path": "examples/block_platform/reports/project_client_matching_manual_welcome_v2_report.html",
+        "bytes": 4925110,
+        "sha256": "81bb3b0216d7000a56493273ae5668fcc269dd171c8dc13ca20eca2b8ad93d40",
+        "contains": [
+          "Project graph",
+          "Lineage",
+          "Input artifact classes",
+          "plotly"
+        ]
+      }
+    }
+  ],
+  "status": "PASS"
+}

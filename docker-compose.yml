@@ -1,0 +1,32 @@
+services:
+  survey-studio:
+    build:
+      context: .
+      args:
+        APP_REQUIREMENTS: "${DOCKER_REQUIREMENTS_FILE:-requirements.txt}"
+    image: ankieterm-block-platform:3.3.52
+    labels:
+      org.opencontainers.image.title: "Ankieterm Block Platform"
+      org.opencontainers.image.version: "3.3.52"
+      org.opencontainers.image.authors: "Edward Szczypka <edward@szczypka.guru>"
+    ports:
+      - "8501:8501"
+    environment:
+      MML_PROVIDER: "${MML_PROVIDER:-disabled}"
+      MML_MODEL: "${MML_MODEL:-gpt-4.1-mini}"
+      MML_OPENAI_API_KEY: "${MML_OPENAI_API_KEY:-}"
+      MML_OPENAI_BASE_URL: "${MML_OPENAI_BASE_URL:-https://api.openai.com/v1}"
+      MML_TRANSCRIPTION_MODEL: "${MML_TRANSCRIPTION_MODEL:-gpt-4o-transcribe}"
+      MML_OLLAMA_HOST: "${MML_OLLAMA_DOCKER_HOST:-http://host.docker.internal:11434}"
+      UI_DEBUG: "${UI_DEBUG:-0}"
+      SURVEY_STUDIO_STATIC_RENDERER: "${SURVEY_STUDIO_STATIC_RENDERER:-matplotlib}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./Projects:/app/Projects
+      - ./cache:/app/cache
+      - survey-studio-python-packages:/home/studio/.local
+    restart: unless-stopped
+
+volumes:
+  survey-studio-python-packages:

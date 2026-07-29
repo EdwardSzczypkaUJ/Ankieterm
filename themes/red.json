@@ -1,0 +1,40 @@
+{
+  "main_bg": "#1a0202",
+  "main_text": "#fee2e2",
+
+  "sidebar_bg": "#3b0a0a",
+  "sidebar_text": "#fee2e2",
+  "sidebar_active_bg": "#b91c1c",
+  "sidebar_active_text": "#fef2f2",
+  "sidebar_hover_bg": "#7f1d1d",
+
+  "btn_bg": "#b91c1c",
+  "btn_text": "#fef2f2",
+  "btn_border": "#fca5a5",
+
+  "container_bg": "#1f0505",
+  "container_text": "#fee2e2",
+
+  "df_bg": "#1f0505",
+  "df_text": "#fee2e2",
+
+  "chip_bg": "#3b0a0a",
+  "chip_text": "#fecaca",
+  "chip_border": "#fca5a5",
+
+  "level_debug": "#f97373",
+  "level_info": "#facc15",
+  "level_warning": "#f97316",
+  "level_error": "#ef4444",
+  "level_critical": "#ffffff",
+  "level_critical_bg": "#b91c1c",
+
+  "input_bg": "#111827",
+  "input_text": "#fee2e2",
+  "input_border": "#b91c1c",
+  "input_placeholder": "#fecaca",
+
+  "table_row_alt": "#111827",
+  "border_muted": "#4b5563",
+  "accent": "#f97373"
+}
