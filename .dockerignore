@@ -14,3 +14,5 @@ cache/*
 Projects/**/.workflow/studio
 Projects/**/.workflow/reports
 Projects/**/.workflow/llm_traces
+
+config/local_integrity_trust.json

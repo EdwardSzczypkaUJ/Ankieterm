@@ -1,17 +1,20 @@
 # Changelog
 
-## 3.3.52 - 2026-07-28
+## 3.3.54 - 2026-07-29
 
 - Added administrator System integrity and documentation panel.
 - Added original UI baseline audit using original_ui_manifest and approved-change registry.
 - Added current release SHA-256 audit and Documentation validation with CURRENT/OUTDATED/HISTORICAL classification.
+- Added administrator-controlled local fingerprint verification for `.env` and other reviewed local files without storing secret contents.
+- Added `VERIFIED_LOCAL`, `VERIFIED_LOCAL_OVERRIDE`, `VERIFICATION_STALE` and revocation workflow in the Admin integrity screen.
 - Added Report Quality Preflight and evidence-based section instructions.
 - Improved graph drag handles, port targeting, edge highlighting and Auto spread layout.
 - Replaced stale Stage A branding with Ankieterm Block Platform while retaining base version 2.6.23.
 - Added new architecture and step-by-step tutorial documentation.
 - Added release-critical localization inventory: explicit About `_tr()` calls, complete EN/PL catalogs and an Admin localization audit.
 - Rebuilt package accounting so every active requirement line is classified exactly once and the Total/OK difference is fully explained.
-- Preserved the starter BlockLibrary, six sample ProjectGraphs and declarative examples in the distribution intended for hands-on testing.
+- Preserved the starter BlockLibrary, six base sample ProjectGraphs, four AI LIVE ProjectGraphs and declarative examples in the distribution intended for hands-on testing.
+- Corrected AI example semantics: actual provider required, inline provider setup/test, no silent local fallback, and report-template quality explicitly separated from live-model quality.
 
 # 3.3.50 - 2026-07-28
 
@@ -1098,3 +1101,11 @@
 - przywrócono pełny Record Grouping Studio;
 - dodano retry bez `temperature` dla modeli AI odrzucających ten parametr;
 - poprawiono trwały zapis końcowej pozycji przeciąganego węzła.
+
+## 3.3.54 - 2026-07-29
+
+- Corrected the four AI examples so they require a live external provider instead of silently falling back to deterministic local generation.
+- Added project-level AI readiness, provider setup and a structured provider test.
+- Added execution blocking for AI LIVE projects until OpenAI/OpenAI-compatible or Ollama is configured.
+- Clarified that Report Quality 100/100 measures the report template, not model-response quality.
+- Added automatic OpenAI activation when `MML_PROVIDER=auto` and a key is present.

@@ -150,13 +150,13 @@ class TestEventPanel(BasePanel):
         # --- Row 2: OrderService (event_log/status_from_return) ---
         st.subheader(_tr("event_log + status_from_return demo"), anchor=False)
         row = st.columns([1,1,1])
-        if row[0].button(_tr("Fetch orders"), use_container_width=True):
+        if row[0].button(_tr("Fetch orders"), width='stretch'):
             self.order.fetch_orders(customer_id="CUST-1", token="eyJhbGciOiJIUzI1NiIsInR5cCI6…")
             st.toast(_tr("fetch_orders() fired → see Events"), icon="🧾")
-        if row[1].button(_tr("Healthcheck"), use_container_width=True):
+        if row[1].button(_tr("Healthcheck"), width='stretch'):
             self.order.healthcheck()
             st.toast(_tr("healthcheck() fired → Status READY"), icon="❤️")
-        if row[2].button(_tr("Deploy"), use_container_width=True):
+        if row[2].button(_tr("Deploy"), width='stretch'):
             self.order.deploy()
             st.toast(_tr("deploy() fired → Status SUCCESS + Event"), icon="🚀")
 
@@ -178,7 +178,7 @@ class TestEventPanel(BasePanel):
             otype  = W.text(self, label="Object type", var=self._otype, default="sys").value()
             oid    = W.text(self, label="Object id",   var=self._oid,   default="demo").value()
 
-        if W.button(self, label="Publish event", use_container_width=True, widget_id="test_event.publish"):
+        if W.button(self, label="Publish event", width='stretch', widget_id="test_event.publish"):
             try:
                 payload = json.loads(payload_str) if (payload_str or "").strip() else {}
                 if tag and isinstance(payload, dict):

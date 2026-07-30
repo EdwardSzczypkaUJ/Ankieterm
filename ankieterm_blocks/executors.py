@@ -1398,6 +1398,53 @@ def matching(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
 
 
 
+
+def _force_plotly_graph_dimensions(html_text: str, chart_height: int) -> str:
+    """Write stable dimensions into every Plotly graph div.
+
+    Plotly 6 may ignore ``default_height`` in the literal HTML tag and emit
+    ``height:100%``. Persisting the explicit size in the div makes exported
+    dashboards self-contained and avoids nested or zero-height viewers.
+    """
+
+    graph_div = re.compile(
+        r'(<div\b(?=[^>]*\bclass=(?:"|\')plotly-graph-div(?:"|\'))[^>]*)(>)',
+        flags=re.IGNORECASE,
+    )
+    style_attr = re.compile(
+        r'\bstyle=(?P<quote>"|\')(?P<style>.*?)(?P=quote)',
+        re.IGNORECASE,
+    )
+    target_style = f"height:{max(1, int(chart_height))}px; width:100%;"
+
+    def replace(match: re.Match[str]) -> str:
+        tag = match.group(1)
+        style_match = style_attr.search(tag)
+        if style_match:
+            remaining: list[str] = []
+            for declaration in style_match.group("style").split(";"):
+                declaration = declaration.strip()
+                if not declaration:
+                    continue
+                name = declaration.split(":", 1)[0].strip().casefold()
+                if name in {"height", "width"}:
+                    continue
+                remaining.append(declaration)
+            rendered = target_style
+            if remaining:
+                rendered += " " + "; ".join(remaining) + ";"
+            quote = style_match.group("quote")
+            tag = (
+                tag[: style_match.start()]
+                + f"style={quote}{rendered}{quote}"
+                + tag[style_match.end() :]
+            )
+        else:
+            tag += f' style="{target_style}"'
+        return tag + match.group(2)
+
+    return graph_div.sub(replace, html_text)
+
 def chart(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
     """Build an attractive multi-chart dashboard from one typed dataset.
 
@@ -1643,6 +1690,7 @@ def chart(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
         'window.addEventListener("load",function(){setTimeout(resize,80);setTimeout(resize,350);});})();</script>'
         '</body></html>'
     )
+    html_text = _force_plotly_graph_dimensions(html_text, chart_height)
     serialized_specs = [spec.model_dump(mode="json") for spec in specs]
     payload = {
         "spec": serialized_specs[0],

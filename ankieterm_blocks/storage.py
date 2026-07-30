@@ -131,9 +131,20 @@ class AtomicJsonStore:
 class PlatformPaths:
     def __init__(self, base_dir: str | Path | None = None) -> None:
         default_base = Path(__file__).resolve().parent.parent
-        self.base = Path(base_dir or os.environ.get("ANKIETERM_HOME") or default_base).resolve()
-        self.library = Path(os.environ.get("ANKIETERM_BLOCK_LIBRARY") or self.base / "BlockLibrary").resolve()
-        self.projects = Path(os.environ.get("ANKIETERM_GRAPH_PROJECTS") or self.base / "Projects_Graph").resolve()
+        if base_dir is not None:
+            # Explicit workspaces are authoritative. Stale process-wide
+            # environment variables must not redirect their state.
+            self.base = Path(base_dir).resolve()
+            self.library = (self.base / "BlockLibrary").resolve()
+            self.projects = (self.base / "Projects_Graph").resolve()
+        else:
+            self.base = Path(os.environ.get("ANKIETERM_HOME") or default_base).resolve()
+            self.library = Path(
+                os.environ.get("ANKIETERM_BLOCK_LIBRARY") or self.base / "BlockLibrary"
+            ).resolve()
+            self.projects = Path(
+                os.environ.get("ANKIETERM_GRAPH_PROJECTS") or self.base / "Projects_Graph"
+            ).resolve()
         self.initialization_errors: list[dict[str, str]] = []
         for label, path in (("BlockLibrary", self.library), ("Projects_Graph", self.projects)):
             try:

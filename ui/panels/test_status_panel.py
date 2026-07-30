@@ -89,7 +89,7 @@ class TestStatusPanel(BasePanel):
 
         col_upsert, col_hist = st.columns([1, 1])
         with col_upsert:
-            if st.button(_tr("🔄 Upsert status"), use_container_width=True, key=_btn_key(self, "upsert")):
+            if st.button(_tr("🔄 Upsert status"), width='stretch', key=_btn_key(self, "upsert")):
                 S.upsert(
                     self._sv_ot.get(trace="SVGET_0245"), self._sv_oid.get(trace="SVGET_0244"), self._sv_lvl.get(trace="SVGET_0242"), self._sv_msg.get(trace="SVGET_0243"),  # GET 527
                     source=self._sv_src.get(trace="SVGET_0247"), tag=self._sv_tag.get(trace="SVGET_0248"), comment=self._sv_comm.get(trace="SVGET_0246"), ts=_now_ts()  # GET 528
@@ -112,28 +112,28 @@ class TestStatusPanel(BasePanel):
             S.upsert(ot, oid, level, message, source=src, tag="status", ts=_now_ts())
 
         with cp1:
-            if st.button(_tr("🟢 Ready"), use_container_width=True, key=_btn_key(self, "q_ready")):
+            if st.button(_tr("🟢 Ready"), width='stretch', key=_btn_key(self, "q_ready")):
                 _quick("READY", "Ready")
         with cp2:
-            if st.button(_tr("🏃 Running"), use_container_width=True, key=_btn_key(self, "q_running")):
+            if st.button(_tr("🏃 Running"), width='stretch', key=_btn_key(self, "q_running")):
                 _quick("INFO", "Running")
         #with cp3:
-        #    if st.button("⏸ Idle", use_container_width=True, key=_btn_key(self, "q_idle")):
+        #    if st.button("⏸ Idle", width='stretch', key=_btn_key(self, "q_idle")):
         #        _quick("INFO", "Idle")
         with cp4:
-            if st.button(_tr("ℹ️ Info"), use_container_width=True, key=_btn_key(self, "q_info")):
+            if st.button(_tr("ℹ️ Info"), width='stretch', key=_btn_key(self, "q_info")):
                 _quick("INFO", "Info")
         with cp5:
-            if st.button(_tr("✅ Success"), use_container_width=True, key=_btn_key(self, "q_success")):
+            if st.button(_tr("✅ Success"), width='stretch', key=_btn_key(self, "q_success")):
                 _quick("SUCCESS", "OK")
         with cp6:
-            if st.button(_tr("⚠️ Warning"), use_container_width=True, key=_btn_key(self, "q_warn")):
+            if st.button(_tr("⚠️ Warning"), width='stretch', key=_btn_key(self, "q_warn")):
                 _quick("WARNING", "Lag detected")
         with cp7:
-            if st.button(_tr("❌ Error"), use_container_width=True, key=_btn_key(self, "q_err")):
+            if st.button(_tr("❌ Error"), width='stretch', key=_btn_key(self, "q_err")):
                 _quick("ERROR", "Failure")
         with cp8:
-            if st.button(_tr("🔥 Critical"), use_container_width=True, key=_btn_key(self, "q_crit")):
+            if st.button(_tr("🔥 Critical"), width='stretch', key=_btn_key(self, "q_crit")):
                 _quick("CRITICAL", "Critical failure")
 
         W.markdown(self,"---")
@@ -145,7 +145,7 @@ class TestStatusPanel(BasePanel):
 
         with s1:
             st.markdown(f"**{_tr('Heartbeat (OK → Late → OK)')}**")
-            if st.button(_tr("▶️ Run"), use_container_width=True, key=_btn_key(self, "sc_hearbeat")):
+            if st.button(_tr("▶️ Run"), width='stretch', key=_btn_key(self, "sc_hearbeat")):
                 S.upsert(ot, oid, "INFO", "Heartbeat OK",      source=src, tag="health", ts=_now_ts())
                 S.upsert(ot, oid, "WARNING", "Heartbeat LATE", source=src, tag="health", comment="delay=4.1s", ts=_now_ts()+0.1)
                 S.upsert(ot, oid, "SUCCESS", "Heartbeat OK",   source=src, tag="health", ts=_now_ts()+0.2)
@@ -153,7 +153,7 @@ class TestStatusPanel(BasePanel):
 
         with s2:
             st.markdown(f"**{_tr('Deploy (Ready → Running → Success)')}**")
-            if st.button(_tr("▶️ Run"), use_container_width=True, key=_btn_key(self, "sc_deploy")):
+            if st.button(_tr("▶️ Run"), width='stretch', key=_btn_key(self, "sc_deploy")):
                 S.upsert(ot, oid, "READY",   "Ready",   source=src, tag="deploy", ts=_now_ts())
                 S.upsert(ot, oid, "INFO",    "Running", source=src, tag="deploy", ts=_now_ts()+0.1)
                 S.upsert(ot, oid, "SUCCESS", "Done",    source=src, tag="deploy", ts=_now_ts()+0.2)
@@ -161,7 +161,7 @@ class TestStatusPanel(BasePanel):
 
         with s3:
             st.markdown(f"**{_tr('Sync (Idle → Running → Error → Running → Success)')}**")
-            if st.button(_tr("▶️ Run"), use_container_width=True, key=_btn_key(self, "sc_sync")):
+            if st.button(_tr("▶️ Run"), width='stretch', key=_btn_key(self, "sc_sync")):
                 S.upsert(ot, oid, "INFO",    "Idle",    source=src, tag="sync", ts=_now_ts())
                 S.upsert(ot, oid, "INFO",    "Running", source=src, tag="sync", ts=_now_ts()+0.05)
                 S.upsert(ot, oid, "ERROR",   "Broken",  source=src, tag="sync", ts=_now_ts()+0.10)
@@ -182,7 +182,7 @@ class TestStatusPanel(BasePanel):
             W.text(self, label="ID (CSV)", var=self._sv_batch_ns,
                    default=self._sv_batch_ns.get(trace="SVGET_0253") or "BTCUSDT,ETHUSDT,SOLUSDT")  # GET 531
         with b3:
-            if st.button(_tr("🎲 Generate"), use_container_width=True, key=_btn_key(self, "batch_go")):
+            if st.button(_tr("🎲 Generate"), width='stretch', key=_btn_key(self, "batch_go")):
                 self._run_batch()
                 st.toast(_tr("Batch generated"), icon="🎲")
 
@@ -192,13 +192,13 @@ class TestStatusPanel(BasePanel):
         W.markdown(self,"### 📈 Telemetry (append-only)")
 
         t1, t2, t3, t4 = st.columns(4)
-        if t1.button(_tr("post DEBUG"), use_container_width=True, key=_btn_key(self, "post_d")):
+        if t1.button(_tr("post DEBUG"), width='stretch', key=_btn_key(self, "post_d")):
             S.post("DEBUG", "dbg ping", source="telemetry", object_type="sys", object_id="runtime", tag="ping", ts=_now_ts())
-        if t2.button(_tr("post INFO"), use_container_width=True, key=_btn_key(self, "post_i")):
+        if t2.button(_tr("post INFO"), width='stretch', key=_btn_key(self, "post_i")):
             S.post("INFO", "info event", source="telemetry", object_type="sys", object_id="runtime", tag="info", ts=_now_ts())
-        if t3.button(_tr("post WARNING"), use_container_width=True, key=_btn_key(self, "post_w")):
+        if t3.button(_tr("post WARNING"), width='stretch', key=_btn_key(self, "post_w")):
             S.post("WARNING", "warn event", source="telemetry", object_type="sys", object_id="runtime", tag="warn", ts=_now_ts())
-        if t4.button(_tr("post ERROR"), use_container_width=True, key=_btn_key(self, "post_e")):
+        if t4.button(_tr("post ERROR"), width='stretch', key=_btn_key(self, "post_e")):
             S.post("ERROR", "err event", source="telemetry", object_type="sys", object_id="runtime", tag="err", ts=_now_ts())
 
         W.caption(self, "Tip: in Status Panel enable “Latest only” + “Minimal view” for a concise preview.")

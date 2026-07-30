@@ -2,11 +2,12 @@
 """Generate machine-readable evidence for the 3.3.15 form-resume fix."""
 from __future__ import annotations
 
+# ruff: noqa: E402  # executable script intentionally bootstraps repository root
 import argparse
 import json
 import shutil
-import tempfile
 import sys
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -26,7 +27,6 @@ from ankieterm_blocks.storage import (
     ProjectRepository,
 )
 from ankieterm_blocks.testing import sample_form_answers
-
 
 
 def generate(output: Path) -> dict[str, object]:

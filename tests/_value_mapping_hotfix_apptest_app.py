@@ -7,7 +7,7 @@ from pathlib import Path
 
 from core.schema_mapping_registry import SchemaMappingRegistry
 from core.source_registry import SourceRegistry
-from ui.panels.integrated_analysis_step_panel import IntegratedAnalysisStepPanel
+from ui.panels.analysis_step_panel import AnalysisStepPanel
 
 fixture_root = Path(tempfile.gettempdir()) / "stage_a_value_mapping_hotfix_apptest"
 if fixture_root.exists():
@@ -87,7 +87,7 @@ class TestState:
         self.values[key] = value
 
 
-panel = IntegratedAnalysisStepPanel(TestState())
+panel = AnalysisStepPanel(TestState())
 panel._instance_id = "tests.value_mapping"
 panel._key_slot = "tests.value_mapping"
 panel._area = "body"

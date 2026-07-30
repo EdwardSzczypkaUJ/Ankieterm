@@ -48,6 +48,15 @@ _MUTABLE_PREFIXES = (
 )
 _MUTABLE_PARTS = {"__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache"}
 
+_LOCAL_TRUST_REGISTRY_RELATIVE = "config/local_integrity_trust.json"
+_LOCAL_TRUST_REGISTRY_FORMAT = "ankieterm.local-integrity-trust.v1"
+_PROTECTED_LOCAL_TRUST_PATHS = {
+    "FILE_MANIFEST_SHA256.txt",
+    "config/original_ui_manifest.json",
+    "config/original_ui_exceptions.json",
+    _LOCAL_TRUST_REGISTRY_RELATIVE,
+}
+
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -82,7 +91,7 @@ def _matches_any(path: str, patterns: Iterable[str]) -> bool:
 
 def _is_mutable_or_generated(relative: str) -> bool:
     normalized = relative.replace("\\", "/")
-    if normalized == "FILE_MANIFEST_SHA256.txt":
+    if normalized in {"FILE_MANIFEST_SHA256.txt", _LOCAL_TRUST_REGISTRY_RELATIVE}:
         return True
     if any(normalized.startswith(prefix) for prefix in _MUTABLE_PREFIXES):
         return True
@@ -94,6 +103,152 @@ def _load_json(path: Path, default: Any) -> Any:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError, UnicodeError):
         return default
+
+
+
+def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            json.dump(payload, handle, ensure_ascii=False, indent=2, sort_keys=True)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
+def _normalize_local_trust_path(root: Path, relative: str) -> tuple[str, Path]:
+    raw = str(relative or "").strip().replace("\\", "/")
+    if not raw:
+        raise ValueError("A file path is required.")
+    candidate = Path(raw)
+    if candidate.is_absolute():
+        raise ValueError("Only paths relative to the application directory can be verified.")
+    while raw.startswith("./"):
+        raw = raw[2:]
+    normalized = Path(raw).as_posix()
+    if not normalized or normalized in {".", ".."} or any(part == ".." for part in Path(normalized).parts):
+        raise ValueError("The path must stay inside the application directory.")
+    resolved_root = root.resolve()
+    candidate_path = resolved_root / normalized
+    resolved = candidate_path.resolve()
+    try:
+        resolved.relative_to(resolved_root)
+    except ValueError as exc:
+        raise ValueError("The path must stay inside the application directory.") from exc
+    if normalized in _PROTECTED_LOCAL_TRUST_PATHS:
+        raise ValueError("This integrity-control file cannot be added to local verification.")
+    return normalized, candidate_path
+
+
+def load_local_integrity_trust(root: Path) -> dict[str, Any]:
+    """Load administrator-approved local file fingerprints.
+
+    The registry stores only relative paths, SHA-256 fingerprints and audit
+    metadata. File contents (including values from ``.env``) are never stored.
+    """
+
+    registry_path = root / _LOCAL_TRUST_REGISTRY_RELATIVE
+    raw = _load_json(registry_path, {})
+    entries: dict[str, dict[str, Any]] = {}
+    if isinstance(raw, dict):
+        source_entries = raw.get("entries") or {}
+        if isinstance(source_entries, dict):
+            for relative, value in source_entries.items():
+                if not isinstance(value, dict):
+                    continue
+                try:
+                    normalized, _ = _normalize_local_trust_path(root, str(relative))
+                except ValueError:
+                    continue
+                fingerprint = str(value.get("sha256") or "").lower()
+                if not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
+                    continue
+                entries[normalized] = {
+                    "sha256": fingerprint,
+                    "reason": str(value.get("reason") or "Administrator-approved local file."),
+                    "approved_at_utc": str(value.get("approved_at_utc") or ""),
+                    "approved_by": str(value.get("approved_by") or "administrator"),
+                    "category": str(value.get("category") or "LOCAL_FILE"),
+                    "size_bytes": int(value.get("size_bytes") or 0),
+                }
+    return {
+        "format": _LOCAL_TRUST_REGISTRY_FORMAT,
+        "updated_at_utc": str(raw.get("updated_at_utc") or "") if isinstance(raw, dict) else "",
+        "entries": entries,
+        "path": _LOCAL_TRUST_REGISTRY_RELATIVE,
+    }
+
+
+def verify_local_integrity_file(
+    root: Path,
+    relative: str,
+    *,
+    reason: str,
+    approved_by: str = "administrator",
+    category: str | None = None,
+) -> dict[str, Any]:
+    """Pin the current SHA-256 of a local file as administrator-verified.
+
+    This is intended for local configuration such as ``.env`` and explicit
+    administrator-approved overrides. A later content change invalidates the
+    verification until the administrator verifies the new fingerprint.
+    """
+
+    normalized, path = _normalize_local_trust_path(root, relative)
+    if not path.is_file():
+        raise FileNotFoundError(f"Cannot verify a missing file: {normalized}")
+    if path.is_symlink():
+        raise ValueError("Symbolic links cannot be added to local verification.")
+    cleaned_reason = str(reason or "").strip()
+    if not cleaned_reason:
+        raise ValueError("A verification reason is required.")
+    inferred_category = category
+    if not inferred_category:
+        inferred_category = "LOCAL_SECRET_CONFIG" if Path(normalized).name == ".env" else "LOCAL_FILE"
+
+    registry = load_local_integrity_trust(root)
+    entry = {
+        "sha256": _sha256(path),
+        "reason": cleaned_reason,
+        "approved_at_utc": _now_iso(),
+        "approved_by": str(approved_by or "administrator"),
+        "category": str(inferred_category),
+        "size_bytes": path.stat().st_size,
+    }
+    registry["entries"][normalized] = entry
+    payload = {
+        "format": _LOCAL_TRUST_REGISTRY_FORMAT,
+        "updated_at_utc": _now_iso(),
+        "entries": registry["entries"],
+    }
+    _atomic_write_json(root / _LOCAL_TRUST_REGISTRY_RELATIVE, payload)
+    return {"path": normalized, **entry}
+
+
+def revoke_local_integrity_verification(root: Path, relative: str) -> bool:
+    """Remove a path from the local integrity-verification registry."""
+
+    normalized, _ = _normalize_local_trust_path(root, relative)
+    registry = load_local_integrity_trust(root)
+    existed = normalized in registry["entries"]
+    if not existed:
+        return False
+    registry["entries"].pop(normalized, None)
+    payload = {
+        "format": _LOCAL_TRUST_REGISTRY_FORMAT,
+        "updated_at_utc": _now_iso(),
+        "entries": registry["entries"],
+    }
+    _atomic_write_json(root / _LOCAL_TRUST_REGISTRY_RELATIVE, payload)
+    return True
 
 
 def _parse_sha_manifest(path: Path) -> tuple[dict[str, str], list[str]]:
@@ -210,61 +365,139 @@ def audit_original_ui(root: Path) -> dict[str, Any]:
 
 
 def audit_release_integrity(root: Path) -> dict[str, Any]:
-    """Compare current application files with the release SHA-256 manifest."""
+    """Compare application files with the release manifest and local approvals.
+
+    Release files must match ``FILE_MANIFEST_SHA256.txt`` unless the current
+    fingerprint has been explicitly verified by an administrator. Untracked
+    local files (for example ``.env``) may also be fingerprinted locally. The
+    registry never stores file contents or secret values.
+    """
 
     manifest_path = root / "FILE_MANIFEST_SHA256.txt"
     expected_files, parse_errors = _parse_sha_manifest(manifest_path)
+    trust = load_local_integrity_trust(root)
+    trusted_entries: dict[str, dict[str, Any]] = dict(trust.get("entries") or {})
+    observed_paths: set[str] = set()
     items: list[IntegrityItem] = []
+
     for relative, expected in sorted(expected_files.items()):
         path = root / relative
+        trusted = trusted_entries.get(relative)
         if not path.is_file():
             items.append(IntegrityItem(path=relative, status="MISSING", expected_sha256=expected))
+            observed_paths.add(relative)
             continue
         actual = _sha256(path)
+        observed_paths.add(relative)
+        if actual == expected:
+            status = "EXACT"
+            reason = "Matches this release."
+        elif trusted and actual == str(trusted.get("sha256") or ""):
+            status = "VERIFIED_LOCAL_OVERRIDE"
+            reason = str(trusted.get("reason") or "Administrator-verified local override.")
+        elif trusted:
+            status = "VERIFICATION_STALE"
+            reason = "The file changed after its local fingerprint was verified."
+        else:
+            status = "MODIFIED"
+            reason = "Differs from the installed release manifest."
         items.append(
             IntegrityItem(
                 path=relative,
-                status="EXACT" if actual == expected else "MODIFIED",
+                status=status,
                 expected_sha256=expected,
                 actual_sha256=actual,
-                reason=("Matches this release." if actual == expected else "Differs from the installed release manifest."),
+                reason=reason,
                 size_bytes=path.stat().st_size,
             )
         )
 
-    extras: list[IntegrityItem] = []
+    untracked: list[IntegrityItem] = []
+    verified_local: list[IntegrityItem] = []
+    stale_verifications: list[IntegrityItem] = []
     for path in sorted(root.rglob("*")):
         if not path.is_file():
             continue
         relative = path.relative_to(root).as_posix()
         if relative in expected_files or _is_mutable_or_generated(relative):
             continue
-        extras.append(
+        actual = _sha256(path)
+        observed_paths.add(relative)
+        trusted = trusted_entries.get(relative)
+        if trusted and actual == str(trusted.get("sha256") or ""):
+            verified_local.append(
+                IntegrityItem(
+                    path=relative,
+                    status="VERIFIED_LOCAL",
+                    actual_sha256=actual,
+                    reason=str(trusted.get("reason") or "Administrator-verified local file."),
+                    size_bytes=path.stat().st_size,
+                )
+            )
+        elif trusted:
+            stale_verifications.append(
+                IntegrityItem(
+                    path=relative,
+                    status="VERIFICATION_STALE",
+                    expected_sha256=str(trusted.get("sha256") or ""),
+                    actual_sha256=actual,
+                    reason="The local file changed after its fingerprint was verified.",
+                    size_bytes=path.stat().st_size,
+                )
+            )
+        else:
+            untracked.append(
+                IntegrityItem(
+                    path=relative,
+                    status="UNTRACKED",
+                    actual_sha256=actual,
+                    reason="File is not listed in the release manifest and has not been locally verified.",
+                    size_bytes=path.stat().st_size,
+                )
+            )
+
+    orphaned_verifications: list[IntegrityItem] = []
+    for relative, trusted in sorted(trusted_entries.items()):
+        if relative in observed_paths or relative in expected_files:
+            continue
+        orphaned_verifications.append(
             IntegrityItem(
                 path=relative,
-                status="UNTRACKED",
-                actual_sha256=_sha256(path),
-                reason="File is not listed in the release manifest.",
-                size_bytes=path.stat().st_size,
+                status="VERIFICATION_ORPHANED",
+                expected_sha256=str(trusted.get("sha256") or ""),
+                reason="The locally verified file no longer exists.",
+                size_bytes=int(trusted.get("size_bytes") or 0),
             )
         )
 
+    verified_override_count = sum(item.status == "VERIFIED_LOCAL_OVERRIDE" for item in items)
     counts = {
         "tracked": len(items),
         "exact": sum(item.status == "EXACT" for item in items),
+        "verified_local": len(verified_local) + verified_override_count,
+        "verified_local_files": len(verified_local),
+        "verified_local_overrides": verified_override_count,
         "modified": sum(item.status == "MODIFIED" for item in items),
         "missing": sum(item.status == "MISSING" for item in items),
-        "untracked": len(extras),
+        "untracked": len(untracked),
+        "verification_stale": len(stale_verifications) + sum(item.status == "VERIFICATION_STALE" for item in items),
+        "verification_orphaned": len(orphaned_verifications),
     }
-    status = "PASS" if not parse_errors and counts["modified"] == 0 and counts["missing"] == 0 else "FAIL"
-    if status == "PASS" and extras:
+    blocking = counts["modified"] + counts["missing"] + counts["verification_stale"]
+    status = "PASS" if not parse_errors and blocking == 0 else "FAIL"
+    if status == "PASS" and (untracked or orphaned_verifications):
         status = "WARN"
     return {
         "status": status,
         "manifest": manifest_path.name,
+        "local_trust_registry": trust.get("path", _LOCAL_TRUST_REGISTRY_RELATIVE),
         "summary": counts,
         "items": [item.to_dict() for item in items],
-        "untracked_items": [item.to_dict() for item in extras],
+        "untracked_items": [item.to_dict() for item in untracked],
+        "verified_local_items": [item.to_dict() for item in verified_local],
+        "stale_verification_items": [item.to_dict() for item in stale_verifications],
+        "orphaned_verification_items": [item.to_dict() for item in orphaned_verifications],
+        "trusted_entries": trusted_entries,
         "errors": parse_errors,
     }
 
@@ -565,6 +798,9 @@ def write_audit_report(root: Path, result: dict[str, Any], path: Path | None = N
 __all__ = [
     "audit_original_ui",
     "audit_release_integrity",
+    "load_local_integrity_trust",
+    "verify_local_integrity_file",
+    "revoke_local_integrity_verification",
     "audit_documentation",
     "audit_localization",
     "run_system_audit",

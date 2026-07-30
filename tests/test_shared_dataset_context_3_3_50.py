@@ -141,11 +141,11 @@ def test_report_contract_accepts_primary_dataset_and_group_column() -> None:
 
 
 def test_sample_clustering_report_uses_grouped_dataset_with_group_id(tmp_path) -> None:
-    from tests.test_guided_report_builder_3_3_30 import _workspace
     from ankieterm_blocks.models import ExecutionMode, RuntimeStatus
     from ankieterm_blocks.runtime import ProjectRuntime
     from ankieterm_blocks.samples import SAMPLE_PROJECT_IDS
     from ankieterm_blocks.storage import ArtifactRepository, ExecutionRepository
+    from tests.test_guided_report_builder_3_3_30 import _workspace
 
     library, projects, _editor, _validator = _workspace(tmp_path)
     artifacts = ArtifactRepository(projects)

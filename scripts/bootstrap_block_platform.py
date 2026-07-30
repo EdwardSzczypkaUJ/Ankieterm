@@ -15,7 +15,6 @@ def main() -> int:
     from ankieterm_blocks.models import ExecutionMode
     from ankieterm_blocks.runtime import ProjectRuntime
     from ankieterm_blocks.samples import SAMPLE_PROJECT_IDS, install_samples
-    from ankieterm_blocks.testing import run_interactive_sample_to_ready
     from ankieterm_blocks.storage import (
         ArtifactRepository,
         ExecutionRepository,
@@ -23,6 +22,7 @@ def main() -> int:
         PlatformPaths,
         ProjectRepository,
     )
+    from ankieterm_blocks.testing import run_interactive_sample_to_ready
 
     parser = argparse.ArgumentParser(description="Install and optionally execute Ankieterm 3 generic block examples.")
     parser.add_argument("--base-dir", default=str(ROOT))

@@ -4,7 +4,7 @@ import shutil
 from pathlib import Path
 
 from ankieterm_blocks.graph import GraphEditorService
-from ankieterm_blocks.models import Connection, RuntimeStatus, VersionMode
+from ankieterm_blocks.models import RuntimeStatus, VersionMode
 from ankieterm_blocks.samples import SAMPLE_PROJECT_IDS, install_samples
 from ankieterm_blocks.storage import LibraryRepository, PlatformPaths, ProjectRepository
 

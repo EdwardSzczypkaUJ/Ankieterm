@@ -6,16 +6,20 @@ excludes mutable user state, caches, logs, validation evidence and secrets.
 """
 from __future__ import annotations
 
+# ruff: noqa: E402  # executable script intentionally bootstraps repository root
 import hashlib
 import json
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from core.system_integrity import _is_mutable_or_generated
 from core.version import APP_NAME, APP_VERSION
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def sha256(path: Path) -> str:

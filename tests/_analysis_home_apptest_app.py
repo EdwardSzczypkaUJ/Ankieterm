@@ -4,7 +4,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from ui.panels.integrated_analysis_step_panel import IntegratedAnalysisStepPanel
+from ui.panels.analysis_step_panel import AnalysisStepPanel
 
 
 class State:
@@ -31,4 +31,4 @@ state = State(
         "workflow.selection_kind": "analysis",
     }
 )
-IntegratedAnalysisStepPanel(state).render()
+AnalysisStepPanel(state).render()

@@ -509,7 +509,7 @@ def ports_editor(
         rows,
         key=_key(key_prefix, f"ports::{label}"),
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         disabled=disabled,
         column_config={
             _tr("Artifact type"): st.column_config.SelectboxColumn(options=ARTIFACT_TYPES, required=True),
@@ -566,7 +566,7 @@ def render_preview_dataset(
                     aliases=renamed,
                 )
             )
-        st.dataframe(display_frame, use_container_width=True, hide_index=True)
+        st.dataframe(display_frame, width='stretch', hide_index=True)
 
 
 def _source_type_for_name(name: str, configured: str = "auto") -> str:
@@ -859,7 +859,7 @@ def _data_source_editor(
         records = list(result.get("records") or [])
         if not records and isinstance(frame, pd.DataFrame):
             records = frame.head(100).where(pd.notna(frame.head(100)), None).to_dict(orient="records")
-        edited = st.data_editor(records, num_rows="dynamic", use_container_width=True, hide_index=True, key=_key(prefix, "source.records"))
+        edited = st.data_editor(records, num_rows="dynamic", width='stretch', hide_index=True, key=_key(prefix, "source.records"))
         result["records"] = edited.to_dict(orient="records") if isinstance(edited, pd.DataFrame) else list(edited or [])
         preview = pd.DataFrame(result["records"]) if result["records"] else None
 
@@ -956,7 +956,7 @@ def _data_source_editor(
         st.caption(_tr("Types are inferred from the file. You can override the logical type before saving the block."))
         schema_table = st.data_editor(
             _schema_rows(preview, result.get("column_types")),
-            use_container_width=True,
+            width='stretch',
             hide_index=True,
             disabled=[_tr("Column"), _tr("Detected pandas type"), _tr("Missing values"), _tr("Distinct values"), _tr("Examples")],
             column_config={_tr("Logical type"): st.column_config.SelectboxColumn(options=DTYPE_OPTIONS[1:])},
@@ -1062,7 +1062,7 @@ def _data_model_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame 
     edited = st.data_editor(
         rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, "model.columns"),
         column_config={
@@ -1115,7 +1115,7 @@ def _column_mapping_editor(config: dict[str, Any], prefix: str, frame: pd.DataFr
     edited = st.data_editor(
         rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, "column_mapping.rows.v2"),
         column_config={
@@ -1159,7 +1159,7 @@ def _column_mapping_editor(config: dict[str, Any], prefix: str, frame: pd.DataFr
                         aliases=renamed or ", ".join(metadata.get("duplicate_target_columns") or []),
                     )
                 )
-            st.dataframe(display_preview, use_container_width=True, hide_index=True)
+            st.dataframe(display_preview, width='stretch', hide_index=True)
     return result
 
 
@@ -1256,7 +1256,7 @@ def _value_mapping_editor(config: dict[str, Any], prefix: str, frame: pd.DataFra
     edited = st.data_editor(
         rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, f"value_mapping.rows.v2::{selected_column}"),
         column_config={
@@ -1299,7 +1299,7 @@ def _value_mapping_editor(config: dict[str, Any], prefix: str, frame: pd.DataFra
             )
         )
         with st.expander(_tr("Configured mapping columns"), expanded=True):
-            st.dataframe(configured, use_container_width=True, hide_index=True)
+            st.dataframe(configured, width='stretch', hide_index=True)
 
     obsolete = [column for column in mappings if column not in columns]
     if obsolete:
@@ -1321,7 +1321,7 @@ def _value_mapping_editor(config: dict[str, Any], prefix: str, frame: pd.DataFra
                     ) or _tr("none"),
                 )
             )
-            st.dataframe(preview.head(100), use_container_width=True, hide_index=True)
+            st.dataframe(preview.head(100), width='stretch', hide_index=True)
     return result
 
 
@@ -1355,7 +1355,7 @@ def _value_mapping_editor_without_frame(config: dict[str, Any], prefix: str) -> 
     edited = st.data_editor(
         rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, "value_mapping.manual_rows.v2"),
         column_config={
@@ -2244,7 +2244,7 @@ def _transform_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame |
             if st.button(
                 f"{icon} {_tr(label)}",
                 key=_key(prefix, f"transform.quick.{kind}"),
-                use_container_width=True,
+                width='stretch',
                 help=_tr(help_text),
             ):
                 operations.append(_default_transform_operation(kind, frame))
@@ -2256,7 +2256,7 @@ def _transform_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame |
             if column.button(
                 f"{icon} {_tr(label)}",
                 key=_key(prefix, f"transform.quick.{kind}"),
-                use_container_width=True,
+                width='stretch',
                 help=_tr(help_text),
             ):
                 operations.append(_default_transform_operation(kind, frame))
@@ -2267,7 +2267,7 @@ def _transform_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame |
         if st.button(
             f"✨ {_tr('Build a sensible missing-value plan automatically')}",
             key=_key(prefix, "transform.quick.smart_missing"),
-            use_container_width=True,
+            width='stretch',
         ):
             operations.extend(_smart_missing_value_operations(frame))
             _store_transform_draft(state_key, operations)
@@ -2283,7 +2283,7 @@ def _transform_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame |
     if st.button(
         f"＋ {_tr('Add operation')}",
         key=_key(prefix, "transform.add.button"),
-        use_container_width=True,
+        width='stretch',
     ):
         operations.append(_default_transform_operation(kind_to_add, frame))
         _store_transform_draft(state_key, operations)
@@ -2333,24 +2333,24 @@ def _transform_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame |
                         )
                     )
                 with actions[1]:
-                    if st.button("↑", key=_key(prefix, f"transform.{operation_id}.up"), help=_tr("Move up"), disabled=index == 0, use_container_width=True):
+                    if st.button("↑", key=_key(prefix, f"transform.{operation_id}.up"), help=_tr("Move up"), disabled=index == 0, width='stretch'):
                         operations[index - 1], operations[index] = operations[index], operations[index - 1]
                         _store_transform_draft(state_key, operations)
                         _safe_rerun()
                 with actions[2]:
-                    if st.button("↓", key=_key(prefix, f"transform.{operation_id}.down"), help=_tr("Move down"), disabled=index >= len(operations) - 1, use_container_width=True):
+                    if st.button("↓", key=_key(prefix, f"transform.{operation_id}.down"), help=_tr("Move down"), disabled=index >= len(operations) - 1, width='stretch'):
                         operations[index + 1], operations[index] = operations[index], operations[index + 1]
                         _store_transform_draft(state_key, operations)
                         _safe_rerun()
                 with actions[3]:
-                    if st.button("⧉", key=_key(prefix, f"transform.{operation_id}.duplicate"), help=_tr("Duplicate"), use_container_width=True):
+                    if st.button("⧉", key=_key(prefix, f"transform.{operation_id}.duplicate"), help=_tr("Duplicate"), width='stretch'):
                         duplicate = deepcopy(operation)
                         duplicate["operation_id"] = f"op-{uuid4().hex[:12]}"
                         operations.insert(index + 1, duplicate)
                         _store_transform_draft(state_key, operations)
                         _safe_rerun()
                 with actions[4]:
-                    if st.button("✕", key=_key(prefix, f"transform.{operation_id}.remove"), help=_tr("Remove"), use_container_width=True):
+                    if st.button("✕", key=_key(prefix, f"transform.{operation_id}.remove"), help=_tr("Remove"), width='stretch'):
                         operations.pop(index)
                         _store_transform_draft(state_key, operations)
                         _safe_rerun()
@@ -2396,10 +2396,10 @@ def _transform_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame |
             before_tab, after_tab, audit_tab = st.tabs([_tr("Before"), _tr("After"), _tr("Operation audit")])
             with before_tab:
                 display, _ = dataframe_for_display(sample.head(200))
-                st.dataframe(display, use_container_width=True, hide_index=True)
+                st.dataframe(display, width='stretch', hide_index=True)
             with after_tab:
                 display, _ = dataframe_for_display(transformed.head(200))
-                st.dataframe(display, use_container_width=True, hide_index=True)
+                st.dataframe(display, width='stretch', hide_index=True)
             with audit_tab:
                 audit_rows: list[dict[str, Any]] = []
                 for item in list(metadata.get("operations") or []):
@@ -2416,7 +2416,7 @@ def _transform_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame |
                             _tr("Error"): item.get("error", ""),
                         }
                     )
-                st.dataframe(pd.DataFrame(audit_rows), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(audit_rows), width='stretch', hide_index=True)
                 failed = [item for item in metadata.get("operations", []) if item.get("status") == "SKIPPED_ERROR"]
                 if failed:
                     st.warning(
@@ -2441,7 +2441,7 @@ def _transform_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame |
                 }
                 for column in frame.columns
             ]
-            st.dataframe(pd.DataFrame(quality_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(quality_rows), width='stretch', hide_index=True)
             st.caption(_tr("Duplicate rows: {count}", count=int(frame.duplicated().sum())))
 
     operations = _store_transform_draft(state_key, operations)
@@ -2567,7 +2567,7 @@ def _filter_editor_without_frame(config: dict[str, Any], prefix: str) -> dict[st
         _tr("Apply SQL to Condition Tree"),
         key=_key(prefix, "filter.configuration_only.apply_sql"),
         type="primary",
-        use_container_width=True,
+        width='stretch',
     ):
         try:
             tree = ensure_tree(sql_to_tree(sql_text, columns=None))
@@ -2578,7 +2578,7 @@ def _filter_editor_without_frame(config: dict[str, Any], prefix: str) -> dict[st
     if restore_col.button(
         _tr("Restore SQL from current tree"),
         key=_key(prefix, "filter.configuration_only.restore_sql"),
-        use_container_width=True,
+        width='stretch',
     ):
         st.session_state[_key(prefix, "filter.configuration_only.sql")] = tree_to_select(tree)
         st.session_state[_key(prefix, "filter.configuration_only.nl")] = tree_to_natural(tree)
@@ -2614,7 +2614,7 @@ def _aggregation_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame
     edited = st.data_editor(
         rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, "aggregation.rows"),
         column_config={
@@ -2665,7 +2665,7 @@ def _join_editor(config: dict[str, Any], prefix: str, frames: Mapping[str, pd.Da
             }
             for name in names
         ],
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
     )
     st.caption(
@@ -2860,10 +2860,10 @@ def _join_editor(config: dict[str, Any], prefix: str, frames: Mapping[str, pd.Da
 
     if lineage_rows:
         st.markdown(f"#### {_tr('JOIN plan and cardinality')}")
-        st.dataframe(lineage_rows, use_container_width=True, hide_index=True)
+        st.dataframe(lineage_rows, width='stretch', hide_index=True)
     if preview_error is None and steps:
         with st.expander(_tr("Final JOIN preview"), expanded=True):
-            st.dataframe(accumulated.head(200), use_container_width=True, hide_index=True)
+            st.dataframe(accumulated.head(200), width='stretch', hide_index=True)
     return result
 
 
@@ -2911,7 +2911,7 @@ def _join_editor_without_frames(config: dict[str, Any], prefix: str) -> dict[str
     edited = st.data_editor(
         rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, "join.manual.steps"),
         column_config={
@@ -3018,7 +3018,7 @@ def _form_schema_editor(config: dict[str, Any], prefix: str, workspace_dir: Path
             generate_label,
             key=_key(prefix, "form.ai_generate"),
             type="primary",
-            use_container_width=True,
+            width='stretch',
             disabled=assistant_mode == "manual",
         ):
             if not goal.strip():
@@ -3101,7 +3101,7 @@ def _form_schema_editor(config: dict[str, Any], prefix: str, workspace_dir: Path
     edited_sections = st.data_editor(
         section_rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, f"form.sections.{revision}"),
         column_config={_tr("Enabled"): st.column_config.CheckboxColumn(), _tr("Order"): st.column_config.NumberColumn(step=10)},
@@ -3164,7 +3164,7 @@ def _form_schema_editor(config: dict[str, Any], prefix: str, workspace_dir: Path
         f"➕ {add_label}",
         key=_key(prefix, "form.add_question"),
         type="primary",
-        use_container_width=True,
+        width='stretch',
     ):
         used_ids = {str(item.get("field_id") or "") for item in fields if isinstance(item, Mapping)}
         counter = len(fields) + 1
@@ -3266,7 +3266,7 @@ def _form_schema_editor(config: dict[str, Any], prefix: str, workspace_dir: Path
                     _tr("Move up"),
                     key=_key(prefix, f"form.question.{revision}.{field_id}.up"),
                     disabled=index == 0,
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     fields[index - 1], fields[index] = fields[index], fields[index - 1]
                     st.session_state[fields_key] = fields
@@ -3276,7 +3276,7 @@ def _form_schema_editor(config: dict[str, Any], prefix: str, workspace_dir: Path
                     _tr("Move down"),
                     key=_key(prefix, f"form.question.{revision}.{field_id}.down"),
                     disabled=index >= len(fields) - 1,
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     fields[index + 1], fields[index] = fields[index], fields[index + 1]
                     st.session_state[fields_key] = fields
@@ -3285,7 +3285,7 @@ def _form_schema_editor(config: dict[str, Any], prefix: str, workspace_dir: Path
                 if b3.button(
                     _tr("Duplicate"),
                     key=_key(prefix, f"form.question.{revision}.{field_id}.duplicate"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     duplicate = deepcopy(field)
                     duplicate["field_id"] = f"{field_id}_copy_{len(fields) + 1}"
@@ -3297,7 +3297,7 @@ def _form_schema_editor(config: dict[str, Any], prefix: str, workspace_dir: Path
                 if b4.button(
                     _tr("Delete"),
                     key=_key(prefix, f"form.question.{revision}.{field_id}.delete"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     fields.pop(index)
                     st.session_state[fields_key] = fields
@@ -3336,7 +3336,7 @@ def _form_schema_editor(config: dict[str, Any], prefix: str, workspace_dir: Path
         edited_fields = st.data_editor(
             field_rows,
             num_rows="dynamic",
-            use_container_width=True,
+            width='stretch',
             hide_index=True,
             key=_key(prefix, f"form.fields.{revision}"),
             column_config={
@@ -3401,7 +3401,7 @@ def _form_rules_editor(config: dict[str, Any], prefix: str) -> dict[str, Any]:
     edited = st.data_editor(
         rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, "form_rules.rows"),
         column_config={
@@ -3576,7 +3576,7 @@ def _collector_editor(config: dict[str, Any], prefix: str) -> dict[str, Any]:
         edited = st.data_editor(
             responses,
             num_rows="dynamic",
-            use_container_width=True,
+            width='stretch',
             hide_index=True,
             key=_key(prefix, "collector.responses"),
         )
@@ -3768,7 +3768,7 @@ def _preliminary_assessment_editor(
     edited = st.data_editor(
         criteria_rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, "assessment.criteria"),
         column_config={
@@ -3820,7 +3820,7 @@ def _preliminary_assessment_editor(
     thresholds = st.data_editor(
         threshold_rows,
         num_rows="dynamic",
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         key=_key(prefix, "assessment.thresholds"),
     )
@@ -3855,7 +3855,7 @@ def _preliminary_assessment_editor(
                 )
                 if column in preview.columns
             ]
-            st.dataframe(preview[display_columns].head(25), use_container_width=True, hide_index=True)
+            st.dataframe(preview[display_columns].head(25), width='stretch', hide_index=True)
         except Exception as exc:
             st.warning(f"{_tr('Assessment preview is unavailable')}: {exc}")
     return result
@@ -4394,7 +4394,7 @@ def _grouping_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | 
                     if unavailable_quality:
                         st.caption(_tr("Unavailable quality measures: {details}", details="; ".join(unavailable_quality)))
                     st.markdown(f"##### {_tr('Group sizes')}")
-                    st.dataframe(group_counts, use_container_width=True, hide_index=True)
+                    st.dataframe(group_counts, width='stretch', hide_index=True)
                     if fitted.search_results:
                         search_rows = [
                             {
@@ -4407,12 +4407,12 @@ def _grouping_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | 
                             for item in fitted.search_results
                         ]
                         st.markdown(f"##### {_tr('Automatic group-count search')}")
-                        st.dataframe(search_rows, use_container_width=True, hide_index=True)
+                        st.dataframe(search_rows, width='stretch', hide_index=True)
                     st.markdown(f"##### {_tr('Grouped data preview')}")
                     display_preview, _display_aliases = dataframe_for_display(preview_result.head(100))
                     st.dataframe(
                         display_preview,
-                        use_container_width=True,
+                        width='stretch',
                         hide_index=True,
                     )
                     st.success(_tr("The preview completed successfully. Save parameters to use this configuration in the project."))
@@ -4729,7 +4729,7 @@ def _matching_editor(
             if st.button(
                 _tr("Calculate preview now"),
                 key=_key(prefix, "matching.preview.run"),
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     from .matching import rank_queries_against_candidates, rank_record_pairs
@@ -4804,7 +4804,7 @@ def _matching_editor(
                     st.error(str(exc))
             preview = st.session_state.get(_key(prefix, "matching.preview.result"))
             if isinstance(preview, pd.DataFrame):
-                st.dataframe(preview.head(100), use_container_width=True, hide_index=True)
+                st.dataframe(preview.head(100), width='stretch', hide_index=True)
                 st.caption(_tr("Preview rows: {rows}", rows=len(preview)))
     return result
 
@@ -4955,7 +4955,7 @@ def _chart_quick_table_editor(
     edited = st.data_editor(
         frame,
         key=_key(prefix, f"chart.quick_table.{key_suffix}.{revision}"),
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         num_rows="fixed",
         column_order=column_order,
@@ -5040,7 +5040,7 @@ def _chart_spec_expander_editor(
             key=f"{key_root}.orientation",
         )
         item["top_n"] = int(core7.number_input(_tr("Top N"), min_value=1, max_value=1000, step=1, value=max(1, min(1000, int(item.get("top_n") or 20))), key=f"{key_root}.top_n"))
-        if st.button(_tr("Synchronize these detailed parameters with the quick table"), key=f"{key_root}.sync", type="primary", use_container_width=True):
+        if st.button(_tr("Synchronize these detailed parameters with the quick table"), key=f"{key_root}.sync", type="primary", width='stretch'):
             action = "sync"
         st.markdown(f"##### {_tr('Axis titles, legend and interpretation')}")
         title1, title2, title3 = st.columns(3)
@@ -5056,10 +5056,10 @@ def _chart_spec_expander_editor(
         item["color_mode"] = legend3.selectbox(_tr("Color interpretation"), color_modes, index=_index(color_modes, str(item.get("color_mode") or "auto")), key=f"{key_root}.color_mode")
         item["explanation"] = st.text_area(_tr("Description / interpretation used in the report"), value=str(item.get("explanation") or ""), key=f"{key_root}.explanation")
         action_cols = st.columns(4)
-        if action_cols[0].button(_tr("Move up"), key=f"{key_root}.up", disabled=index == 0, use_container_width=True): action = "up"
-        if action_cols[1].button(_tr("Move down"), key=f"{key_root}.down", use_container_width=True): action = "down"
-        if action_cols[2].button(_tr("Duplicate chart"), key=f"{key_root}.duplicate", use_container_width=True): action = "duplicate"
-        if action_cols[3].button(_tr("Remove chart"), key=f"{key_root}.remove", use_container_width=True): action = "remove"
+        if action_cols[0].button(_tr("Move up"), key=f"{key_root}.up", disabled=index == 0, width='stretch'): action = "up"
+        if action_cols[1].button(_tr("Move down"), key=f"{key_root}.down", width='stretch'): action = "down"
+        if action_cols[2].button(_tr("Duplicate chart"), key=f"{key_root}.duplicate", width='stretch'): action = "duplicate"
+        if action_cols[3].button(_tr("Remove chart"), key=f"{key_root}.remove", width='stretch'): action = "remove"
         if isinstance(frame, pd.DataFrame) and bool(item.get("enabled", True)):
             try:
                 from survey_studio.charts import ChartService
@@ -5074,7 +5074,7 @@ def _chart_spec_expander_editor(
                     height=max(320, min(1000, int(chart_height or 520))),
                     margin={"l": 45, "r": 25, "t": 70, "b": 105},
                 )
-                st.plotly_chart(figure, use_container_width=True, key=f"{key_root}.preview")
+                st.plotly_chart(figure, width='stretch', key=f"{key_root}.preview")
             except Exception as exc:
                 st.warning(_tr("Chart preview is not available yet: {error}", error=exc))
     item["orientation"] = normalize_chart_orientation(item.get("orientation"), chart_type=item.get("chart_type"))
@@ -5226,7 +5226,7 @@ def _chart_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | Non
             if recommend_col.button(
                 _tr("Generate deterministic chart proposals"),
                 key=_key(prefix, "chart.local_suggest"),
-                use_container_width=True,
+                width='stretch',
             ):
                 local = service.recommend(frame, max_charts=int(result["maximum_chart_count"]))
                 completion = complete_chart_plan(
@@ -5256,7 +5256,7 @@ def _chart_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | Non
             if ai_col.button(
                 _tr("Generate chart proposals with AI"),
                 key=_key(prefix, "chart.ai_suggest"),
-                use_container_width=True,
+                width='stretch',
                 disabled=assistant_mode in {"manual", "local"},
             ):
                 if assistant_mode == "ai_required" and not ai_service.available:
@@ -5385,7 +5385,7 @@ def _chart_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | Non
                         )
                         st.plotly_chart(
                             figure,
-                            use_container_width=True,
+                            width='stretch',
                             key=_key(prefix, f"chart.proposal_figure.{suggestion_revision}.{preview_index}"),
                         )
                     except Exception as exc:
@@ -5399,7 +5399,7 @@ def _chart_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | Non
                     _tr("Replace chart set with selected proposals"),
                     key=_key(prefix, "chart.apply_plan.replace"),
                     type="primary",
-                    use_container_width=True,
+                    width='stretch',
                     disabled=not bool(selected_specs),
                 ):
                     try:
@@ -5428,7 +5428,7 @@ def _chart_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | Non
                 if append_col.button(
                     _tr("Append selected proposals to current charts"),
                     key=_key(prefix, "chart.apply_plan.append"),
-                    use_container_width=True,
+                    width='stretch',
                     disabled=not bool(selected_specs),
                 ):
                     try:
@@ -5532,7 +5532,7 @@ def _chart_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | Non
         if local_col.button(
             _tr("Build a complete local chart set"),
             key=_key(prefix, "chart.collection.local"),
-            use_container_width=True,
+            width='stretch',
             disabled=not isinstance(frame, pd.DataFrame),
         ):
             from survey_studio.charts import ChartService
@@ -5553,7 +5553,7 @@ def _chart_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | Non
         if blank_col.button(
             _tr("Add a blank chart"),
             key=_key(prefix, "chart.collection.add_blank"),
-            use_container_width=True,
+            width='stretch',
         ):
             blank = {
                 "enabled": True,
@@ -5579,7 +5579,7 @@ def _chart_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | Non
         if clear_col.button(
             _tr("Clear chart set"),
             key=_key(prefix, "chart.collection.clear"),
-            use_container_width=True,
+            width='stretch',
             disabled=not bool(edited_specs),
         ):
             st.session_state[seed_key] = []
@@ -5728,7 +5728,7 @@ def render_report_type_setup(
         _tr("Apply recommended settings for this report type"),
         key=_key(prefix, f"report.type_preset.apply.{selected_report_type}"),
         type="primary",
-        use_container_width=True,
+        width='stretch',
     ):
         try:
             from ankieterm_blocks.report_design import apply_report_type_defaults
@@ -6037,7 +6037,7 @@ def _report_editor(
         edited = st.data_editor(
             rows,
             num_rows="dynamic",
-            use_container_width=True,
+            width='stretch',
             hide_index=True,
             key=_key(prefix, "report.sections"),
             column_config={_tr("Enabled"): st.column_config.CheckboxColumn(), _tr("Order"): st.column_config.NumberColumn(step=10)},
@@ -6105,7 +6105,7 @@ def _report_editor(
         edited_custom = st.data_editor(
             custom,
             num_rows="dynamic",
-            use_container_width=True,
+            width='stretch',
             hide_index=True,
             key=_key(prefix, "report.custom_blocks"),
             column_config={
@@ -6207,7 +6207,7 @@ def _report_editor(
                     _tr("Generate evidence-based narrative"),
                     key=_key(prefix, "report.generate_narrative"),
                     type="primary",
-                    use_container_width=True,
+                    width='stretch',
                     disabled=assistant_mode == "manual",
                 ):
                     try:
@@ -6355,7 +6355,7 @@ def _report_editor(
                     }
                     for index, item in enumerate(report_charts)
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
             st.caption(
@@ -6403,7 +6403,7 @@ def _report_editor(
         if add_report_chart_col.button(
             _tr("Add a report-local chart"),
             key=_key(prefix, "report.chart.add_blank"),
-            use_container_width=True,
+            width='stretch',
         ):
             blank = {
                 "enabled": True,
@@ -6430,7 +6430,7 @@ def _report_editor(
             _tr("Clear report-local charts"),
             key=_key(prefix, "report.chart.clear"),
             disabled=not bool(report_charts),
-            use_container_width=True,
+            width='stretch',
         ):
             st.session_state[report_chart_seed_key] = []
             st.session_state[_key(prefix, "report.charts_revision")] = charts_revision + 1
@@ -6451,7 +6451,7 @@ def _report_editor(
                 if c1.button(
                     _tr("Add local chart recommendations"),
                     key=_key(prefix, "report.local_charts"),
-                    use_container_width=True,
+                    width='stretch',
                     disabled=assistant_mode == "manual",
                 ):
                     try:
@@ -6489,7 +6489,7 @@ def _report_editor(
                 if c2.button(
                     _tr("Plan report charts with AI"),
                     key=_key(prefix, "report.ai_charts"),
-                    use_container_width=True,
+                    width='stretch',
                     disabled=assistant_mode not in {"ai_preferred", "ai_required"},
                 ):
                     try:
@@ -6626,7 +6626,7 @@ def _report_editor(
                         }
                         for item in issues
                     ],
-                    use_container_width=True,
+                    width='stretch',
                     hide_index=True,
                 )
             else:
@@ -6635,7 +6635,7 @@ def _report_editor(
             if fix1.button(
                 _tr("Fill missing evidence-based instructions"),
                 key=_key(prefix, "report.quality.fill_missing"),
-                use_container_width=True,
+                width='stretch',
                 disabled=not bool(issues),
             ):
                 from ankieterm_blocks.report_quality import apply_report_quality_preset
@@ -6647,7 +6647,7 @@ def _report_editor(
             if fix2.button(
                 _tr("Replace all section instructions with the evidence-based preset"),
                 key=_key(prefix, "report.quality.replace"),
-                use_container_width=True,
+                width='stretch',
             ):
                 from ankieterm_blocks.report_quality import apply_report_quality_preset
 
@@ -6791,7 +6791,7 @@ def _report_editor(
                     _tr("Generate complete report design"),
                     key=_key(prefix, "report.design.generate"),
                     type="primary",
-                    use_container_width=True,
+                    width='stretch',
                     disabled=not bool(design_goal.strip() or preset_key),
                 ):
                     request = ReportDesignRequest(
@@ -6974,7 +6974,7 @@ def _render_column_mapping_assistance_review(
         row["confidence_pct"] = round(float(row.pop("confidence", 0.0)) * 100.0)
     edited = st.data_editor(
         rows,
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         num_rows="fixed",
         key=_key(context.key_prefix, f"ai_assistance.review.{token}.column_mapping"),
@@ -7038,7 +7038,7 @@ def _render_value_mapping_assistance_review(
         row["current_mapped_value"] = compact_display(row.get("current_mapped_value"))
     edited = st.data_editor(
         rows,
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         num_rows="fixed",
         key=_key(context.key_prefix, f"ai_assistance.review.{token}.value_mapping"),
@@ -7096,7 +7096,7 @@ def _render_data_model_assistance_review(
     )
     edited = st.data_editor(
         rows,
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
         num_rows="fixed",
         key=_key(context.key_prefix, f"ai_assistance.review.{token}.data_model"),
@@ -7212,7 +7212,7 @@ def _render_generic_assistance_change(
             else:
                 proposed_col.write(" · ".join(compact_display(value) for value in proposed) or "—")
         else:
-            proposed_col.dataframe(records_for_table(proposed), use_container_width=True, hide_index=True)
+            proposed_col.dataframe(records_for_table(proposed), width='stretch', hide_index=True)
             st.caption(
                 _tr(
                     "This structured proposal will be transferred to the normal block editor, where every parameter remains editable before Save parameters."
@@ -7474,7 +7474,7 @@ def _render_inline_ai_provider_setup(
                 _tr("Enable OpenAI using the detected key"),
                 key=_key(context.key_prefix, "ai_provider.enable_detected_openai"),
                 type="primary",
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     save_ai_provider_configuration(
@@ -7564,7 +7564,7 @@ def _render_inline_ai_provider_setup(
             _tr("Save and activate this provider"),
             key=_key(context.key_prefix, f"ai_provider.save.{token}"),
             type="primary",
-            use_container_width=True,
+            width='stretch',
         ):
             if provider != "disabled" and not str(model or "").strip():
                 st.error(_tr("Enter a model name before enabling the provider."))
@@ -7767,7 +7767,7 @@ def _render_ai_assistance_panel_body(context: "BlockEditorContext") -> dict[str,
         if quick_cols[0].button(
             _tr("Use local assistance for this block"),
             key=_key(context.key_prefix, "ai_assistance.quick_local"),
-            use_container_width=True,
+            width='stretch',
         ):
             st.session_state[pending_mode_key] = "local"
             _safe_rerun()
@@ -7780,7 +7780,7 @@ def _render_ai_assistance_panel_body(context: "BlockEditorContext") -> dict[str,
                 _tr("Use configured AI for this block"),
                 key=_key(context.key_prefix, "ai_assistance.quick_ai"),
                 type="primary",
-                use_container_width=True,
+                width='stretch',
             ):
                 st.session_state[pending_mode_key] = "ai_preferred"
                 _safe_rerun()
@@ -7813,17 +7813,17 @@ def _render_ai_assistance_panel_body(context: "BlockEditorContext") -> dict[str,
         _tr("Generate a configuration proposal"),
         key=_key(context.key_prefix, "ai_assistance.generate"),
         type="primary" if effective_mode != "manual" else "secondary",
-        use_container_width=True,
+        width='stretch',
     )
     validate_clicked = actions[1].button(
         _tr("Validate current settings"),
         key=_key(context.key_prefix, "ai_assistance.validate"),
-        use_container_width=True,
+        width='stretch',
     )
     clear_clicked = actions[2].button(
         _tr("Clear proposal"),
         key=_key(context.key_prefix, "ai_assistance.clear"),
-        use_container_width=True,
+        width='stretch',
     )
 
     plan_key = _key(context.key_prefix, "ai_assistance.plan")
@@ -7968,7 +7968,7 @@ def _render_ai_assistance_panel_body(context: "BlockEditorContext") -> dict[str,
                     _tr("Apply selected suggestions to the editor draft"),
                     key=_key(context.key_prefix, "ai_assistance.apply"),
                     type="primary",
-                    use_container_width=True,
+                    width='stretch',
                     disabled=(not selected_changes) or persisted_changed,
                 ):
                     try:
@@ -8037,7 +8037,7 @@ def _render_ai_assistance_panel_body(context: "BlockEditorContext") -> dict[str,
                 if discard_col.button(
                     _tr("Discard proposal"),
                     key=_key(context.key_prefix, "ai_assistance.discard"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     st.session_state.pop(plan_key, None)
                     _safe_rerun()
@@ -8055,10 +8055,10 @@ def _render_ai_assistance_panel_body(context: "BlockEditorContext") -> dict[str,
                 attempts_by_id[identifier] = dict(item)
         if attempts_by_id:
             st.markdown(f"##### {_tr('Generation, validation and Apply attempts')}")
-            st.dataframe(list(attempts_by_id.values())[-100:], use_container_width=True, hide_index=True)
+            st.dataframe(list(attempts_by_id.values())[-100:], width='stretch', hide_index=True)
         if persisted_records:
             st.markdown(f"##### {_tr('Applied and saved AI disclosure')}")
-            st.dataframe(persisted_records, use_container_width=True, hide_index=True)
+            st.dataframe(persisted_records, width='stretch', hide_index=True)
         if not attempts_by_id and not persisted_records:
             st.caption(_tr("No assistance attempt has been recorded yet."))
 
@@ -8182,7 +8182,7 @@ class BaseBlockEditor(ABC):
                 }
             )
         st.markdown(f"#### {_tr('Input data')}")
-        st.dataframe(rows, use_container_width=True, hide_index=True)
+        st.dataframe(rows, width='stretch', hide_index=True)
         if self.show_primary_preview and isinstance(context.frame, pd.DataFrame):
             render_preview_dataset(context.frame, title="Input data preview")
 

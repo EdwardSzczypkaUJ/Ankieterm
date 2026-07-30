@@ -1,0 +1,38 @@
+{
+  "block_type": "transform",
+  "category": "transformations",
+  "definition_id": "def_ai_customer_transform",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-29T10:51:27.650845+00:00",
+  "name": "AI Example — przygotowanie klientów",
+  "versions": [
+    {
+      "modified_at": "2026-07-29T10:51:27.643937+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-29T10:51:27.646917+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ],
+  "default_config": {
+    "ai_assistance": {
+      "mode": "inherit",
+      "context_scope": "profile",
+      "last_error": "",
+      "last_source": "none",
+      "last_provider": "",
+      "last_model": "",
+      "allow_runtime_ai": false
+    }
+  },
+  "metadata": {
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  }
+}

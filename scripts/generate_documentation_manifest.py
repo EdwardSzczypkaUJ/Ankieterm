@@ -1,7 +1,8 @@
-from __future__ import annotations
-
 """Generate a human-readable documentation inventory from the current registry."""
 
+from __future__ import annotations
+
+# ruff: noqa: E402  # executable script intentionally bootstraps repository root
 import json
 import re
 import sys

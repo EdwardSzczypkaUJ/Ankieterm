@@ -13,7 +13,6 @@ from ankieterm_blocks.chart_design import (
 from survey_studio.charts import ChartService
 from survey_studio.domain import ChartSpec
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 

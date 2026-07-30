@@ -7,6 +7,7 @@ from typing import Any
 import streamlit as st
 
 from ankieterm_blocks.ai_assistance import CONTEXT_SCOPES, MODE_LABELS
+from ankieterm_blocks.ai_demo import evaluate_ai_demo_readiness
 from ankieterm_blocks.graph import GraphExporter, GraphValidator, SelectionCoordinator
 from ankieterm_blocks.models import (
     DefinitionStatus,
@@ -25,6 +26,11 @@ from ankieterm_blocks.storage import (
     ProjectRepository,
 )
 from core.app_state import AppState
+from core.ai_provider_config import (
+    provider_snapshot,
+    resolve_ai_env_path,
+    save_ai_provider_configuration,
+)
 from core.i18n import _tr
 from core.entity_i18n import instance_display_name, project_display_description, project_display_name
 from ui.panels.base_panel import BasePanel
@@ -143,7 +149,7 @@ class ProjectWorkspacePanel(BasePanel):
         if st.button(
             _tr("Retry project workspace"),
             key=self._k(f"retry-storage::{operation}"),
-            use_container_width=True,
+            width='stretch',
         ):
             self._rerun()
 
@@ -157,7 +163,7 @@ class ProjectWorkspacePanel(BasePanel):
             )
         )
         with st.expander(_tr("Inaccessible project-storage items"), expanded=False):
-            st.dataframe(list(issues), use_container_width=True, hide_index=True)
+            st.dataframe(list(issues), width='stretch', hide_index=True)
 
     @staticmethod
     def _rerun() -> None:
@@ -272,7 +278,7 @@ class ProjectWorkspacePanel(BasePanel):
             key=self._k("project-import-submit"),
             disabled=uploaded is None,
             type="primary",
-            use_container_width=True,
+            width='stretch',
         ):
             try:
                 raw = uploaded.getvalue() if uploaded is not None else b""
@@ -291,7 +297,7 @@ class ProjectWorkspacePanel(BasePanel):
                 self._rerun()
             except Exception as exc:
                 st.error(str(exc))
-        if cancel_col.button(_tr("Cancel"), key=self._k("cancel-import"), use_container_width=True):
+        if cancel_col.button(_tr("Cancel"), key=self._k("cancel-import"), width='stretch'):
             selected = str(self.state.get(self._SELECTED_KEY, "") or "")
             if selected and self.projects.get(selected) is not None:
                 self._navigate_to_project(selected)
@@ -329,7 +335,7 @@ class ProjectWorkspacePanel(BasePanel):
             icon = st.text_input(_tr("Icon"), value="🧩" if source is None else source.icon, max_chars=4)
             submitted = st.form_submit_button(_tr("Create working project"), type="primary")
         cancel_col, _ = st.columns([1, 3])
-        if cancel_col.button(_tr("Cancel"), key=self._k("cancel-create"), use_container_width=True):
+        if cancel_col.button(_tr("Cancel"), key=self._k("cancel-create"), width='stretch'):
             selected = str(self.state.get(self._SELECTED_KEY, "") or "")
             if selected and self.projects.get(selected) is not None:
                 self._navigate_to_project(selected)
@@ -379,6 +385,177 @@ class ProjectWorkspacePanel(BasePanel):
                 st.warning("\n".join(f"• {item}" for item in health.reasons))
             else:
                 st.caption(" · ".join(health.reasons))
+
+    def _render_ai_demo_readiness(self, project: ProjectGraph) -> None:
+        """Show and configure the real external-AI prerequisite for AI demos.
+
+        Report-template quality and live model quality are deliberately shown as
+        different concepts.  A project marked as an AI demo never presents a
+        deterministic fallback as evidence of external-model quality.
+        """
+
+        readiness = evaluate_ai_demo_readiness(project)
+        if not readiness.is_ai_example:
+            return
+
+        st.markdown(f"#### 🧠 {_tr('Live AI demonstration readiness')}")
+        st.caption(
+            _tr(
+                "This project is intended to evaluate a configured external AI provider. "
+                "Its Report Quality score measures the report template and evidence rules, not the quality of a model response."
+            )
+        )
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric(_tr("AI demo mode"), _tr("External AI required") if readiness.requires_external_provider else _tr("AI optional"))
+        c2.metric(_tr("Provider"), readiness.provider or "disabled")
+        c3.metric(_tr("Model"), readiness.model or "—")
+        c4.metric(_tr("Readiness"), _tr("READY") if readiness.configured else _tr("CONFIGURATION REQUIRED"))
+
+        if readiness.configured:
+            st.success(
+                _tr(
+                    "External AI is configured for this project. The report runtime and block-level Generate actions may use {provider} / {model}.",
+                    provider=readiness.provider,
+                    model=readiness.model or "—",
+                )
+            )
+        else:
+            st.error(
+                _tr(
+                    "This AI demonstration is blocked until an external provider is configured. "
+                    "It will not silently replace AI with the deterministic local method."
+                )
+            )
+            st.caption(readiness.detail)
+
+        try:
+            snapshot = provider_snapshot(resolve_ai_env_path())
+        except Exception as exc:
+            st.error(_tr("The AI provider configuration could not be read: {error}", error=exc))
+            return
+
+        with st.expander(
+            f"🔑 {_tr('Configure and verify the external AI provider')}",
+            expanded=not readiness.configured,
+        ):
+            st.caption(
+                _tr(
+                    "The configuration is global for the whole Ankieterm installation. Credentials are stored only in .env or the process environment and are never copied into a project."
+                )
+            )
+            provider_options = ["openai", "ollama"]
+            provider_default = snapshot.provider if snapshot.provider in provider_options else "openai"
+            provider = st.selectbox(
+                _tr("AI provider"),
+                provider_options,
+                index=provider_options.index(provider_default),
+                key=self._k(f"ai-demo-provider::{project.project_id}"),
+            )
+            model = st.text_input(
+                _tr("Model"),
+                value=snapshot.model or ("gpt-4.1-mini" if provider == "openai" else "llama3.1:8b"),
+                key=self._k(f"ai-demo-model::{project.project_id}"),
+            )
+            temperature = st.slider(
+                _tr("Temperature"),
+                min_value=0.0,
+                max_value=2.0,
+                value=float(snapshot.temperature),
+                step=0.05,
+                key=self._k(f"ai-demo-temperature::{project.project_id}"),
+            )
+            api_key = ""
+            base_url = snapshot.openai_base_url
+            ollama_host = snapshot.ollama_host
+            if provider == "openai":
+                api_key = st.text_input(
+                    _tr("OpenAI API key"),
+                    value="",
+                    type="password",
+                    placeholder=_tr("Leave empty to keep the key already stored or supplied by the environment."),
+                    key=self._k(f"ai-demo-api-key::{project.project_id}"),
+                )
+                base_url = st.text_input(
+                    _tr("OpenAI-compatible base URL"),
+                    value=snapshot.openai_base_url or "https://api.openai.com/v1",
+                    key=self._k(f"ai-demo-base-url::{project.project_id}"),
+                )
+            else:
+                ollama_host = st.text_input(
+                    _tr("Ollama host"),
+                    value=snapshot.ollama_host or "http://localhost:11434",
+                    key=self._k(f"ai-demo-ollama-host::{project.project_id}"),
+                )
+
+            save_col, test_col = st.columns(2)
+            if save_col.button(
+                _tr("Save and activate this provider"),
+                key=self._k(f"ai-demo-save-provider::{project.project_id}"),
+                type="primary",
+                width='stretch',
+            ):
+                try:
+                    saved = save_ai_provider_configuration(
+                        provider=provider,
+                        model=str(model or "").strip(),
+                        temperature=float(temperature),
+                        openai_api_key=str(api_key or "").strip(),
+                        openai_base_url=str(base_url or "").strip(),
+                        ollama_host=str(ollama_host or "").strip(),
+                        env_path=snapshot.env_path,
+                    )
+                    st.success(
+                        _tr(
+                            "AI provider settings were saved: {provider} / {model}.",
+                            provider=saved.provider,
+                            model=saved.model or "—",
+                        )
+                    )
+                    self._rerun()
+                except Exception as exc:
+                    st.error(_tr("The AI provider settings could not be saved: {error}", error=exc))
+
+            if test_col.button(
+                _tr("Test the configured AI provider"),
+                key=self._k(f"ai-demo-test-provider::{project.project_id}"),
+                width='stretch',
+            ):
+                try:
+                    from survey_studio.ai import AIService
+
+                    service = AIService()
+                    if not service.available:
+                        raise RuntimeError(_tr("The provider is not available after configuration."))
+                    with st.spinner(_tr("Testing a structured AI response...")):
+                        plan = service.plan_block_configuration(
+                            implementation="passthrough",
+                            request=(
+                                "Connectivity test. Return a short summary and no configuration changes. "
+                                "Do not include secrets."
+                            ),
+                            current_config={"name": "ai-provider-test"},
+                            config_schema={
+                                "type": "object",
+                                "properties": {"name": {"type": "string"}},
+                                "additionalProperties": False,
+                            },
+                            context={"columns": [], "record_count": 0},
+                        )
+                    st.success(
+                        _tr(
+                            "The external AI provider returned a valid structured response: {summary}",
+                            summary=str(plan.summary or "OK"),
+                        )
+                    )
+                except Exception as exc:
+                    st.error(_tr("The external AI provider test failed: {error}", error=exc))
+
+        st.info(
+            _tr(
+                "After the provider is ready, open a block and use Generate → Review → Apply → Save to evaluate design assistance. "
+                "Run project evaluates runtime AI in the Report block. No local fallback is accepted in these AI LIVE examples."
+            )
+        )
 
     def _render_project_ai_policy(self, project: ProjectGraph) -> None:
         st.markdown(f"#### 🤖 {_tr('Project assistance and AI policy')}")
@@ -456,7 +633,7 @@ class ProjectWorkspacePanel(BasePanel):
             if st.button(
                 _tr("Start a new draft from the published project"),
                 key=self._k(f"project-start-draft::{project.project_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     self.manager.mark_project_draft(
@@ -511,7 +688,7 @@ class ProjectWorkspacePanel(BasePanel):
                     submit = st.form_submit_button(
                         _tr("Publish project revision"),
                         type="primary",
-                        use_container_width=True,
+                        width='stretch',
                     )
                 if submit:
                     try:
@@ -551,7 +728,7 @@ class ProjectWorkspacePanel(BasePanel):
                     }
                     for item in releases
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
             selected_revision = st.selectbox(
@@ -570,7 +747,7 @@ class ProjectWorkspacePanel(BasePanel):
                 file_name=f"{project.project_id}.r{selected.revision}.release.json",
                 mime="application/json",
                 key=self._k(f"download-release::{project.project_id}::{selected.revision}"),
-                use_container_width=True,
+                width='stretch',
             )
             try:
                 release_bundle = self.projects.build_release_bundle(project.project_id, selected.revision)
@@ -586,12 +763,12 @@ class ProjectWorkspacePanel(BasePanel):
                     file_name=f"{project.project_id}.r{selected.revision}.published.zip",
                     mime="application/zip",
                     key=self._k(f"download-release-bundle::{project.project_id}::{selected.revision}"),
-                    use_container_width=True,
+                    width='stretch',
                 )
             if d3.button(
                 _tr("Restore this revision as a new draft"),
                 key=self._k(f"restore-release::{project.project_id}::{selected.revision}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     self.manager.restore_release_as_draft(project.project_id, selected.revision)
@@ -636,12 +813,13 @@ class ProjectWorkspacePanel(BasePanel):
                                 key=self._k(
                                     f"download-release-asset::{project.project_id}::{selected.revision}::{index}"
                                 ),
-                                use_container_width=True,
+                                width='stretch',
                             )
 
     def _render_overview(self, entry: ProjectCatalogEntry) -> None:
         project = entry.project
         self._render_health(entry)
+        self._render_ai_demo_readiness(project)
         self._render_publication(project)
         if project.status != RuntimeStatus.ARCHIVED:
             self._render_project_ai_policy(project)
@@ -669,7 +847,7 @@ class ProjectWorkspacePanel(BasePanel):
                 _tr("Edit graph directly"),
                 key=self._k(f"template-direct-graph::{project.project_id}"),
                 type="primary",
-                use_container_width=True,
+                width='stretch',
             ):
                 self._select(
                     project.project_id,
@@ -681,7 +859,7 @@ class ProjectWorkspacePanel(BasePanel):
             if action2.button(
                 _tr("Edit with forms directly"),
                 key=self._k(f"template-direct-forms::{project.project_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self._select(
                     project.project_id,
@@ -693,7 +871,7 @@ class ProjectWorkspacePanel(BasePanel):
             if action3.button(
                 _tr("Create and open backup copy"),
                 key=self._k(f"template-copy::{project.project_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     clone = self.manager.duplicate(project.project_id, name=copy_name)
@@ -732,7 +910,7 @@ class ProjectWorkspacePanel(BasePanel):
             if not is_archived and st.button(
                 _tr("Duplicate project"),
                 key=self._k(f"duplicate::{project.project_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     clone = self.manager.duplicate(project.project_id)
@@ -746,7 +924,7 @@ class ProjectWorkspacePanel(BasePanel):
                 if st.button(
                     _tr("Restore project"),
                     key=self._k(f"restore::{project.project_id}"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     try:
                         restored = self.manager.restore(project.project_id)
@@ -758,7 +936,7 @@ class ProjectWorkspacePanel(BasePanel):
                 if st.button(
                     _tr("Archive project"),
                     key=self._k(f"archive::{project.project_id}"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     try:
                         archived = self.manager.archive(project.project_id)
@@ -773,7 +951,7 @@ class ProjectWorkspacePanel(BasePanel):
                 file_name=f"{project.project_id}.project.json",
                 mime="application/json",
                 key=self._k(f"project-export::{project.project_id}"),
-                use_container_width=True,
+                width='stretch',
             )
 
         if is_archived:
@@ -873,7 +1051,7 @@ class ProjectWorkspacePanel(BasePanel):
                 if st.button(
                     _tr("Create backup copy before editing"),
                     key=self._k(f"template-backup-{target_view}::{project.project_id}"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     try:
                         clone = self.manager.duplicate(project.project_id, name=copy_name)
@@ -954,7 +1132,7 @@ class ProjectWorkspacePanel(BasePanel):
                     }
                     for issue in validation.issues
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
         else:
@@ -994,7 +1172,7 @@ class ProjectWorkspacePanel(BasePanel):
                     }
                     for run in runs
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
         else:
@@ -1018,7 +1196,7 @@ class ProjectWorkspacePanel(BasePanel):
                     }
                     for artifact in artifacts
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
         else:
@@ -1026,7 +1204,7 @@ class ProjectWorkspacePanel(BasePanel):
         if project.public_outputs:
             st.dataframe(
                 [output.model_dump(mode="json") for output in project.public_outputs.values()],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
 
@@ -1038,7 +1216,7 @@ class ProjectWorkspacePanel(BasePanel):
                 )
             )
             with st.expander(_tr("Project-storage initialisation details"), expanded=False):
-                st.dataframe(list(self._bootstrap_access_issues), use_container_width=True, hide_index=True)
+                st.dataframe(list(self._bootstrap_access_issues), width='stretch', hide_index=True)
 
         try:
             entries = self.manager.catalog(include_archived=True)

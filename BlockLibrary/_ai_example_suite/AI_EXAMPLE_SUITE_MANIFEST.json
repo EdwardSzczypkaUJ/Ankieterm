@@ -1,0 +1,110 @@
+{
+  "suite_version": "1.1-live-ai",
+  "target": "Ankieterm 3.3.54",
+  "definitions": [
+    "def_ai_customer_chart",
+    "def_ai_customer_export",
+    "def_ai_customer_grouping",
+    "def_ai_customer_matching",
+    "def_ai_customer_model",
+    "def_ai_customer_report",
+    "def_ai_customer_source",
+    "def_ai_customer_transform",
+    "def_ai_matching_chart",
+    "def_ai_matching_report",
+    "def_ai_ops_aggregation",
+    "def_ai_ops_chart",
+    "def_ai_ops_model",
+    "def_ai_ops_report",
+    "def_ai_ops_source",
+    "def_ai_ops_transform",
+    "def_ai_quality_chart",
+    "def_ai_quality_model",
+    "def_ai_quality_report",
+    "def_ai_quality_source",
+    "def_ai_quality_transform"
+  ],
+  "projects": [
+    {
+      "project_id": "project_ai_customer_segmentation",
+      "name": "AI LIVE — segmentacja klientów i raport evidence-based",
+      "description": "Form-free AI-ready pipeline: dane klientów → preprocessing → KMeans → dashboard → raport jakości 100 → eksport.",
+      "instances": 7,
+      "connections": 8,
+      "run_status": "CONFIGURATION_REQUIRED_UNTIL_EXTERNAL_AI_IS_READY",
+      "report_preview": "previews/project_ai_customer_segmentation_report.html",
+      "graph_svg": "graphs/project_ai_customer_segmentation.svg",
+      "graph_mermaid": "graphs/project_ai_customer_segmentation.mmd",
+      "live_ai_required": true,
+      "local_fallback_accepted": false
+    },
+    {
+      "project_id": "project_ai_data_quality_audit",
+      "name": "AI LIVE — audyt jakości danych przed i po naprawie",
+      "description": "Form-free AI-ready pipeline porównujący dane surowe i oczyszczone, dashboard i raport jakości 100.",
+      "instances": 5,
+      "connections": 6,
+      "run_status": "CONFIGURATION_REQUIRED_UNTIL_EXTERNAL_AI_IS_READY",
+      "report_preview": "previews/project_ai_data_quality_audit_report.html",
+      "graph_svg": "graphs/project_ai_data_quality_audit.svg",
+      "graph_mermaid": "graphs/project_ai_data_quality_audit.mmd",
+      "live_ai_required": true,
+      "local_fallback_accepted": false
+    },
+    {
+      "project_id": "project_ai_operational_kpi",
+      "name": "AI LIVE — operacyjny raport KPI bez formularza",
+      "description": "Dane operacyjne → obliczenia KPI → agregacja → dashboard → evidence-based raport AI-ready.",
+      "instances": 6,
+      "connections": 7,
+      "run_status": "CONFIGURATION_REQUIRED_UNTIL_EXTERNAL_AI_IS_READY",
+      "report_preview": "previews/project_ai_operational_kpi_report.html",
+      "graph_svg": "graphs/project_ai_operational_kpi.svg",
+      "graph_mermaid": "graphs/project_ai_operational_kpi.mmd",
+      "live_ai_required": true,
+      "local_fallback_accepted": false
+    },
+    {
+      "project_id": "project_ai_customer_matching_no_form",
+      "name": "AI LIVE — matching klienta bez formularza",
+      "description": "Stały profil klienta w konfiguracji → ranking similar/complementary/mixed → dashboard → raport quality 100.",
+      "instances": 6,
+      "connections": 6,
+      "run_status": "CONFIGURATION_REQUIRED_UNTIL_EXTERNAL_AI_IS_READY",
+      "report_preview": "previews/project_ai_customer_matching_no_form_report.html",
+      "graph_svg": "graphs/project_ai_customer_matching_no_form.svg",
+      "graph_mermaid": "graphs/project_ai_customer_matching_no_form.mmd",
+      "live_ai_required": true,
+      "local_fallback_accepted": false
+    }
+  ],
+  "quality_scores": {
+    "def_ai_customer_report": 100,
+    "def_ai_matching_report": 100,
+    "def_ai_ops_report": 100,
+    "def_ai_quality_report": 100
+  },
+  "data_files": [
+    {
+      "path": "data/AI_CUSTOMER_SEGMENTATION.csv",
+      "bytes": 40272,
+      "sha256": "d95f1881d6cd8920e0e5b0a3153b14f1b9299fe2f4b81f3466d9079419eed41f"
+    },
+    {
+      "path": "data/AI_DATA_QUALITY_AUDIT.csv",
+      "bytes": 25349,
+      "sha256": "1f0cb5a7bd9b6c54e43bbe4c98d19ce71cf6b3cf4e50c8afe8b0f014db7f8ce1"
+    },
+    {
+      "path": "data/AI_OPERATIONAL_KPI.csv",
+      "bytes": 25162,
+      "sha256": "29209526ff720231d383df8a10c3e70946d844ad455caa10c8e3e24447bcf5bf"
+    }
+  ],
+  "ai_execution_policy": {
+    "project_default": "ai_required",
+    "requires_external_provider": true,
+    "allow_local_fallback": false,
+    "quality_score_meaning": "The 100/100 score is report-template quality. Live AI quality is evaluated only after a successful external-provider run."
+  }
+}

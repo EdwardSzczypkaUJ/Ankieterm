@@ -678,7 +678,7 @@ class DataModelerStepPanel(BasePanel):
                 self,
                 label="Use recommended fields",
                 widget_id="projection.recommended",
-                use_container_width=True,
+                width='stretch',
             ):
                 projection = self._default_projection(base_dataset_id, dataset_info)
                 self.state.set(self._k("projection"), projection)
@@ -688,7 +688,7 @@ class DataModelerStepPanel(BasePanel):
                 self,
                 label="Add all answer fields",
                 widget_id="projection.answers",
-                use_container_width=True,
+                width='stretch',
             ):
                 fields = list(info.get("answer_columns") or [])
                 existing = {str(row.get("source") or "") for row in projection}
@@ -705,7 +705,7 @@ class DataModelerStepPanel(BasePanel):
                 self,
                 label="Add technical metadata",
                 widget_id="projection.metadata",
-                use_container_width=True,
+                width='stretch',
             ):
                 fields = list(info.get("technical_columns") or [])
                 existing = {str(row.get("source") or "") for row in projection}
@@ -722,7 +722,7 @@ class DataModelerStepPanel(BasePanel):
                 self,
                 label="Clear projection",
                 widget_id="projection.clear",
-                use_container_width=True,
+                width='stretch',
             ):
                 self.state.set(self._k("projection"), [])
                 self._clear_bucket("projection")

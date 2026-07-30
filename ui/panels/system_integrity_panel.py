@@ -9,7 +9,12 @@ import streamlit as st
 
 from core import status as S
 from core.i18n import _tr
-from core.system_integrity import run_system_audit, write_audit_report
+from core.system_integrity import (
+    revoke_local_integrity_verification,
+    run_system_audit,
+    verify_local_integrity_file,
+    write_audit_report,
+)
 from core.version import APP_NAME, APP_VERSION
 from ui.widgets import Widgets as W
 
@@ -52,6 +57,10 @@ class SystemIntegrityPanel(BasePanel):
             "UNEXPECTED_CHANGE": "❌",
             "MISSING": "❌",
             "EXACT": "✅",
+            "VERIFIED_LOCAL": "🔐",
+            "VERIFIED_LOCAL_OVERRIDE": "🔐",
+            "VERIFICATION_STALE": "❌",
+            "VERIFICATION_ORPHANED": "⚠️",
             "MODIFIED": "❌",
             "UNTRACKED": "⚠️",
             "CURRENT": "✅",
@@ -92,8 +101,9 @@ class SystemIntegrityPanel(BasePanel):
         with cols[2]:
             summary = release["summary"]
             st.metric(
-                _tr("Release files exact"),
-                f"{summary.get('exact', 0)}/{summary.get('tracked', 0)}",
+                _tr("Release files exact / locally verified"),
+                f"{summary.get('exact', 0)} + {summary.get('verified_local', 0)}",
+                help=_tr("Exact release files plus administrator-verified local fingerprints."),
             )
         with cols[3]:
             summary = documentation["summary"]
@@ -130,8 +140,14 @@ class SystemIntegrityPanel(BasePanel):
             if item.get("status") in {"UNEXPECTED_CHANGE", "MISSING"}:
                 issues.append({"Area": "Original UI", "Status": item["status"], "Item": item["path"], "Details": item.get("reason", "")})
         for item in release.get("items", []):
-            if item.get("status") in {"MODIFIED", "MISSING"}:
+            if item.get("status") in {"MODIFIED", "MISSING", "VERIFICATION_STALE"}:
                 issues.append({"Area": "Release", "Status": item["status"], "Item": item["path"], "Details": item.get("reason", "")})
+        for item in release.get("untracked_items", []):
+            issues.append({"Area": "Release", "Status": item["status"], "Item": item["path"], "Details": item.get("reason", "")})
+        for item in release.get("stale_verification_items", []):
+            issues.append({"Area": "Release", "Status": item["status"], "Item": item["path"], "Details": item.get("reason", "")})
+        for item in release.get("orphaned_verification_items", []):
+            issues.append({"Area": "Release", "Status": item["status"], "Item": item["path"], "Details": item.get("reason", "")})
         for item in documentation.get("required_items", []):
             if item.get("status") != "CURRENT":
                 issues.append({"Area": "Documentation", "Status": item["status"], "Item": item["path"], "Details": "; ".join(item.get("issues") or [])})
@@ -169,7 +185,7 @@ class SystemIntegrityPanel(BasePanel):
             )
         if issues:
             W.header(self, "Items requiring attention", icon="⚠️", level=4)
-            st.dataframe(pd.DataFrame(issues), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(issues), width='stretch', hide_index=True)
         else:
             st.info(_tr("No blocking integrity, documentation or localization issues were found."))
 
@@ -214,7 +230,7 @@ class SystemIntegrityPanel(BasePanel):
                     _tr("Original SHA-256"): item.get("expected_sha256", "")[:16],
                 }
             )
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width='stretch', hide_index=True)
         with st.expander(_tr("How to interpret this result"), expanded=False):
             st.markdown(
                 _tr(
@@ -232,29 +248,37 @@ class SystemIntegrityPanel(BasePanel):
         W.caption(
             self,
             "This check compares the installation with FILE_MANIFEST_SHA256.txt. Mutable user state, logs, "
-            "cache, responses and project workspaces are excluded from release integrity.",
+            "cache, responses and project workspaces are excluded. Local files such as .env can be explicitly "
+            "verified by an administrator using a SHA-256 fingerprint.",
         )
-        cols = st.columns(4)
-        for column, (label, value) in zip(
-            cols,
-            [
-                ("Exact", summary.get("exact", 0)),
-                ("Modified", summary.get("modified", 0)),
-                ("Missing", summary.get("missing", 0)),
-                ("Untracked", summary.get("untracked", 0)),
-            ],
-        ):
+
+        flash_key = self._session_key("local_trust_flash")
+        flash = st.session_state.pop(flash_key, None)
+        if flash:
+            level, message = flash
+            getattr(st, level)(_tr(message))
+
+        cols = st.columns(6)
+        metrics = [
+            ("Exact", summary.get("exact", 0)),
+            ("Locally verified", summary.get("verified_local", 0)),
+            ("Modified", summary.get("modified", 0)),
+            ("Missing", summary.get("missing", 0)),
+            ("Untracked", summary.get("untracked", 0)),
+            ("Verification stale", summary.get("verification_stale", 0)),
+        ]
+        for column, (label, value) in zip(cols, metrics):
             with column:
                 st.metric(_tr(label), value)
 
         only_problems = st.checkbox(
-            _tr("Show only modified, missing and untracked files"),
+            _tr("Show only modified, missing, untracked and stale files"),
             value=True,
             key=self._session_key("release_problems_only"),
         )
         rows = []
         for item in audit.get("items", []):
-            if only_problems and item["status"] == "EXACT":
+            if only_problems and item["status"] in {"EXACT", "VERIFIED_LOCAL_OVERRIDE"}:
                 continue
             rows.append(
                 {
@@ -262,23 +286,164 @@ class SystemIntegrityPanel(BasePanel):
                     _tr("Path"): item["path"],
                     _tr("Size"): item.get("size_bytes", 0),
                     _tr("Current SHA-256"): item.get("actual_sha256", "")[:16],
-                    _tr("Expected SHA-256"): item.get("expected_sha256", "")[:16],
+                    _tr("Expected / verified SHA-256"): item.get("expected_sha256", "")[:16],
+                    _tr("Explanation"): item.get("reason", ""),
                 }
             )
-        for item in audit.get("untracked_items", []):
-            rows.append(
+        for group in ("untracked_items", "stale_verification_items", "orphaned_verification_items"):
+            for item in audit.get(group, []):
+                rows.append(
+                    {
+                        _tr("Status"): self._decorate_status(item["status"]),
+                        _tr("Path"): item["path"],
+                        _tr("Size"): item.get("size_bytes", 0),
+                        _tr("Current SHA-256"): item.get("actual_sha256", "")[:16],
+                        _tr("Expected / verified SHA-256"): item.get("expected_sha256", "")[:16],
+                        _tr("Explanation"): item.get("reason", ""),
+                    }
+                )
+        if rows:
+            st.dataframe(pd.DataFrame(rows), width='stretch', hide_index=True)
+        else:
+            st.success(_tr("All tracked release files match the release manifest or an administrator-verified local fingerprint."))
+
+        verified_rows = []
+        for item in audit.get("verified_local_items", []):
+            verified_rows.append(
                 {
                     _tr("Status"): self._decorate_status(item["status"]),
                     _tr("Path"): item["path"],
-                    _tr("Size"): item.get("size_bytes", 0),
                     _tr("Current SHA-256"): item.get("actual_sha256", "")[:16],
-                    _tr("Expected SHA-256"): "",
+                    _tr("Reason"): item.get("reason", ""),
                 }
             )
-        if rows:
-            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
-        else:
-            st.success(_tr("All tracked release files match the installed release manifest."))
+        for item in audit.get("items", []):
+            if item.get("status") == "VERIFIED_LOCAL_OVERRIDE":
+                verified_rows.append(
+                    {
+                        _tr("Status"): self._decorate_status(item["status"]),
+                        _tr("Path"): item["path"],
+                        _tr("Current SHA-256"): item.get("actual_sha256", "")[:16],
+                        _tr("Reason"): item.get("reason", ""),
+                    }
+                )
+        if verified_rows:
+            W.header(self, "Administrator-verified local files", icon="🔐", level=4)
+            st.dataframe(pd.DataFrame(verified_rows), width='stretch', hide_index=True)
+
+        with st.expander(_tr("Verify a local file or local override"), expanded=bool(audit.get("untracked_items") or audit.get("stale_verification_items"))):
+            st.info(
+                _tr(
+                    "The registry stores only the relative path, SHA-256 fingerprint, reason and audit metadata. "
+                    "It never stores the contents of .env, API keys or other secrets."
+                )
+            )
+            candidates: dict[str, dict[str, Any]] = {}
+            for item in audit.get("items", []):
+                if item.get("status") in {"MODIFIED", "VERIFICATION_STALE"} and item.get("actual_sha256"):
+                    candidates[item["path"]] = item
+            for group in ("untracked_items", "stale_verification_items"):
+                for item in audit.get(group, []):
+                    if item.get("actual_sha256"):
+                        candidates[item["path"]] = item
+
+            if candidates:
+                options = sorted(candidates)
+                selected = st.selectbox(
+                    _tr("File to verify"),
+                    options=options,
+                    format_func=lambda value: f"{value} · {candidates[value].get('status', '')}",
+                    key=self._session_key("trust_candidate"),
+                )
+                default_reason = (
+                    "Local environment and AI provider configuration."
+                    if Path(selected).name == ".env"
+                    else "Administrator-reviewed local installation file or override."
+                )
+                reason = st.text_input(
+                    _tr("Verification reason"),
+                    value=_tr(default_reason),
+                    key=self._session_key(f"trust_reason:{selected}"),
+                )
+                approved_by = st.text_input(
+                    _tr("Verified by"),
+                    value="administrator",
+                    key=self._session_key("trust_approved_by"),
+                )
+                confirmation = st.checkbox(
+                    _tr("I reviewed this file and approve its current SHA-256 fingerprint."),
+                    value=False,
+                    key=self._session_key(f"trust_confirm:{selected}"),
+                )
+                st.caption(
+                    _tr(
+                        "Verification applies only to the current fingerprint. A later file change is reported as VERIFICATION_STALE until it is reviewed again."
+                    )
+                )
+                if st.button(
+                    _tr("Verify current file fingerprint"),
+                    disabled=not confirmation or not str(reason).strip(),
+                    width='stretch',
+                    key=self._session_key("trust_verify"),
+                ):
+                    try:
+                        verify_local_integrity_file(
+                            self.root,
+                            selected,
+                            reason=str(reason),
+                            approved_by=str(approved_by or "administrator"),
+                        )
+                    except (OSError, ValueError) as exc:
+                        st.error(_tr("The file could not be verified: {error}").format(error=str(exc)))
+                    else:
+                        st.session_state.pop(self._session_key("result"), None)
+                        st.session_state[flash_key] = ("success", "The current file fingerprint was added to local verification.")
+                        st.rerun()
+            else:
+                st.success(_tr("There are no modified, untracked or stale files available for verification."))
+
+        trusted_entries = audit.get("trusted_entries") or {}
+        if trusted_entries:
+            with st.expander(_tr("Manage local verifications"), expanded=False):
+                trusted_path = st.selectbox(
+                    _tr("Verified file"),
+                    options=sorted(trusted_entries),
+                    format_func=lambda value: f"{value} · {trusted_entries[value].get('category', 'LOCAL_FILE')}",
+                    key=self._session_key("trust_revoke_path"),
+                )
+                entry = trusted_entries[trusted_path]
+                st.caption(
+                    _tr("Verified at: {time} · by: {name} · reason: {reason}").format(
+                        time=entry.get("approved_at_utc", ""),
+                        name=entry.get("approved_by", ""),
+                        reason=entry.get("reason", ""),
+                    )
+                )
+                if st.button(
+                    _tr("Revoke local verification"),
+                    type="secondary",
+                    width='stretch',
+                    key=self._session_key("trust_revoke"),
+                ):
+                    try:
+                        revoke_local_integrity_verification(self.root, trusted_path)
+                    except (OSError, ValueError) as exc:
+                        st.error(_tr("The verification could not be revoked: {error}").format(error=str(exc)))
+                    else:
+                        st.session_state.pop(self._session_key("result"), None)
+                        st.session_state[flash_key] = ("success", "The local file verification was revoked.")
+                        st.rerun()
+
+        with st.expander(_tr("How local verification affects integrity status"), expanded=False):
+            st.markdown(
+                _tr(
+                    "- **EXACT**: matches the immutable release manifest.\n"
+                    "- **VERIFIED_LOCAL**: an additional local file such as `.env` matches an administrator-approved fingerprint.\n"
+                    "- **VERIFIED_LOCAL_OVERRIDE**: a tracked release file differs, but its current fingerprint was explicitly approved locally.\n"
+                    "- **VERIFICATION_STALE**: an approved file changed and must be reviewed again.\n"
+                    "- Local verification does not change the separate Original UI baseline classification."
+                )
+            )
 
     def _render_documentation(self, result: dict[str, Any]) -> None:
         audit = result["documentation"]
@@ -314,7 +479,7 @@ class SystemIntegrityPanel(BasePanel):
                     _tr("Issues"): "; ".join(item.get("issues") or []),
                 }
             )
-        st.dataframe(pd.DataFrame(required_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(required_rows), width='stretch', hide_index=True)
 
         W.header(self, "Outdated and historical documentation", icon="🗄️", level=4)
         catalog_filter = st.multiselect(
@@ -337,7 +502,7 @@ class SystemIntegrityPanel(BasePanel):
                 }
             )
         if catalog_rows:
-            st.dataframe(pd.DataFrame(catalog_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(catalog_rows), width='stretch', hide_index=True)
         else:
             st.info(_tr("No documents match the selected classes."))
 
@@ -391,7 +556,7 @@ class SystemIntegrityPanel(BasePanel):
             )
         if critical_rows:
             st.error(_tr("Critical localization coverage is incomplete."))
-            st.dataframe(pd.DataFrame(critical_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(critical_rows), width='stretch', hide_index=True)
         else:
             st.success(_tr("All critical About, package and administrator strings are translated."))
 
@@ -408,7 +573,7 @@ class SystemIntegrityPanel(BasePanel):
                     _tr("Placeholder / quality errors"): item.get("placeholder_or_quality_errors", 0),
                 }
             )
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width='stretch', hide_index=True)
 
         language_options = sorted(languages, key=lambda value: (value != "polski", value.casefold()))
         selected = (
@@ -430,7 +595,7 @@ class SystemIntegrityPanel(BasePanel):
                 + [{_tr("Status"): _tr("Placeholder / quality error"), _tr("Source phrase"): key} for key in item.get("quality_error_keys", [])]
             )
             if detail_rows:
-                st.dataframe(pd.DataFrame(detail_rows), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(detail_rows), width='stretch', hide_index=True)
             else:
                 st.success(_tr("No missing or invalid static UI phrases were found for this language."))
 
@@ -455,7 +620,7 @@ class SystemIntegrityPanel(BasePanel):
         with top_right:
             refresh = st.button(
                 _tr("Run validation now"),
-                use_container_width=True,
+                width='stretch',
                 key=self._session_key("refresh"),
             )
 
@@ -496,7 +661,7 @@ class SystemIntegrityPanel(BasePanel):
             data=payload,
             file_name=f"ADMIN_SYSTEM_AUDIT_{APP_VERSION}.json",
             mime="application/json",
-            use_container_width=True,
+            width='stretch',
             key=self._session_key("download"),
         )
         report_path = result.get("report_path")

@@ -1,0 +1,144 @@
+{
+  "author": "Edward Szczypka / Ankieterm AI Example Suite",
+  "block_type": "matching",
+  "category": "matching",
+  "change_note": "Installed from Ankieterm AI example suite",
+  "created_at": "2026-07-29T10:51:27.597815+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "Oceń dobór cech podobieństwa i wyjaśnij wynik bez traktowania rankingu jako oceny człowieka.",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "anchor_features": [
+      "age_band",
+      "region"
+    ],
+    "carry_columns": [
+      "customer_id",
+      "age_band",
+      "education_level",
+      "region",
+      "preferred_channel",
+      "product_interest",
+      "annual_spend",
+      "satisfaction",
+      "churn_risk",
+      "active"
+    ],
+    "complementary_features": [
+      "preferred_channel",
+      "visits_per_month",
+      "support_tickets"
+    ],
+    "exclude_self": true,
+    "feature_columns": [
+      "age_band",
+      "education_level",
+      "region",
+      "preferred_channel",
+      "product_interest",
+      "annual_spend",
+      "visits_per_month",
+      "satisfaction",
+      "churn_risk",
+      "support_tickets",
+      "active"
+    ],
+    "group_column": "",
+    "id_column": "customer_id",
+    "manual_profile": {
+      "active": true,
+      "age_band": "35-44",
+      "annual_spend": 9000,
+      "churn_risk": 0.18,
+      "education_level": "Wyższe",
+      "preferred_channel": "online",
+      "product_interest": "Automatyzacja",
+      "region": "Centralny",
+      "satisfaction": 4.2,
+      "support_tickets": 2,
+      "visits_per_month": 4.0
+    },
+    "manual_profile_id": "CLIENT-AI-001",
+    "manual_profile_name": "Profil klienta do demonstracji",
+    "max_queries": 100,
+    "max_records": 1000,
+    "minimum_score": 0.45,
+    "mixed_similarity_weight": 0.7,
+    "name_column": "",
+    "query_id_column": "",
+    "query_mode": "manual_profile",
+    "query_name_column": "",
+    "same_group_only": false,
+    "selected_record_value": "",
+    "similar_features": [
+      "age_band",
+      "education_level",
+      "region",
+      "product_interest",
+      "annual_spend",
+      "satisfaction",
+      "churn_risk"
+    ],
+    "strategy": "mixed",
+    "top_n_per_record": 12
+  },
+  "definition_id": "def_ai_customer_matching",
+  "description": "Manual profile w konfiguracji, strategia mixed, Top 12 i wyjaśnienia. Nie wymaga formularza.",
+  "implementation": "matching",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "ai_example": true,
+    "catalog_role": "ai_ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "sample": true,
+    "source_project_ids": [
+      "project_ai_customer_matching_no_form"
+    ],
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  },
+  "modified_at": "2026-07-29T10:51:27.601308+00:00",
+  "name": "AI Example — matching klienta bez formularza",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "matching_result",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "matching",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

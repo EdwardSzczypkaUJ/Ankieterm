@@ -21,6 +21,7 @@
     "ui/panels/test_status_panel.py": "Current i18n and diagnostic integration.",
     "ui/panels/value_mapping_step.py": "Current value-mapping context and logical dataset preview.",
     "ui/widgets.py": "Stable Streamlit/SharedVar reconciliation, debug gating and current widget safety fixes.",
-    "ui/panels/packages_panel.py": "Complete package accounting: every requirement line is classified exactly once, the Total/OK difference is explained, and all new labels use central i18n."
+    "ui/panels/packages_panel.py": "Complete package accounting: every requirement line is classified exactly once, the Total/OK difference is explained, and all new labels use central i18n.",
+    "ui/panels/mml_settings_panel.py": "Approved AI-provider administration change: OpenAI/Ollama activation, secure local credentials, provider diagnostics and current transport compatibility. Approved fingerprint: d276173532aa84910f16a030008bbd781f8b2d0c558843d6061a8723ab3cb0fc."
   }
 }

@@ -1,0 +1,58 @@
+{
+  "graph_revision": 0,
+  "layout_version": 4,
+  "mode": "DESIGN",
+  "modified_at": "2026-07-29T10:51:27.830572+00:00",
+  "nodes": {
+    "seg_chart": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 1160.0
+    },
+    "seg_export": {
+      "collapsed": false,
+      "manual": false,
+      "x": 520.0,
+      "y": 1160.0
+    },
+    "seg_group": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 890.0
+    },
+    "seg_model": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 350.0
+    },
+    "seg_report": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 1430.0
+    },
+    "seg_source": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 80.0
+    },
+    "seg_transform": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 620.0
+    }
+  },
+  "project_id": "project_ai_customer_segmentation",
+  "simplified": false,
+  "view_revision": 2,
+  "viewport": {
+    "x": 0.0,
+    "y": 0.0,
+    "zoom": 1.0
+  }
+}

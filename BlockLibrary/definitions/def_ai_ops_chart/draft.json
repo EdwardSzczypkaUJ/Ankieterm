@@ -1,0 +1,172 @@
+{
+  "author": "Edward Szczypka / Ankieterm AI Example Suite",
+  "block_type": "chart",
+  "category": "charts",
+  "change_note": "",
+  "created_at": "2026-07-29T10:51:27.682577+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "Zaproponuj dashboard dla menedżera operacyjnego: trendy, odchylenia od celu, SLA, marża, zwroty i incydenty.",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "ai_goal": "Zaprojektuj evidence-based dashboard KPI z czytelnymi osiami i legendami.",
+    "auto_recommend": true,
+    "chart_height": 520,
+    "dashboard_columns": 2,
+    "dashboard_title": "AI — KPI operacyjne",
+    "maximum_chart_count": 7,
+    "minimum_chart_count": 5,
+    "spec": {
+      "aggregation": "sum",
+      "chart_type": "line",
+      "color": "region",
+      "color_mode": "discrete",
+      "explanation": "Trend przychodu według regionu.",
+      "legend_title": "Region",
+      "title": "Przychód w czasie",
+      "x": "month",
+      "x_axis_title": "Miesiąc",
+      "y": "revenue",
+      "y_axis_title": "Przychód"
+    },
+    "specs": [
+      {
+        "aggregation": "sum",
+        "chart_type": "line",
+        "color": "region",
+        "color_mode": "discrete",
+        "explanation": "Trend przychodu według regionu.",
+        "legend_title": "Region",
+        "title": "Przychód w czasie",
+        "x": "month",
+        "x_axis_title": "Miesiąc",
+        "y": "revenue",
+        "y_axis_title": "Przychód"
+      },
+      {
+        "aggregation": "sum",
+        "chart_type": "bar",
+        "color": "region",
+        "color_mode": "discrete",
+        "explanation": "Regiony powyżej i poniżej celu.",
+        "legend_title": "Region",
+        "title": "Luka względem celu przychodowego",
+        "x": "region",
+        "x_axis_title": "Region",
+        "y": "revenue_gap",
+        "y_axis_title": "Przychód minus cel"
+      },
+      {
+        "aggregation": "sum",
+        "chart_type": "bar",
+        "color": "region",
+        "color_mode": "discrete",
+        "explanation": "Porównanie skumulowanej marży.",
+        "legend_title": "Region",
+        "title": "Marża według regionu",
+        "x": "region",
+        "x_axis_title": "Region",
+        "y": "margin",
+        "y_axis_title": "Marża"
+      },
+      {
+        "aggregation": "mean",
+        "chart_type": "bar",
+        "color": "region",
+        "color_mode": "discrete",
+        "explanation": "Dodatnia wartość oznacza przekroczenie SLA.",
+        "legend_title": "Region",
+        "title": "Średnie opóźnienie względem SLA",
+        "x": "region",
+        "x_axis_title": "Region",
+        "y": "avg_delivery_gap_days",
+        "y_axis_title": "Dni względem SLA"
+      },
+      {
+        "aggregation": "none",
+        "chart_type": "scatter",
+        "color": "region",
+        "color_mode": "discrete",
+        "explanation": "Zależność operacyjna do dalszej analizy, nie dowód przyczynowości.",
+        "legend_title": "Region",
+        "title": "Satysfakcja a incydenty",
+        "x": "incidents",
+        "x_axis_title": "Incydenty",
+        "y": "avg_satisfaction",
+        "y_axis_title": "Średnia satysfakcja"
+      },
+      {
+        "aggregation": "sum",
+        "chart_type": "bar",
+        "color": "region",
+        "color_mode": "discrete",
+        "explanation": "Obciążenie zwrotami według regionu.",
+        "legend_title": "Region",
+        "title": "Zwroty według regionu",
+        "x": "region",
+        "x_axis_title": "Region",
+        "y": "returns",
+        "y_axis_title": "Liczba zwrotów"
+      }
+    ],
+    "visual_style": "vibrant"
+  },
+  "definition_id": "def_ai_ops_chart",
+  "description": "Dashboard KPI z trendem, celami, marżą, SLA, satysfakcją i incydentami.",
+  "implementation": "chart",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "ai_example": true,
+    "catalog_role": "ai_ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "sample": true,
+    "source_project_ids": [
+      "project_ai_operational_kpi"
+    ],
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  },
+  "modified_at": "2026-07-29T10:51:27.691097+00:00",
+  "name": "AI Example — dashboard KPI operacyjnych",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "chart",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "chart",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_ai_ops_chart",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

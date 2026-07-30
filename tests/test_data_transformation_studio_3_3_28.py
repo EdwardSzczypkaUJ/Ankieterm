@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+from pydantic import ValidationError
 
 from ankieterm_blocks.config_contracts import validate_block_config
 from ankieterm_blocks.data_transformations import (
@@ -258,7 +259,7 @@ def test_transform_config_is_strict_but_supports_the_complete_editor_contract() 
         "absolute",
         "parse_datetime",
     ]
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         validate_block_config("transform", {"operations": [], "unknown_setting": True})
 
 

@@ -1,4 +1,4 @@
-# Katalog kontraktów wejścia/wyjścia - Ankieterm Block Platform 3.3.52
+# Katalog kontraktów wejścia/wyjścia - Ankieterm Block Platform 3.3.54
 
 Katalog został wygenerowany z deklaratywnych definicji znajdujących się w `examples/block_platform/catalog/definitions`.
 

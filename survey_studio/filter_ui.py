@@ -9,6 +9,7 @@ RAQB document; no second simplified visual tree is maintained.
 
 from __future__ import annotations
 
+import inspect
 import json
 import re
 from collections.abc import Callable, Mapping
@@ -370,6 +371,64 @@ class RichFilterWorkspace:
             if isinstance(config, Mapping)
         }
 
+    @staticmethod
+    def _planner_accepts_keyword(planner: Callable[..., Any], keyword: str) -> bool:
+        """Return whether a planner supports a keyword without executing it.
+
+        Third-party and older test providers may implement ``plan_filter`` or
+        ``plan_sql`` without the newer ``require_ai`` keyword. The built-in
+        SurveyAI still receives the strict-mode flag.
+        """
+
+        try:
+            parameters = inspect.signature(planner).parameters.values()
+        except (TypeError, ValueError):
+            return True
+        return any(
+            parameter.name == keyword or parameter.kind is inspect.Parameter.VAR_KEYWORD
+            for parameter in parameters
+        )
+
+    def _call_ai_planner(
+        self,
+        planner_name: str,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Any:
+        """Call a modern or legacy planner without masking real TypeErrors."""
+
+        planner = getattr(self.studio.ai, planner_name)
+        call_kwargs = dict(kwargs)
+        if (
+            "require_ai" in call_kwargs
+            and not self._planner_accepts_keyword(planner, "require_ai")
+        ):
+            call_kwargs.pop("require_ai", None)
+        try:
+            return planner(*args, **call_kwargs)
+        except TypeError as exc:
+            message = str(exc)
+            if (
+                "require_ai" in call_kwargs
+                and "require_ai" in message
+                and ("unexpected keyword" in message or "invalid keyword" in message)
+            ):
+                retry_kwargs = dict(call_kwargs)
+                retry_kwargs.pop("require_ai", None)
+                return planner(*args, **retry_kwargs)
+            raise
+
+    def _planner_outcome(self, operation: str) -> dict[str, Any]:
+        """Read SurveyAI outcome metadata without requiring it on adapters."""
+
+        outcomes = getattr(self.studio.ai, "last_operation_outcome", None)
+        if isinstance(outcomes, Mapping):
+            item = outcomes.get(operation)
+            if isinstance(item, Mapping):
+                return dict(item)
+        source = "local" if getattr(self.studio.ai, "available", None) is False else "ai"
+        return {"operation": operation, "source": source, "error": ""}
+
     def _ensure_state(self) -> None:
         st.session_state.setdefault(self.sql_editor_revision_key, 0)
         st.session_state.setdefault(self.component_revision_key, 0)
@@ -419,15 +478,33 @@ class RichFilterWorkspace:
         preserve_sql: str | None = None,
         apply_selection: bool = True,
     ) -> None:
-        st.session_state[self.pending_tree_key] = ensure_tree(tree)
+        normalized = self._remap_tree(ensure_tree(tree))
+
+        # Apply the business selection before st.rerun(). Streamlit AppTest and
+        # a real browser both treat rerun as an execution boundary; deferring
+        # set_selection until the next pass made AI/SQL appear successful while
+        # downstream modules still held the old selection.
+        selection_applied_immediately = False
+        if apply_selection:
+            selection_applied_immediately = self._apply_tree(
+                notify=False,
+                tree=normalized,
+                sql_override=preserve_sql,
+            )
+
+        st.session_state[self.pending_tree_key] = normalized
         st.session_state[self.pending_origin_key] = origin
-        st.session_state[self.pending_apply_key] = bool(apply_selection)
+        # A failed immediate preview may still be retried on the synchronized
+        # pass; a successful one must not duplicate callbacks/events.
+        st.session_state[self.pending_apply_key] = bool(
+            apply_selection and not selection_applied_immediately
+        )
         if preserve_sql is None:
             st.session_state.pop(self.pending_sql_key, None)
         else:
             st.session_state[self.pending_sql_key] = preserve_sql
         st.session_state[self.message_key] = {"level": level, "text": text}
-        rules, groups, depth = tree_counts(ensure_tree(tree))
+        rules, groups, depth = tree_counts(normalized)
         emit(
             "filter.views.synchronize",
             message="Filter views were queued for synchronization.",
@@ -442,6 +519,7 @@ class RichFilterWorkspace:
                 "group_count": groups,
                 "depth": depth,
                 "preserved_sql": preserve_sql is not None,
+                "selection_applied_immediately": selection_applied_immediately,
             },
         )
         st.rerun()
@@ -571,8 +649,18 @@ class RichFilterWorkspace:
     def _preview(self) -> FilterPreview:
         return build_preview(self.studio, self.frame, self.tree)
 
-    def _apply_tree(self, preview: FilterPreview | None = None, *, notify: bool = True) -> bool:
-        preview = preview or self._preview()
+    def _apply_tree(
+        self,
+        preview: FilterPreview | None = None,
+        *,
+        notify: bool = True,
+        tree: dict[str, Any] | None = None,
+        sql_override: str | None = None,
+    ) -> bool:
+        active_tree = self._remap_tree(
+            ensure_tree(tree if tree is not None else self.tree)
+        )
+        preview = preview or build_preview(self.studio, self.frame, active_tree)
         if preview.errors:
             emit(
                 "filter.apply.failed",
@@ -588,21 +676,22 @@ class RichFilterWorkspace:
                 for error in preview.errors:
                     st.error(error)
             return False
-        description = tree_to_natural(self.tree, column_labels=self.column_labels)
+        description = tree_to_natural(active_tree, column_labels=self.column_labels)
+        effective_sql = str(sql_override or preview.sql or tree_to_select(active_tree))
         definition: dict[str, Any] = {
             "mode": "condition_tree",
             "format": "raqb_condition_tree_v1",
-            "tree": self.tree,
-            "sql": preview.sql,
-            "where": tree_to_sql(self.tree),
+            "tree": active_tree,
+            "sql": effective_sql,
+            "where": tree_to_sql(active_tree),
             "natural_language": description,
         }
         try:
-            definition["filter"] = tree_to_filter_group(self.tree).model_dump(mode="json")
+            definition["filter"] = tree_to_filter_group(active_tree).model_dump(mode="json")
         except Exception:
             pass
         self.set_selection(preview.frame, description, definition)
-        rules, groups, depth = tree_counts(self.tree)
+        rules, groups, depth = tree_counts(active_tree)
         emit(
             "filter.applied",
             message="The condition tree was applied to the dataset.",
@@ -1177,12 +1266,13 @@ class RichFilterWorkspace:
                             plan = self.studio.ai.heuristic_filter(request_text, context)
                             outcome = {"operation": "filter", "source": "local", "error": ""}
                         else:
-                            plan = self.studio.ai.plan_filter(
+                            plan = self._call_ai_planner(
+                                "plan_filter",
                                 request_text,
                                 context,
                                 require_ai=self.assistance_mode == "ai_required",
                             )
-                            outcome = dict(self.studio.ai.last_operation_outcome.get("filter") or {})
+                            outcome = self._planner_outcome("filter")
                         st.session_state[self.assistance_outcome_key] = outcome
                         generated = filter_group_to_tree(plan.filter, field_types=self._field_types())
                         unknown = sorted(condition_fields(generated) - set(self.columns))
@@ -1230,13 +1320,14 @@ class RichFilterWorkspace:
                             plan = self.studio.ai.heuristic_sql(request_text, context, table_name="data")
                             outcome = {"operation": "sql", "source": "local", "error": ""}
                         else:
-                            plan = self.studio.ai.plan_sql(
+                            plan = self._call_ai_planner(
+                                "plan_sql",
                                 request_text,
                                 context,
                                 table_name="data",
                                 require_ai=self.assistance_mode == "ai_required",
                             )
-                            outcome = dict(self.studio.ai.last_operation_outcome.get("sql") or {})
+                            outcome = self._planner_outcome("sql")
                         st.session_state[self.assistance_outcome_key] = outcome
                         raw_generated_sql = str(plan.sql or "").strip()
                         generated_sql = normalize_sql_identifiers(raw_generated_sql, self.columns)
@@ -1251,7 +1342,8 @@ class RichFilterWorkspace:
                             if self.assistance_mode == "local":
                                 fallback_plan = self.studio.ai.heuristic_filter(request_text, context)
                             else:
-                                fallback_plan = self.studio.ai.plan_filter(
+                                fallback_plan = self._call_ai_planner(
+                                    "plan_filter",
                                     request_text,
                                     context,
                                     require_ai=self.assistance_mode == "ai_required",

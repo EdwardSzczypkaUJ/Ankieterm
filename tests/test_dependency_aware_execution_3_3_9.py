@@ -6,7 +6,6 @@ from pathlib import Path
 from ankieterm_blocks.models import ExecutionMode, RuntimeStatus
 from ankieterm_blocks.runtime import ProjectRuntime
 from ankieterm_blocks.samples import install_samples
-from ankieterm_blocks.testing import submit_sample_form_response
 from ankieterm_blocks.storage import (
     ArtifactRepository,
     ExecutionRepository,
@@ -14,6 +13,7 @@ from ankieterm_blocks.storage import (
     PlatformPaths,
     ProjectRepository,
 )
+from ankieterm_blocks.testing import submit_sample_form_response
 
 ROOT = Path(__file__).resolve().parents[1]
 

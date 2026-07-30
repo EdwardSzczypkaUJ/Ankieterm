@@ -10,13 +10,12 @@ from ankieterm_blocks.models import PortSpec
 from ankieterm_blocks.source_io import read_configured_source, read_dataset_path
 from survey_studio.source_management import SourceManager
 
-
 SURVEY_LIKE_CSV = (
     "age;edu_level;fav_animals;fav_place;gender\n"
     "<18;Podstawowe;Brak ulubionych;;Kobieta\n"
     "25-34;Średnie;Psy;Nad wodą;Mężczyzna\n"
     "45-54;Wyższe;Psy;W lesie;Mężczyzna\n"
-).encode("utf-8")
+).encode()
 
 
 class _ExecutionStub:
@@ -214,10 +213,10 @@ def test_real_example_files_keep_their_header_and_expected_shapes() -> None:
 
 def test_header_heuristic_does_not_promote_ordinary_categorical_first_record() -> None:
     raw = (
-        "Anna;Krakow;Kobieta\n"
-        "Piotr;Warszawa;Mezczyzna\n"
-        "Ewa;Gdansk;Kobieta\n"
-    ).encode("utf-8")
+        b"Anna;Krakow;Kobieta\n"
+        b"Piotr;Warszawa;Mezczyzna\n"
+        b"Ewa;Gdansk;Kobieta\n"
+    )
     detected = SourceManager.detect_csv_settings(raw)
     assert detected["delimiter"] == ";"
     assert detected["header"] is False

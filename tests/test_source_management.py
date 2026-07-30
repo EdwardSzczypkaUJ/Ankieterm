@@ -196,7 +196,7 @@ def test_managed_source_cannot_be_deleted_from_sources_workspace(tmp_path: Path)
 
 def test_failed_registration_is_atomic_and_leaves_no_orphan(tmp_path: Path) -> None:
     manager = SourceManager(tmp_path)
-    with pytest.raises(Exception):
+    with pytest.raises(SourceManagementError, match="Plik nie istnieje"):
         manager.register_file(
             label="Błędne",
             source_type="csv",

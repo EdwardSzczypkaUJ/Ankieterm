@@ -1,0 +1,38 @@
+{
+  "block_type": "data_source",
+  "category": "data_sources",
+  "definition_id": "def_ai_customer_source",
+  "draft_version": 2,
+  "latest_published_version": 1,
+  "modified_at": "2026-07-29T10:51:27.634014+00:00",
+  "name": "AI Example — syntetyczni klienci 480",
+  "versions": [
+    {
+      "modified_at": "2026-07-29T10:51:27.629969+00:00",
+      "status": "PUBLISHED",
+      "version": 1
+    },
+    {
+      "modified_at": "2026-07-29T10:51:27.631535+00:00",
+      "status": "DRAFT",
+      "version": 2
+    }
+  ],
+  "default_config": {
+    "ai_assistance": {
+      "mode": "inherit",
+      "context_scope": "profile",
+      "last_error": "",
+      "last_source": "none",
+      "last_provider": "",
+      "last_model": "",
+      "allow_runtime_ai": false
+    }
+  },
+  "metadata": {
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  }
+}

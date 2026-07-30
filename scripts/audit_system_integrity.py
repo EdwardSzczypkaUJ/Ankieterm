@@ -1,7 +1,8 @@
-from __future__ import annotations
-
 """Run the administrator originality, release-integrity and documentation audit."""
 
+from __future__ import annotations
+
+# ruff: noqa: E402  # executable script intentionally bootstraps repository root
 import argparse
 import json
 import sys

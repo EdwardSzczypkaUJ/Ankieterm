@@ -138,7 +138,7 @@ def _render_chart_mapping(
         st.markdown(f"##### {index + 1}. {titles[index]}")
         st.plotly_chart(
             figure,
-            use_container_width=True,
+            width='stretch',
             config={
                 "responsive": True,
                 "displaylogo": False,
@@ -316,7 +316,7 @@ def _download_payload(
             file_name=path.name,
             mime=artifact.mime_type,
             key=key,
-            use_container_width=True,
+            width='stretch',
         )
 
 
@@ -357,7 +357,7 @@ def _render_assessment(frame: pd.DataFrame) -> None:
                 "This is a preliminary automated assessment. A human reviewer must confirm the final evaluation."
             )
         )
-    st.dataframe(preview.head(100), use_container_width=True, hide_index=True)
+    st.dataframe(preview.head(100), width='stretch', hide_index=True)
 
 
 def _render_assessment_mapping(payload: Mapping[str, Any]) -> None:
@@ -443,7 +443,7 @@ def render_artifact_preview(
                 st.caption(
                     _tr("Preview: {rows} rows × {columns} columns", rows=len(frame), columns=len(frame.columns))
                 )
-                st.dataframe(frame.head(200), use_container_width=True, hide_index=True)
+                st.dataframe(frame.head(200), width='stretch', hide_index=True)
         elif isinstance(data, Mapping):
             if category == "assessments":
                 _render_assessment_mapping(data)
@@ -466,7 +466,7 @@ def render_artifact_preview(
                         file_name=f"{artifact.artifact_id}.html",
                         mime="text/html",
                         key=f"{key_prefix}::html-native-chart::{artifact.artifact_id}",
-                        use_container_width=True,
+                        width='stretch',
                     )
                 else:
                     _download_payload(
@@ -489,7 +489,7 @@ def render_artifact_preview(
                     file_name=f"{artifact.artifact_id}.html",
                     mime="text/html",
                     key=f"{key_prefix}::html-inline::{artifact.artifact_id}",
-                    use_container_width=True,
+                    width='stretch',
                 )
             elif html_path is not None:
                 html_bytes = html_path.read_bytes()
@@ -504,7 +504,7 @@ def render_artifact_preview(
                     file_name=html_path.name,
                     mime="text/html",
                     key=f"{key_prefix}::html-file::{artifact.artifact_id}",
-                    use_container_width=True,
+                    width='stretch',
                 )
             elif artifact.artifact_type == "form_publication":
                 schema = data.get("schema") if isinstance(data.get("schema"), Mapping) else {}
@@ -530,7 +530,7 @@ def render_artifact_preview(
                     file_name=f"{artifact.artifact_id}.html",
                     mime="text/html",
                     key=f"{key_prefix}::text-html::{artifact.artifact_id}",
-                    use_container_width=True,
+                    width='stretch',
                 )
             else:
                 st.text(data[:12000])

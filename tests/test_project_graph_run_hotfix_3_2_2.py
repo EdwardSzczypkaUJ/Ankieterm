@@ -41,7 +41,8 @@ def test_run_project_screen_has_unique_keys_and_visible_actions(tmp_path: Path) 
     assert "Run whole project" in labels
     assert "Run PENDING and STALE" in labels
     assert "Retry failures" in labels
-    assert labels.index("Run whole project") < labels.index("Add block to project")
+    assert "Add block to project" not in labels
+    assert any("Execution view is read-only" in str(item.value) for item in app.info)
 
     tree_keys = [str(button.key) for button in buttons if "::tree::" in str(button.key)]
     assert tree_keys
@@ -49,7 +50,7 @@ def test_run_project_screen_has_unique_keys_and_visible_actions(tmp_path: Path) 
     assert not any("StreamlitDuplicateElementKey" in str(item.value) for item in app.exception)
 
 
-def test_run_whole_project_creates_ready_execution_and_report(tmp_path: Path) -> None:
+def test_run_whole_project_waits_for_live_form_before_report(tmp_path: Path) -> None:
     home = _new_home(tmp_path)
     old = os.environ.get("ANKIETERM_RUN_HOTFIX_TEST_HOME")
     os.environ["ANKIETERM_RUN_HOTFIX_TEST_HOME"] = str(home)
@@ -71,13 +72,19 @@ def test_run_whole_project_creates_ready_execution_and_report(tmp_path: Path) ->
     run_files = sorted((project_dir / "runs").glob("*.json"))
     assert len(run_files) == 1
     execution = json.loads(run_files[0].read_text(encoding="utf-8"))
-    assert execution["status"] == "READY"
-    assert len(execution["plan"]) == 11
-    assert execution["final_artifact_ids"]
+    assert execution["status"] == "WAITING"
+    assert execution["waiting_instance_id"] == "ank_collect"
+    assert execution["waiting_details"]["code"] == "FORM_RESPONSE_REQUIRED"
+    assert len(execution["plan"]) == 12
+    assert not execution["final_artifact_ids"]
     assert not execution.get("error")
 
     project = json.loads((project_dir / "project.json").read_text(encoding="utf-8"))
-    assert project["status"] == "READY"
+    assert project["status"] == "WAITING"
     assert list((project_dir / "artifacts").glob("artifact_*.json"))
-    assert list(project_dir.rglob("report.html"))
-    assert any("Last execution" in item.value and "READY" in item.value for item in app.markdown)
+    assert not list(project_dir.rglob("report.html"))
+    assert any(
+        "Last execution" in str(item.value) and "WAITING" in str(item.value)
+        for item in app.markdown
+    )
+    assert any("Execution is paused" in str(item.value) for item in app.info)

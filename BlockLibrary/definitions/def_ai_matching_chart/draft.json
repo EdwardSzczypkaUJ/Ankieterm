@@ -1,0 +1,144 @@
+{
+  "author": "Edward Szczypka / Ankieterm AI Example Suite",
+  "block_type": "chart",
+  "category": "charts",
+  "change_note": "",
+  "created_at": "2026-07-29T10:51:27.652530+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "Zaproponuj czytelne wykresy rankingu, podobieństwa, komplementarności i niepewności.",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "ai_goal": "Zbuduj dashboard matchingu z rankingiem i wyjaśnieniem dwóch składowych.",
+    "auto_recommend": true,
+    "chart_height": 520,
+    "dashboard_columns": 2,
+    "dashboard_title": "AI — matching klienta",
+    "maximum_chart_count": 6,
+    "minimum_chart_count": 4,
+    "spec": {
+      "aggregation": "none",
+      "chart_type": "horizontal_bar",
+      "color": "final_score",
+      "color_mode": "continuous",
+      "explanation": "Ranking kandydatów według strategii mixed.",
+      "legend_title": "Wynik",
+      "orientation": "h",
+      "title": "Top dopasowania — wynik końcowy",
+      "top_n": 12,
+      "x": "final_score",
+      "x_axis_title": "Final score",
+      "y": "candidate_record",
+      "y_axis_title": "Kandydat"
+    },
+    "specs": [
+      {
+        "aggregation": "none",
+        "chart_type": "horizontal_bar",
+        "color": "final_score",
+        "color_mode": "continuous",
+        "explanation": "Ranking kandydatów według strategii mixed.",
+        "legend_title": "Wynik",
+        "orientation": "h",
+        "title": "Top dopasowania — wynik końcowy",
+        "top_n": 12,
+        "x": "final_score",
+        "x_axis_title": "Final score",
+        "y": "candidate_record",
+        "y_axis_title": "Kandydat"
+      },
+      {
+        "aggregation": "none",
+        "chart_type": "scatter",
+        "color": "final_score",
+        "color_mode": "continuous",
+        "explanation": "Równowaga dwóch składowych rankingu.",
+        "legend_title": "Final score",
+        "title": "Podobieństwo i komplementarność",
+        "x": "similarity",
+        "x_axis_title": "Podobieństwo",
+        "y": "complementarity",
+        "y_axis_title": "Komplementarność"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "histogram",
+        "explanation": "Rozkład siły dopasowania.",
+        "title": "Rozkład wyników dopasowania",
+        "x": "final_score",
+        "x_axis_title": "Final score",
+        "y_axis_title": "Liczba kandydatów"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "explanation": "Profil ryzyka kandydatów; nie jest kryterium wysokiego ryzyka.",
+        "title": "Ryzyko churn kandydatów Top N",
+        "x": "candidate_churn_risk",
+        "x_axis_title": "Ryzyko churn",
+        "y_axis_title": "Liczba kandydatów"
+      }
+    ],
+    "visual_style": "pastel"
+  },
+  "definition_id": "def_ai_matching_chart",
+  "description": "Top N, similarity/complementarity i rozkłady wyników.",
+  "implementation": "chart",
+  "input_ports": [
+    {
+      "accepts": [
+        "matching_result"
+      ],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "ai_example": true,
+    "catalog_role": "ai_ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "sample": true,
+    "source_project_ids": [
+      "project_ai_customer_matching_no_form"
+    ],
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  },
+  "modified_at": "2026-07-29T10:51:27.658142+00:00",
+  "name": "AI Example — dashboard matchingu bez formularza",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "chart",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "chart",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_ai_matching_chart",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

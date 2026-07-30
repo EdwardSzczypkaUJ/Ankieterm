@@ -26,7 +26,6 @@ from ankieterm_blocks.models import (
 )
 from ankieterm_blocks.runtime import ArtifactCodec, ProjectRuntime
 from ankieterm_blocks.samples import SAMPLE_PROJECT_IDS, install_samples
-from ankieterm_blocks.testing import run_interactive_sample_to_ready
 from ankieterm_blocks.storage import (
     ArtifactRepository,
     ExecutionRepository,
@@ -34,6 +33,7 @@ from ankieterm_blocks.storage import (
     PlatformPaths,
     ProjectRepository,
 )
+from ankieterm_blocks.testing import run_interactive_sample_to_ready
 from ankieterm_blocks.ui_projection import GraphProjectionBuilder
 
 ROOT = Path(__file__).resolve().parents[1]

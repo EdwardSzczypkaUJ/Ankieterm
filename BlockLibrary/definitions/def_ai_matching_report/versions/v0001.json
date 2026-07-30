@@ -1,0 +1,279 @@
+{
+  "author": "Edward Szczypka / Ankieterm AI Example Suite",
+  "block_type": "report",
+  "category": "reports",
+  "change_note": "Installed from Ankieterm AI example suite",
+  "created_at": "2026-07-29T10:51:27.662393+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": true,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "Wyjaśnij profil zapytania, ranking, podobieństwo, komplementarność, final_score, wspólne cechy, niepewność i bezpieczne następne kroki. Nie przedstawiaj rankingu jako obiektywnej oceny osoby.",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "ai_disclosure": [],
+    "ai_focus": "Wyjaśnij profil zapytania, ranking, podobieństwo, komplementarność, final_score, wspólne cechy, niepewność i bezpieczne następne kroki. Nie przedstawiaj rankingu jako obiektywnej oceny osoby.\n\nExplicitly separate confirmed facts, interpretations, risks/limitations and recommendations. Cite the connected artifact or metric supporting each important finding and recommendation.",
+    "author": "Edward Szczypka",
+    "auto_visualizations": true,
+    "caveats": [],
+    "chart_plan_error": "",
+    "chart_plan_model": "",
+    "chart_plan_provider": "",
+    "chart_plan_source": "manual",
+    "charts": [],
+    "custom_blocks": [],
+    "dashboard_columns": 2,
+    "data_quality": "",
+    "decision_context": "Wsparcie ręcznej analizy podobnych lub uzupełniających profili bez automatycznych decyzji wysokiego ryzyka.",
+    "description": "Raport rankingu podobnych i komplementarnych klientów bez formularza i bez wysyłki kontaktu.",
+    "design_error": "",
+    "design_explanation": "",
+    "design_model": "",
+    "design_preset": "",
+    "design_provider": "",
+    "design_source": "manual",
+    "evaluator_assessment": "",
+    "evaluator_profile": {
+      "custom_instructions": "Classify each material statement as FACT, INTERPRETATION, RISK/LIMITATION or RECOMMENDATION. A FACT must be traceable to a connected dataset, model, metric, chart or artifact. An INTERPRETATION must state confidence and, where reasonable, an alternative explanation. Every RECOMMENDATION must cite supporting evidence. Do not claim causality when the evidence only establishes association or similarity.",
+      "evidence_standard": "strict",
+      "minimum_evidence_points": 2,
+      "name": "Evidence-based analytical reviewer",
+      "perspective": "Separate measured facts from interpretation and decision advice.",
+      "require_confidence": true,
+      "require_counterarguments": true,
+      "risk_attitude": "balanced",
+      "role": "Reviewer of evidence, uncertainty and decision recommendations"
+    },
+    "evaluator_tone": "technical",
+    "evidence": [],
+    "executive_summary": "",
+    "findings": [],
+    "follow_up_questions": [],
+    "footer": "Wygenerowano w Ankieterm Block Platform — przykład AI-ready bez formularza.",
+    "generate_narrative_on_run": true,
+    "group_column": "",
+    "include_filters": true,
+    "include_methodology": true,
+    "include_raw_table": false,
+    "input_text_blocks": [],
+    "interpretation": "",
+    "key_metrics": "",
+    "language": "pl",
+    "maximum_chart_count": 6,
+    "methodology": "Profil klienta jest jawną konfiguracją klocka Matching. Kandydaci pochodzą z syntetycznego datasetu klientów. Strategia mixed łączy podobieństwo i komplementarność z wagą 0.70.",
+    "minimum_chart_count": 4,
+    "narrative_error": "",
+    "narrative_model": "",
+    "narrative_provider": "",
+    "narrative_source": "local",
+    "primary_dataset_ref": "match_run::matching",
+    "project_graph_description": "Diagram pokazuje rzeczywiste klocki, typowane porty oraz kolejność zależności.",
+    "project_graph_title": "Przepływ projektu",
+    "quality_preflight": {
+      "checked_sections": [
+        "executive_summary",
+        "methodology",
+        "ai_interpretation",
+        "findings",
+        "risks",
+        "recommendations"
+      ],
+      "issue_count": 0,
+      "issues": [],
+      "report_type": "matching",
+      "score": 100,
+      "status": "PASS"
+    },
+    "recommendations": [],
+    "report_type": "matching",
+    "risks": [],
+    "sections": [
+      {
+        "enabled": true,
+        "instructions": "Present four clearly labelled parts: confirmed FACTS, analytical INTERPRETATIONS, material RISKS/LIMITATIONS and recommended ACTIONS. Do not merge these categories.",
+        "key": "executive_summary",
+        "order": 10,
+        "title": "Podsumowanie zarządcze"
+      },
+      {
+        "enabled": true,
+        "instructions": "Describe only verifiable facts about connected sources, transformations, filters, features, algorithm parameters, validation metrics and limitations. Do not place recommendations here.",
+        "key": "methodology",
+        "order": 20,
+        "title": "Metodyka i zakres"
+      },
+      {
+        "enabled": true,
+        "instructions": "Report record counts, missing values, duplicates, transformations and schema limitations as facts. Separate observed quality issues from interpretation of their impact.",
+        "key": "data_quality",
+        "order": 30,
+        "title": "Jakość danych"
+      },
+      {
+        "enabled": true,
+        "instructions": "Include only values traceable to a dataset, model, chart or artifact. Name the evidence source for each important metric and avoid unsupported conclusions.",
+        "key": "key_metrics",
+        "order": 40,
+        "title": "Kluczowe statystyki"
+      },
+      {
+        "enabled": true,
+        "instructions": "Explain what each chart encodes, its source artifact and the limits of interpretation. Colours, legends and axes must be described rather than treated as self-explanatory.",
+        "key": "visualizations",
+        "order": 50,
+        "title": "Wizualizacje"
+      },
+      {
+        "enabled": true,
+        "instructions": "Mark every statement as an INTERPRETATION or HYPOTHESIS, state confidence and provide at least one alternative explanation where reasonable. Never present an interpretation as a measured fact.",
+        "key": "ai_interpretation",
+        "order": 60,
+        "title": "Interpretacja analityczna"
+      },
+      {
+        "enabled": true,
+        "instructions": "Assess whether the evidence is sufficient for the stated decision. Identify missing evidence, counterarguments, uncertainty and the human review still required.",
+        "key": "evaluator_assessment",
+        "order": 70,
+        "title": "Ocena z perspektywy profilu"
+      },
+      {
+        "enabled": true,
+        "instructions": "Start every finding with a confirmed FACT and cite the supporting metric, table, chart, model or artifact. Keep proposed actions out of this section.",
+        "key": "findings",
+        "order": 80,
+        "title": "Najważniejsze wnioski"
+      },
+      {
+        "enabled": true,
+        "instructions": "List data, method, preprocessing, stability, generalisation and decision-use risks. Include counterarguments to the main interpretations and explain their potential impact.",
+        "key": "risks",
+        "order": 90,
+        "title": "Ryzyka i kontrargumenty"
+      },
+      {
+        "enabled": true,
+        "instructions": "Tie every RECOMMENDATION to one or more cited facts/evidence items. State the objective, expected effect, owner or next step, implementation condition and material risk.",
+        "key": "recommendations",
+        "order": 100,
+        "title": "Rekomendacje"
+      },
+      {
+        "enabled": true,
+        "instructions": "Identify additional data, stability tests, comparisons, domain validation or monitoring required before a stronger conclusion or operational decision.",
+        "key": "follow_up_questions",
+        "order": 110,
+        "title": "Pytania do dalszej analizy"
+      },
+      {
+        "enabled": false,
+        "instructions": "",
+        "key": "appendix",
+        "order": 120,
+        "title": "Aneks techniczny"
+      }
+    ],
+    "style": "technical",
+    "target_audience": "analityk relacji z klientami",
+    "template_id": null,
+    "template_name": "AI — raport dopasowania klienta 100/100",
+    "theme": "workshop",
+    "title": "AI — raport dopasowania klienta 100/100",
+    "use_ai": true,
+    "visualizations": ""
+  },
+  "definition_id": "def_ai_matching_report",
+  "description": "Evidence-based raport matchingu, AI preferred, bez formularza.",
+  "implementation": "report",
+  "input_ports": [
+    {
+      "accepts": [
+        "matching_result"
+      ],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": true,
+      "name": "datasets",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "chart",
+      "contract_schema": {},
+      "description": "",
+      "multiple": true,
+      "name": "charts",
+      "required": false
+    },
+    {
+      "accepts": [],
+      "artifact_type": "model",
+      "contract_schema": {},
+      "description": "",
+      "multiple": true,
+      "name": "models",
+      "required": false
+    },
+    {
+      "accepts": [],
+      "artifact_type": "form_publication",
+      "contract_schema": {},
+      "description": "",
+      "multiple": true,
+      "name": "forms",
+      "required": false
+    },
+    {
+      "accepts": [],
+      "artifact_type": "text",
+      "contract_schema": {},
+      "description": "",
+      "multiple": true,
+      "name": "texts",
+      "required": false
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "ai_example": true,
+    "catalog_role": "ai_ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "sample": true,
+    "source_project_ids": [
+      "project_ai_customer_matching_no_form"
+    ],
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  },
+  "modified_at": "2026-07-29T10:51:27.667504+00:00",
+  "name": "AI Example — raport matchingu 100",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "report",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "report",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

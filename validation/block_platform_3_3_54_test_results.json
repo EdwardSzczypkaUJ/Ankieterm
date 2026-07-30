@@ -1,0 +1,86 @@
+{
+  "generated_at_utc": "2026-07-29T16:52:07.371848+00:00",
+  "suite": "Ankieterm Block Platform 3.3.54 release regression",
+  "scope": "full",
+  "execution_model": "9 isolated pytest process(es); no historical pre-block wrapper tests",
+  "expected_batches": 9,
+  "executed_batches": 1,
+  "batches": [
+    {
+      "scope": "full",
+      "batch": 1,
+      "files": [
+        "tests/test_ai_filter_schema_and_recovery.py",
+        "tests/test_block_platform_catalog_3_3_1.py",
+        "tests/test_block_platform_hotfix_3_2_1.py",
+        "tests/test_block_platform_hotfix_3_2_3.py",
+        "tests/test_block_platform_v3.py",
+        "tests/test_bootstrap_contract.py",
+        "tests/test_chart_axis_titles.py",
+        "tests/test_data_modeler.py",
+        "tests/test_data_modeler_registry.py",
+        "tests/test_declarative_catalog_and_input_navigation_3_3_1.py",
+        "tests/test_graph_node_metrics_hotfix_3_3_7.py",
+        "tests/test_i18n_inventory_3_3_54.py",
+        "tests/test_package_accounting_3_3_54.py",
+        "tests/test_ai_live_examples_3_3_54.py"
+      ],
+      "file_results": [
+        {
+          "file": "<isolated batch>",
+          "modules": [
+            "tests/test_ai_filter_schema_and_recovery.py",
+            "tests/test_block_platform_catalog_3_3_1.py",
+            "tests/test_block_platform_hotfix_3_2_1.py",
+            "tests/test_block_platform_hotfix_3_2_3.py",
+            "tests/test_block_platform_v3.py",
+            "tests/test_bootstrap_contract.py",
+            "tests/test_chart_axis_titles.py",
+            "tests/test_data_modeler.py",
+            "tests/test_data_modeler_registry.py",
+            "tests/test_declarative_catalog_and_input_navigation_3_3_1.py",
+            "tests/test_graph_node_metrics_hotfix_3_3_7.py",
+            "tests/test_i18n_inventory_3_3_54.py",
+            "tests/test_package_accounting_3_3_54.py",
+            "tests/test_ai_live_examples_3_3_54.py"
+          ],
+          "returncode": 1,
+          "accepted": false,
+          "passed": 70,
+          "skipped": 0,
+          "failed": 5,
+          "errors": 2,
+          "duration_seconds": 28.75,
+          "timed_out": false,
+          "tail": "E           FileExistsError: Definition already exists: source\n\nankieterm_blocks\\storage.py:203: FileExistsError\n=========================== short test summary info ===========================\nERROR tests/test_block_platform_v3.py::test_ready_examples_use_supplied_data_and_rich_reports\nERROR tests/test_block_platform_v3.py::test_latest_public_output_propagates_stale_across_projects\nFAILED tests/test_block_platform_hotfix_3_2_1.py::test_data_source_editor_is_upload_first_and_uses_the_native_block_editor\nFAILED tests/test_block_platform_hotfix_3_2_1.py::test_value_mapping_library_opens_without_fileexists_and_shows_native_input_context\nFAILED tests/test_declarative_catalog_and_input_navigation_3_3_1.py::test_declarative_catalog_install_is_idempotent_and_dataset_catalog_lists_sources\nFAILED tests/test_declarative_catalog_and_input_navigation_3_3_1.py::test_graph_projection_hides_occupied_single_input_and_invalid_drag_targets\nFAILED tests/test_graph_node_metrics_hotfix_3_3_7.py::test_graph_projection_reports_ports_artifacts_connections_and_real_definition_usages\n5 failed, 70 passed, 2 warnings, 2 errors in 28.11s"
+        }
+      ],
+      "returncode": 1,
+      "passed": 70,
+      "skipped": 0,
+      "failed": 5,
+      "errors": 2,
+      "duration_seconds": 28.75,
+      "timed_out": false,
+      "log": "validation\\test_batches_3_3_54\\full_batch_1.log",
+      "log_sha256": "a1fae66a6111ca177f24449581c31373525eb967d67de6d958d9b2e4d0cc7433",
+      "tail": "E           FileExistsError: Definition already exists: source\n\nankieterm_blocks\\storage.py:203: FileExistsError\n=========================== short test summary info ===========================\nERROR tests/test_block_platform_v3.py::test_ready_examples_use_supplied_data_and_rich_reports\nERROR tests/test_block_platform_v3.py::test_latest_public_output_propagates_stale_across_projects\nFAILED tests/test_block_platform_hotfix_3_2_1.py::test_data_source_editor_is_upload_first_and_uses_the_native_block_editor\nFAILED tests/test_block_platform_hotfix_3_2_1.py::test_value_mapping_library_opens_without_fileexists_and_shows_native_input_context\nFAILED tests/test_declarative_catalog_and_input_navigation_3_3_1.py::test_declarative_catalog_install_is_idempotent_and_dataset_catalog_lists_sources\nFAILED tests/test_declarative_catalog_and_input_navigation_3_3_1.py::test_graph_projection_hides_occupied_single_input_and_invalid_drag_targets\nFAILED tests/test_graph_node_metrics_hotfix_3_3_7.py::test_graph_projection_reports_ports_artifacts_connections_and_real_definition_usages\n5 failed, 70 passed, 2 warnings, 2 errors in 28.11s"
+    }
+  ],
+  "total_passed": 70,
+  "total_skipped": 0,
+  "historical_ui_tests_not_in_release_gate": [
+    "tests/test_source_management.py",
+    "tests/test_studio_pipeline.py",
+    "tests/test_survey_designer.py",
+    "tests/test_survey_export_testdata_ui.py",
+    "tests/test_survey_response_data_modeler.py",
+    "tests/test_survey_tabular_contract.py",
+    "tests/test_ui_runtime_hotfixes.py"
+  ],
+  "status": "FAIL",
+  "incomplete": {
+    "expected_batches": 9,
+    "executed_batches": 1
+  }
+}

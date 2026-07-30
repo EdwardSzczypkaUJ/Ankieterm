@@ -739,7 +739,7 @@ class EventsPanel(BasePanel):
                     btn = W.button(self, label=
                         "▼" if is_open else "▶",
                         widget_id=self._button_key(f"tw::{gname}"),
-                        use_container_width=True,
+                        width='stretch',
                     )
                     if btn:
                         if is_open:

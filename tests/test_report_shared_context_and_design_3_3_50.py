@@ -11,7 +11,6 @@ from ankieterm_blocks.report_design import (
     merge_report_blueprint,
 )
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 

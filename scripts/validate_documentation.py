@@ -1,7 +1,8 @@
-from __future__ import annotations
-
 """Validate the current Ankieterm Block Platform documentation registry."""
 
+from __future__ import annotations
+
+# ruff: noqa: E402  # executable script intentionally bootstraps repository root
 import json
 import sys
 from pathlib import Path

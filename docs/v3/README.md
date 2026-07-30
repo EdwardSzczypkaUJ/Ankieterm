@@ -1,4 +1,4 @@
-# Dokumentacja architektury Ankieterm Block Platform 3.3.52
+# Dokumentacja architektury Ankieterm Block Platform 3.3.54
 
 > **Autor:** Edward Szczypka  
 > **Kontakt:** edward@szczypka.guru
@@ -17,7 +17,7 @@ Wszystkie dokumenty opisują jeden model systemu: reusable definitions w Bibliot
 - [Projekt Ankieter](PRZEWODNIK_PROJEKT_ANKIETER.md)
 - [Projekt klasteryzacji](PRZEWODNIK_PROJEKT_KLASTERYZACJA.md)
 
-Bieżące informacje o wydaniu, tutorial, kontrola integralności i dokumentacja administratora znajdują się w katalogu głównym paczki 3.3.52.
+Bieżące informacje o wydaniu, tutorial, kontrola integralności i dokumentacja administratora znajdują się w katalogu głównym paczki 3.3.54.
 
 ---
 

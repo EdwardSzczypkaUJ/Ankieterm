@@ -7,10 +7,6 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from survey_studio.ai import StructuredBlockConfigPlan, StructuredConfigChange
-from survey_studio.domain import ChartSpec
-from survey_studio.profiling import ProfilingService
-
 from ankieterm_blocks import ai_assistance
 from ankieterm_blocks.ai_assistance import apply_assistance_changes, execute_assistance
 from ankieterm_blocks.assistance_application import canonical_chart_spec
@@ -22,6 +18,9 @@ from ankieterm_blocks.chart_design import (
 )
 from ankieterm_blocks.grouping_engine import fit_grouping_model
 from ankieterm_blocks.matching import fit_encoder, transform_with_encoder
+from survey_studio.ai import StructuredBlockConfigPlan, StructuredConfigChange
+from survey_studio.domain import ChartSpec
+from survey_studio.profiling import ProfilingService
 
 
 def _grouping_base() -> dict[str, object]:

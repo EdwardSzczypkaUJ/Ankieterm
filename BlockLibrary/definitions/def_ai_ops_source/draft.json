@@ -1,0 +1,113 @@
+{
+  "author": "Edward Szczypka / Ankieterm AI Example Suite",
+  "block_type": "data_source",
+  "category": "data_sources",
+  "change_note": "",
+  "created_at": "2026-07-29T10:51:27.718710+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "Sprawdź import danych czasowych i wskaż potencjalne ryzyka jakości.",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "column_types": {
+      "avg_delivery_days": "number",
+      "channel": "string",
+      "cost": "number",
+      "customer_satisfaction": "number",
+      "incidents": "number",
+      "month": "string",
+      "orders": "number",
+      "product_category": "string",
+      "record_id": "string",
+      "region": "string",
+      "returns": "number",
+      "revenue": "number",
+      "sla_target_days": "number",
+      "target_revenue": "number"
+    },
+    "content_sha256": "",
+    "decimal": ".",
+    "detected_schema": {
+      "column_count": 14,
+      "columns": [
+        "record_id",
+        "month",
+        "region",
+        "channel",
+        "product_category",
+        "orders",
+        "revenue",
+        "cost",
+        "returns",
+        "avg_delivery_days",
+        "sla_target_days",
+        "customer_satisfaction",
+        "incidents",
+        "target_revenue"
+      ],
+      "record_count": 270
+    },
+    "encoding": "utf-8",
+    "format": "csv",
+    "header": true,
+    "lines": false,
+    "managed_upload": false,
+    "name": "AI Operational KPI",
+    "original_filename": "AI_OPERATIONAL_KPI.csv",
+    "path": "${APP_ROOT}/BlockLibrary/_ai_example_data/AI_OPERATIONAL_KPI.csv",
+    "quotechar": "\"",
+    "records": [],
+    "separator": ";",
+    "sheet_name": 0,
+    "source_mode": "existing_path",
+    "url": ""
+  },
+  "definition_id": "def_ai_ops_source",
+  "description": "18 miesięcy syntetycznych KPI sprzedaży i obsługi.",
+  "implementation": "data_source",
+  "input_ports": [],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "ai_example": true,
+    "catalog_role": "ai_ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "sample": true,
+    "source_project_ids": [
+      "project_ai_operational_kpi"
+    ],
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  },
+  "modified_at": "2026-07-29T10:51:27.723555+00:00",
+  "name": "AI Example — dane operacyjne KPI",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": "def_ai_ops_source",
+  "parent_version": 1,
+  "status": "DRAFT",
+  "validation_rules": [],
+  "version": 2
+}

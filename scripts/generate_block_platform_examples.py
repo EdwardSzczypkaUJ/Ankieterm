@@ -57,7 +57,6 @@ def generate(output_root: Path) -> dict[str, Any]:
     from ankieterm_blocks.models import ExecutionMode, RuntimeStatus
     from ankieterm_blocks.runtime import ArtifactCodec, ProjectRuntime
     from ankieterm_blocks.samples import SAMPLE_PROJECT_IDS, install_samples
-    from ankieterm_blocks.testing import run_interactive_sample_to_ready
     from ankieterm_blocks.storage import (
         ArtifactRepository,
         ExecutionRepository,
@@ -65,6 +64,7 @@ def generate(output_root: Path) -> dict[str, Any]:
         PlatformPaths,
         ProjectRepository,
     )
+    from ankieterm_blocks.testing import run_interactive_sample_to_ready
 
     example_root = output_root / "examples" / "block_platform"
     source_data = ROOT / "examples" / "block_platform" / "data"

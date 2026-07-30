@@ -1,4 +1,4 @@
-# Uruchamianie projektu - Ankieterm 3.3.52
+# Uruchamianie projektu - Ankieterm 3.3.54
 
 Ekran **Run project** jest wykonawczy i nie zawiera kontrolek zmieniających graf.
 

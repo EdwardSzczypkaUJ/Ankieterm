@@ -62,7 +62,6 @@ from survey_studio.survey_test_data import SurveyTestDataOptions, TestDataProfil
 from survey_studio.surveys import SurveyValidationError
 from ui.panels.base_panel import BasePanel
 
-
 _CHART_TYPE_LABELS = {
     ChartType.BAR.value: "Bar chart",
     ChartType.HORIZONTAL_BAR.value: "Horizontal bar chart",

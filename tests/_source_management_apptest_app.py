@@ -8,7 +8,7 @@ import streamlit as st
 from survey_studio.domain import Question, QuestionType
 from survey_studio.source_management import SourceManager
 from survey_studio.surveys import SurveyService
-from ui.panels.integrated_analysis_step_panel import IntegratedAnalysisStepPanel
+from ui.panels.analysis_step_panel import AnalysisStepPanel
 
 analysis = Path("/tmp/stage_a_source_management_apptest")
 if not st.session_state.get("source_management.fixture_ready"):
@@ -44,7 +44,7 @@ class State:
         self.values[key] = value
 
 
-panel = IntegratedAnalysisStepPanel(State())
+panel = AnalysisStepPanel(State())
 panel._instance_id = "tests.source_management"
 panel._key_slot = "tests.source_management"
 panel._area = "body"

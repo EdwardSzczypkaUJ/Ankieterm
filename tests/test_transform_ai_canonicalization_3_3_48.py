@@ -6,14 +6,13 @@ from types import SimpleNamespace
 
 import pandas as pd
 
-from core import event_bus
-from survey_studio.ai import StructuredBlockConfigPlan, StructuredConfigChange
-
 from ankieterm_blocks import ai_assistance
 from ankieterm_blocks.ai_assistance import apply_assistance_changes, execute_assistance
+from ankieterm_blocks.ai_history import append_assistance_attempt, make_assistance_attempt, publish_assistance_attempt
 from ankieterm_blocks.config_contracts import validate_block_config
 from ankieterm_blocks.data_transformations import apply_transform_operations
-from ankieterm_blocks.ai_history import append_assistance_attempt, make_assistance_attempt, publish_assistance_attempt
+from core import event_bus
+from survey_studio.ai import StructuredBlockConfigPlan, StructuredConfigChange
 
 
 def _change(path: str, value: object) -> StructuredConfigChange:

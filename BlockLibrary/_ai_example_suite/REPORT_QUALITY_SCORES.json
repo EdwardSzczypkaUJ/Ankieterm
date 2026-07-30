@@ -1,0 +1,66 @@
+{
+  "score_kind": "report_template_quality",
+  "note": "These scores validate report structure and evidence rules. They are not scores of OpenAI/Ollama output. Live AI quality requires a configured provider and a real run.",
+  "reports": {
+    "def_ai_customer_report": {
+      "status": "PASS",
+      "score": 100,
+      "issue_count": 0,
+      "issues": [],
+      "checked_sections": [
+        "executive_summary",
+        "methodology",
+        "ai_interpretation",
+        "findings",
+        "risks",
+        "recommendations"
+      ],
+      "report_type": "clustering"
+    },
+    "def_ai_matching_report": {
+      "status": "PASS",
+      "score": 100,
+      "issue_count": 0,
+      "issues": [],
+      "checked_sections": [
+        "executive_summary",
+        "methodology",
+        "ai_interpretation",
+        "findings",
+        "risks",
+        "recommendations"
+      ],
+      "report_type": "matching"
+    },
+    "def_ai_ops_report": {
+      "status": "PASS",
+      "score": 100,
+      "issue_count": 0,
+      "issues": [],
+      "checked_sections": [
+        "executive_summary",
+        "methodology",
+        "ai_interpretation",
+        "findings",
+        "risks",
+        "recommendations"
+      ],
+      "report_type": "operational"
+    },
+    "def_ai_quality_report": {
+      "status": "PASS",
+      "score": 100,
+      "issue_count": 0,
+      "issues": [],
+      "checked_sections": [
+        "executive_summary",
+        "methodology",
+        "ai_interpretation",
+        "findings",
+        "risks",
+        "recommendations"
+      ],
+      "report_type": "data_quality"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Informacja o autorstwie, licencji i dystrybucji
 
-**Ankieterm Block Platform 3.3.52**  
+**Ankieterm Block Platform 3.3.54**  
 **Autor:** Edward Szczypka  
 **Kontakt:** [edward@szczypka.guru](mailto:edward@szczypka.guru)  
 **Copyright:** © 2026 Edward Szczypka

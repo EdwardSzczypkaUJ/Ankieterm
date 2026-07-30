@@ -17,6 +17,7 @@ from core.shared_var import SharedVar
 from core.source_registry import SourceRegistry
 from survey_studio.datasets import DatasetLoader
 from survey_studio.source_management import SourceManager
+from survey_studio.streamlit_workspace import SurveyStudioWorkspace
 from ui.panels.base_panel import BasePanel
 from ui.panels.data_modeler_step import render_data_modeler_step
 from ui.panels.value_mapping_step import render_value_mapping_step
@@ -285,7 +286,7 @@ class AnalysisStepPanel(BasePanel):
                 self,
                 label="Auto detect import settings",
                 widget_id=f"analysis.new_source.detect.{hash(analysis_abs)}",
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     if uploaded is not None:
@@ -307,7 +308,7 @@ class AnalysisStepPanel(BasePanel):
                 self,
                 label="Preview before adding",
                 widget_id=f"analysis.new_source.preview.{hash(analysis_abs)}",
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     config = self._new_source_config(vars, source_type)
@@ -332,7 +333,7 @@ class AnalysisStepPanel(BasePanel):
             self,
             label="Add, validate and activate source",
             widget_id=f"analysis.new_source.add.{hash(analysis_abs)}",
-            use_container_width=True,
+            width='stretch',
         ):
             try:
                 label = str(vars["label"].get("", trace="SVGET_ANALYSIS_NEW_SRC_LABEL") or "").strip()
@@ -373,7 +374,7 @@ class AnalysisStepPanel(BasePanel):
         if isinstance(candidate, pd.DataFrame):
             with W.expander(self, "Candidate preview", expanded=True):
                 W.caption(self, f"Rows shown: {len(candidate)} · Columns: {len(candidate.columns)}")
-                st.dataframe(candidate, use_container_width=True)
+                st.dataframe(candidate, width='stretch')
 
     def _new_source_config(self, vars: Dict[str, SharedVar], source_type: str) -> Dict[str, Any]:
         config: Dict[str, Any] = {
@@ -425,7 +426,7 @@ class AnalysisStepPanel(BasePanel):
                     self,
                     label="Open and activate",
                     widget_id=f"src.open.activate.{sid}",
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     dataset_id = manager.activate(sid)
                     self.state.set("workflow.active_source_id", sid)
@@ -476,7 +477,7 @@ class AnalysisStepPanel(BasePanel):
             getattr(W, kind)(self, text)
 
         with W.expander(self, "Source actions", expanded=True):
-            if W.button(self, label="Set as active source", widget_id=f"src.act.activate.{sid}", use_container_width=True):
+            if W.button(self, label="Set as active source", widget_id=f"src.act.activate.{sid}", width='stretch'):
                 try:
                     active_dataset_id = manager.activate(sid)
                     self.state.set("workflow.active_source_id", sid)
@@ -485,7 +486,7 @@ class AnalysisStepPanel(BasePanel):
                 except Exception as exc:
                     W.error(self, str(exc))
 
-            if W.button(self, label="Preview logical data", widget_id=f"src.act.preview.{sid}", use_container_width=True):
+            if W.button(self, label="Preview logical data", widget_id=f"src.act.preview.{sid}", width='stretch'):
                 try:
                     limit = int(vars["preview_rows"].get(50, trace="SVGET_SRC_PREVIEW_ROWS") or 50)
                     result = manager.preview(sid, limit=limit, logical_view=True)
@@ -499,7 +500,7 @@ class AnalysisStepPanel(BasePanel):
                     W.error(self, str(exc))
 
             validate_label = "Refresh and validate managed source" if managed else "Validate source"
-            if W.button(self, label=validate_label, widget_id=f"src.act.validate.{sid}", use_container_width=True):
+            if W.button(self, label=validate_label, widget_id=f"src.act.validate.{sid}", width='stretch'):
                 try:
                     validated = manager.validate(sid, activate=(sid == active_id))
                     if sid == active_id:
@@ -567,7 +568,7 @@ class AnalysisStepPanel(BasePanel):
 
         with W.expander(self, "Rename source", expanded=False):
             W.text(self, label="Source name", var=vars["rename"], default=str(source.get("label", "")), widget_id=f"src.rename.input.{sid}")
-            if W.button(self, label="Save source name", widget_id=f"src.rename.{sid}", use_container_width=True):
+            if W.button(self, label="Save source name", widget_id=f"src.rename.{sid}", width='stretch'):
                 try:
                     manager.rename(sid, str(vars["rename"].get("", trace="SVGET_SRC_RENAME") or ""))
                     st.rerun()
@@ -586,7 +587,7 @@ class AnalysisStepPanel(BasePanel):
                 elif stype == "excel":
                     W.text(self, label="Sheet name", var=vars["sheet_name"], default="", widget_id=f"src.cfg.sheet.{sid}")
                 W.number(self, label="Preview rows", var=vars["preview_rows"], default=50, min_value=1, max_value=5000, step=1, widget_id=f"src.cfg.preview_rows.{sid}")
-                if W.button(self, label="Save configuration", widget_id=f"src.act.save.{sid}", use_container_width=True):
+                if W.button(self, label="Save configuration", widget_id=f"src.act.save.{sid}", width='stretch'):
                     config: Dict[str, Any] = {
                         "path": str(paths.get("configured_path") or "").strip(),
                         "preview_rows": int(vars["preview_rows"].get(50, trace="SVGET_SRC_PREVIEW_ROWS_SAVE") or 50),
@@ -621,7 +622,7 @@ class AnalysisStepPanel(BasePanel):
         frame = st.session_state.get(f"preview_df::{sid}")
         if isinstance(frame, pd.DataFrame):
             with W.expander(self, "Preview data", expanded=True):
-                st.dataframe(frame, use_container_width=True)
+                st.dataframe(frame, width='stretch')
 
         current = manager.sources.get_source(sid) or source
         pmeta = current.get("preview") if isinstance(current.get("preview"), dict) else {}
@@ -632,7 +633,7 @@ class AnalysisStepPanel(BasePanel):
         if not managed:
             with W.expander(self, "Danger zone", expanded=False):
                 W.warning(self, "Deleting an external source removes its source and dataset metadata and the imported copy under .workflow/uploads.")
-                if W.button(self, label="Delete source", widget_id=f"src.act.delete.{sid}", use_container_width=True):
+                if W.button(self, label="Delete source", widget_id=f"src.act.delete.{sid}", width='stretch'):
                     try:
                         manager.delete(sid)
                         self.state.set("workflow.active_source_id", manager.sources.active_source_id())
@@ -1202,9 +1203,13 @@ class AnalysisStepPanel(BasePanel):
             return
 
         if selection_kind == "analysis" or not step:
-            W.header(self, "Analysis workflow", level=3)
-            W.caption(self, f"Analysis: `{analysis_abs}`")
-            W.info(self,"Select a workflow step directly under the analysis in the Projects tree.")
+            # The analysis root is a real workspace, not a placeholder.
+            # It exposes Overview, Survey designer, Collect responses
+            # and Responses through the current shared implementation.
+            SurveyStudioWorkspace(
+                self.state,
+                instance_id=f"{self._instance_id}.analysis_home",
+            ).render_section(str(analysis_abs), "analysis_home")
             return
 
         if step == "sources":                                                                     

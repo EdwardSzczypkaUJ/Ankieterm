@@ -1,0 +1,142 @@
+{
+  "author": "Edward Szczypka / Ankieterm AI Example Suite",
+  "block_type": "chart",
+  "category": "charts",
+  "change_note": "Installed from Ankieterm AI example suite",
+  "created_at": "2026-07-29T10:51:27.746579+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "Zaproponuj wykresy jakości danych: braki, duplikaty, spójność kategorii, rozkłady i ryzyka.",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "ai_goal": "Zbuduj dashboard audytu jakości danych z czytelnymi legendami i interpretacją.",
+    "auto_recommend": true,
+    "chart_height": 520,
+    "dashboard_columns": 2,
+    "dashboard_title": "AI — audyt jakości danych",
+    "maximum_chart_count": 6,
+    "minimum_chart_count": 4,
+    "spec": {
+      "aggregation": "count",
+      "chart_type": "bar",
+      "explanation": "Liczba rekordów z uzupełnionym regionem.",
+      "legend_mode": "auto",
+      "title": "Braki regionu przed naprawą",
+      "x": "region_was_missing",
+      "x_axis_title": "Czy brakowało regionu",
+      "y_axis_title": "Liczba rekordów"
+    },
+    "specs": [
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "explanation": "Liczba rekordów z uzupełnionym regionem.",
+        "legend_mode": "auto",
+        "title": "Braki regionu przed naprawą",
+        "x": "region_was_missing",
+        "x_axis_title": "Czy brakowało regionu",
+        "y_axis_title": "Liczba rekordów"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "explanation": "Liczba rekordów z imputowaną kwotą.",
+        "legend_mode": "auto",
+        "title": "Braki kwoty przed naprawą",
+        "x": "amount_was_missing",
+        "x_axis_title": "Czy brakowało kwoty",
+        "y_axis_title": "Liczba rekordów"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "explanation": "Spójność statusów po czyszczeniu tekstu.",
+        "title": "Rozkład statusów po normalizacji",
+        "x": "status",
+        "x_axis_title": "Status",
+        "y_axis_title": "Liczba rekordów"
+      },
+      {
+        "aggregation": "none",
+        "chart_type": "box",
+        "color": "source_system",
+        "color_mode": "discrete",
+        "explanation": "Porównanie rozkładu kwot między systemami.",
+        "legend_title": "System",
+        "title": "Kwoty według źródła systemowego",
+        "x": "source_system",
+        "x_axis_title": "System źródłowy",
+        "y": "amount",
+        "y_axis_title": "Kwota"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "explanation": "Rozkład po uzupełnieniu i normalizacji regionów.",
+        "title": "Rekordy według regionu",
+        "x": "region",
+        "x_axis_title": "Region",
+        "y_axis_title": "Liczba rekordów"
+      }
+    ],
+    "visual_style": "sunset"
+  },
+  "definition_id": "def_ai_quality_chart",
+  "description": "Wykresy braków, spójności i rozkładów po transformacji.",
+  "implementation": "chart",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "ai_example": true,
+    "catalog_role": "ai_ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "sample": true,
+    "source_project_ids": [
+      "project_ai_data_quality_audit"
+    ],
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  },
+  "modified_at": "2026-07-29T10:51:27.750256+00:00",
+  "name": "AI Example — dashboard audytu jakości",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "chart",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "chart",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

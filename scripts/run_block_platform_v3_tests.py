@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the Ankieterm Block Platform 3.3.52 release regression.
+"""Run the Ankieterm Block Platform 3.3.54 release regression.
 
 The release gate deliberately tests the new platform rather than the removed
 pre-block panel wrappers.  It has two modes:
@@ -19,7 +19,6 @@ import importlib.util
 import json
 import os
 import re
-import shlex
 import shutil
 import subprocess
 import sys
@@ -44,8 +43,9 @@ CORE_BATCHES: list[list[str]] = [
         "tests/test_data_modeler_registry.py",
         "tests/test_declarative_catalog_and_input_navigation_3_3_1.py",
         "tests/test_graph_node_metrics_hotfix_3_3_7.py",
-        "tests/test_i18n_inventory_3_3_52.py",
-        "tests/test_package_accounting_3_3_52.py",
+        "tests/test_i18n_inventory_3_3_54.py",
+        "tests/test_package_accounting_3_3_54.py",
+        "tests/test_ai_live_examples_3_3_54.py",
     ],
     [
         "tests/test_documentation_2620.py",
@@ -74,7 +74,7 @@ CORE_BATCHES: list[list[str]] = [
         "tests/test_form_submission_resume_3_3_15.py",
         "tests/test_response_database_and_immediate_receipt_3_3_16.py",
         "tests/test_project_structure_editor_3_3_17.py",
-        "tests/test_simple_project_tutorial_3_3_52.py",
+        "tests/test_simple_project_tutorial_3_3_54.py",
     ],
     [
         "tests/test_interactive_graph_runtime_3_3_14.py",
@@ -130,7 +130,8 @@ CORE_BATCHES: list[list[str]] = [
         "tests/test_ai_grouping_chart_regressions_3_3_49.py",
         "tests/test_shared_dataset_context_3_3_50.py",
         "tests/test_report_shared_context_and_design_3_3_50.py",
-        "tests/test_system_integrity_admin_3_3_52.py",
+        "tests/test_system_integrity_admin_3_3_54.py",
+        "tests/test_local_integrity_verification_3_3_54.py",
     ],
 ]
 
@@ -224,7 +225,7 @@ def _run_batch(index: int, files: list[str], timeout: int, *, scope: str) -> dic
         "sys.stdout.flush(); sys.stderr.flush(); "
         "os._exit(int(code))"
     )
-    log_dir = ROOT / "validation" / "test_batches_3_3_52"
+    log_dir = ROOT / "validation" / "test_batches_3_3_54"
     log_dir.mkdir(parents=True, exist_ok=True)
     log_path = log_dir / f"{scope}_batch_{index}.log"
     started = time.monotonic()
@@ -318,7 +319,7 @@ def _combine(batches: list[dict[str, Any]], *, scope: str, expected_batches: int
     returncodes_ok = complete and all(int(item.get("returncode") or 0) == 0 for item in batches)
     payload: dict[str, Any] = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
-        "suite": "Ankieterm Block Platform 3.3.52 release regression",
+        "suite": "Ankieterm Block Platform 3.3.54 release regression",
         "scope": scope,
         "execution_model": f"{expected_batches} isolated pytest process(es); no historical pre-block wrapper tests",
         "expected_batches": expected_batches,
@@ -344,7 +345,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--output",
-        default=str(ROOT / "validation" / "block_platform_3_3_52_test_results.json"),
+        default=str(ROOT / "validation" / "block_platform_3_3_54_test_results.json"),
         help="Combined JSON evidence file",
     )
     parser.add_argument("--timeout", type=int, default=300, help="Maximum seconds for one batch")
@@ -353,7 +354,7 @@ def main() -> int:
     parser.add_argument(
         "--combine-existing",
         action="store_true",
-        help="Combine validation/test_batches_3_3_52/<scope>_batch_*.json without rerunning pytest",
+        help="Combine validation/test_batches_3_3_54/<scope>_batch_*.json without rerunning pytest",
     )
     args = parser.parse_args()
     scope, batches = _selected_batches(bool(args.core_only))
@@ -361,7 +362,7 @@ def main() -> int:
 
     if not args.core_only and importlib.util.find_spec("streamlit") is None:
         result = {
-            "suite": "Ankieterm Block Platform 3.3.52 release regression",
+            "suite": "Ankieterm Block Platform 3.3.54 release regression",
             "scope": scope,
             "status": "DEPENDENCY_MISSING",
             "missing": ["streamlit"],
@@ -381,7 +382,7 @@ def main() -> int:
     if args.combine_existing:
         evidence: list[dict[str, Any]] = []
         for index in range(1, len(batches) + 1):
-            path = ROOT / "validation" / "test_batches_3_3_52" / f"{scope}_batch_{index}.json"
+            path = ROOT / "validation" / "test_batches_3_3_54" / f"{scope}_batch_{index}.json"
             if not path.is_file():
                 raise SystemExit(f"Missing batch evidence: {path}")
             evidence.append(json.loads(path.read_text(encoding="utf-8")))

@@ -352,7 +352,7 @@ class MMLSettingsPanel(BasePanel):
                 self,
                 label="Fetch models",
                 widget_id="mml.fetch_models",
-                use_container_width=True,
+                width='stretch',
                 disabled=not can_fetch,
             )
 
@@ -457,7 +457,7 @@ class MMLSettingsPanel(BasePanel):
                 self,
                 label="Save .env",
                 widget_id="mml.save_env",
-                use_container_width=True,
+                width='stretch',
             )
 
         if clicked_save:

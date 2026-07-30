@@ -256,7 +256,7 @@ class BlockLibraryPanel(BasePanel):
                 f"{health} · {definition_display_name(definition)}",
                 key=self._k(f"definition-item::{group_key}::{definition.definition_id}"),
                 type="primary" if active else "secondary",
-                use_container_width=True,
+                width='stretch',
                 help=f"{reason}\n\n{_tr('Recommended action')}: {action}",
             ):
                 self._remember_selected(definition.definition_id, category=self.category)
@@ -385,7 +385,7 @@ class BlockLibraryPanel(BasePanel):
             items = [item for item in candidates if item.source_kind == kind]
             if not items:
                 continue
-            st.caption(f"**{title}**")
+            st.markdown(f"###### {title}")
             for candidate in items:
                 row1, row2 = st.columns([5, 1])
                 with row1:
@@ -404,7 +404,7 @@ class BlockLibraryPanel(BasePanel):
                 if row2.button(
                     _tr("Use as input"),
                     key=self._k(f"{key_prefix}::use-dataset::{candidate.candidate_id}"),
-                    use_container_width=True,
+                    width='stretch',
                     disabled=not candidate.available,
                     help=(
                         _tr("Select this dataset as the editor input.")
@@ -566,7 +566,7 @@ class BlockLibraryPanel(BasePanel):
                         _tr("Columns"): len(frame.columns),
                     }
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
         return frame
@@ -687,7 +687,7 @@ class BlockLibraryPanel(BasePanel):
                     }
                     for item in candidates
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
                 key=self._k(f"{key_prefix}::potential-provider-table"),
             )
@@ -764,7 +764,7 @@ class BlockLibraryPanel(BasePanel):
             )
         )
         if isinstance(value.data, pd.DataFrame):
-            st.dataframe(value.data.head(50), use_container_width=True, hide_index=True)
+            st.dataframe(value.data.head(50), width='stretch', hide_index=True)
         elif isinstance(value.data, Mapping):
             st.json(dict(value.data), expanded=False)
         elif isinstance(value.data, list):
@@ -1092,7 +1092,7 @@ class BlockLibraryPanel(BasePanel):
 
     def _render_actions(self, draft: BlockDefinition, change_note: str) -> None:
         a1, a2, a3, a4, a5 = st.columns(5)
-        if a1.button(_tr("Publish new version"), key=self._k(f"publish::{draft.definition_id}"), type="primary", use_container_width=True):
+        if a1.button(_tr("Publish new version"), key=self._k(f"publish::{draft.definition_id}"), type="primary", width='stretch'):
             try:
                 published = self.library.publish(draft.definition_id, change_note=change_note)
                 impacted = self.editor.mark_latest_definitions_stale(draft.definition_id)
@@ -1100,15 +1100,15 @@ class BlockLibraryPanel(BasePanel):
                 self._rerun()
             except Exception as exc:
                 st.error(str(exc))
-        if a2.button(_tr("Duplicate"), key=self._k(f"duplicate::{draft.definition_id}"), use_container_width=True):
+        if a2.button(_tr("Duplicate"), key=self._k(f"duplicate::{draft.definition_id}"), width='stretch'):
             copied = self.library.duplicate(draft.definition_id)
             self._remember_selected(copied.definition_id, category=copied.category)
             self._rerun()
-        if a3.button(_tr("Fork"), key=self._k(f"fork::{draft.definition_id}"), use_container_width=True):
+        if a3.button(_tr("Fork"), key=self._k(f"fork::{draft.definition_id}"), width='stretch'):
             forked = self.library.fork(draft.definition_id)
             self._remember_selected(forked.definition_id, category=forked.category)
             self._rerun()
-        if a4.button(_tr("Archive"), key=self._k(f"archive::{draft.definition_id}"), use_container_width=True):
+        if a4.button(_tr("Archive"), key=self._k(f"archive::{draft.definition_id}"), width='stretch'):
             self.library.archive(draft.definition_id)
             self._rerun()
         a5.download_button(
@@ -1117,7 +1117,7 @@ class BlockLibraryPanel(BasePanel):
             file_name=f"{draft.definition_id}.json",
             mime="application/json",
             key=self._k(f"export::{draft.definition_id}"),
-            use_container_width=True,
+            width='stretch',
         )
 
     def _render_test(self, draft: BlockDefinition) -> None:
@@ -1151,13 +1151,13 @@ class BlockLibraryPanel(BasePanel):
                     st.success(result.message)
                     st.dataframe(
                         [{"port": port, **summary} for port, summary in result.output_summary.items()],
-                        use_container_width=True,
+                        width='stretch',
                         hide_index=True,
                     )
                     for port, value in outputs.items():
                         with st.expander(f"{_tr('Output')} — {port}:{value.artifact_type}", expanded=True):
                             if isinstance(value.data, pd.DataFrame):
-                                st.dataframe(value.data.head(500), use_container_width=True, hide_index=True)
+                                st.dataframe(value.data.head(500), width='stretch', hide_index=True)
                             elif value.mime_type == "text/html" and isinstance(value.data, Mapping):
                                 html_payload = value.data.get("html")
                                 html_path = Path(str(value.data.get("html_path") or ""))
@@ -1193,7 +1193,7 @@ class BlockLibraryPanel(BasePanel):
             }
             for item in history
         ]
-        st.dataframe(rows, use_container_width=True, hide_index=True)
+        st.dataframe(rows, width='stretch', hide_index=True)
         versions = [item.version for item in history if str(item.status) != "DRAFT"]
         if len(versions) >= 2:
             left, right = st.columns(2)
@@ -1209,7 +1209,7 @@ class BlockLibraryPanel(BasePanel):
         if usages:
             st.dataframe(
                 [item.as_dict() for item in usages],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
             for item in usages:
@@ -1233,7 +1233,7 @@ class BlockLibraryPanel(BasePanel):
                     }
                     for item in impact
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
         else:

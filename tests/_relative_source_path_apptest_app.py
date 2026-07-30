@@ -7,7 +7,7 @@ from pathlib import Path
 import streamlit as st
 
 from core.source_registry import SourceRegistry
-from ui.panels.integrated_analysis_step_panel import IntegratedAnalysisStepPanel
+from ui.panels.analysis_step_panel import AnalysisStepPanel
 
 analysis = Path(tempfile.gettempdir()) / "stage_a_relative_source_path_apptest"
 if not st.session_state.get("relative_source_path.fixture_ready"):
@@ -48,7 +48,7 @@ class TestState:
         self.values[key] = value
 
 
-panel = IntegratedAnalysisStepPanel(TestState())
+panel = AnalysisStepPanel(TestState())
 panel._instance_id = "tests.relative_source_path"
 panel._key_slot = "tests.relative_source_path"
 panel._area = "body"

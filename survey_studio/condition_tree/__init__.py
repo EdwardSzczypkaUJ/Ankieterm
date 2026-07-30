@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .bridge import filter_group_to_tree, tree_to_filter_group
 from .codec import (
     ConditionTreeError,
     UnsupportedConditionTreeError,
@@ -64,9 +65,6 @@ def __getattr__(name: str) -> Any:
 
 
 __all__ = [
-    "ConditionTreeComponent",
-    "ConditionTreeError",
-    "UnsupportedConditionTreeError",
     "add_group",
     "add_rule",
     "add_value_selection",
@@ -76,9 +74,12 @@ __all__ = [
     "clone_tree",
     "component_available",
     "condition_fields",
+    "ConditionTreeComponent",
+    "ConditionTreeError",
     "empty_tree",
     "ensure_tree",
     "extract_where_clause",
+    "filter_group_to_tree",
     "find_group",
     "first_rule",
     "is_raqb_tree",
@@ -95,8 +96,10 @@ __all__ = [
     "tree_signature",
     "tree_to_ast",
     "tree_to_component_wire",
+    "tree_to_filter_group",
     "tree_to_mask",
     "tree_to_natural",
     "tree_to_select",
     "tree_to_sql",
+    "UnsupportedConditionTreeError",
 ]

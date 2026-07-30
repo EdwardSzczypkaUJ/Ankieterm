@@ -6,7 +6,7 @@ from pathlib import Path
 
 from survey_studio.domain import Question, QuestionType
 from survey_studio.surveys import SurveyService
-from ui.panels.integrated_analysis_step_panel import IntegratedAnalysisStepPanel
+from ui.panels.analysis_step_panel import AnalysisStepPanel
 
 analysis = Path(tempfile.gettempdir()) / "stage_a_survey_schema_mapping_apptest"
 if analysis.exists():
@@ -46,7 +46,7 @@ class State:
         self.values[key] = value
 
 
-panel = IntegratedAnalysisStepPanel(State())
+panel = AnalysisStepPanel(State())
 panel._instance_id = "tests.survey_schema_mapping"
 panel._key_slot = "tests.survey_schema_mapping"
 panel._area = "body"

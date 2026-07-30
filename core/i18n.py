@@ -220,7 +220,9 @@ def translate(text: str | None, lang: str | None = None, **kwargs: Any) -> str:
     # entry (or a legacy Polish key copied into english.json) from changing only
     # part of an otherwise English screen.
     if use_lang == "english":
-        source_text = source_input
+        # Render the normalized placeholder template; input_mapping below
+        # restores values without leaking square brackets into English UI.
+        source_text = normalized_input
     else:
         source_text = str(
             english_catalog.get(resolved_key)

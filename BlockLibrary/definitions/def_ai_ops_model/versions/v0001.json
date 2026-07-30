@@ -1,0 +1,114 @@
+{
+  "author": "Edward Szczypka / Ankieterm AI Example Suite",
+  "block_type": "data_model",
+  "category": "data_models",
+  "change_note": "Installed from Ankieterm AI example suite",
+  "created_at": "2026-07-29T10:51:27.695087+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "Zaproponuj role wymiarów, czasu i miar KPI oraz ostrzeżenia o nieprawidłowych typach.",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "nullable": {},
+    "roles": {
+      "avg_delivery_days": "measure",
+      "channel": "dimension",
+      "cost": "measure",
+      "customer_satisfaction": "measure",
+      "incidents": "measure",
+      "month": "timestamp",
+      "orders": "measure",
+      "product_category": "dimension",
+      "record_id": "identifier",
+      "region": "dimension",
+      "returns": "measure",
+      "revenue": "measure",
+      "sla_target_days": "measure",
+      "target_revenue": "measure"
+    },
+    "strict": true,
+    "types": {
+      "avg_delivery_days": "number",
+      "channel": "category",
+      "cost": "number",
+      "customer_satisfaction": "number",
+      "incidents": "integer",
+      "month": "date",
+      "orders": "integer",
+      "product_category": "category",
+      "record_id": "string",
+      "region": "category",
+      "returns": "integer",
+      "revenue": "number",
+      "sla_target_days": "number",
+      "target_revenue": "number"
+    }
+  },
+  "definition_id": "def_ai_ops_model",
+  "description": "Role czasu, wymiarów i miar KPI.",
+  "implementation": "data_model",
+  "input_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "ai_example": true,
+    "catalog_role": "ai_ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "sample": true,
+    "source_project_ids": [
+      "project_ai_operational_kpi"
+    ],
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  },
+  "modified_at": "2026-07-29T10:51:27.698410+00:00",
+  "name": "AI Example — model KPI operacyjnych",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    },
+    {
+      "accepts": [],
+      "artifact_type": "data_schema",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "data_schema",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

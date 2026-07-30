@@ -1787,11 +1787,18 @@ class Widgets:
         panel,
         *,
         label: str,
-        use_container_width: bool = False,
+        width: str | int | None = None,
+        use_container_width: bool | None = None,
         widget_id: str | None = None,
         disabled: bool = False,
         help: str | None = None,
     ) -> bool:
+        resolved_width: str | int = (
+            width
+            if width is not None
+            else ("stretch" if bool(use_container_width) else "content")
+        )
+
         wkey = cls._simple_key(
             panel,
             kind="btn",
@@ -1806,6 +1813,7 @@ class Widgets:
             meta={
                 "label": label,
                 "widget_id": widget_id,
+                "width": resolved_width,
                 "use_container_width": use_container_width,
                 "disabled": disabled,
                 "help": help,
@@ -1815,7 +1823,7 @@ class Widgets:
         return st.button(
             _tr(label),
             key=wkey,
-            use_container_width=use_container_width,
+            width=resolved_width,
             disabled=disabled,
             help=_tr(help) if help else None,
         )

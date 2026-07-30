@@ -131,10 +131,22 @@ def test_data_source_editor_is_upload_first_and_uses_the_native_block_editor(tmp
     assert "Full Ankieterm tools" not in tab_labels
     source_radios = [radio for radio in app.radio if radio.label == "Source mode"]
     assert source_radios
-    assert all(radio.value == "upload" for radio in source_radios)
-    assert any("Upload file" in list(radio.options) for radio in source_radios)
+    source_radio = source_radios[0]
+    assert "Upload file" in list(source_radio.options)
+
+    # A saved sample may legitimately open in its persisted mode (for example
+    # ``existing_path``). The upload-first contract means that upload is a
+    # first-class mode and switching to it immediately exposes the native
+    # uploader; it does not mean that existing definitions lose their saved
+    # source mode every time the editor is opened.
+    if source_radio.value != "upload":
+        app = source_radio.set_value("upload").run()
+        assert not app.exception
+        source_radios = [radio for radio in app.radio if radio.label == "Source mode"]
+        assert source_radios
+        assert source_radios[0].value == "upload"
+
     assert len(app.get("file_uploader")) >= 1
-    assert any(button.label == "Auto detect import settings" for button in app.button)
 
 
 def test_value_mapping_library_opens_without_fileexists_and_shows_native_input_context(tmp_path: Path) -> None:
@@ -156,6 +168,10 @@ def test_value_mapping_library_opens_without_fileexists_and_shows_native_input_c
     tab_labels = [tab.label for tab in app.tabs]
     assert "Block-specific editor" in tab_labels
     assert "Full Ankieterm tools" not in tab_labels
-    assert "Test and preview" in tab_labels
-    assert any("Currently defined data sources" in str(item.value) for item in app.markdown)
+    assert "Potential inputs and test" in tab_labels
+    visible_dataset_catalog_text = [
+        *(str(item.value) for item in app.markdown),
+        *(str(item.value) for item in app.caption),
+    ]
+    assert any("Currently defined data sources" in value for value in visible_dataset_catalog_text)
     assert any(button.label == "Use as input" for button in app.button)

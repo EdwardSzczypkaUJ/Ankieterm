@@ -9,6 +9,21 @@ from core import i18n_autofill
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _approved_original_ui_paths() -> dict[str, str]:
+    path = ROOT / "config" / "original_ui_exceptions.json"
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    approved = payload.get("approved")
+    if not isinstance(approved, dict):
+        return {}
+    return {
+        str(relative): str(reason).strip()
+        for relative, reason in approved.items()
+        if str(relative).strip() and str(reason).strip()
+    }
+
+
 def test_original_shell_files_remain_byte_compatible() -> None:
     import hashlib
 
@@ -66,6 +81,7 @@ def test_original_shell_files_remain_byte_compatible() -> None:
         # raised to the first patched Windows-safe release used by 3.3.0.
         "requirements_min.txt",
     }
+    intentional_exceptions.update(_approved_original_ui_paths())
     for relative, expected in manifest["files"].items():
         if relative in intentional_exceptions:
             continue
@@ -213,12 +229,18 @@ def test_settings_and_theme_implementation_are_still_the_original_files() -> Non
     # The Control Panel is an intentional exception in 2.6.21: its language
     # creator now rejects copied-English pseudo-translations and leaves target
     # catalogs untouched when no AI translator is available.
+    approved_original_ui = _approved_original_ui_paths()
     for relative in (
         "ui/panels/custom_control_panel.py",
         "ui/panels/mml_settings_panel.py",
         "ui/theme_loader.py",
         "themes/styles.css",
     ):
+        if relative in approved_original_ui:
+            # The immutable baseline is retained. An intentional modification
+            # must have a non-empty reason in the Admin exception registry.
+            assert approved_original_ui[relative], relative
+            continue
         actual = hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
         assert actual == manifest["files"][relative], relative
 

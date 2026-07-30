@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import json
+import re
 import shutil
 from pathlib import Path
 
@@ -59,7 +59,11 @@ def test_chart_artifact_html_has_no_nested_card_scrollbars(tmp_path: Path) -> No
     html = str(payload["html"])
     assert "overflow:auto" not in html
     assert "overflow:hidden" in html
-    assert 'class="plotly-graph-div" style="height:520px; width:100%;"' in html
+    graph_div = re.search(r'<div[^>]*class="plotly-graph-div"[^>]*>', html)
+    assert graph_div is not None
+    graph_tag = graph_div.group(0)
+    assert re.search(r"height:\s*520px", graph_tag)
+    assert re.search(r"width:\s*100%", graph_tag)
     assert ".plotly-graph-div{display:block!important;width:100%!important;height:520px!important" in html
     assert "@media(max-width:1240px){.ankieterm-chart-gallery{grid-template-columns:1fr}}" in html
     assert "Plotly.Plots.resize" in html

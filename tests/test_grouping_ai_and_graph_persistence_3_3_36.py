@@ -6,7 +6,6 @@ from ankieterm_blocks.graph import GraphExporter
 from ankieterm_blocks.models import BlockInstance, GraphViewState, NodeViewState, ProjectGraph, ViewportState
 from ankieterm_blocks.storage import LibraryRepository, PlatformPaths, ProjectRepository
 
-
 ROOT = Path(__file__).parents[1]
 
 

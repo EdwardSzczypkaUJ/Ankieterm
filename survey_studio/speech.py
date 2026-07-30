@@ -4,8 +4,8 @@ import io
 from pathlib import Path
 from typing import Any, BinaryIO
 
-from core.telemetry import emit, operation
 from core.http_header_safety import first_issue_detail
+from core.telemetry import emit, operation
 
 from .ai import AIConfiguration, AIServiceError
 

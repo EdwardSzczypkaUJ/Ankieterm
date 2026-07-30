@@ -1,0 +1,481 @@
+customer_id;age_band;education_level;region;preferred_channel;product_interest;annual_spend;visits_per_month;satisfaction;churn_risk;support_tickets;active
+C0001;25-34;Wyższe;Centralny;online;Analityka;8215.87;5.0;4.6;0.181;1;True
+C0002;35-44;Wyższe;Południe;partner;Automatyzacja;10229.48;4.3;5.0;0.173;0;True
+C0003;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6390.61;3.0;3.0;0.279;5;True
+C0004;18-24;Średnie;Wschód;mobile;Szkolenia;2362.29;6.3;3.5;0.386;0;True
+C0005;55-64;Wyższe;Zachód;partner;Chmura;14091.49;1.5;4.0;0.172;4;True
+C0006;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3412.07;2.5;2.9;0.766;6;False
+C0007;25-34;Wyższe;Centralny;online;Analityka;5364.2;6.1;4.7;0.133;1;True
+C0008;35-44;Wyższe;Południe;partner;Automatyzacja;10472.28;3.0;4.4;0.169;2;True
+C0009;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6251.45;2.3;3.7;0.226;4;True
+C0010;18-24;Średnie;Wschód;mobile;Szkolenia;2161.78;8.0;3.8;0.248;0;True
+C0011;55-64;Wyższe;Zachód;partner;Chmura;16055.51;2.3;4.5;0.193;2;True
+C0012;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4559.27;0.5;2.9;0.733;5;False
+C0013;25-34;Wyższe;Centralny;online;Analityka;8899.44;4.7;5.0;0.069;1;True
+C0014;35-44;Wyższe;Południe;partner;Automatyzacja;11830.11;2.6;4.1;0.122;2;True
+C0015;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7657.54;2.4;3.0;0.361;5;True
+C0016;18-24;Średnie;Wschód;mobile;Szkolenia;1979.08;6.8;4.1;0.308;1;True
+C0017;55-64;Wyższe;Zachód;partner;Chmura;19231.37;1.3;3.7;0.187;1;True
+C0018;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4096.23;1.9;2.5;0.679;7;False
+C0019;25-34;Wyższe;Centralny;online;Analityka;8379.98;5.7;4.2;0.301;3;True
+C0020;35-44;Wyższe;Południe;partner;Automatyzacja;13480.29;3.8;5.0;0.049;1;False
+C0021;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5652.39;2.0;3.7;0.377;5;True
+C0022;18-24;Średnie;Wschód;mobile;Szkolenia;2027.16;6.3;4.6;0.175;3;True
+C0023;55-64;Wyższe;Zachód;partner;Chmura;12940.55;2.4;4.3;0.375;2;True
+C0024;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4165.2;0.5;3.5;0.699;7;False
+C0025;25-34;Wyższe;Centralny;online;Analityka;5448.83;5.7;5.0;0.045;0;True
+C0026;35-44;Wyższe;Południe;partner;Automatyzacja;11506.62;1.6;4.2;0.097;2;True
+C0027;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6862.37;2.1;2.9;0.437;5;True
+C0028;18-24;Średnie;Wschód;mobile;Szkolenia;1623.35;7.1;4.2;0.217;0;True
+C0029;55-64;Wyższe;Zachód;partner;Chmura;16395.48;2.3;3.5;0.318;3;True
+C0030;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3692.46;1.1;3.4;0.525;7;False
+C0031;25-34;Wyższe;Centralny;online;Analityka;4397.25;5.2;4.6;0.25;0;True
+C0032;35-44;Wyższe;Południe;partner;Automatyzacja;12480.93;3.1;4.7;0.132;3;True
+C0033;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6482.45;1.4;3.4;0.329;5;True
+C0034;18-24;Średnie;Wschód;mobile;Szkolenia;2220.44;7.1;3.7;0.317;1;True
+C0035;55-64;Wyższe;Zachód;partner;Chmura;16663.92;1.4;3.9;0.312;4;True
+C0036;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4326.48;2.0;3.0;0.779;6;False
+C0037;25-34;Wyższe;Centralny;online;Analityka;6837.14;4.5;4.5;0.161;0;True
+C0038;35-44;Wyższe;Południe;partner;Automatyzacja;14156.27;4.0;5.0;0.457;3;True
+C0039;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6961.78;2.7;4.3;0.419;5;True
+C0040;18-24;Średnie;Wschód;mobile;Szkolenia;2182.18;6.6;3.4;0.308;2;True
+C0041;55-64;Wyższe;Zachód;partner;Chmura;13056.2;2.1;3.8;0.401;1;True
+C0042;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;;5651.71;2.2;3.4;0.522;9;False
+C0043;25-34;Wyższe;Centralny;online;Analityka;8495.32;7.1;4.6;0.137;2;True
+C0044;35-44;Wyższe;Południe;partner;Automatyzacja;13679.5;3.5;4.2;0.188;2;True
+C0045;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5237.77;2.4;3.5;0.239;6;True
+C0046;18-24;Średnie;Wschód;mobile;Szkolenia;2625.96;6.1;3.8;0.243;3;True
+C0047;55-64;Wyższe;Zachód;partner;Chmura;16826.79;1.4;3.0;0.167;4;True
+C0048;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3382.2;1.0;2.4;0.632;9;False
+C0049;25-34;Wyższe;Centralny;online;Analityka;5843.15;5.2;4.7;0.055;0;True
+C0050;35-44;Wyższe;Południe;partner;Automatyzacja;13464.81;4.9;4.7;0.189;4;True
+C0051;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6949.44;2.2;3.7;0.408;3;True
+C0052;18-24;Średnie;Wschód;mobile;Szkolenia;2707.3;5.7;4.0;0.163;0;True
+C0053;55-64;Wyższe;Zachód;partner;Chmura;13263.55;1.6;4.4;0.362;3;True
+C0054;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5174.47;0.5;2.4;0.745;7;True
+C0055;25-34;Wyższe;Centralny;online;Analityka;6320.41;5.0;4.6;0.209;3;True
+C0056;35-44;Wyższe;Południe;partner;Automatyzacja;13402.33;3.7;3.8;0.213;2;True
+C0057;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7681.75;1.2;3.6;0.344;2;True
+C0058;18-24;Średnie;Wschód;mobile;Szkolenia;2317.64;6.3;3.4;0.338;0;True
+C0059;55-64;Wyższe;Zachód;partner;Chmura;16581.52;2.0;3.6;0.355;3;True
+C0060;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3690.14;1.5;;0.644;8;False
+C0061;25-34;Wyższe;Centralny;online;Analityka;9854.61;4.7;4.7;0.23;2;True
+C0062;35-44;Wyższe;Południe;partner;Automatyzacja;13951.48;3.6;5.0;0.205;0;True
+C0063;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5394.6;1.0;4.3;0.185;4;True
+C0064;18-24;Średnie;Wschód;mobile;Szkolenia;1704.84;7.5;3.8;0.183;0;True
+C0065;55-64;Wyższe;Zachód;partner;Chmura;13745.89;2.4;3.3;0.303;4;True
+C0066;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4242.79;0.6;3.2;0.523;7;False
+C0067;25-34;Wyższe;Centralny;online;Analityka;6985.08;7.5;4.6;0.234;2;True
+C0068;35-44;Wyższe;Południe;partner;Automatyzacja;13801.28;3.6;3.7;0.358;1;True
+C0069;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5828.7;1.8;3.8;0.348;5;True
+C0070;18-24;Średnie;Wschód;mobile;Szkolenia;1693.72;7.5;4.6;0.195;2;True
+C0071;55-64;Wyższe;Zachód;partner;Chmura;19519.28;0.8;4.5;0.225;3;True
+C0072;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4082.05;1.1;3.2;0.649;7;False
+C0073;25-34;Wyższe;Centralny;online;Analityka;5842.42;5.5;5.0;0.192;0;True
+C0074;35-44;Wyższe;Południe;partner;Automatyzacja;13401.05;2.4;4.4;0.212;4;True
+C0075;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7410.08;2.1;3.3;0.297;4;True
+C0076;18-24;Średnie;Wschód;mobile;Szkolenia;1731.95;7.2;3.7;0.046;2;True
+C0077;55-64;Wyższe;Zachód;partner;Chmura;16685.31;2.9;3.2;0.331;5;True
+C0078;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3162.21;1.0;1.8;0.656;6;True
+C0079;25-34;Wyższe;Centralny;online;Analityka;7456.55;4.2;4.7;0.111;0;True
+C0080;35-44;Wyższe;Południe;partner;Automatyzacja;12600.56;2.1;4.0;0.246;2;True
+C0081;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7232.45;1.4;3.3;0.298;3;True
+C0082;18-24;Średnie;Wschód;mobile;Szkolenia;2594.43;6.5;4.0;0.286;2;True
+C0083;55-64;Wyższe;Zachód;partner;Chmura;16021.21;1.6;3.2;0.288;2;True
+C0084;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4339.34;0.2;2.8;0.672;7;False
+C0085;25-34;Wyższe;Centralny;online;Analityka;5564.38;6.0;5.0;0.062;1;True
+C0086;35-44;Wyższe;Południe;partner;Automatyzacja;13407.3;3.5;3.7;0.11;3;False
+C0087;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;4647.92;1.3;3.6;0.345;3;True
+C0088;18-24;Średnie;Wschód;mobile;Szkolenia;2780.64;7.6;3.6;0.124;0;True
+C0089;55-64;Wyższe;Zachód;partner;Chmura;18783.83;2.0;3.4;0.288;2;True
+C0090;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4395.41;0.2;2.3;0.679;8;False
+C0091;25-34;Wyższe;Centralny;online;Analityka;7371.37;4.8;4.7;0.019;1;True
+C0092;35-44;Wyższe;Południe;partner;Automatyzacja;9313.83;2.1;3.8;0.16;5;True
+C0093;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6160.97;1.8;3.3;0.441;4;True
+C0094;18-24;Średnie;Wschód;mobile;Szkolenia;2851.37;7.9;4.3;0.392;0;True
+C0095;55-64;Wyższe;Zachód;partner;Chmura;20825.4;0.7;3.9;0.313;4;True
+C0096;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5573.96;1.3;2.7;0.705;6;False
+C0097;25-34;Wyższe;Centralny;online;Analityka;6560.57;6.9;4.8;0.24;1;True
+C0098;35-44;Wyższe;Południe;partner;Automatyzacja;13396.47;2.8;3.8;0.167;1;True
+C0099;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;8262.58;1.1;3.5;0.402;4;True
+C0100;18-24;Średnie;Wschód;mobile;Szkolenia;1673.27;7.2;3.7;0.228;1;False
+C0101;55-64;Wyższe;Zachód;partner;Chmura;17082.42;1.0;4.2;0.317;1;True
+C0102;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4285.6;0.2;2.3;0.673;8;False
+C0103;25-34;Wyższe;Centralny;online;Analityka;6129.15;6.4;4.3;0.116;3;False
+C0104;35-44;Wyższe;Południe;partner;Automatyzacja;11756.42;2.7;4.1;0.133;2;True
+C0105;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6220.97;2.8;3.3;0.237;4;True
+C0106;18-24;Średnie;Wschód;mobile;Szkolenia;2479.85;5.3;4.5;0.275;3;True
+C0107;55-64;Wyższe;Zachód;partner;Chmura;12551.97;1.3;4.2;0.08;3;True
+C0108;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;;4075.16;1.0;2.1;0.619;7;False
+C0109;25-34;Wyższe;Centralny;online;Analityka;7481.52;5.0;4.8;0.091;0;True
+C0110;35-44;Wyższe;Południe;partner;Automatyzacja;11989.43;3.8;4.9;0.256;1;True
+C0111;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6963.83;2.3;3.9;0.315;5;True
+C0112;18-24;Średnie;Wschód;mobile;Szkolenia;2583.72;7.3;4.0;0.378;0;True
+C0113;55-64;Wyższe;Zachód;partner;Chmura;12450.83;2.9;3.5;0.253;2;True
+C0114;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4066.35;0.9;2.5;0.684;7;False
+C0115;25-34;Wyższe;;online;Analityka;6833.36;4.2;4.6;0.099;0;True
+C0116;35-44;Wyższe;Południe;partner;Automatyzacja;10853.8;3.1;3.4;0.209;0;False
+C0117;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5443.17;1.6;3.4;0.253;3;True
+C0118;18-24;Średnie;Wschód;mobile;Szkolenia;2865.64;6.6;4.3;0.199;2;True
+C0119;55-64;Wyższe;Zachód;partner;Chmura;12898.55;1.4;4.4;0.144;3;True
+C0120;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3943.61;0.7;2.5;0.564;7;False
+C0121;25-34;Wyższe;Centralny;online;Analityka;8691.94;5.4;5.0;0.284;1;False
+C0122;35-44;Wyższe;Południe;partner;Automatyzacja;14386.4;2.7;4.4;0.214;4;True
+C0123;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5884.11;2.1;3.4;0.311;7;True
+C0124;18-24;Średnie;Wschód;mobile;Szkolenia;1687.02;6.3;4.1;0.29;3;False
+C0125;55-64;Wyższe;Zachód;partner;Chmura;14671.83;0.9;4.3;0.137;0;True
+C0126;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5041.08;0.8;2.6;0.651;5;False
+C0127;25-34;Wyższe;Centralny;online;Analityka;6049.17;5.0;5.0;0.01;1;True
+C0128;35-44;Wyższe;Południe;partner;Automatyzacja;14251.59;5.8;4.5;0.272;3;True
+C0129;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5346.69;1.9;2.7;0.522;3;True
+C0130;18-24;Średnie;Wschód;mobile;Szkolenia;2108.85;7.5;4.7;0.221;1;True
+C0131;55-64;Wyższe;Zachód;partner;Chmura;18888.23;2.4;3.7;0.363;2;True
+C0132;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5130.58;1.3;2.8;0.631;5;False
+C0133;25-34;Wyższe;Centralny;online;Analityka;8535.92;5.6;5.0;0.123;0;True
+C0134;35-44;Wyższe;Południe;partner;Automatyzacja;11223.12;2.9;3.9;0.186;1;True
+C0135;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5574.62;1.0;3.0;0.292;5;True
+C0136;18-24;Średnie;Wschód;mobile;Szkolenia;2534.9;7.0;4.7;0.408;2;True
+C0137;55-64;Wyższe;Zachód;partner;Chmura;10472.19;1.3;3.8;0.299;2;True
+C0138;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4509.23;2.3;3.3;0.682;7;False
+C0139;25-34;Wyższe;Centralny;online;Analityka;8146.4;5.8;4.5;0.085;1;True
+C0140;35-44;Wyższe;Południe;partner;;14039.08;2.8;4.4;0.09;2;True
+C0141;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6362.44;4.4;3.2;0.285;2;True
+C0142;18-24;Średnie;Wschód;mobile;Szkolenia;2189.57;6.1;4.0;0.291;1;True
+C0143;55-64;Wyższe;Zachód;partner;Chmura;11919.59;2.7;4.5;0.321;4;True
+C0144;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4014.24;1.2;2.3;0.485;8;False
+C0145;25-34;Wyższe;Centralny;online;Analityka;6980.54;6.8;3.8;0.202;1;True
+C0146;35-44;Wyższe;Południe;partner;Automatyzacja;10342.57;2.3;4.7;0.313;2;False
+C0147;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7683.47;1.5;3.6;0.342;4;True
+C0148;18-24;Średnie;Wschód;mobile;Szkolenia;2621.09;6.6;4.1;0.27;3;True
+C0149;55-64;Wyższe;Zachód;partner;Chmura;15049.38;0.6;4.2;0.266;3;True
+C0150;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3477.94;0.5;2.8;0.591;7;False
+C0151;25-34;Wyższe;Centralny;online;Analityka;7814.89;5.9;4.6;0.137;2;True
+C0152;35-44;Wyższe;;partner;Automatyzacja;8523.39;2.4;4.0;0.266;1;True
+C0153;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5618.58;1.4;3.3;0.342;3;True
+C0154;18-24;Średnie;Wschód;mobile;Szkolenia;2150.58;8.2;3.7;0.131;1;True
+C0155;55-64;Wyższe;Zachód;partner;Chmura;15216.89;2.0;4.0;0.328;4;True
+C0156;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3247.68;0.8;3.0;0.691;9;False
+C0157;25-34;Wyższe;Centralny;online;Analityka;7248.65;5.5;4.4;0.227;2;False
+C0158;35-44;Wyższe;Południe;partner;Automatyzacja;11067.71;3.6;4.3;0.197;0;True
+C0159;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6897.9;2.3;4.4;0.236;4;False
+C0160;18-24;Średnie;Wschód;mobile;Szkolenia;2459.68;6.5;3.9;0.362;2;True
+C0161;55-64;Wyższe;Zachód;partner;Chmura;20939.21;2.2;3.8;0.443;4;True
+C0162;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;2572.09;1.1;3.3;0.59;8;False
+C0163;25-34;Wyższe;;online;Analityka;5776.8;6.8;3.4;0.111;2;False
+C0164;35-44;Wyższe;Południe;partner;Automatyzacja;16163.99;4.1;4.3;0.213;0;True
+C0165;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;4960.78;2.6;4.1;0.26;3;True
+C0166;18-24;Średnie;Wschód;mobile;Szkolenia;2188.79;7.4;4.2;0.321;0;True
+C0167;55-64;Wyższe;Zachód;partner;;16842.76;1.2;4.1;0.265;3;True
+C0168;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4796.18;0.2;2.8;0.661;9;False
+C0169;25-34;Wyższe;Centralny;online;Analityka;6469.31;5.2;3.8;0.084;1;True
+C0170;35-44;Wyższe;Południe;partner;Automatyzacja;13704.37;3.6;3.7;0.15;3;True
+C0171;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6446.05;1.5;3.6;0.401;1;False
+C0172;18-24;Średnie;Wschód;mobile;Szkolenia;1881.61;7.1;4.2;0.238;3;True
+C0173;55-64;Wyższe;Zachód;partner;Chmura;19147.8;2.7;3.7;0.339;0;True
+C0174;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4906.94;1.9;2.3;0.692;6;False
+C0175;25-34;Wyższe;Centralny;online;Analityka;8198.3;6.3;4.8;0.106;0;True
+C0176;35-44;Wyższe;Południe;partner;Automatyzacja;11042.74;2.1;3.8;0.223;2;True
+C0177;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6261.33;2.4;3.6;0.45;6;True
+C0178;18-24;Średnie;Wschód;mobile;Szkolenia;2447.7;7.5;3.9;0.283;2;True
+C0179;55-64;Wyższe;Zachód;partner;Chmura;10745.31;2.6;3.5;0.229;2;True
+C0180;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4719.94;1.9;2.8;0.642;6;False
+C0181;25-34;Wyższe;Centralny;online;Analityka;9430.38;5.1;4.1;0.268;1;True
+C0182;35-44;Wyższe;Południe;partner;Automatyzacja;16271.08;3.2;4.5;0.123;2;True
+C0183;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;4263.2;2.0;;0.317;3;True
+C0184;18-24;Średnie;Wschód;mobile;Szkolenia;1130.4;6.1;4.4;0.282;2;True
+C0185;55-64;Wyższe;Zachód;partner;Chmura;18597.05;1.6;4.4;0.287;4;True
+C0186;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5037.36;2.0;2.5;0.59;7;False
+C0187;25-34;Wyższe;Centralny;online;Analityka;8185.34;4.5;4.3;0.103;2;True
+C0188;35-44;Wyższe;Południe;partner;Automatyzacja;16770.34;1.9;4.1;0.046;1;True
+C0189;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7146.97;2.1;3.2;0.462;3;True
+C0190;18-24;Średnie;Wschód;mobile;Szkolenia;2149.69;4.3;3.9;0.246;0;False
+C0191;55-64;Wyższe;Zachód;partner;Chmura;14050.45;1.5;4.2;0.205;3;True
+C0192;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4769.46;1.3;1.7;0.764;8;False
+C0193;25-34;Wyższe;Centralny;online;Analityka;8749.65;5.7;3.6;0.146;2;True
+C0194;35-44;Wyższe;Południe;partner;Automatyzacja;15491.66;3.2;4.3;0.274;1;True
+C0195;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6923.63;3.1;3.5;0.264;4;True
+C0196;18-24;Średnie;Wschód;mobile;Szkolenia;1817.72;7.9;3.8;0.291;0;True
+C0197;55-64;Wyższe;Zachód;partner;Chmura;12496.95;2.2;4.0;0.19;3;True
+C0198;35-44;Podstawowe;;sprzedaż bezpośrednia;Automatyzacja;4587.54;2.0;3.5;0.632;8;True
+C0199;25-34;Wyższe;Centralny;online;Analityka;8479.52;6.1;4.0;0.102;0;True
+C0200;35-44;Wyższe;Południe;partner;Automatyzacja;15717.45;3.8;4.4;0.157;0;True
+C0201;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5779.54;2.8;3.6;0.356;2;True
+C0202;18-24;Średnie;Wschód;mobile;Szkolenia;2458.0;8.0;3.9;0.315;0;True
+C0203;55-64;Wyższe;Zachód;partner;Chmura;15158.77;2.2;3.6;0.417;2;True
+C0204;35-44;Podstawowe;;sprzedaż bezpośrednia;Automatyzacja;4038.23;0.5;3.8;0.579;7;True
+C0205;25-34;Wyższe;Centralny;online;Analityka;7033.57;5.9;4.5;0.153;3;True
+C0206;35-44;Wyższe;Południe;partner;Automatyzacja;11602.45;3.2;4.6;0.196;3;True
+C0207;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5752.48;3.1;3.5;0.26;3;True
+C0208;18-24;Średnie;Wschód;mobile;Szkolenia;2485.83;8.4;4.0;0.214;0;True
+C0209;55-64;Wyższe;Zachód;partner;;15682.37;1.2;3.7;0.347;4;True
+C0210;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3928.38;1.0;2.5;0.74;6;True
+C0211;25-34;Wyższe;Centralny;online;Analityka;7857.0;6.1;4.4;0.01;0;True
+C0212;35-44;Wyższe;Południe;partner;Automatyzacja;15517.25;3.0;3.7;0.278;4;True
+C0213;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6780.99;2.7;3.9;0.216;6;True
+C0214;18-24;Średnie;Wschód;mobile;Szkolenia;2727.49;8.4;3.6;0.135;0;True
+C0215;55-64;Wyższe;Zachód;partner;Chmura;14446.19;2.6;4.5;0.34;4;True
+C0216;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3547.39;1.2;3.3;0.566;8;False
+C0217;25-34;Wyższe;Centralny;online;Analityka;8380.65;4.4;4.3;0.094;1;True
+C0218;35-44;Wyższe;Południe;partner;Automatyzacja;10590.29;1.8;4.0;0.253;2;True
+C0219;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6060.45;3.0;3.8;0.408;3;True
+C0220;18-24;Średnie;Wschód;mobile;Szkolenia;1740.51;6.0;4.8;0.194;1;True
+C0221;55-64;Wyższe;Zachód;partner;Chmura;18016.11;2.3;4.2;0.221;2;True
+C0222;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3359.83;1.9;2.5;0.587;8;False
+C0223;25-34;Wyższe;Centralny;online;Analityka;8039.73;5.2;5.0;0.154;0;True
+C0224;35-44;Wyższe;Południe;partner;Automatyzacja;10557.2;4.2;4.7;0.252;1;True
+C0225;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6619.63;1.4;3.5;0.35;4;True
+C0226;18-24;Średnie;Wschód;mobile;Szkolenia;2560.12;7.2;;0.225;2;True
+C0227;55-64;Wyższe;Zachód;partner;Chmura;17319.83;2.7;3.9;0.242;4;True
+C0228;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5318.86;2.5;3.7;0.657;6;False
+C0229;25-34;Wyższe;Centralny;online;Analityka;7484.75;6.0;4.3;0.244;0;True
+C0230;35-44;Wyższe;Południe;partner;Automatyzacja;13394.8;2.9;4.7;0.162;3;True
+C0231;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6120.42;2.1;3.8;0.704;5;True
+C0232;18-24;Średnie;Wschód;mobile;Szkolenia;2145.66;6.0;3.3;0.205;0;True
+C0233;55-64;Wyższe;Zachód;partner;Chmura;13709.58;1.1;4.2;0.194;4;True
+C0234;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5646.6;2.0;3.3;0.701;6;False
+C0235;25-34;Wyższe;Centralny;online;Analityka;8094.33;4.4;4.8;0.224;0;True
+C0236;35-44;Wyższe;Południe;partner;Automatyzacja;11479.91;2.1;4.0;0.201;1;True
+C0237;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5933.84;2.9;3.3;0.385;4;True
+C0238;18-24;Średnie;Wschód;mobile;Szkolenia;2294.12;7.4;4.4;0.254;2;True
+C0239;55-64;Wyższe;Zachód;partner;Chmura;18754.73;1.3;4.0;0.175;3;True
+C0240;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5564.08;0.9;2.4;0.514;8;False
+C0241;25-34;Wyższe;Centralny;online;Analityka;6197.31;5.5;4.1;0.182;1;True
+C0242;35-44;Wyższe;Południe;partner;Automatyzacja;14150.24;3.3;3.5;0.24;3;True
+C0243;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5177.71;1.6;3.5;0.431;5;True
+C0244;18-24;Średnie;Wschód;mobile;Szkolenia;2355.57;6.4;3.5;0.144;0;True
+C0245;55-64;Wyższe;Zachód;partner;Chmura;14170.47;2.6;4.0;0.272;5;True
+C0246;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3715.49;1.0;3.6;0.615;8;False
+C0247;25-34;Wyższe;Centralny;online;Analityka;7108.29;5.5;4.7;0.051;0;True
+C0248;35-44;Wyższe;Południe;partner;Automatyzacja;10104.95;2.4;4.5;0.259;2;True
+C0249;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;3703.39;2.5;3.6;0.366;3;True
+C0250;18-24;Średnie;Wschód;mobile;Szkolenia;1812.69;6.0;4.0;0.224;3;True
+C0251;55-64;Wyższe;Zachód;partner;;16160.44;2.4;4.1;0.424;3;True
+C0252;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5111.84;0.2;3.1;0.583;8;False
+C0253;25-34;Wyższe;Centralny;online;Analityka;5837.43;6.5;4.0;0.166;2;True
+C0254;35-44;Wyższe;Południe;partner;Automatyzacja;12745.98;2.6;;0.172;1;True
+C0255;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6459.91;3.2;3.0;0.378;6;True
+C0256;18-24;Średnie;Wschód;mobile;Szkolenia;2462.06;6.5;5.0;0.288;0;True
+C0257;55-64;Wyższe;Zachód;partner;Chmura;14065.4;2.9;3.4;0.29;4;True
+C0258;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4688.5;1.0;3.5;0.737;7;False
+C0259;25-34;Wyższe;Centralny;online;Analityka;8510.82;4.4;4.8;0.236;0;True
+C0260;35-44;Wyższe;Południe;partner;Automatyzacja;14477.03;3.4;4.8;0.373;2;False
+C0261;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;8402.93;2.6;3.5;0.43;4;True
+C0262;18-24;Średnie;Wschód;mobile;Szkolenia;2359.32;7.2;4.2;0.288;1;True
+C0263;55-64;Wyższe;Zachód;partner;Chmura;16150.39;1.8;3.3;0.266;0;True
+C0264;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;;3963.74;2.1;2.2;0.614;6;False
+C0265;25-34;Wyższe;Centralny;online;Analityka;7813.18;6.2;5.0;0.01;0;True
+C0266;35-44;Wyższe;Południe;partner;Automatyzacja;12036.54;3.7;4.0;0.124;3;True
+C0267;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5751.92;2.1;3.0;0.421;4;True
+C0268;18-24;Średnie;Wschód;mobile;Szkolenia;1638.86;8.3;3.5;0.392;1;True
+C0269;55-64;Wyższe;Zachód;partner;Chmura;12254.8;2.2;4.0;0.234;4;True
+C0270;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3607.05;0.4;2.8;0.532;8;False
+C0271;25-34;Wyższe;Centralny;online;Analityka;7575.75;7.2;4.3;0.01;2;True
+C0272;35-44;Wyższe;Południe;partner;Automatyzacja;13088.59;1.9;3.5;0.248;4;True
+C0273;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6658.59;0.6;3.4;0.377;3;True
+C0274;18-24;Średnie;Wschód;mobile;Szkolenia;2767.16;7.0;4.4;0.06;1;True
+C0275;55-64;Wyższe;Zachód;partner;Chmura;18242.99;3.0;3.5;0.164;4;True
+C0276;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5371.32;1.9;3.0;0.728;6;False
+C0277;25-34;Wyższe;Centralny;online;Analityka;8832.13;5.1;4.1;0.07;1;True
+C0278;35-44;Wyższe;Południe;partner;Automatyzacja;11723.31;2.2;4.2;0.125;1;True
+C0279;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6556.44;2.6;3.1;0.449;4;True
+C0280;18-24;Średnie;Wschód;mobile;Szkolenia;2214.78;7.6;3.7;0.288;1;True
+C0281;55-64;Wyższe;Zachód;partner;Chmura;16653.36;1.0;4.3;0.107;3;True
+C0282;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4573.91;0.2;2.9;0.748;7;False
+C0283;25-34;Wyższe;Centralny;online;Analityka;8039.59;5.1;4.6;0.343;2;True
+C0284;35-44;Wyższe;Południe;partner;Automatyzacja;15225.16;2.9;3.5;0.169;2;True
+C0285;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5799.34;3.1;3.3;0.434;2;True
+C0286;18-24;Średnie;Wschód;mobile;Szkolenia;2768.47;7.5;4.2;0.28;0;True
+C0287;55-64;Wyższe;Zachód;partner;Chmura;21256.23;1.6;3.6;0.234;4;True
+C0288;35-44;Podstawowe;;sprzedaż bezpośrednia;Automatyzacja;4413.32;0.6;2.9;0.708;8;False
+C0289;25-34;Wyższe;Centralny;online;Analityka;6934.75;5.4;3.7;0.159;2;True
+C0290;35-44;Wyższe;Południe;partner;Automatyzacja;11343.81;3.5;4.4;0.329;0;True
+C0291;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5329.55;2.3;2.8;0.371;6;True
+C0292;18-24;Średnie;Wschód;mobile;Szkolenia;2913.86;6.9;4.2;0.272;2;True
+C0293;55-64;Wyższe;Zachód;partner;Chmura;11592.03;2.7;3.0;0.265;4;True
+C0294;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4136.51;0.2;2.6;0.659;8;False
+C0295;25-34;Wyższe;Centralny;online;Analityka;9962.01;4.6;5.0;0.098;3;True
+C0296;35-44;Wyższe;Południe;partner;Automatyzacja;15422.77;3.5;;0.163;3;True
+C0297;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6092.16;1.4;3.6;0.327;5;True
+C0298;18-24;Średnie;Wschód;mobile;Szkolenia;2280.81;7.4;4.3;0.169;3;True
+C0299;55-64;Wyższe;Zachód;partner;Chmura;16181.42;1.9;4.1;0.238;3;True
+C0300;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4739.82;1.9;2.7;0.597;4;False
+C0301;25-34;Wyższe;Centralny;online;Analityka;6474.1;5.3;4.7;0.064;1;True
+C0302;35-44;Wyższe;;partner;Automatyzacja;10705.05;3.4;4.1;0.127;0;True
+C0303;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7880.38;2.3;2.4;0.378;4;True
+C0304;18-24;Średnie;Wschód;mobile;Szkolenia;1806.68;6.7;4.1;0.242;0;True
+C0305;55-64;Wyższe;Zachód;partner;Chmura;15112.52;0.2;4.1;0.191;5;False
+C0306;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3834.66;0.9;3.0;0.724;7;False
+C0307;25-34;Wyższe;Centralny;online;Analityka;9854.17;2.8;4.6;0.072;2;True
+C0308;35-44;Wyższe;Południe;partner;Automatyzacja;10742.42;3.0;4.0;0.122;2;False
+C0309;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;8816.01;2.2;2.3;0.344;6;True
+C0310;18-24;Średnie;Wschód;mobile;;2335.08;7.1;;0.292;0;True
+C0311;55-64;Wyższe;Zachód;partner;Chmura;15995.82;1.1;4.2;0.143;5;True
+C0312;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4057.23;0.2;2.5;0.716;6;False
+C0313;25-34;Wyższe;Centralny;online;Analityka;8345.34;6.3;5.0;0.031;3;True
+C0314;35-44;Wyższe;Południe;partner;Automatyzacja;10144.88;2.6;4.0;0.061;2;True
+C0315;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6534.19;2.3;3.1;0.443;5;True
+C0316;18-24;Średnie;Wschód;mobile;Szkolenia;2048.9;6.5;4.9;0.23;2;True
+C0317;55-64;Wyższe;Zachód;partner;Chmura;18576.87;1.2;4.2;0.14;5;True
+C0318;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3344.69;0.6;2.7;0.608;7;False
+C0319;25-34;Wyższe;Centralny;online;;8915.49;5.7;4.4;0.084;0;True
+C0320;35-44;Wyższe;Południe;partner;Automatyzacja;11455.0;3.8;3.8;0.24;1;True
+C0321;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7862.06;2.0;3.0;0.345;3;False
+C0322;18-24;Średnie;Wschód;mobile;Szkolenia;2060.21;6.6;3.5;0.309;0;True
+C0323;55-64;Wyższe;Zachód;partner;Chmura;18268.69;1.9;4.3;0.378;4;True
+C0324;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3436.76;0.5;3.1;0.588;6;False
+C0325;25-34;Wyższe;Centralny;online;Analityka;10189.27;5.3;3.9;0.076;0;True
+C0326;35-44;Wyższe;Południe;partner;Automatyzacja;8868.59;2.8;4.1;0.239;2;True
+C0327;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;8477.11;1.5;4.8;0.293;4;True
+C0328;18-24;Średnie;Wschód;mobile;Szkolenia;2279.31;6.6;3.6;0.268;1;True
+C0329;55-64;Wyższe;Zachód;partner;Chmura;12193.74;0.9;4.0;0.187;3;True
+C0330;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3685.74;2.0;3.3;0.707;6;False
+C0331;25-34;Wyższe;Centralny;online;Analityka;8027.28;4.7;4.7;0.131;1;True
+C0332;35-44;Wyższe;Południe;partner;Automatyzacja;16107.44;1.9;3.5;0.277;1;True
+C0333;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;8003.44;2.4;3.1;0.407;6;True
+C0334;18-24;Średnie;Wschód;mobile;Szkolenia;2011.62;7.7;3.9;0.039;0;True
+C0335;55-64;Wyższe;;partner;Chmura;20197.74;1.4;3.7;0.344;4;True
+C0336;35-44;Podstawowe;;sprzedaż bezpośrednia;Automatyzacja;3566.83;1.4;2.8;0.737;8;False
+C0337;25-34;Wyższe;Centralny;online;Analityka;6634.12;6.2;4.3;0.031;2;True
+C0338;35-44;Wyższe;Południe;partner;Automatyzacja;11668.0;3.6;4.3;0.207;1;True
+C0339;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;4681.93;1.8;3.2;0.339;4;True
+C0340;18-24;Średnie;Wschód;mobile;Szkolenia;2951.76;7.2;5.0;0.236;1;True
+C0341;55-64;Wyższe;Zachód;partner;Chmura;19468.36;1.6;2.6;0.367;2;True
+C0342;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;2653.86;0.9;2.8;0.749;6;False
+C0343;25-34;Wyższe;Centralny;online;Analityka;9607.55;4.6;5.0;0.238;0;True
+C0344;35-44;Wyższe;Południe;partner;Automatyzacja;16294.33;2.9;4.0;0.057;2;True
+C0345;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6989.14;1.5;3.5;0.453;6;True
+C0346;18-24;Średnie;Wschód;mobile;Szkolenia;2541.27;7.1;4.0;0.231;0;True
+C0347;55-64;Wyższe;Zachód;partner;Chmura;19339.51;1.1;4.3;0.29;3;True
+C0348;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4868.3;0.5;3.0;0.628;8;False
+C0349;25-34;Wyższe;Centralny;online;Analityka;7371.5;5.1;4.3;0.049;0;False
+C0350;35-44;Wyższe;Południe;partner;Automatyzacja;12157.4;3.8;4.0;0.112;0;True
+C0351;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7637.35;2.9;3.4;0.427;4;True
+C0352;18-24;Średnie;Wschód;mobile;Szkolenia;2499.23;5.7;4.6;0.352;1;True
+C0353;55-64;Wyższe;Zachód;partner;Chmura;12209.69;2.0;3.1;0.229;3;True
+C0354;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4540.44;0.3;3.1;0.713;8;False
+C0355;25-34;Wyższe;Centralny;online;Analityka;6958.08;6.9;3.7;0.223;2;False
+C0356;35-44;Wyższe;Południe;partner;Automatyzacja;14733.09;1.5;4.3;0.08;0;True
+C0357;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5345.08;1.2;3.9;0.432;4;True
+C0358;18-24;Średnie;Wschód;mobile;Szkolenia;2029.48;6.1;3.5;0.258;3;False
+C0359;55-64;Wyższe;Zachód;partner;Chmura;20536.28;0.7;3.9;0.321;3;False
+C0360;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3873.96;1.5;3.0;0.647;7;False
+C0361;25-34;Wyższe;Centralny;online;Analityka;7024.35;4.6;4.2;0.234;0;True
+C0362;35-44;Wyższe;Południe;partner;Automatyzacja;15391.7;3.6;4.3;0.177;4;True
+C0363;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5913.76;2.7;3.3;0.277;5;False
+C0364;18-24;Średnie;Wschód;mobile;Szkolenia;2566.3;5.9;3.2;0.302;1;True
+C0365;55-64;Wyższe;Zachód;partner;Chmura;20546.26;2.7;4.1;0.339;2;True
+C0366;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4326.05;1.2;;0.649;8;False
+C0367;25-34;Wyższe;Centralny;online;Analityka;8428.48;5.0;3.9;0.027;0;True
+C0368;35-44;Wyższe;Południe;partner;Automatyzacja;10395.17;3.5;4.5;0.268;1;True
+C0369;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7033.74;3.1;3.5;0.489;4;True
+C0370;18-24;Średnie;Wschód;mobile;Szkolenia;2470.77;6.6;4.3;0.07;1;True
+C0371;55-64;Wyższe;Zachód;partner;Chmura;12054.57;2.8;4.1;0.341;5;True
+C0372;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3990.51;0.9;3.0;0.657;7;False
+C0373;25-34;Wyższe;Centralny;online;Analityka;5715.19;4.6;4.8;0.11;2;True
+C0374;35-44;Wyższe;Południe;partner;Automatyzacja;13636.18;4.2;4.0;0.284;0;True
+C0375;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7175.9;1.8;3.3;0.492;3;True
+C0376;18-24;Średnie;Wschód;mobile;Szkolenia;2294.77;7.4;4.2;0.28;2;True
+C0377;55-64;Wyższe;;partner;Chmura;15545.03;1.6;4.3;0.353;2;True
+C0378;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3539.03;2.0;3.0;0.751;7;False
+C0379;25-34;Wyższe;;online;Analityka;7967.64;5.0;4.7;0.17;2;True
+C0380;35-44;Wyższe;Południe;partner;Automatyzacja;14846.26;2.9;3.6;0.06;2;True
+C0381;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6341.65;2.2;4.1;0.4;4;True
+C0382;18-24;Średnie;Wschód;mobile;Szkolenia;2526.37;5.0;3.0;0.224;0;True
+C0383;55-64;Wyższe;Zachód;partner;;16861.57;2.4;4.1;0.346;4;True
+C0384;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;2621.0;1.9;2.7;0.668;8;False
+C0385;25-34;Wyższe;Centralny;online;Analityka;4236.39;5.2;5.0;0.069;1;True
+C0386;35-44;Wyższe;Południe;partner;Automatyzacja;12687.38;2.7;5.0;0.134;3;True
+C0387;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7270.3;2.1;2.6;0.377;5;True
+C0388;18-24;Średnie;Wschód;mobile;Szkolenia;2025.36;5.0;5.0;0.371;2;True
+C0389;55-64;Wyższe;Zachód;partner;Chmura;12124.24;2.2;3.8;0.382;3;True
+C0390;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4104.67;0.2;2.6;0.847;5;False
+C0391;25-34;Wyższe;Centralny;online;Analityka;7985.52;5.5;4.7;0.012;0;True
+C0392;35-44;Wyższe;Południe;partner;Automatyzacja;15558.04;1.7;3.4;0.07;1;True
+C0393;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5898.95;2.8;3.6;0.535;4;True
+C0394;18-24;Średnie;Wschód;mobile;Szkolenia;2368.12;8.1;4.4;0.354;3;True
+C0395;55-64;Wyższe;Zachód;partner;Chmura;14979.08;2.7;3.6;0.379;3;True
+C0396;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4086.91;0.9;3.0;0.631;6;False
+C0397;25-34;Wyższe;Centralny;online;Analityka;4790.42;5.0;4.3;0.185;1;True
+C0398;35-44;Wyższe;Południe;partner;Automatyzacja;13168.97;2.6;4.4;0.147;2;True
+C0399;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7804.86;2.0;3.3;0.406;1;False
+C0400;18-24;Średnie;Wschód;mobile;Szkolenia;2160.87;6.3;4.8;0.138;0;True
+C0401;55-64;Wyższe;Zachód;partner;Chmura;19247.64;2.2;4.4;0.28;3;True
+C0402;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4483.44;2.3;2.7;0.633;8;False
+C0403;25-34;Wyższe;Centralny;online;Analityka;4562.04;6.5;4.2;0.01;2;True
+C0404;35-44;Wyższe;Południe;partner;Automatyzacja;12415.44;2.2;4.4;0.149;0;True
+C0405;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5375.69;1.4;3.8;0.394;3;False
+C0406;18-24;Średnie;Wschód;mobile;Szkolenia;2353.36;7.0;3.7;0.273;2;True
+C0407;55-64;Wyższe;Zachód;partner;Chmura;13877.77;2.3;4.4;0.186;3;True
+C0408;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4509.69;2.2;3.1;0.712;7;False
+C0409;25-34;Wyższe;Centralny;online;Analityka;8048.97;6.6;5.0;0.157;0;False
+C0410;35-44;Wyższe;Południe;partner;Automatyzacja;12769.33;3.5;4.0;0.238;0;True
+C0411;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6501.5;3.0;3.3;0.313;4;True
+C0412;18-24;Średnie;Wschód;mobile;Szkolenia;2804.17;5.8;4.1;0.192;1;True
+C0413;55-64;Wyższe;Zachód;partner;Chmura;13195.63;1.3;3.4;0.151;1;True
+C0414;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4095.38;1.5;3.4;0.719;6;False
+C0415;25-34;Wyższe;Centralny;online;Analityka;7735.86;4.6;5.0;0.018;1;True
+C0416;35-44;Wyższe;Południe;partner;Automatyzacja;11425.44;2.8;4.2;0.222;4;True
+C0417;45-54;Średnie;;sprzedaż bezpośrednia;Bezpieczeństwo;5716.47;2.1;4.0;0.5;6;True
+C0418;18-24;Średnie;Wschód;mobile;Szkolenia;2117.81;7.1;4.1;0.377;1;True
+C0419;55-64;Wyższe;Zachód;partner;Chmura;21235.51;0.2;4.1;0.25;4;True
+C0420;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3816.6;0.9;3.0;0.551;7;False
+C0421;25-34;Wyższe;Centralny;online;Analityka;8937.16;5.6;5.0;0.02;0;True
+C0422;35-44;Wyższe;Południe;partner;Automatyzacja;11626.32;2.7;4.1;0.093;0;True
+C0423;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7303.8;3.9;3.2;0.356;3;True
+C0424;18-24;Średnie;;mobile;Szkolenia;2717.9;7.2;3.7;0.248;0;True
+C0425;55-64;Wyższe;Zachód;partner;Chmura;14955.09;1.7;3.1;0.162;1;True
+C0426;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3568.47;0.8;2.9;0.724;6;False
+C0427;25-34;Wyższe;Centralny;online;Analityka;7232.3;4.8;4.5;0.071;3;True
+C0428;35-44;Wyższe;Południe;partner;Automatyzacja;14280.87;2.9;3.7;0.151;3;True
+C0429;45-54;Średnie;;sprzedaż bezpośrednia;Bezpieczeństwo;5795.41;2.0;3.6;0.452;6;True
+C0430;18-24;Średnie;Wschód;mobile;Szkolenia;1317.36;7.5;3.6;0.259;1;True
+C0431;55-64;Wyższe;Zachód;partner;Chmura;14050.67;2.3;3.6;0.252;3;True
+C0432;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3248.06;2.5;2.8;0.637;5;False
+C0433;25-34;Wyższe;Centralny;online;Analityka;7175.83;4.6;4.2;0.012;3;True
+C0434;35-44;Wyższe;;partner;Automatyzacja;13348.9;3.1;3.9;0.18;1;True
+C0435;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6270.92;1.9;4.0;0.395;2;True
+C0436;18-24;Średnie;Wschód;mobile;Szkolenia;2553.97;6.7;3.9;0.202;1;True
+C0437;55-64;Wyższe;Zachód;partner;Chmura;17235.65;0.7;4.6;0.358;2;True
+C0438;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;5049.99;2.1;3.1;0.668;6;False
+C0439;25-34;Wyższe;Centralny;online;Analityka;4442.36;4.1;3.7;0.133;0;True
+C0440;35-44;Wyższe;Południe;partner;Automatyzacja;11870.24;3.2;4.1;0.177;0;True
+C0441;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;5138.14;2.2;3.4;0.277;6;True
+C0442;18-24;Średnie;;mobile;Szkolenia;2708.84;6.9;4.2;0.217;1;True
+C0443;55-64;Wyższe;Zachód;partner;Chmura;14439.06;1.1;3.7;0.296;3;True
+C0444;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4391.71;1.4;2.9;0.583;7;False
+C0445;25-34;Wyższe;Centralny;online;Analityka;9219.29;5.6;4.1;0.12;3;True
+C0446;35-44;Wyższe;Południe;partner;Automatyzacja;15594.32;4.2;4.6;0.254;3;True
+C0447;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7023.68;1.6;3.3;0.408;5;True
+C0448;18-24;Średnie;Wschód;mobile;Szkolenia;2121.11;6.4;3.9;0.549;1;True
+C0449;55-64;Wyższe;Zachód;partner;Chmura;14327.69;2.0;4.4;0.218;3;True
+C0450;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4164.21;0.3;2.1;0.598;9;False
+C0451;25-34;Wyższe;Centralny;online;Analityka;9856.28;6.0;;0.036;1;False
+C0452;35-44;Wyższe;Południe;partner;;8713.97;3.3;4.3;0.161;0;True
+C0453;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7188.24;3.2;3.1;0.221;5;True
+C0454;18-24;Średnie;;mobile;Szkolenia;2309.97;7.6;4.2;0.228;0;True
+C0455;55-64;Wyższe;Zachód;partner;Chmura;15422.19;1.5;3.8;0.23;6;True
+C0456;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3815.04;1.0;2.9;0.608;7;False
+C0457;25-34;Wyższe;Centralny;online;Analityka;7830.78;5.8;4.0;0.172;3;True
+C0458;35-44;Wyższe;Południe;partner;Automatyzacja;11539.51;0.9;4.9;0.213;2;True
+C0459;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6361.49;2.7;2.7;0.279;2;True
+C0460;18-24;Średnie;Wschód;mobile;Szkolenia;2805.08;6.2;4.4;0.101;0;True
+C0461;55-64;Wyższe;Zachód;partner;Chmura;17252.59;0.9;4.0;0.276;4;True
+C0462;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4594.72;2.0;3.5;0.763;7;False
+C0463;25-34;Wyższe;Centralny;online;Analityka;9034.95;5.8;3.5;0.112;2;True
+C0464;35-44;Wyższe;Południe;partner;Automatyzacja;13018.14;2.9;4.2;0.19;4;True
+C0465;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6978.37;2.0;3.7;0.287;4;True
+C0466;18-24;Średnie;Wschód;mobile;Szkolenia;1927.33;6.2;4.2;0.277;1;True
+C0467;55-64;Wyższe;Zachód;partner;Chmura;18417.57;1.2;3.3;0.318;1;True
+C0468;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;4479.71;0.7;2.4;0.658;8;False
+C0469;25-34;Wyższe;Centralny;online;Analityka;6882.44;7.0;4.9;0.156;0;False
+C0470;35-44;Wyższe;Południe;partner;Automatyzacja;15821.74;1.9;4.3;0.303;3;True
+C0471;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;7939.9;0.6;3.1;0.374;4;True
+C0472;18-24;Średnie;Wschód;mobile;Szkolenia;1268.22;6.9;4.3;0.298;0;True
+C0473;55-64;Wyższe;Zachód;partner;Chmura;23883.76;3.1;4.1;0.304;3;True
+C0474;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3115.63;0.6;3.3;0.641;8;False
+C0475;25-34;Wyższe;;online;Analityka;7350.09;7.1;4.6;0.294;1;True
+C0476;35-44;Wyższe;Południe;partner;Automatyzacja;12092.29;2.9;3.9;0.17;0;True
+C0477;45-54;Średnie;Północ;sprzedaż bezpośrednia;Bezpieczeństwo;6909.46;2.8;3.3;0.336;7;True
+C0478;18-24;Średnie;Wschód;mobile;Szkolenia;2130.92;6.2;3.6;0.254;0;False
+C0479;55-64;Wyższe;Zachód;partner;Chmura;16872.9;1.5;4.0;0.399;4;True
+C0480;35-44;Podstawowe;Centralny;sprzedaż bezpośrednia;Automatyzacja;3519.51;0.7;2.5;0.611;5;False

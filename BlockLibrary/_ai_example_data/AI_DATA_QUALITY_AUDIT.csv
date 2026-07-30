@@ -1,0 +1,316 @@
+record_id;event_date;region;customer_type;status;amount;email;product_code;source_system
+R0001;31/02/2025;north;business; active;;; p-01 ;crm-a
+R0002;2025-01-02; South ;ngo;Pending ;1042.0;user2@example.invalid ; p-02 ;crm-b
+R0003;2025-01-03;EAST;;ACTIVE ;671.27;user3@example.invalid ; p-03 ;legacy
+R0004;2025-01-04;west;Individual ;;870.49;user4@example.invalid ; p-04 ;crm-a
+R0005;2025-01-05;central;BUSINESS;inactive;615.59;user5@example.invalid ; p-05 ;crm-b
+R0006;2025-01-06;;business; active;853.38;user6@example.invalid ; p-06 ;legacy
+R0007;2025-01-07;north;ngo;Pending ;732.46;user7@example.invalid ; p-07 ;crm-a
+R0008;2025-01-08; South ;;ACTIVE ;671.65;user8@example.invalid ; p-08 ;crm-b
+R0009;2025-01-09;EAST;Individual ;;596.69;user9@example.invalid ; p-09 ;legacy
+R0010;2025-01-10;west;BUSINESS;inactive;1108.98;user10@example.invalid ; p-10 ;crm-a
+R0011;2025-01-11;central;business; active;864.5;user11@example.invalid ; p-11 ;crm-b
+R0012;2025-01-12;;ngo;Pending ;776.49;user12@example.invalid ; p-12 ;legacy
+R0013;2025-01-13;north;;ACTIVE ;715.12;user13@example.invalid ; p-01 ;crm-a
+R0014;2025-01-14; South ;Individual ;;705.92;user14@example.invalid ; p-02 ;crm-b
+R0015;2025-01-15;EAST;BUSINESS;inactive;819.58;user15@example.invalid ; p-03 ;legacy
+R0016;2025-01-16;west;business; active;558.8;user16@example.invalid ; p-04 ;crm-a
+R0017;2025-01-17;central;ngo;Pending ;970.44;user17@example.invalid ; p-05 ;crm-b
+R0018;2025-01-18;;;ACTIVE ;628.7;user18@example.invalid ; p-06 ;legacy
+R0019;2025-01-19;north;Individual ;;892.43;user19@example.invalid ; p-07 ;crm-a
+R0020;2025-01-20; South ;BUSINESS;inactive;790.44;; p-08 ;crm-b
+R0021;2025-01-21;EAST;business; active;666.17;user21@example.invalid ; p-09 ;legacy
+R0022;2025-01-22;west;ngo;Pending ;878.75;user22@example.invalid ; p-10 ;crm-a
+R0023;2025-01-23;central;;ACTIVE ;868.06;user23@example.invalid ; p-11 ;crm-b
+R0024;2025-01-24;;Individual ;;;user24@example.invalid ; p-12 ;legacy
+R0025;2025-01-25;north;BUSINESS;inactive;1077.06;user25@example.invalid ; p-01 ;crm-a
+R0026;2025-01-26; South ;business; active;679.25;user26@example.invalid ; p-02 ;crm-b
+R0027;2025-01-27;EAST;ngo;Pending ;1018.21;user27@example.invalid ; p-03 ;legacy
+R0028;2025-01-28;west;;ACTIVE ;1057.35;user28@example.invalid ; p-04 ;crm-a
+R0029;2025-01-29;central;Individual ;;765.7;user29@example.invalid ; p-05 ;crm-b
+R0030;2025-01-30;;BUSINESS;inactive;982.74;user30@example.invalid ; p-06 ;legacy
+R0031;2025-01-31;north;business; active;1304.62;user31@example.invalid ; p-07 ;crm-a
+R0032;2025-02-01; South ;ngo;Pending ;253.2;user32@example.invalid ; p-08 ;crm-b
+R0033;2025-02-02;EAST;;ACTIVE ;659.58;user33@example.invalid ; p-09 ;legacy
+R0034;2025-02-03;west;Individual ;;933.35;user34@example.invalid ; p-10 ;crm-a
+R0035;2025-02-04;central;BUSINESS;inactive;875.65;user35@example.invalid ; p-11 ;crm-b
+R0036;2025-02-05;;business; active;1360.48;user36@example.invalid ; p-12 ;legacy
+R0037;2025-02-06;north;ngo;Pending ;829.18;user37@example.invalid ; p-01 ;crm-a
+R0038;2025-02-07; South ;;ACTIVE ;717.09;user38@example.invalid ; p-02 ;crm-b
+R0039;2025-02-08;EAST;Individual ;;1012.57;; p-03 ;legacy
+R0040;2025-02-09;west;BUSINESS;inactive;948.22;user40@example.invalid ; p-04 ;crm-a
+R0041;2025-02-10;central;business; active;889.24;user41@example.invalid ; p-05 ;crm-b
+R0042;2025-02-11;;ngo;Pending ;566.03;user42@example.invalid ; p-06 ;legacy
+R0043;2025-02-12;north;;ACTIVE ;584.13;user43@example.invalid ; p-07 ;crm-a
+R0044;2025-02-13; South ;Individual ;;0.0;user44@example.invalid ; p-08 ;crm-b
+R0045;2025-02-14;EAST;BUSINESS;inactive;944.79;user45@example.invalid ; p-09 ;legacy
+R0046;2025-02-15;west;business; active;946.96;user46@example.invalid ; p-10 ;crm-a
+R0047;2025-02-16;central;ngo;Pending ;;user47@example.invalid ; p-11 ;crm-b
+R0048;31/02/2025;;;ACTIVE ;1212.79;user48@example.invalid ; p-12 ;legacy
+R0049;2025-02-18;north;Individual ;;1130.8;user49@example.invalid ; p-01 ;crm-a
+R0050;2025-02-19; South ;BUSINESS;inactive;1010.45;user50@example.invalid ; p-02 ;crm-b
+R0051;2025-02-20;EAST;business; active;809.8;user51@example.invalid ; p-03 ;legacy
+R0052;2025-02-21;west;ngo;Pending ;878.1;user52@example.invalid ; p-04 ;crm-a
+R0053;2025-02-22;central;;ACTIVE ;774.16;user53@example.invalid ; p-05 ;crm-b
+R0054;2025-02-23;;Individual ;;1243.5;user54@example.invalid ; p-06 ;legacy
+R0055;2025-02-24;north;BUSINESS;inactive;856.66;user55@example.invalid ; p-07 ;crm-a
+R0056;2025-02-25; South ;business; active;1021.48;user56@example.invalid ; p-08 ;crm-b
+R0057;2025-02-26;EAST;ngo;Pending ;515.72;user57@example.invalid ; p-09 ;legacy
+R0058;2025-02-27;west;;ACTIVE ;1040.51;; p-10 ;crm-a
+R0059;2025-02-28;central;Individual ;;496.48;user59@example.invalid ; p-11 ;crm-b
+R0060;2025-03-01;;BUSINESS;inactive;900.29;user60@example.invalid ; p-12 ;legacy
+R0061;2025-03-02;north;business; active;1111.35;user61@example.invalid ; p-01 ;crm-a
+R0062;2025-03-03; South ;ngo;Pending ;374.33;user62@example.invalid ; p-02 ;crm-b
+R0063;2025-03-04;EAST;;ACTIVE ;814.46;user63@example.invalid ; p-03 ;legacy
+R0064;2025-03-05;west;Individual ;;907.08;user64@example.invalid ; p-04 ;crm-a
+R0065;2025-03-06;central;BUSINESS;inactive;825.26;user65@example.invalid ; p-05 ;crm-b
+R0066;2025-03-07;;business; active;625.99;user66@example.invalid ; p-06 ;legacy
+R0067;2025-03-08;north;ngo;Pending ;681.43;user67@example.invalid ; p-07 ;crm-a
+R0068;2025-03-09; South ;;ACTIVE ;602.28;user68@example.invalid ; p-08 ;crm-b
+R0069;2025-03-10;EAST;Individual ;;487.49;user69@example.invalid ; p-09 ;legacy
+R0070;2025-03-11;west;BUSINESS;inactive;;user70@example.invalid ; p-10 ;crm-a
+R0071;2025-03-12;central;business; active;1242.14;user71@example.invalid ; p-11 ;crm-b
+R0072;2025-03-13;;ngo;Pending ;1145.82;user72@example.invalid ; p-12 ;legacy
+R0073;2025-03-14;north;;ACTIVE ;920.46;user73@example.invalid ; p-01 ;crm-a
+R0074;2025-03-15; South ;Individual ;;854.4;user74@example.invalid ; p-02 ;crm-b
+R0075;2025-03-16;EAST;BUSINESS;inactive;1086.14;user75@example.invalid ; p-03 ;legacy
+R0076;2025-03-17;west;business; active;772.9;user76@example.invalid ; p-04 ;crm-a
+R0077;2025-03-18;central;ngo;Pending ;796.07;; p-05 ;crm-b
+R0078;2025-03-19;;;ACTIVE ;480.71;user78@example.invalid ; p-06 ;legacy
+R0079;2025-03-20;north;Individual ;;750.0;user79@example.invalid ; p-07 ;crm-a
+R0080;2025-03-21; South ;BUSINESS;inactive;1154.08;user80@example.invalid ; p-08 ;crm-b
+R0081;2025-03-22;EAST;business; active;992.13;user81@example.invalid ; p-09 ;legacy
+R0082;2025-03-23;west;ngo;Pending ;1141.67;user82@example.invalid ; p-10 ;crm-a
+R0083;2025-03-24;central;;ACTIVE ;548.26;user83@example.invalid ; p-11 ;crm-b
+R0084;2025-03-25;;Individual ;;595.15;user84@example.invalid ; p-12 ;legacy
+R0085;2025-03-26;north;BUSINESS;inactive;696.82;user85@example.invalid ; p-01 ;crm-a
+R0086;2025-03-27; South ;business; active;795.95;user86@example.invalid ; p-02 ;crm-b
+R0087;2025-03-28;EAST;ngo;Pending ;850.07;user87@example.invalid ; p-03 ;legacy
+R0088;2025-03-29;west;;ACTIVE ;884.47;user88@example.invalid ; p-04 ;crm-a
+R0089;2025-03-30;central;Individual ;;719.27;user89@example.invalid ; p-05 ;crm-b
+R0090;2025-03-31;;BUSINESS;inactive;1353.93;user90@example.invalid ; p-06 ;legacy
+R0091;2025-04-01;north;business; active;715.24;user91@example.invalid ; p-07 ;crm-a
+R0092;2025-04-02; South ;ngo;Pending ;849.26;user92@example.invalid ; p-08 ;crm-b
+R0093;2025-04-03;EAST;;ACTIVE ;;user93@example.invalid ; p-09 ;legacy
+R0094;2025-04-04;west;Individual ;;1056.46;user94@example.invalid ; p-10 ;crm-a
+R0095;31/02/2025;central;BUSINESS;inactive;1101.53;user95@example.invalid ; p-11 ;crm-b
+R0096;2025-04-06;;business; active;683.84;; p-12 ;legacy
+R0097;2025-04-07;north;ngo;Pending ;918.54;user97@example.invalid ; p-01 ;crm-a
+R0098;2025-04-08; South ;;ACTIVE ;1297.51;user98@example.invalid ; p-02 ;crm-b
+R0099;2025-04-09;EAST;Individual ;;1174.89;user99@example.invalid ; p-03 ;legacy
+R0100;2025-04-10;west;BUSINESS;inactive;727.04;user100@example.invalid ; p-04 ;crm-a
+R0101;2025-04-11;central;business; active;771.66;user101@example.invalid ; p-05 ;crm-b
+R0102;2025-04-12;;ngo;Pending ;855.83;user102@example.invalid ; p-06 ;legacy
+R0103;2025-04-13;north;;ACTIVE ;684.2;user103@example.invalid ; p-07 ;crm-a
+R0104;2025-04-14; South ;Individual ;;764.06;user104@example.invalid ; p-08 ;crm-b
+R0105;2025-04-15;EAST;BUSINESS;inactive;768.53;user105@example.invalid ; p-09 ;legacy
+R0106;2025-04-16;west;business; active;638.64;user106@example.invalid ; p-10 ;crm-a
+R0107;2025-04-17;central;ngo;Pending ;961.8;user107@example.invalid ; p-11 ;crm-b
+R0108;2025-04-18;;;ACTIVE ;933.4;user108@example.invalid ; p-12 ;legacy
+R0109;2025-04-19;north;Individual ;;958.52;user109@example.invalid ; p-01 ;crm-a
+R0110;2025-04-20; South ;BUSINESS;inactive;541.7;user110@example.invalid ; p-02 ;crm-b
+R0111;2025-04-21;EAST;business; active;697.46;user111@example.invalid ; p-03 ;legacy
+R0112;2025-04-22;west;ngo;Pending ;790.25;user112@example.invalid ; p-04 ;crm-a
+R0113;2025-04-23;central;;ACTIVE ;792.57;user113@example.invalid ; p-05 ;crm-b
+R0114;2025-04-24;;Individual ;;857.64;user114@example.invalid ; p-06 ;legacy
+R0115;2025-04-25;north;BUSINESS;inactive;981.42;; p-07 ;crm-a
+R0116;2025-04-26; South ;business; active;;user116@example.invalid ; p-08 ;crm-b
+R0117;2025-04-27;EAST;ngo;Pending ;1144.65;user117@example.invalid ; p-09 ;legacy
+R0118;2025-04-28;west;;ACTIVE ;955.93;user118@example.invalid ; p-10 ;crm-a
+R0119;2025-04-29;central;Individual ;;1100.08;user119@example.invalid ; p-11 ;crm-b
+R0120;2025-04-30;;BUSINESS;inactive;860.79;user120@example.invalid ; p-12 ;legacy
+R0121;2025-05-01;north;business; active;965.05;user121@example.invalid ; p-01 ;crm-a
+R0122;2025-05-02; South ;ngo;Pending ;684.94;user122@example.invalid ; p-02 ;crm-b
+R0123;2025-05-03;EAST;;ACTIVE ;517.82;user123@example.invalid ; p-03 ;legacy
+R0124;2025-05-04;west;Individual ;;433.27;user124@example.invalid ; p-04 ;crm-a
+R0125;2025-05-05;central;BUSINESS;inactive;650.61;user125@example.invalid ; p-05 ;crm-b
+R0126;2025-05-06;;business; active;974.66;user126@example.invalid ; p-06 ;legacy
+R0127;2025-05-07;north;ngo;Pending ;249.32;user127@example.invalid ; p-07 ;crm-a
+R0128;2025-05-08; South ;;ACTIVE ;739.23;user128@example.invalid ; p-08 ;crm-b
+R0129;2025-05-09;EAST;Individual ;;957.09;user129@example.invalid ; p-09 ;legacy
+R0130;2025-05-10;west;BUSINESS;inactive;1117.63;user130@example.invalid ; p-10 ;crm-a
+R0131;2025-05-11;central;business; active;712.0;user131@example.invalid ; p-11 ;crm-b
+R0132;2025-05-12;;ngo;Pending ;923.91;user132@example.invalid ; p-12 ;legacy
+R0133;2025-05-13;north;;ACTIVE ;675.53;user133@example.invalid ; p-01 ;crm-a
+R0134;2025-05-14; South ;Individual ;;1163.06;; p-02 ;crm-b
+R0135;2025-05-15;EAST;BUSINESS;inactive;989.61;user135@example.invalid ; p-03 ;legacy
+R0136;2025-05-16;west;business; active;740.02;user136@example.invalid ; p-04 ;crm-a
+R0137;2025-05-17;central;ngo;Pending ;910.81;user137@example.invalid ; p-05 ;crm-b
+R0138;2025-05-18;;;ACTIVE ;624.97;user138@example.invalid ; p-06 ;legacy
+R0139;2025-05-19;north;Individual ;;;user139@example.invalid ; p-07 ;crm-a
+R0140;2025-05-20; South ;BUSINESS;inactive;642.86;user140@example.invalid ; p-08 ;crm-b
+R0141;2025-05-21;EAST;business; active;701.9;user141@example.invalid ; p-09 ;legacy
+R0142;31/02/2025;west;ngo;Pending ;843.78;user142@example.invalid ; p-10 ;crm-a
+R0143;2025-05-23;central;;ACTIVE ;952.39;user143@example.invalid ; p-11 ;crm-b
+R0144;2025-05-24;;Individual ;;810.32;user144@example.invalid ; p-12 ;legacy
+R0145;2025-05-25;north;BUSINESS;inactive;1057.89;user145@example.invalid ; p-01 ;crm-a
+R0146;2025-05-26; South ;business; active;754.76;user146@example.invalid ; p-02 ;crm-b
+R0147;2025-05-27;EAST;ngo;Pending ;829.03;user147@example.invalid ; p-03 ;legacy
+R0148;2025-05-28;west;;ACTIVE ;934.43;user148@example.invalid ; p-04 ;crm-a
+R0149;2025-05-29;central;Individual ;;692.94;user149@example.invalid ; p-05 ;crm-b
+R0150;2025-05-30;;BUSINESS;inactive;525.81;user150@example.invalid ; p-06 ;legacy
+R0151;2025-05-31;north;business; active;332.64;user151@example.invalid ; p-07 ;crm-a
+R0152;2025-06-01; South ;ngo;Pending ;803.49;user152@example.invalid ; p-08 ;crm-b
+R0153;2025-06-02;EAST;;ACTIVE ;1086.87;; p-09 ;legacy
+R0154;2025-06-03;west;Individual ;;478.92;user154@example.invalid ; p-10 ;crm-a
+R0155;2025-06-04;central;BUSINESS;inactive;1230.83;user155@example.invalid ; p-11 ;crm-b
+R0156;2025-06-05;;business; active;868.83;user156@example.invalid ; p-12 ;legacy
+R0157;2025-06-06;north;ngo;Pending ;548.97;user157@example.invalid ; p-01 ;crm-a
+R0158;2025-06-07; South ;;ACTIVE ;829.53;user158@example.invalid ; p-02 ;crm-b
+R0159;2025-06-08;EAST;Individual ;;1070.15;user159@example.invalid ; p-03 ;legacy
+R0160;2025-06-09;west;BUSINESS;inactive;1025.6;user160@example.invalid ; p-04 ;crm-a
+R0161;2025-06-10;central;business; active;984.58;user161@example.invalid ; p-05 ;crm-b
+R0162;2025-06-11;;ngo;Pending ;;user162@example.invalid ; p-06 ;legacy
+R0163;2025-06-12;north;;ACTIVE ;790.28;user163@example.invalid ; p-07 ;crm-a
+R0164;2025-06-13; South ;Individual ;;631.4;user164@example.invalid ; p-08 ;crm-b
+R0165;2025-06-14;EAST;BUSINESS;inactive;635.18;user165@example.invalid ; p-09 ;legacy
+R0166;2025-06-15;west;business; active;681.45;user166@example.invalid ; p-10 ;crm-a
+R0167;2025-06-16;central;ngo;Pending ;821.95;user167@example.invalid ; p-11 ;crm-b
+R0168;2025-06-17;;;ACTIVE ;757.39;user168@example.invalid ; p-12 ;legacy
+R0169;2025-06-18;north;Individual ;;968.13;user169@example.invalid ; p-01 ;crm-a
+R0170;2025-06-19; South ;BUSINESS;inactive;907.39;user170@example.invalid ; p-02 ;crm-b
+R0171;2025-06-20;EAST;business; active;914.16;user171@example.invalid ; p-03 ;legacy
+R0172;2025-06-21;west;ngo;Pending ;943.41;; p-04 ;crm-a
+R0173;2025-06-22;central;;ACTIVE ;956.93;user173@example.invalid ; p-05 ;crm-b
+R0174;2025-06-23;;Individual ;;1059.29;user174@example.invalid ; p-06 ;legacy
+R0175;2025-06-24;north;BUSINESS;inactive;1054.75;user175@example.invalid ; p-07 ;crm-a
+R0176;2025-06-25; South ;business; active;878.44;user176@example.invalid ; p-08 ;crm-b
+R0177;2025-06-26;EAST;ngo;Pending ;1326.42;user177@example.invalid ; p-09 ;legacy
+R0178;2025-06-27;west;;ACTIVE ;627.25;user178@example.invalid ; p-10 ;crm-a
+R0179;2025-06-28;central;Individual ;;660.15;user179@example.invalid ; p-11 ;crm-b
+R0180;2025-06-29;;BUSINESS;inactive;724.79;user180@example.invalid ; p-12 ;legacy
+R0181;2025-01-01;north;business; active;512.67;user181@example.invalid ; p-01 ;crm-a
+R0182;2025-01-02; South ;ngo;Pending ;735.54;user182@example.invalid ; p-02 ;crm-b
+R0183;2025-01-03;EAST;;ACTIVE ;1080.66;user183@example.invalid ; p-03 ;legacy
+R0184;2025-01-04;west;Individual ;;516.72;user184@example.invalid ; p-04 ;crm-a
+R0185;2025-01-05;central;BUSINESS;inactive;;user185@example.invalid ; p-05 ;crm-b
+R0186;2025-01-06;;business; active;1094.04;user186@example.invalid ; p-06 ;legacy
+R0187;2025-01-07;north;ngo;Pending ;601.29;user187@example.invalid ; p-07 ;crm-a
+R0188;2025-01-08; South ;;ACTIVE ;842.57;user188@example.invalid ; p-08 ;crm-b
+R0189;31/02/2025;EAST;Individual ;;725.17;user189@example.invalid ; p-09 ;legacy
+R0190;2025-01-10;west;BUSINESS;inactive;425.7;user190@example.invalid ; p-10 ;crm-a
+R0191;2025-01-11;central;business; active;798.94;; p-11 ;crm-b
+R0192;2025-01-12;;ngo;Pending ;765.23;user192@example.invalid ; p-12 ;legacy
+R0193;2025-01-13;north;;ACTIVE ;1026.85;user193@example.invalid ; p-01 ;crm-a
+R0194;2025-01-14; South ;Individual ;;742.59;user194@example.invalid ; p-02 ;crm-b
+R0195;2025-01-15;EAST;BUSINESS;inactive;960.96;user195@example.invalid ; p-03 ;legacy
+R0196;2025-01-16;west;business; active;437.98;user196@example.invalid ; p-04 ;crm-a
+R0197;2025-01-17;central;ngo;Pending ;1062.07;user197@example.invalid ; p-05 ;crm-b
+R0198;2025-01-18;;;ACTIVE ;833.54;user198@example.invalid ; p-06 ;legacy
+R0199;2025-01-19;north;Individual ;;777.44;user199@example.invalid ; p-07 ;crm-a
+R0200;2025-01-20; South ;BUSINESS;inactive;931.04;user200@example.invalid ; p-08 ;crm-b
+R0201;2025-01-21;EAST;business; active;742.1;user201@example.invalid ; p-09 ;legacy
+R0202;2025-01-22;west;ngo;Pending ;876.56;user202@example.invalid ; p-10 ;crm-a
+R0203;2025-01-23;central;;ACTIVE ;817.12;user203@example.invalid ; p-11 ;crm-b
+R0204;2025-01-24;;Individual ;;793.53;user204@example.invalid ; p-12 ;legacy
+R0205;2025-01-25;north;BUSINESS;inactive;684.11;user205@example.invalid ; p-01 ;crm-a
+R0206;2025-01-26; South ;business; active;736.75;user206@example.invalid ; p-02 ;crm-b
+R0207;2025-01-27;EAST;ngo;Pending ;779.4;user207@example.invalid ; p-03 ;legacy
+R0208;2025-01-28;west;;ACTIVE ;;user208@example.invalid ; p-04 ;crm-a
+R0209;2025-01-29;central;Individual ;;310.06;user209@example.invalid ; p-05 ;crm-b
+R0210;2025-01-30;;BUSINESS;inactive;619.45;; p-06 ;legacy
+R0211;2025-01-31;north;business; active;632.19;user211@example.invalid ; p-07 ;crm-a
+R0212;2025-02-01; South ;ngo;Pending ;829.82;user212@example.invalid ; p-08 ;crm-b
+R0213;2025-02-02;EAST;;ACTIVE ;1044.92;user213@example.invalid ; p-09 ;legacy
+R0214;2025-02-03;west;Individual ;;716.68;user214@example.invalid ; p-10 ;crm-a
+R0215;2025-02-04;central;BUSINESS;inactive;1169.13;user215@example.invalid ; p-11 ;crm-b
+R0216;2025-02-05;;business; active;683.66;user216@example.invalid ; p-12 ;legacy
+R0217;2025-02-06;north;ngo;Pending ;481.38;user217@example.invalid ; p-01 ;crm-a
+R0218;2025-02-07; South ;;ACTIVE ;435.74;user218@example.invalid ; p-02 ;crm-b
+R0219;2025-02-08;EAST;Individual ;;861.38;user219@example.invalid ; p-03 ;legacy
+R0220;2025-02-09;west;BUSINESS;inactive;1258.66;user220@example.invalid ; p-04 ;crm-a
+R0221;2025-02-10;central;business; active;457.24;user221@example.invalid ; p-05 ;crm-b
+R0222;2025-02-11;;ngo;Pending ;1252.72;user222@example.invalid ; p-06 ;legacy
+R0223;2025-02-12;north;;ACTIVE ;800.34;user223@example.invalid ; p-07 ;crm-a
+R0224;2025-02-13; South ;Individual ;;1066.81;user224@example.invalid ; p-08 ;crm-b
+R0225;2025-02-14;EAST;BUSINESS;inactive;868.0;user225@example.invalid ; p-09 ;legacy
+R0226;2025-02-15;west;business; active;761.11;user226@example.invalid ; p-10 ;crm-a
+R0227;2025-02-16;central;ngo;Pending ;986.6;user227@example.invalid ; p-11 ;crm-b
+R0228;2025-02-17;;;ACTIVE ;865.24;user228@example.invalid ; p-12 ;legacy
+R0229;2025-02-18;north;Individual ;;716.95;; p-01 ;crm-a
+R0230;2025-02-19; South ;BUSINESS;inactive;779.01;user230@example.invalid ; p-02 ;crm-b
+R0231;2025-02-20;EAST;business; active;;user231@example.invalid ; p-03 ;legacy
+R0232;2025-02-21;west;ngo;Pending ;891.43;user232@example.invalid ; p-04 ;crm-a
+R0233;2025-02-22;central;;ACTIVE ;1173.81;user233@example.invalid ; p-05 ;crm-b
+R0234;2025-02-23;;Individual ;;862.2;user234@example.invalid ; p-06 ;legacy
+R0235;2025-02-24;north;BUSINESS;inactive;1476.71;user235@example.invalid ; p-07 ;crm-a
+R0236;31/02/2025; South ;business; active;747.59;user236@example.invalid ; p-08 ;crm-b
+R0237;2025-02-26;EAST;ngo;Pending ;1077.75;user237@example.invalid ; p-09 ;legacy
+R0238;2025-02-27;west;;ACTIVE ;895.47;user238@example.invalid ; p-10 ;crm-a
+R0239;2025-02-28;central;Individual ;;1046.93;user239@example.invalid ; p-11 ;crm-b
+R0240;2025-03-01;;BUSINESS;inactive;648.95;user240@example.invalid ; p-12 ;legacy
+R0241;2025-03-02;north;business; active;610.55;user241@example.invalid ; p-01 ;crm-a
+R0242;2025-03-03; South ;ngo;Pending ;1169.25;user242@example.invalid ; p-02 ;crm-b
+R0243;2025-03-04;EAST;;ACTIVE ;868.32;user243@example.invalid ; p-03 ;legacy
+R0244;2025-03-05;west;Individual ;;648.08;user244@example.invalid ; p-04 ;crm-a
+R0245;2025-03-06;central;BUSINESS;inactive;643.53;user245@example.invalid ; p-05 ;crm-b
+R0246;2025-03-07;;business; active;416.59;user246@example.invalid ; p-06 ;legacy
+R0247;2025-03-08;north;ngo;Pending ;759.18;user247@example.invalid ; p-07 ;crm-a
+R0248;2025-03-09; South ;;ACTIVE ;827.28;; p-08 ;crm-b
+R0249;2025-03-10;EAST;Individual ;;564.67;user249@example.invalid ; p-09 ;legacy
+R0250;2025-03-11;west;BUSINESS;inactive;537.32;user250@example.invalid ; p-10 ;crm-a
+R0251;2025-03-12;central;business; active;709.78;user251@example.invalid ; p-11 ;crm-b
+R0252;2025-03-13;;ngo;Pending ;496.04;user252@example.invalid ; p-12 ;legacy
+R0253;2025-03-14;north;;ACTIVE ;1246.66;user253@example.invalid ; p-01 ;crm-a
+R0254;2025-03-15; South ;Individual ;;;user254@example.invalid ; p-02 ;crm-b
+R0255;2025-03-16;EAST;BUSINESS;inactive;550.66;user255@example.invalid ; p-03 ;legacy
+R0256;2025-03-17;west;business; active;431.02;user256@example.invalid ; p-04 ;crm-a
+R0257;2025-03-18;central;ngo;Pending ;780.97;user257@example.invalid ; p-05 ;crm-b
+R0258;2025-03-19;;;ACTIVE ;966.96;user258@example.invalid ; p-06 ;legacy
+R0259;2025-03-20;north;Individual ;;611.45;user259@example.invalid ; p-07 ;crm-a
+R0260;2025-03-21; South ;BUSINESS;inactive;408.91;user260@example.invalid ; p-08 ;crm-b
+R0261;2025-03-22;EAST;business; active;863.29;user261@example.invalid ; p-09 ;legacy
+R0262;2025-03-23;west;ngo;Pending ;633.15;user262@example.invalid ; p-10 ;crm-a
+R0263;2025-03-24;central;;ACTIVE ;691.49;user263@example.invalid ; p-11 ;crm-b
+R0264;2025-03-25;;Individual ;;642.31;user264@example.invalid ; p-12 ;legacy
+R0265;2025-03-26;north;BUSINESS;inactive;972.2;user265@example.invalid ; p-01 ;crm-a
+R0266;2025-03-27; South ;business; active;904.35;user266@example.invalid ; p-02 ;crm-b
+R0267;2025-03-28;EAST;ngo;Pending ;1347.35;; p-03 ;legacy
+R0268;2025-03-29;west;;ACTIVE ;556.08;user268@example.invalid ; p-04 ;crm-a
+R0269;2025-03-30;central;Individual ;;621.62;user269@example.invalid ; p-05 ;crm-b
+R0270;2025-03-31;;BUSINESS;inactive;1200.17;user270@example.invalid ; p-06 ;legacy
+R0271;2025-04-01;north;business; active;247.17;user271@example.invalid ; p-07 ;crm-a
+R0272;2025-04-02; South ;ngo;Pending ;409.98;user272@example.invalid ; p-08 ;crm-b
+R0273;2025-04-03;EAST;;ACTIVE ;720.9;user273@example.invalid ; p-09 ;legacy
+R0274;2025-04-04;west;Individual ;;389.89;user274@example.invalid ; p-10 ;crm-a
+R0275;2025-04-05;central;BUSINESS;inactive;812.11;user275@example.invalid ; p-11 ;crm-b
+R0276;2025-04-06;;business; active;1288.7;user276@example.invalid ; p-12 ;legacy
+R0277;2025-04-07;north;ngo;Pending ;;user277@example.invalid ; p-01 ;crm-a
+R0278;2025-04-08; South ;;ACTIVE ;883.65;user278@example.invalid ; p-02 ;crm-b
+R0279;2025-04-09;EAST;Individual ;;706.06;user279@example.invalid ; p-03 ;legacy
+R0280;2025-04-10;west;BUSINESS;inactive;749.88;user280@example.invalid ; p-04 ;crm-a
+R0281;2025-04-11;central;business; active;918.49;user281@example.invalid ; p-05 ;crm-b
+R0282;2025-04-12;;ngo;Pending ;1250.67;user282@example.invalid ; p-06 ;legacy
+R0283;31/02/2025;north;;ACTIVE ;813.28;user283@example.invalid ; p-07 ;crm-a
+R0284;2025-04-14; South ;Individual ;;1093.86;user284@example.invalid ; p-08 ;crm-b
+R0285;2025-04-15;EAST;BUSINESS;inactive;1129.27;user285@example.invalid ; p-09 ;legacy
+R0286;2025-04-16;west;business; active;1349.82;; p-10 ;crm-a
+R0287;2025-04-17;central;ngo;Pending ;503.04;user287@example.invalid ; p-11 ;crm-b
+R0288;2025-04-18;;;ACTIVE ;805.52;user288@example.invalid ; p-12 ;legacy
+R0289;2025-04-19;north;Individual ;;750.95;user289@example.invalid ; p-01 ;crm-a
+R0290;2025-04-20; South ;BUSINESS;inactive;1114.04;user290@example.invalid ; p-02 ;crm-b
+R0291;2025-04-21;EAST;business; active;400.04;user291@example.invalid ; p-03 ;legacy
+R0292;2025-04-22;west;ngo;Pending ;1157.12;user292@example.invalid ; p-04 ;crm-a
+R0293;2025-04-23;central;;ACTIVE ;1007.96;user293@example.invalid ; p-05 ;crm-b
+R0294;2025-04-24;;Individual ;;750.75;user294@example.invalid ; p-06 ;legacy
+R0295;2025-04-25;north;BUSINESS;inactive;584.92;user295@example.invalid ; p-07 ;crm-a
+R0296;2025-04-26; South ;business; active;800.26;user296@example.invalid ; p-08 ;crm-b
+R0297;2025-04-27;EAST;ngo;Pending ;952.24;user297@example.invalid ; p-09 ;legacy
+R0298;2025-04-28;west;;ACTIVE ;919.51;user298@example.invalid ; p-10 ;crm-a
+R0299;2025-04-29;central;Individual ;;448.27;user299@example.invalid ; p-11 ;crm-b
+R0300;2025-04-30;;BUSINESS;inactive;;user300@example.invalid ; p-12 ;legacy
+R0001;31/02/2025;north;business; active;;; p-01 ;crm-a
+R0021;2025-01-21;EAST;business; active;666.17;user21@example.invalid ; p-09 ;legacy
+R0041;2025-02-10;central;business; active;889.24;user41@example.invalid ; p-05 ;crm-b
+R0061;2025-03-02;north;business; active;1111.35;user61@example.invalid ; p-01 ;crm-a
+R0081;2025-03-22;EAST;business; active;992.13;user81@example.invalid ; p-09 ;legacy
+R0101;2025-04-11;central;business; active;771.66;user101@example.invalid ; p-05 ;crm-b
+R0121;2025-05-01;north;business; active;965.05;user121@example.invalid ; p-01 ;crm-a
+R0141;2025-05-21;EAST;business; active;701.9;user141@example.invalid ; p-09 ;legacy
+R0161;2025-06-10;central;business; active;984.58;user161@example.invalid ; p-05 ;crm-b
+R0181;2025-01-01;north;business; active;512.67;user181@example.invalid ; p-01 ;crm-a
+R0201;2025-01-21;EAST;business; active;742.1;user201@example.invalid ; p-09 ;legacy
+R0221;2025-02-10;central;business; active;457.24;user221@example.invalid ; p-05 ;crm-b
+R0241;2025-03-02;north;business; active;610.55;user241@example.invalid ; p-01 ;crm-a
+R0261;2025-03-22;EAST;business; active;863.29;user261@example.invalid ; p-09 ;legacy
+R0281;2025-04-11;central;business; active;918.49;user281@example.invalid ; p-05 ;crm-b

@@ -13,6 +13,7 @@ import pandas as pd
 import streamlit as st
 
 from ankieterm_blocks.dataset_catalog import DatasetCatalog, source_config_available
+from ankieterm_blocks.ai_demo import evaluate_ai_demo_readiness
 from ankieterm_blocks.dataset_context import publish_shared_input_context
 from ankieterm_blocks.editor_support import (
     IMPLEMENTATION_PROFILES,
@@ -426,7 +427,7 @@ class ProjectGraphPanel(BasePanel):
                 }
                 for project in projects
             ],
-            use_container_width=True,
+            width='stretch',
             hide_index=True,
         )
         if self.mode == "templates":
@@ -472,7 +473,7 @@ class ProjectGraphPanel(BasePanel):
             for source in sorted(sources):
                 lines.append(f'{json.dumps(source)} -> {json.dumps(target)} [label="public artifact"];')
         lines.append("}")
-        st.graphviz_chart("\n".join(lines), use_container_width=True)
+        st.graphviz_chart("\n".join(lines), width='stretch')
 
         focused = self.projects.get(focus_project_id) if focus_project_id else None
         if focused is not None:
@@ -520,7 +521,7 @@ class ProjectGraphPanel(BasePanel):
                     _tr("Revision"): project.graph_revision,
                 }
             )
-        st.dataframe(rows, use_container_width=True, hide_index=True)
+        st.dataframe(rows, width='stretch', hide_index=True)
 
     def _select_project(self) -> tuple[ProjectGraph | None, GraphViewState | None]:
         projects = self._project_pool()
@@ -1095,7 +1096,7 @@ class ProjectGraphPanel(BasePanel):
                 key=self._k(
                     f"{key_scope}::{project.project_id}::{instance_id}::r{project.graph_revision}"
                 ),
-                use_container_width=True,
+                width='stretch',
                 type="primary" if selected_id == instance_id else "secondary",
                 help=(
                     "\n".join(issue.message for issue in issues_by_instance.get(instance_id, [])[:4])
@@ -1433,7 +1434,7 @@ class ProjectGraphPanel(BasePanel):
             add_label,
             key=self._k(f"add-block::{project.project_id}::{add_mode}"),
             type="primary",
-            use_container_width=True,
+            width='stretch',
             disabled=add_disabled,
         ):
             try:
@@ -1512,7 +1513,7 @@ class ProjectGraphPanel(BasePanel):
             if st.button(
                 _tr("Open definition in library"),
                 key=self._k(f"open-lib::{project.project_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self.state.set("blocks.library_selected_id", definition_id)
                 st.info(_tr("The definition has been selected in the always-active block library."))
@@ -1624,7 +1625,7 @@ class ProjectGraphPanel(BasePanel):
                     key=self._k(
                         f"connect-input-remove::{project.project_id}::{connection.connection_id}"
                     ),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     self.editor.disconnect(project.project_id, connection.connection_id)
                     self._rerun()
@@ -1690,7 +1691,7 @@ class ProjectGraphPanel(BasePanel):
             action_label,
             key=self._k(f"connect-input-submit::{project.project_id}::{target_id}::{target_port_name}"),
             type="primary",
-            use_container_width=True,
+            width='stretch',
         ):
             if not selected_sources:
                 st.warning(_tr("Choose at least one upstream output before connecting this input."))
@@ -1789,7 +1790,7 @@ class ProjectGraphPanel(BasePanel):
                     key=self._k(
                         f"connect-output-remove::{project.project_id}::{connection.connection_id}"
                     ),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     self.editor.disconnect(project.project_id, connection.connection_id)
                     self._rerun()
@@ -1853,7 +1854,7 @@ class ProjectGraphPanel(BasePanel):
             _tr("Connect output to selected inputs"),
             key=self._k(f"connect-output-submit::{project.project_id}::{source_id}::{source_port_name}"),
             type="primary",
-            use_container_width=True,
+            width='stretch',
         ):
             if not target_choices:
                 st.warning(_tr("Choose at least one downstream input before connecting this output."))
@@ -1894,7 +1895,7 @@ class ProjectGraphPanel(BasePanel):
             }
             for item in project.connections
         ]
-        st.dataframe(rows, use_container_width=True, hide_index=True)
+        st.dataframe(rows, width='stretch', hide_index=True)
         st.caption(
             _tr(
                 "Remove a connection from the input or output panel of either block. This avoids selecting both endpoints again."
@@ -2005,7 +2006,7 @@ class ProjectGraphPanel(BasePanel):
             if st.button(
                 _tr("Refresh project"),
                 key=self._k(f"refresh-after-missing-remove::{project.project_id}::{target_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self._clear_project_structure_widget_state(project.project_id)
                 self._rerun()
@@ -2079,7 +2080,7 @@ class ProjectGraphPanel(BasePanel):
                 f"confirm-remove-action::{project.project_id}::{target_id}::r{request_revision}::{request_id}"
             ),
             type="primary",
-            use_container_width=True,
+            width='stretch',
             disabled=removal_blocked,
         )
         cancel = cancel_col.button(
@@ -2087,7 +2088,7 @@ class ProjectGraphPanel(BasePanel):
             key=self._k(
                 f"cancel-remove-action::{project.project_id}::{target_id}::r{request_revision}::{request_id}"
             ),
-            use_container_width=True,
+            width='stretch',
         )
         if cancel:
             self._clear_remove_request(project.project_id)
@@ -2131,7 +2132,7 @@ class ProjectGraphPanel(BasePanel):
                         }
                         for item in outgoing
                     ],
-                    use_container_width=True,
+                    width='stretch',
                     hide_index=True,
                 )
             else:
@@ -2312,7 +2313,7 @@ class ProjectGraphPanel(BasePanel):
                 f"＋ {_tr('Add')}",
                 key=self._k(f"structure-add::{key_scope}::{project.project_id}"),
                 type="primary" if action == "add" else "secondary",
-                use_container_width=True,
+                width='stretch',
                 help=_tr("Add a reusable block before, after or without connecting it."),
             ):
                 # Always reveal a real inline wizard first.  Earlier versions
@@ -2327,7 +2328,7 @@ class ProjectGraphPanel(BasePanel):
                 f"✏️ {_tr('Edit')}",
                 key=self._k(f"structure-edit::{key_scope}::{project.project_id}"),
                 type="primary" if action == "edit" else "secondary",
-                use_container_width=True,
+                width='stretch',
                 help=_tr("Open the dedicated user-friendly editor for the selected block."),
             ):
                 # The selected block is editable inline immediately.  A large
@@ -2340,7 +2341,7 @@ class ProjectGraphPanel(BasePanel):
             if duplicate_col.button(
                 f"⧉ {_tr('Copy')}",
                 key=self._k(f"structure-duplicate::{key_scope}::{project.project_id}"),
-                use_container_width=True,
+                width='stretch',
                 help=_tr("Duplicate the selected block as a new project instance."),
             ):
                 before_ids = set(project.instances)
@@ -2360,7 +2361,7 @@ class ProjectGraphPanel(BasePanel):
                 f"🗑 {_tr('Remove')}",
                 key=self._k(f"structure-remove::{key_scope}::{project.project_id}"),
                 type="primary" if action == "remove" else "secondary",
-                use_container_width=True,
+                width='stretch',
                 help=_tr("Review the impact and remove the selected project block."),
             ):
                 if selected_id in project.instances:
@@ -2378,7 +2379,7 @@ class ProjectGraphPanel(BasePanel):
                 f"⬇️ {_tr('Connect an input')}",
                 key=self._k(f"structure-connect-input::{key_scope}::{project.project_id}"),
                 type="primary" if action == "connect_input" else "secondary",
-                use_container_width=True,
+                width='stretch',
                 help=_tr(
                     "Choose a block input first, then select one or more compatible upstream outputs."
                 ),
@@ -2390,7 +2391,7 @@ class ProjectGraphPanel(BasePanel):
                 f"⬆️ {_tr('Connect an output')}",
                 key=self._k(f"structure-connect-output::{key_scope}::{project.project_id}"),
                 type="primary" if action == "connect_output" else "secondary",
-                use_container_width=True,
+                width='stretch',
                 help=_tr(
                     "Choose a block output first, then select one or more compatible downstream inputs."
                 ),
@@ -2441,7 +2442,7 @@ class ProjectGraphPanel(BasePanel):
                         if st.button(
                             f"↗ {_tr('Open add wizard in a large window')}",
                             key=self._k(f"open-add-dialog::{key_scope}::{project.project_id}"),
-                            use_container_width=True,
+                            width='stretch',
                         ):
                             self._request_add_dialog(project.project_id)
                             self._rerun()
@@ -2476,7 +2477,7 @@ class ProjectGraphPanel(BasePanel):
                     if st.button(
                         f"↗ {_tr('Open selected block in a large editor')}",
                         key=self._k(f"open-large-editor::{key_scope}::{project.project_id}::{selected_id}"),
-                        use_container_width=True,
+                        width='stretch',
                     ):
                         self._request_instance_dialog(project.project_id, selected_id)
                         self._rerun()
@@ -3021,7 +3022,7 @@ class ProjectGraphPanel(BasePanel):
                 file_name=f"{safe_slug(publication_id, fallback='responses')}_template.csv",
                 mime="text/csv",
                 key=self._k(f"{prefix}::test-import-template::{publication_id}"),
-                use_container_width=True,
+                width='stretch',
             )
 
             packaged = self._response_import_catalog(publication)
@@ -3080,7 +3081,7 @@ class ProjectGraphPanel(BasePanel):
                 st.warning(_tr("The selected response file contains no rows."))
                 return False
 
-            st.dataframe(frame.head(25), use_container_width=True, hide_index=True)
+            st.dataframe(frame.head(25), width='stretch', hide_index=True)
             st.caption(
                 _tr(
                     "Rows: {rows} · columns: {columns}",
@@ -3164,7 +3165,7 @@ class ProjectGraphPanel(BasePanel):
                 type="primary",
                 disabled=bool(missing_required),
                 key=self._k(f"{prefix}::test-import-action::{publication_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 mapped_rows: list[dict[str, Any]] = []
                 for row in frame.to_dict(orient="records"):
@@ -3198,7 +3199,7 @@ class ProjectGraphPanel(BasePanel):
                 if result.skipped_count:
                     st.info(_tr("Skipped rows: {count}", count=result.skipped_count))
                 if result.errors:
-                    st.dataframe(result.errors, use_container_width=True, hide_index=True)
+                    st.dataframe(result.errors, width='stretch', hide_index=True)
 
                 if result.imported_count and collectors:
                     if activate_test_mode:
@@ -3511,7 +3512,7 @@ class ProjectGraphPanel(BasePanel):
                 if st.button(
                     _tr("Process saved responses now"),
                     key=self._k(f"{prefix}::process::{publication_id}::{artifact_version}"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     execution = self._resume_or_process_collector(
                         project,
@@ -3555,7 +3556,7 @@ class ProjectGraphPanel(BasePanel):
                             }
                             for item in reversed(recent)
                         ],
-                        use_container_width=True,
+                        width='stretch',
                         hide_index=True,
                     )
                 self._render_preliminary_assessment_feedback(
@@ -3697,7 +3698,7 @@ class ProjectGraphPanel(BasePanel):
         try:
             value = self.codec.load(artifact)
             if isinstance(value.data, pd.DataFrame):
-                st.dataframe(value.data.head(100), use_container_width=True)
+                st.dataframe(value.data.head(100), width='stretch')
             elif isinstance(value.data, dict):
                 if artifact.artifact_type == "form_publication":
                     schema = value.data.get("schema") if isinstance(value.data.get("schema"), Mapping) else {}
@@ -4528,7 +4529,7 @@ class ProjectGraphPanel(BasePanel):
                     key=self._k(
                         f"report-input-remove::{project.project_id}::{target_instance_id}::{connection.connection_id}"
                     ),
-                    use_container_width=True,
+                    width='stretch',
                     disabled=self.read_only,
                 ):
                     self.editor.disconnect(project.project_id, connection.connection_id)
@@ -4594,7 +4595,7 @@ class ProjectGraphPanel(BasePanel):
             ),
             type="primary",
             disabled=self.read_only,
-            use_container_width=True,
+            width='stretch',
         ):
             if not choices:
                 st.warning(_tr("Choose at least one upstream output before connecting this input."))
@@ -4695,7 +4696,7 @@ class ProjectGraphPanel(BasePanel):
                     _tr("Why it matters"): _tr(item.explanation),
                 }
             )
-        st.dataframe(status_rows, use_container_width=True, hide_index=True)
+        st.dataframe(status_rows, width='stretch', hide_index=True)
 
         if plan.ready_to_run:
             st.success(
@@ -4735,7 +4736,7 @@ class ProjectGraphPanel(BasePanel):
                     ),
                     type="primary",
                     disabled=not selected_connections,
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     try:
                         self.editor.connect_many(project.project_id, selected_connections)
@@ -4799,7 +4800,7 @@ class ProjectGraphPanel(BasePanel):
                     key=self._k(
                         f"guided-report-create-chart::{project.project_id}::{target_instance_id}::r{project.graph_revision}"
                     ),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     try:
                         source = dataset_candidates[int(selected_index)].connection
@@ -4932,7 +4933,7 @@ class ProjectGraphPanel(BasePanel):
                     key=self._k(
                         f"report-create-chart::{project.project_id}::{target_instance_id}::r{project.graph_revision}"
                     ),
-                    use_container_width=True,
+                    width='stretch',
                     disabled=self.read_only,
                 ):
                     try:
@@ -5156,7 +5157,7 @@ class ProjectGraphPanel(BasePanel):
                             f"instance-input-remove::{project.project_id}::{instance.instance_id}::{connection.connection_id}"
                         ),
                         disabled=self.read_only,
-                        use_container_width=True,
+                        width='stretch',
                     ):
                         self.editor.disconnect(project.project_id, connection.connection_id)
                         self._rerun()
@@ -5219,7 +5220,7 @@ class ProjectGraphPanel(BasePanel):
                     f"instance-input-connect::{project.project_id}::{instance.instance_id}::{port.name}"
                 ),
                 type="primary",
-                use_container_width=True,
+                width='stretch',
             ):
                 if not choices:
                     st.warning(_tr("Choose at least one upstream output before connecting this input."))
@@ -5264,7 +5265,7 @@ class ProjectGraphPanel(BasePanel):
                             f"instance-output-remove::{project.project_id}::{instance.instance_id}::{connection.connection_id}"
                         ),
                         disabled=self.read_only,
-                        use_container_width=True,
+                        width='stretch',
                     ):
                         self.editor.disconnect(project.project_id, connection.connection_id)
                         self._rerun()
@@ -5333,7 +5334,7 @@ class ProjectGraphPanel(BasePanel):
                     f"instance-output-connect::{project.project_id}::{instance.instance_id}::{port.name}"
                 ),
                 type="primary",
-                use_container_width=True,
+                width='stretch',
             ):
                 if not choices:
                     st.warning(_tr("Choose at least one downstream input before connecting this output."))
@@ -5462,7 +5463,7 @@ class ProjectGraphPanel(BasePanel):
                     }
                 )
             if rows:
-                st.dataframe(rows, use_container_width=True, hide_index=True)
+                st.dataframe(rows, width='stretch', hide_index=True)
             else:
                 st.info(_tr("This block has no incoming or outgoing connections."))
             st.caption(
@@ -5529,7 +5530,7 @@ class ProjectGraphPanel(BasePanel):
                         f"insert-join-before-model::{project.project_id}::{target_instance_id}::r{project.graph_revision}"
                     ),
                     type="secondary",
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     try:
                         saved, _definition, added_id = self.editor.insert_join_before_instance(
@@ -5578,7 +5579,7 @@ class ProjectGraphPanel(BasePanel):
                     f"join-create-source::{project.project_id}::{target_instance_id}::r{project.graph_revision}"
                 ),
                 type="secondary",
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     saved, _definition, added_id = self.editor.create_definition_and_add_instance(
@@ -5641,7 +5642,7 @@ class ProjectGraphPanel(BasePanel):
                     if c2.button(
                         _tr("Remove"),
                         key=self._k(f"join-input-remove::{project.project_id}::{target_instance_id}::{connection.connection_id}"),
-                        use_container_width=True,
+                        width='stretch',
                     ):
                         self.editor.disconnect(project.project_id, connection.connection_id)
                         self._rerun()
@@ -5716,7 +5717,7 @@ class ProjectGraphPanel(BasePanel):
                 if current is not None and action2.button(
                     _tr("Disconnect"),
                     key=self._k(f"dataset-unbind::{project.project_id}::{target_instance_id}::{port.name}"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     self.editor.disconnect(project.project_id, current.connection_id)
                     self._rerun()
@@ -5731,7 +5732,7 @@ class ProjectGraphPanel(BasePanel):
                 key=self._k(f"dataset-bind::{project.project_id}::{target_instance_id}::{port.name}::{choice}"),
                 type="primary",
                 disabled=not changed,
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     if selected_payload.get("kind") == "library":
@@ -5875,7 +5876,7 @@ class ProjectGraphPanel(BasePanel):
                 _tr("Connect selected dataset"),
                 key=self._k(f"available-input-connect::{project.project_id}::{target_instance_id}"),
                 type="primary",
-                use_container_width=True,
+                width='stretch',
             ):
                 source_instance_id, source_port, target_port = selected.split("|", 2)
                 try:
@@ -5962,7 +5963,7 @@ class ProjectGraphPanel(BasePanel):
             if st.button(
                 _tr("Add source block and connect it"),
                 key=self._k(f"add-selected-source::{project.project_id}::{target_instance_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 definition_id, source_port, target_port = selected_source.split("|", 2)
                 definition = next(item for item, _source, _target in compatible_sources if item.definition_id == definition_id)
@@ -6003,7 +6004,7 @@ class ProjectGraphPanel(BasePanel):
                         }
                         for item in draft_only
                     ],
-                    use_container_width=True,
+                    width='stretch',
                     hide_index=True,
                 )
         if unconfigured_published:
@@ -6018,7 +6019,7 @@ class ProjectGraphPanel(BasePanel):
                         }
                         for item in unconfigured_published
                     ],
-                    use_container_width=True,
+                    width='stretch',
                     hide_index=True,
                 )
 
@@ -6222,7 +6223,7 @@ class ProjectGraphPanel(BasePanel):
                         }
                         for name, frame in frames.items()
                     ],
-                    use_container_width=True,
+                    width='stretch',
                     hide_index=True,
                 )
         publish_shared_input_context(project.project_id, instance_id, frames)
@@ -6277,7 +6278,7 @@ class ProjectGraphPanel(BasePanel):
                 }
                 for item in project.instances.values()
             ],
-            use_container_width=True,
+            width='stretch',
             hide_index=True,
         )
 
@@ -6336,7 +6337,7 @@ class ProjectGraphPanel(BasePanel):
                     _tr("Remove connection"),
                     key=self._k(f"inspector-disconnect::{edge_id}"),
                     type="primary",
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     self.editor.disconnect(project.project_id, edge_id)
                     self.state.set("blocks.active_edge_id", None)
@@ -6599,7 +6600,7 @@ class ProjectGraphPanel(BasePanel):
             if action1.button(
                 _tr("Open definition in library"),
                 key=self._k(f"instance-lib::{instance.instance_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self.state.set("blocks.library_selected_id", instance.definition_id)
                 layout_name = str(self.state.get("ui.layout_name", "admin") or "admin")
@@ -6608,14 +6609,14 @@ class ProjectGraphPanel(BasePanel):
             if action2.button(
                 _tr("Duplicate instance"),
                 key=self._k(f"instance-dup::{instance.instance_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self.editor.duplicate_instance(project.project_id, instance.instance_id)
                 self._rerun()
             if action3.button(
                 _tr("Fork definition"),
                 key=self._k(f"instance-fork::{instance.instance_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 try:
                     forked = self.library.fork(instance.definition_id, version=instance.definition_version or instance.resolved_version)
@@ -6634,7 +6635,7 @@ class ProjectGraphPanel(BasePanel):
             if action4.button(
                 _tr("Archive instance"),
                 key=self._k(f"instance-archive::{instance.instance_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self.editor.archive_instance(project.project_id, instance.instance_id)
                 self._rerun()
@@ -6680,7 +6681,7 @@ class ProjectGraphPanel(BasePanel):
                 if b1.button(
                     _tr("Copy instance settings to definition draft"),
                     key=self._k(f"promote-instance-draft::{instance.instance_id}"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     try:
                         target = draft or definition.model_copy(deep=True)
@@ -6696,7 +6697,7 @@ class ProjectGraphPanel(BasePanel):
                     key=self._k(f"publish-definition-draft::{instance.instance_id}"),
                     disabled=draft is None,
                     type="primary",
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     try:
                         published = self.library.publish(definition.definition_id, change_note=change_note)
@@ -6714,7 +6715,7 @@ class ProjectGraphPanel(BasePanel):
                 if b3.button(
                     _tr("Open definition in Block Library"),
                     key=self._k(f"open-definition-publication::{instance.instance_id}"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     self.state.set("blocks.library_selected_id", instance.definition_id)
                     layout_name = str(self.state.get("ui.layout_name", "admin") or "admin")
@@ -6812,7 +6813,7 @@ class ProjectGraphPanel(BasePanel):
                         key=self._k(f"publish-result::{instance.instance_id}"),
                         type="primary",
                         disabled=version_mode == VersionMode.PINNED and selected_artifact is None,
-                        use_container_width=True,
+                        width='stretch',
                     ):
                         saved_project = self.editor.publish_output(
                             project.project_id,
@@ -6858,7 +6859,7 @@ class ProjectGraphPanel(BasePanel):
                             if row2.button(
                                 _tr("Unpublish"),
                                 key=self._k(f"unpublish-output::{output.output_id}"),
-                                use_container_width=True,
+                                width='stretch',
                             ):
                                 try:
                                     self.editor.unpublish_output(project.project_id, output.output_id)
@@ -6920,7 +6921,7 @@ class ProjectGraphPanel(BasePanel):
                             }
                             for order, instance_id in enumerate(step_preview.plan, start=1)
                         ],
-                        use_container_width=True,
+                        width='stretch',
                         hide_index=True,
                     )
                 if step_preview.reused_prerequisite_nodes:
@@ -6936,19 +6937,19 @@ class ProjectGraphPanel(BasePanel):
                 _tr("Run step with prerequisites"),
                 key=self._k(f"run-step::{instance.instance_id}"),
                 type="primary",
-                use_container_width=True,
+                width='stretch',
             ):
                 self._run(project, ExecutionMode.SINGLE_NODE, instance.instance_id)
             if run2.button(
                 _tr("Run from this step with prerequisites"),
                 key=self._k(f"run-from::{instance.instance_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self._run(project, ExecutionMode.FROM_NODE, instance.instance_id)
             if run3.button(
                 _tr("Disconnect and remove"),
                 key=self._k(f"remove-instance::{instance.instance_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self.editor.remove_instance(project.project_id, instance.instance_id)
                 self._close_instance_dialog(project.project_id)
@@ -7057,7 +7058,7 @@ class ProjectGraphPanel(BasePanel):
                     f"save-instance-friendly-{scope}::{project.project_id}::{instance.instance_id}"
                 ),
                 type="primary",
-                use_container_width=True,
+                width='stretch',
                 disabled=not dirty,
             ):
                 _save_instance_configuration()
@@ -7066,7 +7067,7 @@ class ProjectGraphPanel(BasePanel):
                 key=self._k(
                     f"reset-instance-friendly-{scope}::{project.project_id}::{instance.instance_id}"
                 ),
-                use_container_width=True,
+                width='stretch',
                 disabled=not bool(instance.local_overrides),
             ):
                 _reset_instance_configuration()
@@ -7134,7 +7135,7 @@ class ProjectGraphPanel(BasePanel):
                     }
                     for index, node in enumerate(preview.plan, start=1)
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
         elif preview.reused_prerequisite_nodes:
@@ -7144,7 +7145,7 @@ class ProjectGraphPanel(BasePanel):
         message = st.empty()
 
         def update(execution, current_project):
-            table.dataframe(self._execution_rows(execution, current_project), use_container_width=True, hide_index=True)
+            table.dataframe(self._execution_rows(execution, current_project), width='stretch', hide_index=True)
             active = next(
                 (
                     (instance_id, step)
@@ -7255,7 +7256,34 @@ class ProjectGraphPanel(BasePanel):
                 )
             )
         validation = self.validator.validate(project, require_inputs=True)
+        ai_readiness = evaluate_ai_demo_readiness(project)
+        ai_run_blocked = bool(ai_readiness.run_blocked)
         st.markdown(f"### ▶ {_tr('RUN PROJECT')}")
+        if ai_readiness.is_ai_example:
+            if ai_run_blocked:
+                st.error(
+                    _tr(
+                        "This AI LIVE example requires a configured external AI provider. "
+                        "Open Overview and configure OpenAI or Ollama before running the demonstration. "
+                        "The deterministic local fallback is intentionally disabled for this project."
+                    )
+                )
+                if st.button(
+                    _tr("Open AI setup in project Overview"),
+                    key=self._k(f"open-ai-demo-setup::{project.project_id}"),
+                    width='stretch',
+                ):
+                    self.state.set("blocks.project_workspace.mode", "overview")
+                    self.state.set("blocks.project_workspace.selected_id", project.project_id)
+                    self._rerun()
+            else:
+                st.success(
+                    _tr(
+                        "AI LIVE readiness: {provider} / {model}. No deterministic fallback will be accepted for AI-required operations.",
+                        provider=ai_readiness.provider,
+                        model=ai_readiness.model or "—",
+                    )
+                )
         c1, c2, c3, c4 = st.columns(4)
         c1.metric(_tr("Steps"), len(project.instances))
         c2.metric(_tr("Connections"), len(project.connections))
@@ -7272,16 +7300,16 @@ class ProjectGraphPanel(BasePanel):
                     }
                     for issue in validation.issues
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
         st.caption(f"{_tr('Topological plan')}: " + " → ".join(instance_display_name(project, project.instances[node]) for node in validation.topological_order))
         b1, b2, b3 = st.columns(3)
-        if b1.button(_tr("Run whole project"), key=self._k(f"run-all::{project.project_id}"), type="primary", disabled=not validation.valid, use_container_width=True):
+        if b1.button(_tr("Run whole project"), key=self._k(f"run-all::{project.project_id}"), type="primary", disabled=not validation.valid or ai_run_blocked, width='stretch'):
             self._run(project, ExecutionMode.ALL)
-        if b2.button(_tr("Run PENDING and STALE"), key=self._k(f"run-stale::{project.project_id}"), disabled=not validation.valid, use_container_width=True):
+        if b2.button(_tr("Run PENDING and STALE"), key=self._k(f"run-stale::{project.project_id}"), disabled=not validation.valid or ai_run_blocked, width='stretch'):
             self._run(project, ExecutionMode.PENDING_AND_STALE)
-        if b3.button(_tr("Retry failures"), key=self._k(f"run-retry::{project.project_id}"), disabled=not validation.valid, use_container_width=True):
+        if b3.button(_tr("Retry failures"), key=self._k(f"run-retry::{project.project_id}"), disabled=not validation.valid or ai_run_blocked, width='stretch'):
             self._run(project, ExecutionMode.RETRY_FAILED)
 
         st.markdown(f"#### {_tr('Run a selected block or flow')}")
@@ -7340,7 +7368,7 @@ class ProjectGraphPanel(BasePanel):
                             _tr("Current status"): str(project.instances[instance_id].status),
                         }
                     )
-                st.dataframe(rows, use_container_width=True, hide_index=True)
+                st.dataframe(rows, width='stretch', hide_index=True)
             if preview.reused_prerequisite_nodes:
                 st.caption(
                     f"{_tr('READY prerequisites reused')}: "
@@ -7360,8 +7388,8 @@ class ProjectGraphPanel(BasePanel):
                 run_label,
                 key=self._k(f"run-selected::{project.project_id}::{selected_mode.value}"),
                 type="primary",
-                disabled=not validation.valid or bool(preview.blockers) or not bool(preview.plan),
-                use_container_width=True,
+                disabled=ai_run_blocked or not validation.valid or bool(preview.blockers) or not bool(preview.plan),
+                width='stretch',
             ):
                 self._run(project, selected_mode, target_id)
         else:
@@ -7386,7 +7414,7 @@ class ProjectGraphPanel(BasePanel):
                         received=received,
                     )
                 )
-            st.dataframe(self._execution_rows(execution, project), use_container_width=True, hide_index=True)
+            st.dataframe(self._execution_rows(execution, project), width='stretch', hide_index=True)
             if execution.error:
                 st.error(execution.error)
             for artifact_id in execution.final_artifact_ids:
@@ -7416,7 +7444,7 @@ class ProjectGraphPanel(BasePanel):
                     }
                     for item in artifacts
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
         else:
@@ -7425,7 +7453,7 @@ class ProjectGraphPanel(BasePanel):
             st.markdown(f"#### {_tr('Public outputs')}")
             st.dataframe(
                 [output.model_dump(mode="json") for output in project.public_outputs.values()],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
         dependencies = [
@@ -7441,7 +7469,7 @@ class ProjectGraphPanel(BasePanel):
         ]
         if dependencies:
             st.markdown(f"#### {_tr('Cross-project dependencies')}")
-            st.dataframe(dependencies, use_container_width=True, hide_index=True)
+            st.dataframe(dependencies, width='stretch', hide_index=True)
 
     def _render_block_config_preview(self, implementation: str, config: Mapping[str, Any]) -> None:
         """Render a human-readable, read-only block configuration.
@@ -7470,7 +7498,7 @@ class ProjectGraphPanel(BasePanel):
             if kind == "table":
                 rows = list(section.get("rows") or [])
                 if rows:
-                    st.dataframe(rows, use_container_width=True, hide_index=True)
+                    st.dataframe(rows, width='stretch', hide_index=True)
                 else:
                     st.info(str(section.get("empty_message") or _tr("No configured values.")))
             elif kind == "code":
@@ -7543,7 +7571,7 @@ class ProjectGraphPanel(BasePanel):
                     }
                 )
             if rows:
-                st.dataframe(rows, use_container_width=True, hide_index=True)
+                st.dataframe(rows, width='stretch', hide_index=True)
             else:
                 st.info(_tr("This step has no connections."))
         with results_tab:
@@ -7574,7 +7602,7 @@ class ProjectGraphPanel(BasePanel):
                     },
                     {_tr("Property"): _tr("Graph revision"), _tr("Value"): project.graph_revision},
                 ],
-                use_container_width=True,
+                width='stretch',
                 hide_index=True,
             )
 
@@ -7616,7 +7644,7 @@ class ProjectGraphPanel(BasePanel):
             f"✏️ {_tr('Open block editor')}",
             key=self._k(f"open-dialog::{project.project_id}::{instance.instance_id}"),
             type="primary",
-            use_container_width=True,
+            width='stretch',
         ):
             self._select_instance(
                 project,
@@ -7653,7 +7681,7 @@ class ProjectGraphPanel(BasePanel):
                 if st.button(
                     _tr("Close add-block wizard"),
                     key=self._k(f"close-add-inline::{project.project_id}"),
-                    use_container_width=True,
+                    width='stretch',
                 ):
                     self._close_add_dialog(project.project_id)
                     self._rerun()
@@ -7678,7 +7706,7 @@ class ProjectGraphPanel(BasePanel):
             if st.button(
                 _tr("Cancel"),
                 key=self._k(f"cancel-add-dialog::{project.project_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self._close_add_dialog(project.project_id)
                 self._rerun()
@@ -7729,7 +7757,7 @@ class ProjectGraphPanel(BasePanel):
             if st.button(
                 _tr("Close editor"),
                 key=self._k(f"close-dialog::{project.project_id}::{instance.instance_id}"),
-                use_container_width=True,
+                width='stretch',
             ):
                 self._close_instance_dialog(project.project_id)
                 self._rerun()

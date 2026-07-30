@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "platform_version": "3.3.52",
+  "platform_version": "3.3.54",
   "catalog_id": "ankieterm_builtin_examples",
   "purpose": "Preinstalled reusable BlockLibrary and ready example ProjectGraph documents.",
   "definitions": 46,

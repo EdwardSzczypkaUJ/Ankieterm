@@ -1,0 +1,17 @@
+{
+  "python_files": 336,
+  "syntax_errors": [],
+  "condition_tree_bridge_import_count": 1,
+  "legacy_integrated_analysis_imports": [],
+  "widgets_button_width_compatible": true,
+  "filter_ai_planner_compatibility": true,
+  "filter_sync_has_rerun": true,
+  "english_i18n_uses_normalized_input": true,
+  "gate_preserves_unicode_node_suffix": true,
+  "analysis_home_uses_current_workspace": true,
+  "chart_artifact_has_explicit_div_dimensions": true,
+  "filter_sync_applies_before_rerun": true,
+  "restoration_tests_use_approved_registry": true,
+  "release_gate_is_ruff_clean_for_accepted": true,
+  "ok": true
+}

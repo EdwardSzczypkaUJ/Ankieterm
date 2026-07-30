@@ -12,8 +12,8 @@ from typing import Any, Literal, TypeVar
 import requests
 from pydantic import BaseModel, ConfigDict, Field
 
-from core.telemetry import emit, set_object_status
 from core.http_header_safety import first_issue_detail, openai_header_issues
+from core.telemetry import emit, set_object_status
 from core.telemetry import operation as tracked_operation
 
 from .domain import (
@@ -346,12 +346,13 @@ class AIConfiguration:
             "open_ai": "openai",
             "openai-compatible": "openai",
             "local": "ollama",
+            "auto": "auto",
         }
         provider = aliases.get(provider, provider)
         api_key = str(
             values.get("MML_OPENAI_API_KEY") or values.get("OPENAI_API_KEY") or values.get("AI_API_KEY") or ""
         ).strip()
-        if not provider:
+        if not provider or provider == "auto":
             provider = "openai" if api_key else "disabled"
         return cls(
             provider=provider,

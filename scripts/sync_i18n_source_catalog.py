@@ -9,15 +9,12 @@ translation succeeds.
 
 from __future__ import annotations
 
+# ruff: noqa: E402  # executable script intentionally bootstraps repository root
 import argparse
-import ast
 import json
-import re
-import tempfile
-from collections.abc import Iterable
-from pathlib import Path
-from typing import Any
 import sys
+import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:

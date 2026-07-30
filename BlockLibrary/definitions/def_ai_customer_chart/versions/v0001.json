@@ -1,0 +1,172 @@
+{
+  "author": "Edward Szczypka / Ankieterm AI Example Suite",
+  "block_type": "chart",
+  "category": "charts",
+  "change_note": "Installed from Ankieterm AI example suite",
+  "created_at": "2026-07-29T10:51:27.564844+00:00",
+  "default_config": {
+    "ai_assistance": {
+      "allow_runtime_ai": false,
+      "context_scope": "profile",
+      "disclosure": [],
+      "goal": "Zaproponuj 5–6 wykresów segmentacyjnych z osiami, legendami, interpretacją i bez powtarzania tych samych informacji.",
+      "last_error": "",
+      "last_model": "",
+      "last_provider": "",
+      "last_source": "none",
+      "mode": "inherit"
+    },
+    "ai_goal": "Zaprojektuj evidence-based dashboard segmentacji klientów.",
+    "auto_recommend": true,
+    "chart_height": 520,
+    "dashboard_columns": 2,
+    "dashboard_title": "AI — segmentacja klientów",
+    "maximum_chart_count": 7,
+    "minimum_chart_count": 5,
+    "spec": {
+      "aggregation": "count",
+      "chart_type": "bar",
+      "color_mode": "discrete",
+      "explanation": "Porównanie rozmiarów segmentów.",
+      "legend_mode": "auto",
+      "legend_title": "Segment",
+      "title": "Liczebność segmentów klientów",
+      "x": "_group_id",
+      "x_axis_title": "Segment",
+      "y_axis_title": "Liczba klientów"
+    },
+    "specs": [
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "color_mode": "discrete",
+        "explanation": "Porównanie rozmiarów segmentów.",
+        "legend_mode": "auto",
+        "legend_title": "Segment",
+        "title": "Liczebność segmentów klientów",
+        "x": "_group_id",
+        "x_axis_title": "Segment",
+        "y_axis_title": "Liczba klientów"
+      },
+      {
+        "aggregation": "none",
+        "chart_type": "box",
+        "color": "_group_id",
+        "color_mode": "discrete",
+        "explanation": "Rozkład wartości klientów w segmentach.",
+        "legend_title": "Segment",
+        "title": "Wydatki roczne według segmentu",
+        "x": "_group_id",
+        "x_axis_title": "Segment",
+        "y": "annual_spend",
+        "y_axis_title": "Roczne wydatki"
+      },
+      {
+        "aggregation": "none",
+        "chart_type": "scatter",
+        "color": "_group_id",
+        "color_mode": "discrete",
+        "explanation": "Relacja pomiędzy satysfakcją i ryzykiem odejścia.",
+        "legend_title": "Segment",
+        "title": "Ryzyko churn a satysfakcja",
+        "x": "satisfaction",
+        "x_axis_title": "Satysfakcja",
+        "y": "churn_risk",
+        "y_axis_title": "Ryzyko churn"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "color": "_group_id",
+        "color_mode": "discrete",
+        "explanation": "Struktura kanałów kontaktu według segmentu.",
+        "legend_title": "Segment",
+        "title": "Kanały preferowane w segmentach",
+        "top_n": 30,
+        "x": "preferred_channel",
+        "x_axis_title": "Kanał",
+        "y_axis_title": "Liczba klientów"
+      },
+      {
+        "aggregation": "count",
+        "chart_type": "bar",
+        "color": "_group_id",
+        "color_mode": "discrete",
+        "explanation": "Profil zainteresowań produktowych.",
+        "legend_title": "Segment",
+        "title": "Zainteresowania produktowe segmentów",
+        "top_n": 30,
+        "x": "product_interest",
+        "x_axis_title": "Zainteresowanie",
+        "y_axis_title": "Liczba klientów"
+      },
+      {
+        "aggregation": "none",
+        "chart_type": "box",
+        "color": "_group_id",
+        "color_mode": "discrete",
+        "explanation": "Rozkład obciążenia wsparcia.",
+        "legend_title": "Segment",
+        "title": "Liczba zgłoszeń wsparcia",
+        "x": "_group_id",
+        "x_axis_title": "Segment",
+        "y": "support_tickets",
+        "y_axis_title": "Zgłoszenia"
+      }
+    ],
+    "visual_style": "ocean"
+  },
+  "definition_id": "def_ai_customer_chart",
+  "description": "Sześć czytelnych wykresów segmentacyjnych gotowych do korekty lub przeprojektowania przez AI.",
+  "implementation": "chart",
+  "input_ports": [
+    {
+      "accepts": [
+        "grouped_dataset"
+      ],
+      "artifact_type": "dataset",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "dataset",
+      "required": true
+    }
+  ],
+  "input_requirements": {},
+  "latest_test": null,
+  "metadata": {
+    "ai_example": true,
+    "catalog_role": "ai_ready_reusable_definition",
+    "catalog_schema_version": 1,
+    "platform": "generic-blocks-v3",
+    "ready_to_use": true,
+    "sample": true,
+    "source_project_ids": [
+      "project_ai_customer_segmentation"
+    ],
+    "ai_live_example": true,
+    "requires_external_provider": true,
+    "allow_local_fallback_for_quality_demo": false,
+    "ai_policy_source": "project"
+  },
+  "modified_at": "2026-07-29T10:51:27.573830+00:00",
+  "name": "AI Example — dashboard segmentacji klientów",
+  "output_ports": [
+    {
+      "accepts": [],
+      "artifact_type": "chart",
+      "contract_schema": {},
+      "description": "",
+      "multiple": false,
+      "name": "chart",
+      "required": true
+    }
+  ],
+  "package_dependencies": [],
+  "parameter_schema": {},
+  "parent_definition_id": null,
+  "parent_version": null,
+  "status": "PUBLISHED",
+  "validation_rules": [],
+  "version": 1
+}

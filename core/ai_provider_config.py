@@ -22,6 +22,7 @@ _PROVIDER_ALIASES = {
     "none": "disabled",
     "off": "disabled",
     "disabled": "disabled",
+    "auto": "auto",
     "open-ai": "openai",
     "open_ai": "openai",
     "openai-compatible": "openai",
@@ -139,9 +140,10 @@ def provider_snapshot(env_path: str | Path | None = None) -> AIProviderSnapshot:
             if file_value and file_value == key:
                 key_source = f"file:{env_name}"
                 break
-    provider = normalize_provider(values.get("MML_PROVIDER") or values.get("AI_PROVIDER"))
-    if provider == "disabled" and not str(values.get("MML_PROVIDER") or values.get("AI_PROVIDER") or "").strip() and key:
-        provider = "openai"
+    raw_provider = str(values.get("MML_PROVIDER") or values.get("AI_PROVIDER") or "").strip()
+    provider = normalize_provider(raw_provider)
+    if provider == "auto" or (provider == "disabled" and not raw_provider):
+        provider = "openai" if key else "disabled"
     organization = str(
         values.get("MML_OPENAI_ORGANIZATION")
         or values.get("OPENAI_ORG_ID")
@@ -200,7 +202,7 @@ def save_ai_provider_configuration(
     manager = EnvManager()
     current = manager.load(path)
     normalized = normalize_provider(provider)
-    if normalized not in {"disabled", "openai", "ollama"}:
+    if normalized not in {"auto", "disabled", "openai", "ollama"}:
         raise ValueError(f"Unsupported AI provider: {provider!r}")
 
     current["MML_PROVIDER"] = normalized

@@ -1,4 +1,4 @@
-# Architektura Ankieterm Block Platform 3.3.52
+# Architektura Ankieterm Block Platform 3.3.54
 
 Ten krótki plik jest punktem wejścia do pełnej dokumentacji `ANKIETERM_BLOCK_PLATFORM_V3.pdf`.
 

@@ -235,7 +235,7 @@ class PackagesPanel(BasePanel):
                     {_tr("Field"): _tr("Virtual environment"), _tr("Value"): sys.prefix},
                 ]
             )
-            st.dataframe(environment, use_container_width=True, hide_index=True)
+            st.dataframe(environment, width='stretch', hide_index=True)
             st.caption(
                 _tr(
                     "The result describes the active Python interpreter above. A package installed in another "
@@ -283,7 +283,7 @@ class PackagesPanel(BasePanel):
             if summary.unclassified_rows:
                 st.dataframe(
                     self._detail_frame(summary.unclassified_rows),
-                    use_container_width=True,
+                    width='stretch',
                     hide_index=True,
                 )
 
@@ -296,7 +296,7 @@ class PackagesPanel(BasePanel):
                 for name, lines in sorted(req_summary.duplicate_names.items())
             ]
             st.warning(_tr("The requirements file contains duplicate package declarations."))
-            st.dataframe(pd.DataFrame(duplicate_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(duplicate_rows), width='stretch', hide_index=True)
 
     def _render_attention_table(self, summary: PackageSummary) -> None:
         attention = [row for row in summary.rows if row.status in {"missing", "outdated", "unknown", "invalid"}]
@@ -308,7 +308,7 @@ class PackagesPanel(BasePanel):
                     "Nothing is hidden from the count."
                 )
             )
-            st.dataframe(self._detail_frame(attention), use_container_width=True, hide_index=True)
+            st.dataframe(self._detail_frame(attention), width='stretch', hide_index=True)
         else:
             st.info(_tr("No required package needs attention."))
 
@@ -366,7 +366,7 @@ class PackagesPanel(BasePanel):
         with action_cols[1]:
             clicked_all = st.button(
                 _tr("Repair all missing / version mismatches"),
-                use_container_width=True,
+                width='stretch',
                 disabled=repairable == 0,
                 key=f"pkg-repair-all@{area}",
             )
@@ -411,7 +411,7 @@ class PackagesPanel(BasePanel):
 
         filtered = [row for row in summary.rows if row.status in selected_statuses]
         W.header(self, "Detailed package inventory", icon="📦", level=3)
-        st.dataframe(self._detail_frame(filtered), use_container_width=True, hide_index=True)
+        st.dataframe(self._detail_frame(filtered), width='stretch', hide_index=True)
 
         with st.expander(_tr("Per-package actions and descriptions"), expanded=bool(summary.needs_attention)):
             for row in filtered:
@@ -434,7 +434,7 @@ class PackagesPanel(BasePanel):
                     repairable_row = row.status in {"missing", "outdated"}
                     clicked = st.button(
                         _tr("Install required version"),
-                        use_container_width=True,
+                        width='stretch',
                         disabled=not repairable_row,
                         key=f"pkg-repair::{row.name}::{row.source_line}@{area}",
                     )

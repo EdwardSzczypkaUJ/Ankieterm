@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_application_uses_one_version_source() -> None:
-    assert APP_VERSION == "3.3.52"
+    assert APP_VERSION == "3.3.54"
     assert __version__ == APP_VERSION
 
 
