@@ -38,8 +38,8 @@ Projects/**/.workflow/filters/
 Projects/**/.workflow/charts/
 
 # Build / packaging
-build/
-dist/
+/build/
+/dist/
 *.egg-info/
 
 # OS / editors
@@ -47,3 +47,8 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+
+
+# Required runtime bundle of the graphical ProjectGraph editor
+!ankieterm_blocks/graph_component/frontend/build/
+!ankieterm_blocks/graph_component/frontend/build/**
