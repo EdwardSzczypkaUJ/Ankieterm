@@ -18,6 +18,11 @@ import pandas as pd
 
 from .ai_disclosure import configuration_diagnostic, merge_usage_records, usage_record
 from .graph import GraphExporter
+from .grouping_quality import (
+    grouping_metric_rows,
+    grouping_quality_summary,
+    normalise_grouping_quality,
+)
 from .models import GraphViewState, ProjectExecution, ProjectGraph
 
 
@@ -51,6 +56,7 @@ def _default_graph_labels(language: str) -> dict[str, str]:
             "version": "Version",
             "status": "Status",
             "artifacts": "Artifacts",
+            "grouping_quality": "Grouping quality",
         }
     return {
         "section": "Graf projektu i pochodzenie danych",
@@ -64,6 +70,7 @@ def _default_graph_labels(language: str) -> dict[str, str]:
         "version": "Wersja",
         "status": "Status",
         "artifacts": "Artefakty",
+        "grouping_quality": "Jakość grupowania",
     }
 
 
@@ -108,6 +115,72 @@ def _ai_labels(language: str) -> dict[str, str]:
         "privacy": "Raport nie zapisuje klucza API ani pełnego promptu. Operacje AI otrzymują agregaty, profil/schemat danych i metadane wykresów, a nie kompletną surową tabelę.",
     }
 
+
+
+def _grouping_quality_labels(language: str) -> dict[str, str]:
+    if str(language).casefold().startswith("en"):
+        return {
+            "section": "Clustering quality",
+            "intro": (
+                "These measures describe geometric separation and compactness "
+                "of the current grouping result. They support comparison but "
+                "do not replace domain validation."
+            ),
+            "source": "Grouping source",
+            "engine": "Engine / algorithm",
+            "metric": "Metric",
+            "status": "Status",
+            "value": "Value",
+            "direction": "Interpretation direction",
+            "reason": "Unavailability reason",
+            "higher_is_better": "higher is better",
+            "lower_is_better": "lower is better",
+        }
+    return {
+        "section": "Jakość grupowania",
+        "intro": (
+            "Miary opisują geometryczną separację i zwartość aktualnego "
+            "wyniku grupowania. Wspierają porównanie, ale nie zastępują "
+            "walidacji domenowej."
+        ),
+        "source": "Źródło grupowania",
+        "engine": "Silnik / algorytm",
+        "metric": "Miara",
+        "status": "Status",
+        "value": "Wartość",
+        "direction": "Kierunek interpretacji",
+        "reason": "Przyczyna niedostępności",
+        "higher_is_better": "wyższa wartość jest lepsza",
+        "lower_is_better": "niższa wartość jest lepsza",
+    }
+
+
+def _grouping_quality_contracts(config: Mapping[str, Any]) -> list[dict[str, Any]]:
+    contracts: list[dict[str, Any]] = []
+    configured = config.get("grouping_quality")
+    raw_contracts = (
+        [configured]
+        if isinstance(configured, Mapping)
+        else list(configured or [])
+    )
+    for raw in raw_contracts:
+        if not isinstance(raw, Mapping):
+            continue
+        contract = normalise_grouping_quality(
+            raw,
+            engine=str(raw.get("engine") or ""),
+            algorithm=str(raw.get("algorithm") or ""),
+        )
+        for key in (
+            "source_instance_id",
+            "source_definition_id",
+            "source_name",
+            "source_artifact_type",
+        ):
+            if raw.get(key) not in (None, ""):
+                contract[key] = raw.get(key)
+        contracts.append(contract)
+    return contracts
 
 def _redact_ai_detail(value: Any, limit: int = 360) -> str:
     import re
@@ -384,6 +457,7 @@ def generate_rich_report(
     sections = _build_sections(config.get("sections"))
     evaluator = _build_evaluator(config)
     content = _content_from_config(config)
+    grouping_quality_contracts = _grouping_quality_contracts(config)
     if charts and not content.visualizations:
         content.visualizations = (
             f"Raport zawiera {len(charts)} wizualizacje dobrane do typów danych i celu analizy. "
@@ -411,6 +485,7 @@ def generate_rich_report(
                 "report_title": config.get("title") or project.name,
                 "report_description": config.get("description") or project.description,
                 "input_summary": dict(input_summary or {}),
+                "grouping_quality": grouping_quality_contracts,
             }
             report_goal = _text(
                 config.get("ai_focus"),
@@ -565,12 +640,51 @@ def generate_rich_report(
     report_view, _ = exporter.reconcile_view(project, saved_view)
     graph_layout_source = "saved_project_view" if saved_view is not None else "automatic_layout"
     svg = exporter.to_svg(project, report_view)
+    from .report_graph_snapshot import render_project_graph_snapshot
+
+    graph_snapshot = render_project_graph_snapshot(
+        project_dir=project_path,
+        project=project,
+        execution=execution,
+        view=report_view,
+        output_path=artifacts.html.parent / "project_graph_ui.png",
+        language=language,
+    )
+    if graph_snapshot.status == "READY" and graph_snapshot.path:
+        graph_snapshot_path = Path(str(graph_snapshot.path))
+        graph_visual = (
+            '<figure class="project-graph-figure">'
+            '<img class="project-graph-ui-snapshot" '
+            'data-ankieterm-graph-snapshot="true" '
+            f'src="{html.escape(graph_snapshot_path.name)}" '
+            f'alt="{html.escape(labels["section"])}">'
+            '</figure>'
+        )
+    else:
+        graph_visual = (
+            f'<div class="project-graph-svg">{svg}</div>'
+            '<p class="muted">'
+            + html.escape(
+                "Exact ProjectGraph frontend snapshot unavailable; "
+                "the canonical static fallback was used. "
+                + str(graph_snapshot.error or "")
+            )
+            + '</p>'
+        )
+    grouping_quality_by_instance = {
+        str(item.get("source_instance_id") or ""): item
+        for item in grouping_quality_contracts
+        if str(item.get("source_instance_id") or "")
+    }
     lineage_rows = []
     for instance_id in execution.plan:
         instance = project.instances.get(instance_id)
         step = execution.steps.get(instance_id)
         if not instance or not step:
             continue
+        grouping_quality_text = grouping_quality_summary(
+            grouping_quality_by_instance.get(str(instance_id))
+        ) if str(instance_id) in grouping_quality_by_instance else "—"
         lineage_rows.append(
             "<tr>"
             f"<td>{html.escape(instance.name)}</td>"
@@ -578,6 +692,7 @@ def generate_rich_report(
             f"<td>{html.escape(str(instance.resolved_version or instance.definition_version or '?'))}</td>"
             f"<td>{html.escape(str(step.status))}</td>"
             f"<td>{html.escape(', '.join(step.output_artifact_ids))}</td>"
+            f"<td>{html.escape(grouping_quality_text)}</td>"
             "</tr>"
         )
     summary_rows = "".join(
@@ -634,6 +749,55 @@ def generate_rich_report(
 </section>
 """
 
+    grouping_labels = _grouping_quality_labels(language)
+    grouping_quality_rows_html: list[str] = []
+    for contract in grouping_quality_contracts:
+        source_name = str(
+            contract.get("source_name")
+            or contract.get("source_instance_id")
+            or "Grouping"
+        )
+        engine_algorithm = " / ".join(
+            value
+            for value in [
+                str(contract.get("engine") or ""),
+                str(contract.get("algorithm") or ""),
+            ]
+            if value
+        ) or "—"
+        for row in grouping_metric_rows(contract):
+            value_text = (
+                f"{float(row['value']):.6g}"
+                if row.get("status") == "READY" and row.get("value") is not None
+                else "—"
+            )
+            direction = grouping_labels.get(str(row.get("direction") or ""), str(row.get("direction") or ""))
+            grouping_quality_rows_html.append(
+                "<tr>"
+                f"<td>{html.escape(source_name)}</td>"
+                f"<td>{html.escape(engine_algorithm)}</td>"
+                f"<td><strong>{html.escape(str(row.get('label') or row.get('metric') or ''))}</strong></td>"
+                f"<td>{html.escape(str(row.get('status') or 'UNAVAILABLE'))}</td>"
+                f"<td>{html.escape(value_text)}</td>"
+                f"<td>{html.escape(direction)}</td>"
+                f"<td>{html.escape(str(row.get('reason') or ''))}</td>"
+                "</tr>"
+            )
+    grouping_quality_section = (
+        f"""
+<section id="ankieterm-grouping-quality">
+  <h2>{html.escape(grouping_labels['section'])}</h2>
+  <p>{html.escape(grouping_labels['intro'])}</p>
+  <table class="raw-table">
+    <thead><tr><th>{html.escape(grouping_labels['source'])}</th><th>{html.escape(grouping_labels['engine'])}</th><th>{html.escape(grouping_labels['metric'])}</th><th>{html.escape(grouping_labels['status'])}</th><th>{html.escape(grouping_labels['value'])}</th><th>{html.escape(grouping_labels['direction'])}</th><th>{html.escape(grouping_labels['reason'])}</th></tr></thead>
+    <tbody>{''.join(grouping_quality_rows_html)}</tbody>
+  </table>
+</section>
+"""
+        if grouping_quality_rows_html
+        else ""
+    )
+
     ai_section = f"""
 <section id="ankieterm-ai-disclosure">
   <h2>{html.escape(ai_labels['section'])}</h2>
@@ -651,7 +815,7 @@ def generate_rich_report(
   <h2>{html.escape(labels['section'])}</h2>
   <p>{html.escape(labels['intro'])}</p>
   <p class="muted">Layout source: {html.escape(graph_layout_source)} · graph revision {int(project.graph_revision)} · view revision {int(report_view.view_revision)}</p>
-  <div class="project-graph-svg">{svg}</div>
+  {graph_visual}
   <h3>{html.escape(labels['inputs'])}</h3>
   <table class="raw-table">
     <thead><tr><th>{html.escape(labels['class'])}</th><th>{html.escape(labels['count'])}</th></tr></thead>
@@ -659,18 +823,58 @@ def generate_rich_report(
   </table>
   <h3>{html.escape(labels['lineage'])}</h3>
   <table class="raw-table">
-    <thead><tr><th>{html.escape(labels['instance'])}</th><th>{html.escape(labels['definition'])}</th><th>{html.escape(labels['version'])}</th><th>{html.escape(labels['status'])}</th><th>{html.escape(labels['artifacts'])}</th></tr></thead>
+    <thead><tr><th>{html.escape(labels['instance'])}</th><th>{html.escape(labels['definition'])}</th><th>{html.escape(labels['version'])}</th><th>{html.escape(labels['status'])}</th><th>{html.escape(labels['artifacts'])}</th><th>{html.escape(labels['grouping_quality'])}</th></tr></thead>
     <tbody>{''.join(lineage_rows)}</tbody>
   </table>
 </section>
 """
     rendered = artifacts.html.read_text(encoding="utf-8")
+    pdf_print_style = """
+<style id="ankieterm-final-pdf-style">
+@page { size: A4; margin: 12mm; }
+#ankieterm-final-report-appendix,
+#ankieterm-report-quality,
+#ankieterm-grouping-quality,
+#ankieterm-ai-disclosure,
+#ankieterm-project-graph {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.project-graph-ui-snapshot,
+.project-graph-svg svg {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+table { break-inside: auto; font-size: 8.5pt; }
+tr, article.figure, .metric, .callout, .project-graph-figure {
+  break-inside: avoid;
+}
+h1, h2, h3 { break-after: avoid; }
+</style>
+"""
+    if "</head>" in rendered and "ankieterm-final-pdf-style" not in rendered:
+        rendered = rendered.replace("</head>", pdf_print_style + "</head>", 1)
     marker = "</main>"
-    appendix = quality_section + ai_section + graph_section
-    rendered = rendered.replace(marker, appendix + marker) if marker in rendered else rendered + appendix
+    appendix = (
+        '<div id="ankieterm-final-report-appendix">'
+        + quality_section
+        + grouping_quality_section
+        + ai_section
+        + graph_section
+        + "</div>"
+    )
+    rendered = (
+        rendered.replace(marker, appendix + marker, 1)
+        if marker in rendered
+        else rendered + appendix
+    )
     artifacts.html.write_text(rendered, encoding="utf-8")
 
-    bundle = artifacts.as_dict()
     configuration_path = artifacts.html.parent / "report_configuration.json"
     import json
 
@@ -685,12 +889,14 @@ def generate_rich_report(
                 "narrative": narrative_meta,
                 "ai_disclosure": ai_disclosure,
                 "quality_preflight": quality,
+                "grouping_quality": grouping_quality_contracts,
                 "project_graph": {
                     "layout_source": graph_layout_source,
                     "graph_revision": int(project.graph_revision),
                     "view_revision": int(report_view.view_revision),
                     "node_count": len(project.instances),
                     "connection_count": len(project.connections),
+                    "snapshot": graph_snapshot.as_dict(),
                 },
                 "evaluator_profile": evaluator.name,
             },
@@ -700,7 +906,35 @@ def generate_rich_report(
         ),
         encoding="utf-8",
     )
+
+    from .report_pdf import finalize_rich_report_exports
+
+    pdf_export = finalize_rich_report_exports(
+        artifacts,
+        generate_pdf=bool(config.get("generate_pdf", True)),
+    )
+    bundle = artifacts.as_dict()
+    formats = dict(bundle.get("formats") or {})
+    formats.update(
+        {
+            "html": str(artifacts.html),
+            "pdf": (
+                str(artifacts.pdf)
+                if getattr(artifacts, "pdf", None)
+                else None
+            ),
+            "bundle": str(artifacts.bundle),
+        }
+    )
+    bundle["formats"] = formats
+    bundle["html_path"] = str(artifacts.html)
+    bundle["pdf_path"] = (
+        str(artifacts.pdf)
+        if getattr(artifacts, "pdf", None)
+        else None
+    )
     bundle["configuration"] = str(configuration_path)
+    bundle["pdf_export"] = pdf_export.as_dict()
     return artifacts.html, bundle
 
 

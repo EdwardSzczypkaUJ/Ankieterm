@@ -1,0 +1,191 @@
+{
+  "allow_anonymous": true,
+  "expires_at": "",
+  "interactive_in_app": true,
+  "project_id": "project_ankieter_full",
+  "publication_id": "pub_e80311c8d001faa9",
+  "published_at": "2026-07-31T13:39:02.044437+00:00",
+  "publisher_instance_id": "ank_publish",
+  "publisher_instance_name": "Publikacja formularza",
+  "recipient_columns": [
+    "respondent_id",
+    "display_name",
+    "segment_id",
+    "consent_match",
+    "active",
+    "age",
+    "edu_level",
+    "fav_animals",
+    "fav_place",
+    "goal",
+    "contact_style",
+    "availability",
+    "gender"
+  ],
+  "recipient_count": 480,
+  "response_store": "forms/pub_e80311c8d001faa9/responses",
+  "rules": [
+    {
+      "action": "error",
+      "enabled": true,
+      "message": "Ocena nie może być mniejsza niż 1.",
+      "operator": "gte",
+      "rule_id": "satisfaction_min",
+      "rule_type": "validation",
+      "source_field": "satisfaction",
+      "target": "satisfaction",
+      "value": 1
+    },
+    {
+      "action": "error",
+      "enabled": true,
+      "message": "Ocena nie może być większa niż 5.",
+      "operator": "lte",
+      "rule_id": "satisfaction_max",
+      "rule_type": "validation",
+      "source_field": "satisfaction",
+      "target": "satisfaction",
+      "value": 5
+    }
+  ],
+  "schema": {
+    "anonymous": false,
+    "consent_text": "",
+    "description": "Wypełnij ocenę szkolenia oraz krótko opisz wykonaną pracę, rezultat i kolejny krok.",
+    "metadata": {},
+    "name": "Badanie i wstępna ocena pracy uczestnika",
+    "purpose": "Ocena szkolenia i zebranie dowodów do wstępnej, niekońcowej oceny pracy",
+    "schema_id": "training-participants-v1",
+    "sections": [
+      {
+        "description": "Ocena automatyczna po wysłaniu jest tylko wstępna i wymaga weryfikacji prowadzącego.",
+        "enabled": true,
+        "fields": [
+          {
+            "default": null,
+            "field_id": "respondent_id",
+            "field_type": "text",
+            "help_text": "",
+            "label": "Identyfikator",
+            "metadata": {},
+            "options": [],
+            "order": 10,
+            "required": true,
+            "section_id": "main"
+          },
+          {
+            "default": null,
+            "field_id": "satisfaction",
+            "field_type": "number",
+            "help_text": "",
+            "label": "Ocena 1–5",
+            "metadata": {
+              "max_value": 5,
+              "min_value": 1
+            },
+            "options": [],
+            "order": 20,
+            "required": true,
+            "section_id": "main"
+          },
+          {
+            "default": null,
+            "field_id": "department",
+            "field_type": "select",
+            "help_text": "",
+            "label": "Dział",
+            "metadata": {},
+            "options": [
+              "Sprzedaż",
+              "Operacje",
+              "IT"
+            ],
+            "order": 30,
+            "required": true,
+            "section_id": "main"
+          },
+          {
+            "default": null,
+            "field_id": "recommend",
+            "field_type": "select",
+            "help_text": "",
+            "label": "Polecisz szkolenie?",
+            "metadata": {},
+            "options": [
+              "Tak",
+              "Nie"
+            ],
+            "order": 40,
+            "required": true,
+            "section_id": "main"
+          },
+          {
+            "default": null,
+            "field_id": "comment",
+            "field_type": "textarea",
+            "help_text": "",
+            "label": "Komentarz",
+            "metadata": {},
+            "options": [],
+            "order": 50,
+            "required": false,
+            "section_id": "main"
+          },
+          {
+            "default": null,
+            "field_id": "work_summary",
+            "field_type": "textarea",
+            "help_text": "Napisz, co zostało wykonane, jaki był cel i jaki rezultat powstał.",
+            "label": "Opisz krótko wykonaną pracę",
+            "metadata": {
+              "min_length": 40
+            },
+            "options": [],
+            "order": 60,
+            "required": true,
+            "section_id": "main"
+          },
+          {
+            "default": null,
+            "field_id": "work_evidence",
+            "field_type": "textarea",
+            "help_text": "Wskaż konkretny wynik, plik, działający element, obserwację albo sposób sprawdzenia pracy.",
+            "label": "Podaj rezultat lub dowód wykonania",
+            "metadata": {
+              "min_length": 30
+            },
+            "options": [],
+            "order": 70,
+            "required": true,
+            "section_id": "main"
+          },
+          {
+            "default": null,
+            "field_id": "next_step",
+            "field_type": "textarea",
+            "help_text": "Podaj jedno konkretne usprawnienie lub kolejny etap.",
+            "label": "Co poprawisz albo zrobisz jako następny krok?",
+            "metadata": {
+              "min_length": 20
+            },
+            "options": [],
+            "order": 80,
+            "required": true,
+            "section_id": "main"
+          }
+        ],
+        "metadata": {},
+        "order": 10,
+        "section_id": "main",
+        "title": "Ocena szkolenia i wykonanej pracy"
+      }
+    ],
+    "version": 1
+  },
+  "single_response": true,
+  "status": "PUBLISHED",
+  "success_message": "Dziękujemy za odpowiedź.",
+  "token_mode": "optional",
+  "url": "ankieterm://project/project_ankieter_full/forms/pub_e80311c8d001faa9",
+  "version": 1
+}

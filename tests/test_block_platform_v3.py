@@ -403,7 +403,13 @@ def test_ready_examples_use_supplied_data_and_rich_reports(sample_platform) -> N
         html = html_path.read_text(encoding="utf-8")
         assert required_text in html
         assert "plotly" in html.casefold()
-        assert "Project graph" in html
+        assert 'id="ankieterm-project-graph"' in html
+        assert (
+            "project_graph_ui.png" in html
+            or "project-graph-ui-snapshot" in html
+            or "data:image/png" in html
+            or "<svg" in html
+        )
         assert "Lineage" in html
         assert "Input artifact classes" in html
         for key_name, path in payload["formats"].items():

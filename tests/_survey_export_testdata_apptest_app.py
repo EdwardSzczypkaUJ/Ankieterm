@@ -51,4 +51,10 @@ if not st.session_state.get("survey_export_testdata.fixture_ready"):
 
 state = State({"workflow.active_analysis": str(analysis)})
 workspace = SurveyStudioWorkspace(state, instance_id="survey-export-testdata")
-workspace._render_survey_responses(SurveyAnalyticsStudio(analysis))
+studio = SurveyAnalyticsStudio(analysis)
+# This test verifies the deterministic local naming contract.  A developer's
+# real .env must not silently turn it into a paid external-AI test.
+studio.ai.config.provider = "disabled"
+studio.ai.config.model = ""
+studio.ai.config.api_key = ""
+workspace._render_survey_responses(studio)

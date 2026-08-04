@@ -35,6 +35,34 @@ def _platform(tmp_path: Path):
     return paths, library, projects, artifacts, executions, runtime
 
 
+
+def _disable_report_pdf_for_timing_test(library, projects, project_id: str) -> None:
+    """Keep timing/locking tests focused on runtime semantics, not browser PDF latency."""
+
+    project = projects.get(project_id)
+    assert project is not None
+    changed = False
+    for instance in project.instances.values():
+        definition = (
+            library.get(instance.definition_id, version=instance.definition_version)
+            or library.get(instance.definition_id)
+        )
+        if definition is None or definition.implementation != "report":
+            continue
+        instance.local_overrides = {
+            **dict(instance.local_overrides or {}),
+            "generate_pdf": False,
+            "generate_narrative_on_run": False,
+            "auto_visualizations": False,
+        }
+        changed = True
+    assert changed, "The sample project must contain a Report block."
+    projects.save(
+        project,
+        expected_revision=project.graph_revision,
+        increment_revision=False,
+    )
+
 def test_step_execution_accepts_legacy_payload_without_persistence_fields() -> None:
     step = StepExecution.model_validate({"instance_id": "legacy", "progress": 0.68})
     assert step.stage == ""
@@ -98,6 +126,7 @@ def test_concurrent_duplicate_project_run_is_rejected_without_waiting(tmp_path: 
     import threading
 
     _paths, library, projects, artifacts, executions, runtime = _platform(tmp_path)
+    _disable_report_pdf_for_timing_test(library, projects, SAMPLE_PROJECT_IDS["clustering"])
     second_runtime = ProjectRuntime(library, projects, artifacts, executions)
     original = runtime.registry.execute
     entered = threading.Event()
@@ -129,6 +158,6 @@ def test_concurrent_duplicate_project_run_is_rejected_without_waiting(tmp_path: 
     assert "already active" in duplicate.error
     assert elapsed < 1.0
     release.set()
-    thread.join(timeout=10)
+    thread.join(timeout=60)
     assert not thread.is_alive()
     assert holder["execution"].status == RuntimeStatus.READY

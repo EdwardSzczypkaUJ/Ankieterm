@@ -244,8 +244,13 @@ def main() -> int:
     (OUTPUT_DIR / f"SYSTEM_INVENTORY_{APP_VERSION}.json").write_text(
         json.dumps(inventory, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
-    (OUTPUT_DIR / f"SYSTEM_INVENTORY_{APP_VERSION}.md").write_text(markdown(inventory), encoding="utf-8")
+    (OUTPUT_DIR / f"SYSTEM_INVENTORY_{APP_VERSION}.md").write_text(
+        markdown(inventory),
+        encoding="utf-8",
+        newline="\n",
+    )
     print(
         f"Generated inventory: {len(inventory['report_themes'])} report themes, "
         f"{len(inventory['sample_report_templates'])} sample templates."

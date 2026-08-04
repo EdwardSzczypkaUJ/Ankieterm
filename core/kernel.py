@@ -12,6 +12,7 @@ from core.shared_var import SharedVar
 from core.layout_catalog import default_layout_name, list_layout_names, resolve_layout
 
 from core.i18n import set_lang as set_ui_lang 
+from ui.dataframe_display import install_streamlit_dataframe_guard
 from ui.theme_loader import ( get_theme_names, get_active_theme, inject_theme_from_files )
 
 
@@ -168,6 +169,9 @@ class AppKernel:
         if self.binder is None or current_layout != self._active_layout_name:
             self.build()
         st.set_page_config(page_title=self.config.get("app",{}).get("title","Ankieterm Block Platform"), layout="wide")  # GET 120
+
+        # Explicit bootstrap: package imports remain side-effect free.
+        install_streamlit_dataframe_guard(st_module=st)
 
         self._apply_theme()
         #self._inject_nav_css()

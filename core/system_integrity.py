@@ -91,7 +91,17 @@ def _matches_any(path: str, patterns: Iterable[str]) -> bool:
 
 def _is_mutable_or_generated(relative: str) -> bool:
     normalized = relative.replace("\\", "/")
+    name = Path(normalized).name
+    if normalized == ".git":
+        # A linked Git worktree stores repository metadata in a .git file
+        # rather than a .git directory. It is never part of the release.
+        return True
     if normalized in {"FILE_MANIFEST_SHA256.txt", _LOCAL_TRUST_REGISTRY_RELATIVE}:
+        return True
+    if name.startswith("SOURCE_MANIFEST_") and name.endswith(".json"):
+        # Current and historical source manifests are generated release
+        # evidence. The current manifest may still be verified when it is
+        # explicitly listed by FILE_MANIFEST_SHA256.txt.
         return True
     if any(normalized.startswith(prefix) for prefix in _MUTABLE_PREFIXES):
         return True
@@ -322,8 +332,21 @@ def audit_original_ui(root: Path) -> dict[str, Any]:
             status = "ORIGINAL"
             reason = "Byte-identical to the original UI baseline."
         elif relative in approved:
-            status = "APPROVED_CHANGE"
-            reason = str(approved[relative])
+            approval = approved[relative]
+            if isinstance(approval, dict):
+                reason = str(approval.get("reason") or "Approved platform change.")
+                approved_sha256 = str(approval.get("sha256") or "").strip().lower()
+                if approved_sha256 and actual != approved_sha256:
+                    status = "UNEXPECTED_CHANGE"
+                    reason = (
+                        "The file changed after its approved Original UI fingerprint was recorded. "
+                        f"Expected approved fingerprint {approved_sha256}, observed {actual}."
+                    )
+                else:
+                    status = "APPROVED_CHANGE"
+            else:
+                status = "APPROVED_CHANGE"
+                reason = str(approval)
         else:
             status = "UNEXPECTED_CHANGE"
             reason = "The file differs from the baseline and is not listed as an approved platform change."

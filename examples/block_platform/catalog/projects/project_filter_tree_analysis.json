@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "kind": "project_graph",
+  "project": {
+    "project_id": "project_filter_tree_analysis",
+    "name": "Filtr Condition Tree — analiza CSV bez formularza",
+    "description": "CSV → model danych → kanoniczne zagnieżdżone Condition Tree → wykresy → evidence-based raport HTML. Bez formularza.",
+    "status": "DRAFT",
+    "tags": [
+      "gotowy",
+      "filtr",
+      "condition-tree",
+      "bez-formularza",
+      "tutorial",
+      "3.3.55"
+    ],
+    "icon": "🌳",
+    "template_key": "filter_tree_analysis",
+    "instances": {
+      "chart": {
+        "instance_id": "chart",
+        "definition_id": "def_chart",
+        "name": "Dashboard po filtrze",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {
+          "ai_goal": "Zaproponuj wykresy dla 108 rekordów pozostających po filtrze wieku 25–44 i niepustego ulubionego miejsca.",
+          "auto_recommend": false,
+          "dashboard_columns": 2,
+          "dashboard_title": "Preferencje po zastosowaniu Condition Tree",
+          "maximum_chart_count": 4,
+          "minimum_chart_count": 3,
+          "spec": {
+            "aggregation": "count",
+            "chart_type": "bar",
+            "explanation": "Liczba odpowiedzi według miejsca.",
+            "title": "Ulubione miejsca osób 25-44",
+            "top_n": 10,
+            "x": "fav_place",
+            "x_axis_title": "Ulubione miejsce",
+            "y_axis_title": "Liczba odpowiedzi"
+          },
+          "specs": [
+            {
+              "aggregation": "count",
+              "chart_type": "bar",
+              "explanation": "Rozkład ulubionych miejsc.",
+              "title": "Ulubione miejsca osób 25-44",
+              "top_n": 10,
+              "x": "fav_place",
+              "x_axis_title": "Ulubione miejsce",
+              "y_axis_title": "Liczba odpowiedzi"
+            },
+            {
+              "aggregation": "count",
+              "chart_type": "pie",
+              "explanation": "Udział odpowiedzi według preferencji.",
+              "legend_title": "Zwierzęta",
+              "title": "Ulubione zwierzęta",
+              "x": "fav_animals"
+            },
+            {
+              "aggregation": "count",
+              "chart_type": "bar",
+              "explanation": "Struktura wykształcenia.",
+              "title": "Poziom wykształcenia",
+              "top_n": 10,
+              "x": "edu_level",
+              "x_axis_title": "Wykształcenie",
+              "y_axis_title": "Liczba odpowiedzi"
+            }
+          ],
+          "visual_style": "ocean"
+        },
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "modified_at": "2026-07-30T16:46:38.155616+00:00",
+        "local_revision": 0,
+        "notes": ""
+      },
+      "filter": {
+        "instance_id": "filter",
+        "definition_id": "def_filter",
+        "name": "Filtr Condition Tree — wiek 25–44 i podane miejsce",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {
+          "condition_tree": {
+            "type": "group",
+            "id": "g-filter-root",
+            "children1": {
+              "g-age-25-44": {
+                "type": "group",
+                "id": "g-age-25-44",
+                "children1": {
+                  "r-age-25-34": {
+                    "type": "rule",
+                    "id": "r-age-25-34",
+                    "properties": {
+                      "field": "age",
+                      "operator": "equal",
+                      "value": "25-34"
+                    }
+                  },
+                  "r-age-35-44": {
+                    "type": "rule",
+                    "id": "r-age-35-44",
+                    "properties": {
+                      "field": "age",
+                      "operator": "equal",
+                      "value": "35-44"
+                    }
+                  }
+                },
+                "properties": {
+                  "conjunction": "OR",
+                  "not": false
+                }
+              },
+              "r-place-present": {
+                "type": "rule",
+                "id": "r-place-present",
+                "properties": {
+                  "field": "fav_place",
+                  "operator": "is_not_null",
+                  "value": null
+                }
+              }
+            },
+            "properties": {
+              "conjunction": "AND",
+              "not": false
+            }
+          },
+          "sql": "SELECT * FROM data WHERE (age = '25-34' OR age = '35-44') AND fav_place IS NOT NULL",
+          "natural_language": "Wybierz osoby w wieku 25–34 albo 35–44 lata, które podały ulubione miejsce."
+        },
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "modified_at": "2026-07-30T16:46:38.155616+00:00",
+        "local_revision": 0,
+        "notes": ""
+      },
+      "model": {
+        "instance_id": "model",
+        "definition_id": "def_data_model_clustering",
+        "name": "Model danych",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "modified_at": "2026-07-30T16:46:38.155616+00:00",
+        "local_revision": 0,
+        "notes": ""
+      },
+      "report": {
+        "instance_id": "report",
+        "definition_id": "def_report",
+        "name": "Raport filtrowanej analizy",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {
+          "ai_focus": "Oddziel fakty, interpretacje, ryzyka i rekomendacje. Powiąż każde ważne stwierdzenie z artefaktem.\n\nExplicitly separate confirmed facts, interpretations, risks/limitations and recommendations. Cite the connected artifact or metric supporting each important finding and recommendation.",
+          "auto_visualizations": true,
+          "caveats": [
+            "Projekt demonstruje filtr, a nie ocenę osób."
+          ],
+          "dashboard_columns": 2,
+          "decision_context": "Demonstracja wpływu filtra na cały ProjectGraph.",
+          "description": "Raport pokazuje wpływ kanonicznego drzewa warunków na dane, wykresy, raport i lineage.",
+          "design_source": "manual",
+          "evaluator_tone": "neutral",
+          "findings": [
+            "FAKT: źródłowy dataset zawiera 229 rekordów.",
+            "FAKT: Condition Tree pozostawia 108 rekordów.",
+            "FAKT: wynik ma wiek 25–34 lub 35–44 i niepuste fav_place."
+          ],
+          "follow_up_questions": [
+            "Jak zmienia się wynik bez warunku fav_place IS NOT NULL?",
+            "Jak wyglądają inne grupy wieku?"
+          ],
+          "footer": "Ankieterm Block Platform 3.3.55 · Edward Szczypka · edward@szczypka.guru",
+          "generate_narrative_on_run": true,
+          "include_filters": true,
+          "include_methodology": true,
+          "include_raw_table": false,
+          "language": "pl",
+          "maximum_chart_count": 4,
+          "methodology": "Wykonano kanoniczne drzewo RAQB: (wiek = 25–34 OR wiek = 35–44) AND fav_place IS NOT NULL.",
+          "minimum_chart_count": 3,
+          "narrative_source": "manual",
+          "project_graph_description": "Condition Tree jest jedynym wykonywalnym kontraktem filtra; SQL i język naturalny są jego zsynchronizowanymi reprezentacjami.",
+          "project_graph_title": "CSV → Model → Condition Tree → Chart → Report",
+          "recommendations": [
+            "Porównać pełne 229 rekordów z 108 po filtrze.",
+            "Zweryfikować reguły filtra z właścicielem domeny.",
+            "Monitorować liczebność wyniku po zmianie drzewa."
+          ],
+          "risks": [
+            "Filtr zmienia badaną populację.",
+            "Dane są demonstracyjne i kategoryczne.",
+            "Brak fav_place może nie być brakiem losowym."
+          ],
+          "style": "technical",
+          "target_audience": "Analityk uczący się Condition Tree",
+          "template_name": "Evidence-based report — Condition Tree",
+          "theme": "professional",
+          "title": "Analiza preferencji po filtrze Condition Tree",
+          "use_ai": false,
+          "visualizations": "Trzy kolorowe wykresy preferencji.",
+          "report_type": "general",
+          "author": "Edward Szczypka",
+          "executive_summary": "FAKT: źródło ma 229 rekordów, a filtr pozostawia 108. INTERPRETACJA: wynik dotyczy podpopulacji 25–44 z podanym miejscem. RYZYKO: selekcja ogranicza uogólnianie. REKOMENDACJA: porównać wynik z pełnym zbiorem.",
+          "data_quality": "Raportuj liczbę rekordów przed i po filtrze, braki fav_place oraz ograniczenia danych demonstracyjnych.",
+          "key_metrics": "229 rekordów źródłowych; 108 po filtrze; 121 odrzuconych.",
+          "interpretation": "Interpretacje odnoszą się wyłącznie do wybranej podpopulacji i nie są faktami o całej populacji.",
+          "evidence": [
+            "Artefakt src.dataset — 229 rekordów.",
+            "Artefakt filter.dataset — 108 rekordów.",
+            "Konfiguracja filter.condition_tree — kanoniczne drzewo RAQB.",
+            "Lineage Model → Filter → Chart/Report."
+          ],
+          "sections": [
+            {
+              "key": "executive_summary",
+              "title": "Podsumowanie zarządcze",
+              "enabled": true,
+              "instructions": "Present four clearly labelled parts: confirmed FACTS, analytical INTERPRETATIONS, material RISKS/LIMITATIONS and recommended ACTIONS. Do not merge these categories.",
+              "order": 10
+            },
+            {
+              "key": "methodology",
+              "title": "Metodyka i zakres",
+              "enabled": true,
+              "instructions": "Describe only verifiable facts about connected sources, transformations, filters, features, algorithm parameters, validation metrics and limitations. Do not place recommendations here.",
+              "order": 20
+            },
+            {
+              "key": "data_quality",
+              "title": "Jakość danych",
+              "enabled": true,
+              "instructions": "Report record counts, missing values, duplicates, transformations and schema limitations as facts. Separate observed quality issues from interpretation of their impact.",
+              "order": 30
+            },
+            {
+              "key": "key_metrics",
+              "title": "Kluczowe statystyki",
+              "enabled": true,
+              "instructions": "Include only values traceable to a dataset, model, chart or artifact. Name the evidence source for each important metric and avoid unsupported conclusions.",
+              "order": 40
+            },
+            {
+              "key": "visualizations",
+              "title": "Wizualizacje",
+              "enabled": true,
+              "instructions": "Explain what each chart encodes, its source artifact and the limits of interpretation. Colours, legends and axes must be described rather than treated as self-explanatory.",
+              "order": 50
+            },
+            {
+              "key": "ai_interpretation",
+              "title": "Interpretacja analityczna",
+              "enabled": true,
+              "instructions": "Mark every statement as an INTERPRETATION or HYPOTHESIS, state confidence and provide at least one alternative explanation where reasonable. Never present an interpretation as a measured fact.",
+              "order": 60
+            },
+            {
+              "key": "evaluator_assessment",
+              "title": "Ocena z perspektywy profilu",
+              "enabled": true,
+              "instructions": "Assess whether the evidence is sufficient for the stated decision. Identify missing evidence, counterarguments, uncertainty and the human review still required.",
+              "order": 70
+            },
+            {
+              "key": "findings",
+              "title": "Najważniejsze wnioski",
+              "enabled": true,
+              "instructions": "Start every finding with a confirmed FACT and cite the supporting metric, table, chart, model or artifact. Keep proposed actions out of this section.",
+              "order": 80
+            },
+            {
+              "key": "risks",
+              "title": "Ryzyka i kontrargumenty",
+              "enabled": true,
+              "instructions": "List data, method, preprocessing, stability, generalisation and decision-use risks. Include counterarguments to the main interpretations and explain their potential impact.",
+              "order": 90
+            },
+            {
+              "key": "recommendations",
+              "title": "Rekomendacje",
+              "enabled": true,
+              "instructions": "Tie every RECOMMENDATION to one or more cited facts/evidence items. State the objective, expected effect, owner or next step, implementation condition and material risk.",
+              "order": 100
+            },
+            {
+              "key": "follow_up_questions",
+              "title": "Pytania do dalszej analizy",
+              "enabled": true,
+              "instructions": "Identify additional data, stability tests, comparisons, domain validation or monitoring required before a stronger conclusion or operational decision.",
+              "order": 110
+            },
+            {
+              "key": "appendix",
+              "title": "Aneks techniczny",
+              "enabled": false,
+              "instructions": "",
+              "order": 120
+            }
+          ],
+          "evaluator_profile": {
+            "name": "Evidence-based analytical reviewer",
+            "role": "Reviewer of evidence, uncertainty and decision recommendations",
+            "perspective": "Separate measured facts from interpretation and decision advice.",
+            "evidence_standard": "strict",
+            "risk_attitude": "balanced",
+            "require_counterarguments": true,
+            "require_confidence": true,
+            "minimum_evidence_points": 2,
+            "custom_instructions": "Classify each material statement as FACT, INTERPRETATION, RISK/LIMITATION or RECOMMENDATION. A FACT must be traceable to a connected dataset, model, metric, chart or artifact. An INTERPRETATION must state confidence and, where reasonable, an alternative explanation. Every RECOMMENDATION must cite supporting evidence. Do not claim causality when the evidence only establishes association or similarity."
+          },
+          "quality_preflight": {
+            "status": "PASS",
+            "score": 100,
+            "issue_count": 0,
+            "issues": [],
+            "checked_sections": [
+              "executive_summary",
+              "methodology",
+              "ai_interpretation",
+              "findings",
+              "risks",
+              "recommendations"
+            ],
+            "report_type": "general"
+          }
+        },
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "modified_at": "2026-07-30T16:46:38.155616+00:00",
+        "local_revision": 0,
+        "notes": ""
+      },
+      "src": {
+        "instance_id": "src",
+        "definition_id": "def_data_source_v2",
+        "name": "Źródło danych V2 — 229 rekordów",
+        "version_mode": "PINNED",
+        "definition_version": 1,
+        "resolved_version": 1,
+        "local_overrides": {},
+        "disabled": false,
+        "status": "PENDING",
+        "public_output_ports": [],
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "modified_at": "2026-07-30T16:46:38.155616+00:00",
+        "local_revision": 0,
+        "notes": ""
+      }
+    },
+    "connections": [
+      {
+        "connection_id": "c1",
+        "source_instance_id": "src",
+        "source_port": "dataset",
+        "target_instance_id": "model",
+        "target_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "metadata": {}
+      },
+      {
+        "connection_id": "c2",
+        "source_instance_id": "model",
+        "source_port": "dataset",
+        "target_instance_id": "filter",
+        "target_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "metadata": {}
+      },
+      {
+        "connection_id": "c3",
+        "source_instance_id": "filter",
+        "source_port": "dataset",
+        "target_instance_id": "chart",
+        "target_port": "dataset",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "metadata": {}
+      },
+      {
+        "connection_id": "c4",
+        "source_instance_id": "filter",
+        "source_port": "dataset",
+        "target_instance_id": "report",
+        "target_port": "datasets",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "metadata": {}
+      },
+      {
+        "connection_id": "c5",
+        "source_instance_id": "chart",
+        "source_port": "chart",
+        "target_instance_id": "report",
+        "target_port": "charts",
+        "source_project_id": null,
+        "source_public_output_id": null,
+        "version_mode": "LATEST",
+        "pinned_artifact_id": null,
+        "status": "PENDING",
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "metadata": {}
+      }
+    ],
+    "public_outputs": {
+      "filtered_report_output": {
+        "output_id": "filtered_report_output",
+        "name": "Raport przykładu Condition Tree",
+        "instance_id": "report",
+        "port": "report",
+        "artifact_type": "report",
+        "description": "Raport analizy 229 → 108 rekordów.",
+        "version_mode": "LATEST",
+        "artifact_id": null,
+        "artifact_version": null,
+        "visibility": "PUBLIC",
+        "created_at": "2026-07-30T16:46:38.155616+00:00",
+        "modified_at": "2026-07-30T16:46:38.155616+00:00"
+      }
+    },
+    "final_artifact_ids": [],
+    "execution_history": [],
+    "graph_revision": 0,
+    "created_at": "2026-07-30T16:46:38.155616+00:00",
+    "modified_at": "2026-07-30T16:46:38.155616+00:00",
+    "metadata": {
+      "sample": true,
+      "ready_project": true,
+      "tutorial": true,
+      "tutorial_version": "3.3.55",
+      "platform": "Ankieterm Block Platform",
+      "catalog_schema_version": 1,
+      "catalog_content": "ready_reusable_definitions",
+      "local_override_count": 3,
+      "interactive_gate": false,
+      "uses_form": false,
+      "condition_tree_demo": true,
+      "condition_tree_contract": "canonical_raqb",
+      "expected_source_records": 229,
+      "expected_filtered_records": 108,
+      "expected_removed_records": 121
+    }
+  }
+}

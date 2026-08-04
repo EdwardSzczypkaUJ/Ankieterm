@@ -121,7 +121,14 @@ def test_configuration_only_editors_remain_editable_without_datasets() -> None:
     script = textwrap.dedent(
         r'''
         import json
+        import os
         import sys
+
+        os.environ["MML_PROVIDER"] = "disabled"
+        os.environ["MML_MODEL"] = ""
+        os.environ["MML_OPENAI_API_KEY"] = ""
+        os.environ["OPENAI_API_KEY"] = ""
+        os.environ["AI_API_KEY"] = ""
         import types
         from pathlib import Path
 
@@ -138,11 +145,11 @@ def test_configuration_only_editors_remain_editable_without_datasets() -> None:
                 def call(*args, **kwargs):
                     key = str(kwargs.get("key") or "")
                     if name == "button":
-                        return key.endswith("filter.configuration_only.apply_sql")
+                        return "filter.configuration_only.apply_sql" in key
                     if name == "text_input":
                         return kwargs.get("value", "")
                     if name == "text_area":
-                        if key.endswith("filter.configuration_only.sql"):
+                        if "filter.configuration_only.sql" in key:
                             return "SELECT * FROM data WHERE score >= 4"
                         return kwargs.get("value", "")
                     if name == "checkbox":
@@ -159,16 +166,26 @@ def test_configuration_only_editors_remain_editable_without_datasets() -> None:
                         import pandas as pd
                         rows = args[0] if args else []
                         frame = rows.copy() if isinstance(rows, pd.DataFrame) else pd.DataFrame(rows)
-                        if key.endswith("column_mapping.rows.v2") and not frame.empty:
-                            frame.iloc[0, 2] = "score_changed"
-                        if key.endswith("value_mapping.manual_rows.v2") and not frame.empty:
+                        if "column_mapping.rows.v2" in key and not frame.empty:
+                            if {"source_column", "target_column"}.issubset(frame.columns):
+                                selected = frame["source_column"].astype(str).eq("satisfaction")
+                                if bool(selected.any()):
+                                    frame.loc[selected, "target_column"] = "score_changed"
+                                else:
+                                    frame.loc[frame.index[0], "target_column"] = "score_changed"
+                            elif len(frame.columns) >= 3:
+                                frame.iloc[0, 2] = "score_changed"
+                        if "value_mapping.manual_rows.v2" in key and not frame.empty:
                             frame.iloc[0, -1] = "B_CHANGED"
                         return frame
                     if name == "columns":
                         spec = args[0] if args else kwargs.get("spec", 1)
                         count = spec if isinstance(spec, int) else len(spec)
                         return [WidgetContainer() for _ in range(count)]
-                    if name in {"expander", "container", "form", "status"}:
+                    if name == "tabs":
+                        labels = list(args[0] if args else [])
+                        return [WidgetContainer() for _ in labels]
+                    if name in {"expander", "container", "form", "status", "popover", "spinner"}:
                         return WidgetContainer()
                     if name == "empty":
                         return WidgetContainer()
@@ -184,7 +201,7 @@ def test_configuration_only_editors_remain_editable_without_datasets() -> None:
             "metric", "write", "exception", "divider", "subheader", "header", "code",
             "json", "text", "download_button", "plotly_chart", "text_input", "text_area",
             "checkbox", "selectbox", "radio", "multiselect", "number_input", "data_editor",
-            "columns", "expander", "container", "empty", "button",
+            "columns", "expander", "container", "empty", "button", "tabs", "form_submit_button", "toggle", "popover", "spinner",
         ):
             setattr(streamlit, name, getattr(widgets, name))
         streamlit.rerun = lambda: None
@@ -203,19 +220,19 @@ def test_configuration_only_editors_remain_editable_without_datasets() -> None:
                 "column_mapping",
                 {"mapping": {"satisfaction": "score"}, "strict": True},
                 key_prefix="test-column",
-                workspace_dir=Path("/tmp/ankieterm-editor-test"),
+                workspace_dir=Path(__import__("tempfile").gettempdir()) / "ankieterm-editor-test",
             ),
             "value_mapping": render_friendly_config_editor(
                 "value_mapping",
                 {"mappings": {"department": {"A": "B"}}, "strict": False},
                 key_prefix="test-values",
-                workspace_dir=Path("/tmp/ankieterm-editor-test"),
+                workspace_dir=Path(__import__("tempfile").gettempdir()) / "ankieterm-editor-test",
             ),
             "filter": render_friendly_config_editor(
                 "filter",
                 {"condition_tree": empty_tree, "sql": "SELECT * FROM data", "natural_language": ""},
                 key_prefix="test-filter",
-                workspace_dir=Path("/tmp/ankieterm-editor-test"),
+                workspace_dir=Path(__import__("tempfile").gettempdir()) / "ankieterm-editor-test",
             ),
             "join": render_friendly_config_editor(
                 "join",
@@ -231,7 +248,7 @@ def test_configuration_only_editors_remain_editable_without_datasets() -> None:
                     }],
                 },
                 key_prefix="test-join",
-                workspace_dir=Path("/tmp/ankieterm-editor-test"),
+                workspace_dir=Path(__import__("tempfile").gettempdir()) / "ankieterm-editor-test",
             ),
         }
         print(json.dumps(outputs, ensure_ascii=False))

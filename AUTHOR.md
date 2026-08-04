@@ -1,6 +1,6 @@
 # Autor oprogramowania
 
-**Projekt:** Ankieterm Block Platform 3.3.54  
+**Projekt:** Ankieterm Block Platform 3.3.55
 **Autor oprogramowania i architektury:** Edward Szczypka  
 **Kontakt:** [edward@szczypka.guru](mailto:edward@szczypka.guru)  
 **Bazowa powłoka aplikacji:** Ankieterm 2.6.23

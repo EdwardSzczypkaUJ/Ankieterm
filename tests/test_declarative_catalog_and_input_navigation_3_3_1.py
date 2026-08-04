@@ -76,7 +76,7 @@ def test_examples_are_declarative_json_catalog_not_python_graphs() -> None:
 
     catalog = load_catalog(app_root=ROOT)
     assert len(catalog.definitions) == 46
-    assert len(catalog.projects) == 6
+    assert len(catalog.projects) == len(json.loads((ROOT / "examples/block_platform/catalog/catalog.json").read_text(encoding="utf-8"))["project_files"])
     assert catalog.project_aliases["ankieter"] == "project_ankieter_full"
     assert all(path.suffix in {".json", ".yaml", ".yml"} for path in catalog.source_files)
     assert all(project.metadata["catalog_file"].startswith("projects/") for project in catalog.projects)
@@ -109,7 +109,7 @@ def test_declarative_catalog_install_is_idempotent_and_dataset_catalog_lists_sou
     first = install_samples(library, projects)
     second = install_samples(library, projects)
     assert len(first["definitions"]) == 46
-    assert len(first["projects"]) == 6
+    assert len(first["projects"]) == len(load_catalog(app_root=ROOT).projects)
     assert second == {"definitions": [], "projects": []}
 
     datasets = DatasetCatalog(library, projects)

@@ -10,6 +10,7 @@ from typing import Any
 import pandas as pd
 
 from .config_contracts import validate_block_config
+from .config_merge import merge_block_config
 from .executors import ArtifactValue, ExecutionContext, ExecutorRegistry, InteractiveInputRequired
 from .graph import GraphExporter
 from .models import (
@@ -26,14 +27,7 @@ from .storage import ArtifactRepository, LibraryRepository, ProjectRepository
 
 
 def _deep_merge(base: Mapping[str, Any], override: Mapping[str, Any]) -> dict[str, Any]:
-    output = dict(base)
-    for key, value in override.items():
-        if isinstance(value, Mapping) and isinstance(output.get(key), Mapping):
-            output[key] = _deep_merge(dict(output[key]), value)
-        else:
-            output[key] = value
-    return output
-
+    return merge_block_config(base, override)
 
 class DefinitionTester:
     def __init__(self, library: LibraryRepository, registry: ExecutorRegistry | None = None) -> None:

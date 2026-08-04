@@ -29,11 +29,17 @@ from .data_transformations import apply_transform_operations
 from .config_contracts import FormSchemaDocument
 from .graph import GraphExporter
 from .grouping_engine import (
+    evaluate_grouping,
     fit_grouping_encoder,
     fit_grouping_model,
+    grouping_native_thread_scope,
     predict_grouping_labels,
     resolve_grouping_features,
     transform_grouping_encoder,
+)
+from .grouping_quality import (
+    extract_grouping_quality,
+    normalise_grouping_quality,
 )
 from .matching import (
     grouping_statistics,
@@ -83,6 +89,34 @@ def _json_safe(value: Any) -> Any:
         pass
     return str(value)
 
+
+def _report_format_paths(bundle: Mapping[str, Any] | None) -> dict[str, str]:
+    """Return only scalar filesystem paths from a rich report bundle.
+
+    ``generate_rich_report`` returns metadata and paths in one dictionary. UI
+    callers historically iterate ``payload["formats"]`` and call ``Path`` on
+    every value, so nested dictionaries and ``None`` must not appear there.
+    The complete structure remains available as ``report_bundle``.
+    """
+
+    source = dict(bundle or {})
+    nested = source.get("formats")
+    nested_formats = dict(nested) if isinstance(nested, Mapping) else {}
+    candidates = {
+        "html": nested_formats.get("html") or source.get("html") or source.get("html_path"),
+        "pdf": nested_formats.get("pdf") or source.get("pdf") or source.get("pdf_path"),
+        "bundle": nested_formats.get("bundle") or source.get("bundle"),
+        "markdown": nested_formats.get("markdown") or source.get("markdown"),
+        "docx": nested_formats.get("docx") or source.get("docx"),
+        "xlsx": nested_formats.get("xlsx") or source.get("xlsx"),
+        "manifest": nested_formats.get("manifest") or source.get("manifest"),
+        "configuration": nested_formats.get("configuration") or source.get("configuration"),
+    }
+    return {
+        name: str(value)
+        for name, value in candidates.items()
+        if isinstance(value, (str, Path)) and str(value).strip()
+    }
 
 class InteractiveInputRequired(RuntimeError):
     """Signal that a synchronous DAG run reached an intentional user-input gate.
@@ -1098,6 +1132,18 @@ def grouping(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
     engine = algorithm
     search_results: list[dict[str, Any]] = []
     quality: dict[str, Any] = {}
+    evaluation_metrics = [
+        str(value)
+        for value in ctx.config.get(
+            "evaluation_metrics",
+            ("silhouette", "calinski_harabasz", "davies_bouldin"),
+        )
+    ]
+    evaluation_distance = str(
+        ctx.config.get("evaluation_distance_metric")
+        or ctx.config.get("distance_metric")
+        or "euclidean"
+    )
 
     if model_input and isinstance(model_input.data, Mapping) and model_input.data.get("encoder"):
         model = dict(model_input.data)
@@ -1119,30 +1165,39 @@ def grouping(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
                 raise RuntimeError("Using a connected grouping model requires scikit-learn.") from exc
             labels = pairwise_distances_argmin(prepared.matrix, centers, metric="euclidean").astype(int)
         engine = str(model.get("engine") or model.get("algorithm") or "connected_model")
-        quality = {
-            "cluster_count": len(set(int(value) for value in labels.tolist() if int(value) != -1)),
-            "noise_count": int(np.sum(labels == -1)),
-            "evaluated_records": int(len(labels)),
-            "evaluation_note": "Quality measures are not recomputed when assigning records with a connected model.",
-        }
+        connected_algorithm = str(
+            model.get("algorithm")
+            or model.get("estimator")
+            or "connected_model"
+        )
+        quality = evaluate_grouping(
+            prepared.matrix,
+            np.asarray(labels).astype(int),
+            metrics=evaluation_metrics,
+            distance_metric=evaluation_distance,
+            engine=engine,
+            algorithm=connected_algorithm,
+        )
+        quality["evaluation_context"] = "connected_model_assignment_on_current_dataset"
     elif algorithm == "pycaret":
         try:
             from pycaret.clustering import assign_model, create_model, setup  # type: ignore
 
             setup_data = frame[features].copy()
-            setup(
-                data=setup_data,
-                session_id=int(ctx.config.get("seed", 42)),
-                normalize=bool(ctx.config.get("scale", True)),
-                verbose=False,
-                html=False,
-            )
             estimator_id = str(ctx.config.get("pycaret_estimator") or "kmeans")
             create_kwargs: dict[str, Any] = {"verbose": False}
             if estimator_id in {"kmeans", "sc", "hclust", "birch", "kmodes"}:
                 create_kwargs["num_clusters"] = int(ctx.config.get("n_clusters", 3))
-            py_model = create_model(estimator_id, **create_kwargs)
-            assigned = assign_model(py_model)
+            with grouping_native_thread_scope(len(frame), ctx.config) as native_thread_limit:
+                setup(
+                    data=setup_data,
+                    session_id=int(ctx.config.get("seed", 42)),
+                    normalize=bool(ctx.config.get("scale", True)),
+                    verbose=False,
+                    html=False,
+                )
+                py_model = create_model(estimator_id, **create_kwargs)
+                assigned = assign_model(py_model)
             if "Cluster" not in assigned.columns:
                 raise RuntimeError("PyCaret did not return the Cluster column.")
             labels = assigned["Cluster"].astype(str).str.extract(r"(-?\d+)")[0].fillna("0").astype(int).to_numpy()
@@ -1160,13 +1215,19 @@ def grouping(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
                 "features": features,
                 "predictable": bool(len(centers)),
                 "distance_metric": "euclidean",
+                "native_thread_limit": int(native_thread_limit),
+                "native_thread_scope": "pycaret_fit_and_assign",
+                "native_thread_controller": "threadpoolctl",
             }
-            quality = {
-                "cluster_count": len(groups),
-                "noise_count": int(np.sum(labels == -1)),
-                "evaluated_records": int(len(labels)),
-                "evaluation_note": "PyCaret completed the fit; native quality measures were not requested from the optional backend.",
-            }
+            quality = evaluate_grouping(
+                prepared.matrix,
+                np.asarray(labels).astype(int),
+                metrics=evaluation_metrics,
+                distance_metric=evaluation_distance,
+                engine="pycaret",
+                algorithm=estimator_id,
+            )
+            quality["evaluation_context"] = "pycaret_assignment_on_current_dataset"
             engine = "pycaret"
         except Exception as exc:
             if not bool(ctx.config.get("fallback_to_kmeans", True)):
@@ -1207,6 +1268,34 @@ def grouping(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
             **fitted.model,
         }
 
+    actual_algorithm = str(
+        model.get("algorithm")
+        or model.get("estimator")
+        or algorithm
+    )
+    quality = normalise_grouping_quality(
+        quality,
+        engine=engine,
+        algorithm=actual_algorithm,
+    )
+    quality.update(
+        {
+            "source_instance_id": str(ctx.instance.instance_id),
+            "source_definition_id": str(ctx.definition.definition_id),
+        }
+    )
+    model = dict(model)
+    model.update(
+        {
+            "source_instance_id": str(ctx.instance.instance_id),
+            "source_definition_id": str(ctx.definition.definition_id),
+            "metric_contract_version": quality["metric_contract_version"],
+            "evaluation_status": quality["evaluation_status"],
+            "metrics": _json_safe(quality["metrics"]),
+            "quality": _json_safe(quality),
+        }
+    )
+
     group_column = str(ctx.config.get("group_column") or "_group_id")
     result = frame.copy()
     result[group_column] = np.asarray(labels).astype(int)
@@ -1214,10 +1303,13 @@ def grouping(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
     stats.update(
         {
             "engine": engine,
-            "algorithm": algorithm,
+            "algorithm": actual_algorithm,
             "feature_columns": features,
             "record_count": len(frame),
             "group_column": group_column,
+            "metric_contract_version": quality["metric_contract_version"],
+            "evaluation_status": quality["evaluation_status"],
+            "metrics": _json_safe(quality["metrics"]),
             "quality": _json_safe(quality),
             "cluster_search": _json_safe(search_results),
             "configuration": _json_safe(dict(ctx.config)),
@@ -1234,16 +1326,42 @@ def grouping(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
                 ".csv",
                 {
                     "statistics": stats,
+                    "grouping_quality": _json_safe(quality),
                     "quality": _json_safe(quality),
+                    "metric_contract_version": quality["metric_contract_version"],
+                    "evaluation_status": quality["evaluation_status"],
+                    "metrics": _json_safe(quality["metrics"]),
                     "group_column": group_column,
                     "feature_columns": features,
                     "columns": [str(column) for column in result.columns],
                 },
             )
         elif port.artifact_type == "model":
-            outputs[port.name] = ArtifactValue("model", model, "Grouping model")
+            outputs[port.name] = ArtifactValue(
+                "model",
+                model,
+                "Grouping model",
+                metadata={
+                    "grouping_quality": _json_safe(quality),
+                    "metric_contract_version": quality["metric_contract_version"],
+                    "evaluation_status": quality["evaluation_status"],
+                    "metrics": _json_safe(quality["metrics"]),
+                    "source_instance_id": str(ctx.instance.instance_id),
+                },
+            )
         elif port.artifact_type in {"statistics", "text", "configuration"}:
-            outputs[port.name] = ArtifactValue(port.artifact_type, stats, "Group statistics")
+            outputs[port.name] = ArtifactValue(
+                port.artifact_type,
+                stats,
+                "Group statistics",
+                metadata={
+                    "grouping_quality": _json_safe(quality),
+                    "metric_contract_version": quality["metric_contract_version"],
+                    "evaluation_status": quality["evaluation_status"],
+                    "metrics": _json_safe(quality["metrics"]),
+                    "source_instance_id": str(ctx.instance.instance_id),
+                },
+            )
     return outputs
 
 
@@ -1819,12 +1937,62 @@ def report(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
             "issue_count": 1,
             "issues": [{"area": "runtime", "severity": "WARN", "message": str(exc)}],
         }
+    grouping_quality_inputs: list[dict[str, Any]] = []
+    grouping_quality_seen: set[str] = set()
+    quality_values = (
+        ctx.values_of_type("model")
+        + ctx.values_of_type("statistics")
+        + ctx.values_of_type("grouped_dataset")
+        + ctx.values_of_type("grouping_result")
+    )
+    for value in quality_values:
+        contract = extract_grouping_quality(value.data, value.metadata)
+        if contract is None:
+            continue
+        source_instance_id = str(
+            contract.get("source_instance_id")
+            or (value.data.get("source_instance_id") if isinstance(value.data, Mapping) else "")
+            or value.metadata.get("source_instance_id")
+            or ""
+        )
+        source_instance = ctx.project.instances.get(source_instance_id) if source_instance_id else None
+        entry = dict(contract)
+        entry.update(
+            {
+                "source_instance_id": source_instance_id,
+                "source_name": str(
+                    getattr(source_instance, "name", "")
+                    or value.name
+                    or source_instance_id
+                    or "Grouping"
+                ),
+                "source_artifact_type": str(value.artifact_type),
+            }
+        )
+        signature = json.dumps(
+            {
+                "source_instance_id": source_instance_id,
+                "engine": entry.get("engine"),
+                "algorithm": entry.get("algorithm"),
+                "metrics": entry.get("metrics"),
+            },
+            sort_keys=True,
+            ensure_ascii=False,
+            default=str,
+        )
+        if signature in grouping_quality_seen:
+            continue
+        grouping_quality_seen.add(signature)
+        grouping_quality_inputs.append(entry)
+    effective_config["grouping_quality"] = grouping_quality_inputs
+
     input_summary = {
         "datasets": len(dataset_values),
         "chart_artifacts": len(ctx.values_of_type("chart")),
         "charts": len(chart_specs),
         "forms": len(ctx.values_of_type("form_publication")),
         "models": len(ctx.values_of_type("model")),
+        "grouping_quality_contracts": len(grouping_quality_inputs),
         "texts": len(ctx.values_of_type("text")),
     }
     html_path, bundle = generate_rich_report(
@@ -1836,10 +2004,14 @@ def report(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
         exporter=ctx.exporter,
         input_summary=input_summary,
     )
+    format_paths = _report_format_paths(bundle)
     payload = {
         "html": html_path.read_text(encoding="utf-8"),
         "html_path": str(html_path),
-        "formats": bundle,
+        "pdf_path": format_paths.get("pdf"),
+        "formats": format_paths,
+        "report_bundle": bundle,
+        "pdf_export": dict(bundle.get("pdf_export") or {}),
     }
     outputs: dict[str, ArtifactValue] = {}
     for port in ctx.definition.output_ports:
@@ -1852,13 +2024,17 @@ def report(ctx: ExecutionContext) -> dict[str, ArtifactValue]:
                 ".html",
                 {
                     "html_path": str(html_path),
-                    "formats": _json_safe(bundle),
+                    "pdf_path": format_paths.get("pdf"),
+                    "formats": _json_safe(format_paths),
+                    "report_bundle": _json_safe(bundle),
+                    "pdf_export": _json_safe(bundle.get("pdf_export") or {}),
                     "ai_disclosure": _json_safe(effective_config.get("ai_disclosure") or []),
                     "primary_dataset_ref": str(primary_descriptor.get("ref") or ""),
                     "primary_dataset_type": str(primary_descriptor.get("artifact_type") or ""),
                     "group_column": detect_group_column(frame, config=effective_config),
                     "columns": [str(column) for column in frame.columns],
                     "quality_preflight": _json_safe(effective_config.get("quality_preflight") or {}),
+                    "grouping_quality": _json_safe(grouping_quality_inputs),
                 },
             )
         elif port.artifact_type in {"file", "html"}:

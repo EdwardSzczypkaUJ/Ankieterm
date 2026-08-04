@@ -213,7 +213,9 @@
   ],
   "created_at": "2026-07-28T21:06:43.729488+00:00",
   "description": "Interaktywny projekt grafowy: publikacja formularza → oczekiwanie na odpowiedź → dataset → wstępna ocena → wykres i raport.",
-  "execution_history": [],
+  "execution_history": [
+    "run_3c3108326254"
+  ],
   "final_artifact_ids": [],
   "graph_revision": 0,
   "icon": "📝",
@@ -287,7 +289,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "WAITING",
       "version_mode": "PINNED"
     },
     "ank_columns": {
@@ -337,7 +339,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "ank_publish": {
@@ -353,7 +355,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "ank_recipients": {
@@ -369,7 +371,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "ank_report": {
@@ -401,7 +403,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "ank_values": {
@@ -432,7 +434,7 @@
     "ready_project": true,
     "sample": true
   },
-  "modified_at": "2026-07-28T21:06:43.729488+00:00",
+  "modified_at": "2026-07-31T13:39:02.353078+00:00",
   "name": "Ankieter — pełny przepływ",
   "project_id": "project_ankieter_full",
   "public_outputs": {
@@ -463,7 +465,7 @@
   "published_graph_revision": null,
   "release_label": "",
   "release_revision": 0,
-  "status": "DRAFT",
+  "status": "WAITING",
   "tags": [
     "gotowy",
     "formularz",

@@ -20,7 +20,7 @@ from ankieterm_blocks.friendly_editors import (
     _source_manager_read_config,
     _source_type_for_name,
 )
-from ankieterm_blocks.samples import install_samples
+from ankieterm_blocks.samples import SAMPLE_PROJECT_IDS, install_samples
 from ankieterm_blocks.storage import LibraryRepository, PlatformPaths, ProjectRepository
 from survey_studio.source_management import SourceManager
 
@@ -40,9 +40,9 @@ def test_sample_bootstrap_is_concurrency_safe(tmp_path: Path) -> None:
     library = LibraryRepository(paths)
     projects = ProjectRepository(paths)
     assert len(library.list_definitions(include_archived=True, include_drafts=True)) == 46
-    assert len(projects.list_projects(include_archived=True)) == 6
+    assert len(projects.list_projects(include_archived=True)) == len(set(SAMPLE_PROJECT_IDS.values()))
     assert sum(len(item["definitions"]) for item in results) == 46
-    assert sum(len(item["projects"]) for item in results) == 6
+    assert sum(len(item["projects"]) for item in results) == len(set(SAMPLE_PROJECT_IDS.values()))
 
 
 def test_upload_storage_detection_schema_and_types(tmp_path: Path) -> None:

@@ -115,7 +115,9 @@
   ],
   "created_at": "2026-07-29T10:51:27.827491+00:00",
   "description": "Form-free AI-ready pipeline: dane klientów → preprocessing → KMeans → dashboard → raport jakości 100 → eksport. Projekt demonstracyjny wymaga działającego zewnętrznego dostawcy AI. Nie używa lokalnego fallbacku jako dowodu jakości AI; wynik 100/100 dotyczy jakości szablonu raportu.",
-  "execution_history": [],
+  "execution_history": [
+    "run_151a0bba073d"
+  ],
   "final_artifact_ids": [],
   "graph_revision": 0,
   "icon": "🤖",
@@ -133,7 +135,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "seg_export": {
@@ -167,7 +169,7 @@
         "grouped_dataset"
       ],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "seg_model": {
@@ -183,7 +185,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "seg_report": {
@@ -199,7 +201,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "seg_source": {
@@ -215,7 +217,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "seg_transform": {
@@ -231,31 +233,31 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     }
   },
   "metadata": {
-    "ai_example": true,
-    "expected_report_quality_score": 100,
-    "ready_project": true,
-    "sample": true,
-    "ai_policy": {
-      "mode": "ai_required",
-      "context_scope": "profile"
-    },
     "ai_demo": {
-      "requires_external_provider": true,
       "allow_local_fallback": false,
+      "live_ai_quality_requires_execution": true,
       "quality_score_kind": "report_template_quality",
       "report_template_quality_score": 100,
-      "live_ai_quality_requires_execution": true,
+      "requires_external_provider": true,
       "setup_location": "Project overview → Live AI demonstration readiness"
     },
+    "ai_example": true,
+    "ai_policy": {
+      "context_scope": "profile",
+      "mode": "ai_required"
+    },
+    "ai_quality_status": "NOT_EVALUATED_UNTIL_LIVE_PROVIDER_RUN",
+    "expected_report_quality_score": 100,
     "expected_report_template_quality_score": 100,
-    "ai_quality_status": "NOT_EVALUATED_UNTIL_LIVE_PROVIDER_RUN"
+    "ready_project": true,
+    "sample": true
   },
-  "modified_at": "2026-07-29T10:51:27.827491+00:00",
+  "modified_at": "2026-07-31T13:39:01.282370+00:00",
   "name": "AI LIVE — segmentacja klientów i raport evidence-based",
   "project_id": "project_ai_customer_segmentation",
   "public_outputs": {},
@@ -266,7 +268,7 @@
   "published_graph_revision": null,
   "release_label": "",
   "release_revision": 0,
-  "status": "DRAFT",
+  "status": "PENDING",
   "tags": [
     "AI",
     "bez formularza",

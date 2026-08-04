@@ -7,6 +7,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -28,8 +29,7 @@ def _word_count(path: Path) -> int:
     return len(re.findall(r"\b[\wÀ-ž]+\b", text, flags=re.UNICODE))
 
 
-def main() -> int:
-    audit = audit_documentation(ROOT)
+def _render_manifest(audit: dict[str, Any]) -> str:
     lines = [
         f"# Manifest dokumentacji {APP_NAME} {APP_VERSION}",
         "",
@@ -52,16 +52,55 @@ def main() -> int:
             f"| {item['status']} | [{item['path']}](../{item['path']}) | "
             f"{item.get('words') or _word_count(path)} | {item.get('size_bytes', 0)} | {notes} |"
         )
-    lines.extend(["", "## Dokumenty historyczne i nieaktywne", "", "| Status | Dokument | Wyjaśnienie |", "|---|---|---|"])
+    lines.extend(
+        [
+            "",
+            "## Dokumenty historyczne i nieaktywne",
+            "",
+            "| Status | Dokument | Wyjaśnienie |",
+            "|---|---|---|",
+        ]
+    )
     for item in audit.get("catalog_items", []):
         if item.get("status") not in {"HISTORICAL", "OUTDATED"}:
             continue
         lines.append(f"| {item['status']} | `{item['path']}` | {item.get('reason', '')} |")
-    lines.extend(["", "## Podsumowanie maszynowe", "", "```json", json.dumps(audit.get("summary", {}), ensure_ascii=False, indent=2), "```", ""])
+    lines.extend(
+        [
+            "",
+            "## Podsumowanie maszynowe",
+            "",
+            "```json",
+            json.dumps(audit.get("summary", {}), ensure_ascii=False, indent=2),
+            "```",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def _write_manifest(audit: dict[str, Any]) -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text("\n".join(lines), encoding="utf-8")
+    OUTPUT.write_text(_render_manifest(audit), encoding="utf-8", newline="\n")
+
+
+def main() -> int:
+    # The manifest is itself a required document. A candidate created from an
+    # older release can therefore fail the first audit only because the stale
+    # manifest has not been regenerated yet. Write once, audit the generated
+    # file, and then write the canonical result from the post-generation audit.
+    audit = audit_documentation(ROOT)
+    _write_manifest(audit)
+
+    audit = audit_documentation(ROOT)
+    _write_manifest(audit)
+
     print(OUTPUT)
-    return 0 if audit["status"] != "FAIL" else 1
+    if audit["status"] == "FAIL":
+        for error in audit.get("errors") or []:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

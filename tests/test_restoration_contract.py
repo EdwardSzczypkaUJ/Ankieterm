@@ -17,11 +17,12 @@ def _approved_original_ui_paths() -> dict[str, str]:
     approved = payload.get("approved")
     if not isinstance(approved, dict):
         return {}
-    return {
-        str(relative): str(reason).strip()
-        for relative, reason in approved.items()
-        if str(relative).strip() and str(reason).strip()
-    }
+    output: dict[str, str] = {}
+    for relative, approval in approved.items():
+        reason = str(approval.get("reason") or "").strip() if isinstance(approval, dict) else str(approval).strip()
+        if str(relative).strip() and reason:
+            output[str(relative)] = reason
+    return output
 
 
 def test_original_shell_files_remain_byte_compatible() -> None:
@@ -29,59 +30,7 @@ def test_original_shell_files_remain_byte_compatible() -> None:
 
     manifest = json.loads((ROOT / "config" / "original_ui_manifest.json").read_text(encoding="utf-8"))
     assert manifest["algorithm"] == "sha256"
-    intentional_exceptions = {
-            # Block Platform 3.3.1 intentionally starts hierarchical menus
-            # collapsed so definitions become visible only after the user
-            # opens Data sources, Data models, Filters, etc.
-            "config/config.json",
-            "core/kernel.py",
-        "core/i18n.py",
-        # SAC 0.3.x reacts independently to ``index`` and widget-state.  The
-        # menu now reconciles both values before rendering to prevent two-item
-        # selection oscillation during reruns.
-        "core/sac_menu.py",
-        # The About page now displays the centrally managed application
-        # version and release date.
-        "ui/panels/about_panel.py",
-        # Administrator package accounting is intentionally rebuilt so every requirement line is visible.
-        "ui/panels/packages_panel.py",
-        # Runtime translation hotfix: current-language-only autofill, no fake
-        # key:key target entries, and no catalog writes when AI is unavailable.
-        "core/i18n_autofill.py",
-        "ui/widgets.py",
-        # Debug 3.3.40: the Active switch now really stops collection and the
-        # panel displays an explicit disabled state instead of a live console.
-        "ui/panels/debug_console_panel.py",
-        "ui/panels/value_mapping_step.py",
-        # Functional hotfix: bind the preview executor to the active analysis
-        # and render real modeled rows instead of the metadata-only fallback.
-        "ui/panels/data_modeler_step.py",
-        # Schema mapping is now an effective logical data view. This panel
-        # refreshes physical columns and previews the mapped table used by all
-        # downstream analytical modules.
-        "ui/panels/analysis_step_panel.py",
-        # Selecting a source node in the project tree now also activates it,
-        # so the details pane and downstream analysis use the same source
-        # without a second explicit activation click.
-        "ui/panels/projects_panel.py",
-        # Rich status details (time, source, object identifiers, tag and
-        # comment) are restored as the default view for upgraded users.
-        "ui/panels/status_panel.py",
-        # Complete i18n coverage intentionally routes previously hard-coded
-        # shell labels through the original _tr() service without changing
-        # panel structure, routes or persisted state keys.
-        "core/ui_sac.py",
-        "ui/panels/control_panel.py",
-        "ui/panels/events_panel.py",
-        "ui/panels/playground_panel.py",
-        "ui/panels/test_event_panel.py",
-        "ui/panels/test_panel.py",
-        "ui/panels/test_status_panel.py",
-        # Security maintenance: the original 1.52.1 pin is intentionally
-        # raised to the first patched Windows-safe release used by 3.3.0.
-        "requirements_min.txt",
-    }
-    intentional_exceptions.update(_approved_original_ui_paths())
+    intentional_exceptions = _approved_original_ui_paths()
     for relative, expected in manifest["files"].items():
         if relative in intentional_exceptions:
             continue

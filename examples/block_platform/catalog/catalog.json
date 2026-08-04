@@ -10,7 +10,8 @@
     "pycaret": "project_pycaret_lesson",
     "client_matching": "project_client_matching_welcome_v2",
     "client_matching_form": "project_client_matching_welcome_v2",
-    "client_matching_manual": "project_client_matching_manual_welcome_v2"
+    "client_matching_manual": "project_client_matching_manual_welcome_v2",
+    "filter_tree": "project_filter_tree_analysis"
   },
   "definition_files": [
     "definitions/def_data_source_csv.json",
@@ -66,7 +67,8 @@
     "projects/project_responses_crm.json",
     "projects/project_pycaret_lesson.json",
     "projects/project_client_matching_welcome_v2.json",
-    "projects/project_client_matching_manual_welcome_v2.json"
+    "projects/project_client_matching_manual_welcome_v2.json",
+    "projects/project_filter_tree_analysis.json"
   ],
-  "catalog_revision": 7
+  "catalog_revision": 8
 }

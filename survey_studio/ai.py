@@ -1139,6 +1139,37 @@ class AIService:
             self._record_local_result("survey_column_names", survey.title, payload, reason="ai-error")
             return ColumnNameGeneration(names=local, source="local", error=str(exc))
 
+    @staticmethod
+    def _ensure_evaluator_attribution(
+        narrative: NarrativePlan,
+        evaluator_profile: EvaluatorProfile | dict[str, Any] | None,
+    ) -> NarrativePlan:
+        """Keep the selected evaluator visible even when an LLM omits its name.
+
+        The profile is part of the report's provenance, not decorative prompt
+        text.  External models can satisfy the requested perspective while
+        returning a generic assessment, which makes the UI ambiguous and made
+        the release test depend on model wording.  Normalising only this field
+        preserves the generated content and adds an explicit, deterministic
+        attribution.
+        """
+
+        profile = (
+            evaluator_profile
+            if isinstance(evaluator_profile, EvaluatorProfile)
+            else EvaluatorProfile.model_validate(evaluator_profile or {})
+        )
+        name = str(profile.name or "").strip()
+        assessment = str(narrative.evaluator_assessment or "").strip()
+        if not name or name.casefold() in assessment.casefold():
+            return narrative
+
+        role = str(profile.role or "").strip()
+        role_suffix = f" ({role})" if role and role.casefold() != name.casefold() else ""
+        prefix = f"Perspektywa profilu „{name}”{role_suffix}:"
+        attributed = f"{prefix} {assessment}" if assessment else prefix
+        return narrative.model_copy(update={"evaluator_assessment": attributed})
+
     def narrative(
         self,
         *,
@@ -1153,6 +1184,7 @@ class AIService:
         )
         if not self.available:
             result = self.heuristic_narrative(context, evaluator_profile=profile)
+            result = self._ensure_evaluator_attribution(result, profile)
             self._record_local_result("narrative", report_goal, result, reason="ai-disabled")
             return result
         profile_context = {
@@ -1170,7 +1202,7 @@ class AIService:
             "minimum_evidence_points": profile.minimum_evidence_points,
             "custom_instructions": profile.custom_instructions,
         }
-        return self._structured(
+        result = self._structured(
             NarrativePlan,
             operation="narrative",
             system=(
@@ -1178,7 +1210,7 @@ class AIService:
                 "Przyjmij rolę oraz kryteria z profilu oceniającego. Każdy istotny wniosek oprzyj na konkretnej liczebności, "
                 "udziale, dominancie, średniej, medianie, zakresie, zmianie lub korelacji faktycznie obecnej w kontekście. "
                 "Nie wymyślaj wartości. Oddziel: (1) obserwacje, (2) interpretacje/hipotezy, (3) rekomendacje. "
-                "W evaluator_assessment napisz syntetyczną ocenę dokładnie z perspektywy profilu. "
+                "W evaluator_assessment napisz syntetyczną ocenę dokładnie z perspektywy profilu i jawnie podaj nazwę profilu. "
                 "W evidence wypisz dowody liczbowe wspierające ocenę. W risks podaj alternatywne wyjaśnienia, ryzyka i kontrargumenty. "
                 "W follow_up_questions podaj pytania, których nie da się rozstrzygnąć z obecnych danych. "
                 "Postaraj się spełnić minimum_evidence_points z profilu. Jeżeli kontekst nie zawiera wystarczającej liczby "
@@ -1192,6 +1224,7 @@ class AIService:
                 f"AGREGATY, PROFIL I KONTEKST RAPORTU:\n{self._context_text(context)}"
             ),
         )
+        return self._ensure_evaluator_attribution(result, profile)
 
     def narrative_with_fallback(
         self,

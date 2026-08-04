@@ -65,14 +65,14 @@ def test_current_documentation_identifies_the_author() -> None:
         "README.md",
         "AUTHOR.md",
         "NOTICE.md",
-        "README_DOSTAWA_3.3.54.md",
-        "INSTALLATION_3.3.54.md",
-        "RELEASE_NOTES_3.3.54.md",
-        "ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.54.md",
-        "REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.54.md",
+        f"README_DOSTAWA_{APP_VERSION}.md",
+        f"INSTALLATION_{APP_VERSION}.md",
+        f"RELEASE_NOTES_{APP_VERSION}.md",
+        f"ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_{APP_VERSION}.md",
+        f"REPORT_QUALITY_AND_GRAPH_USABILITY_{APP_VERSION}.md",
         "ANKIETERM_BLOCK_PLATFORM_V3.md",
-        "ANKIETERM_3.3.54_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
-        "DISCORD_KROTKI_ANKIETERM_3.3.54.md",
+        f"ANKIETERM_{APP_VERSION}_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
+        f"DISCORD_KROTKI_ANKIETERM_{APP_VERSION}.md",
     ):
         text = (ROOT / relative).read_text(encoding="utf-8")
         assert APP_AUTHOR in text, relative

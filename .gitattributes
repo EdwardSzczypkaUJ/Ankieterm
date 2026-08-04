@@ -1,0 +1,64 @@
+# Ankieterm repository line-ending policy
+# Source and documentation files must be reproducible on Windows and Linux.
+
+* text=auto eol=lf
+
+# PowerShell works with LF; character encoding is controlled separately.
+*.ps1 text eol=lf
+
+# Native Windows command files retain CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary formats must never be converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.7z binary
+*.gz binary
+*.pkl binary
+*.joblib binary
+*.parquet binary
+*.xlsx binary
+*.xls binary
+*.docx binary
+*.pptx binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+
+# BEGIN ANKIETERM ORIGINAL UI RAW BASELINE EOL
+# These exact paths preserve byte-level SHA-256 fingerprints from original Projekt.zip.
+# The per-file rules intentionally override the repository-wide LF policy.
+streamlit_sac.py text eol=crlf
+themes/blue.json text eol=crlf
+themes/colors.csv text eol=crlf
+themes/dark.json text eol=crlf
+themes/funky.json text eol=crlf
+themes/green.json text eol=crlf
+themes/light.json text eol=crlf
+themes/pink.json text eol=crlf
+themes/purple.json text eol=crlf
+themes/red.json text eol=crlf
+themes/styles.css text eol=crlf
+ui/panels/001/analysis_step_panel.py text eol=crlf
+ui/panels/base_panel.py text eol=crlf
+ui/panels/custom_control_panel.py text eol=crlf
+ui/panels/wizard_workbench_panel.py text eol=crlf
+ui/theme_loader.py text eol=crlf
+ui/wrappers/base_wrapper_panel.py text eol=crlf
+ui/wrappers/expandable_wrapper_panel.py text eol=crlf
+ui/wrappers/header_wrapper_panel.py text eol=crlf
+ui/wrappers/layout_wrapper_panel.py text eol=crlf
+ui/wrappers/visible_wrapper_panel.py text eol=crlf
+# END ANKIETERM ORIGINAL UI RAW BASELINE EOL
+
+# Markdown hard line breaks and generated HTML may intentionally contain EOL spaces.
+*.md whitespace=-blank-at-eol
+*.html whitespace=-blank-at-eol

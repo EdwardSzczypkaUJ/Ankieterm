@@ -22,6 +22,20 @@ from core.system_integrity import _is_mutable_or_generated
 from core.version import APP_NAME, APP_VERSION
 
 
+def _is_release_secret(relative: str) -> bool:
+    """Return True for local secret files that must never enter release manifests."""
+
+    normalized = relative.replace("\\", "/")
+    while normalized.startswith("./"):
+        normalized = normalized[2:]
+    name = Path(normalized).name
+    if name == ".env":
+        return True
+    if name.startswith(".env.") and name != ".env.example":
+        return True
+    return normalized == ".streamlit/secrets.toml"
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -32,6 +46,8 @@ def sha256(path: Path) -> str:
 
 def included(path: Path) -> bool:
     relative = path.relative_to(ROOT).as_posix()
+    if _is_release_secret(relative):
+        return False
     if _is_mutable_or_generated(relative):
         return False
     if path.name.startswith("SOURCE_MANIFEST_"):
@@ -76,6 +92,7 @@ def main() -> int:
         )
         + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     manifest_entries = entries(include_source_manifest=True)
     lines = [
@@ -83,7 +100,7 @@ def main() -> int:
         "# Secrets, mutable runtime state, logs, caches, validation evidence and this text manifest are excluded.",
     ]
     lines.extend(f"{item['sha256']}  {item['path']}" for item in manifest_entries)
-    text_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    text_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"source_manifest": source_path.name, "file_manifest": text_path.name, "files": len(manifest_entries)}, indent=2))
     return 0
 

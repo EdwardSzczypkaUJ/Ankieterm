@@ -1,4 +1,4 @@
-# Przewodnik: Klasteryzacja i podobieństwo (3.3.54)
+# Przewodnik: Klasteryzacja i podobieństwo (3.3.55)
 
 `project_clustering_similarity` korzysta z `DANE_PRZYKLADOWE_V2.csv`:
 

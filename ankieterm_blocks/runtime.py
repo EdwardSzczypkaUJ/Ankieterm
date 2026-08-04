@@ -19,6 +19,7 @@ from typing import Any
 
 import pandas as pd
 
+from .config_merge import merge_block_config
 from .config_contracts import validate_block_config
 from .executors import ArtifactValue, ExecutionContext, ExecutorRegistry, InteractiveInputRequired
 from .form_publication import FormResponseStore
@@ -105,14 +106,7 @@ def _sha256_file(path: Path, *, chunk_size: int = 1024 * 1024) -> str:
 
 
 def _deep_merge(base: Mapping[str, Any], override: Mapping[str, Any]) -> dict[str, Any]:
-    output = deepcopy(dict(base))
-    for key, value in override.items():
-        if isinstance(value, Mapping) and isinstance(output.get(key), Mapping):
-            output[key] = _deep_merge(output[key], value)
-        else:
-            output[key] = deepcopy(value)
-    return output
-
+    return merge_block_config(base, override)
 
 def _json_safe(value: Any) -> Any:
     if isinstance(value, Path):

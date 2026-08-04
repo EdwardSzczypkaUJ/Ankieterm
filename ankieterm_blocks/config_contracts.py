@@ -796,6 +796,7 @@ class ReportConfig(AssistedConfig):
     include_raw_table: bool = False
     include_filters: bool = True
     include_methodology: bool = True
+    generate_pdf: bool = True
     project_graph_title: str = "Przepływ projektu"
     project_graph_description: str = ""
     sections: list[dict[str, Any]] = Field(default_factory=list)

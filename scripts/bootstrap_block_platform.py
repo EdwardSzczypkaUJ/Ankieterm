@@ -42,6 +42,7 @@ def main() -> int:
         for key in (
             "ankieter",
             "clustering",
+            "filter_tree",
             "pycaret",
             "crm_join",
             "client_matching",

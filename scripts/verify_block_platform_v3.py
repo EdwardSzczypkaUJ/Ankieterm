@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Installation verifier for Ankieterm Block Platform 3.3.54.
+"""Installation verifier for the current Ankieterm Block Platform release.
 
 The verifier deliberately does not import Streamlit. It validates the native
 configuration contracts, graph model, project workspace, generated examples
@@ -25,12 +25,28 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+# Imported after repository-root injection so the script works from any cwd.
+from core.version import APP_VERSION  # noqa: E402
+
+RELEASE_VERSION = str(APP_VERSION)
+
 EXPECTED_TEST_RESPONSE_DATASETS = {
     "ankieter_training_test_responses_40.csv": {"rows": 40, "format": "csv"},
     "ankieter_training_test_responses_10.jsonl": {"rows": 10, "format": "jsonl"},
     "client_matching_test_profiles_24.csv": {"rows": 24, "format": "csv"},
     "client_matching_test_profiles_10.jsonl": {"rows": 10, "format": "jsonl"},
 }
+
+
+RUNTIME_SAMPLE_ALIASES = (
+    "ankieter",
+    "clustering",
+    "pycaret",
+    "crm_join",
+    "client_matching",
+    "client_matching_manual",
+    "filter_tree",
+)
 
 
 EXPECTED_DATASETS = {
@@ -53,6 +69,29 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             hasher.update(chunk)
     return hasher.hexdigest()
+
+
+def _has_rich_project_graph_section(report_html: str) -> bool:
+    """Validate report graph richness without depending on UI language."""
+
+    marker = '<section id="ankieterm-project-graph">'
+    start = report_html.find(marker)
+    if start < 0:
+        return False
+    end = report_html.find("</section>", start)
+    if end < 0:
+        return False
+    section = report_html[start:end]
+    has_graph_visual = (
+        'data-ankieterm-graph-snapshot="true"' in section
+        or 'class="project-graph-svg"' in section
+    )
+    return (
+        has_graph_visual
+        and section.count('<table class="raw-table">') >= 2
+        and "Layout source:" in section
+        and "graph revision" in section
+    )
 
 
 def _layout_keys(name: str) -> list[str]:
@@ -113,7 +152,7 @@ def _project_publication_checks() -> dict[str, Any]:
         ProjectRepository,
     )
 
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-publication-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-publication-") as temp_dir:
         paths = PlatformPaths(Path(temp_dir))
         library = LibraryRepository(paths)
         projects = ProjectRepository(paths)
@@ -404,7 +443,7 @@ def _project_workspace_checks() -> dict[str, Any]:
         "import_bundle": "def import_bundle(" in manager_source,
     }
 
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-project-sidebar-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-project-sidebar-") as temp_dir:
         base = Path(temp_dir)
         paths = PlatformPaths(base)
         library = LibraryRepository(paths)
@@ -453,9 +492,11 @@ def _project_workspace_checks() -> dict[str, Any]:
         and item["classes"][0] == "ui.panels.project_workspace_panel.ProjectWorkspacePanel"
         for item in layouts.values()
     )
+    expected_project_count = len(set(SAMPLE_PROJECT_IDS.values()))
+    lifecycle["expected_project_count"] = expected_project_count
     lifecycle_ok = (
-        lifecycle["initial_count"] == 6
-        and lifecycle["final_count"] == 9
+        lifecycle["initial_count"] == expected_project_count
+        and lifecycle["final_count"] == expected_project_count + 3
         and lifecycle["clone_is_working_copy"]
         and lifecycle["metadata_preserved_revision"]
         and lifecycle["archived"]
@@ -500,7 +541,7 @@ def _runtime_checks() -> dict[str, Any]:
     from ankieterm_blocks.ui_projection import GraphProjectionBuilder
 
     source_data = ROOT / "examples" / "block_platform" / "data"
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-verify-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-verify-") as temp_dir:
         base = Path(temp_dir)
         shutil.copytree(source_data, base / "examples" / "block_platform" / "data", dirs_exist_ok=True)
         paths = PlatformPaths(base)
@@ -518,14 +559,7 @@ def _runtime_checks() -> dict[str, Any]:
 
         project_entries: list[dict[str, Any]] = []
         published_form_evidence: dict[str, Any] = {"verified": False}
-        run_order = (
-            "ankieter",
-            "clustering",
-            "pycaret",
-            "crm_join",
-            "client_matching",
-            "client_matching_manual",
-        )
+        run_order = RUNTIME_SAMPLE_ALIASES
         for key in run_order:
             project_id = SAMPLE_PROJECT_IDS[key]
             project_before = projects.get(project_id)
@@ -585,7 +619,7 @@ def _runtime_checks() -> dict[str, Any]:
                     {
                         "path": str(path),
                         "bytes": path.stat().st_size if path.is_file() else 0,
-                        "rich": all(token in html for token in ("Project graph", "Lineage", "Input artifact classes")),
+                        "rich": _has_rich_project_graph_section(html),
                         "primary_dataset_ref": str(artifact.metadata.get("primary_dataset_ref") or ""),
                         "primary_dataset_type": str(artifact.metadata.get("primary_dataset_type") or ""),
                         "group_column": str(artifact.metadata.get("group_column") or ""),
@@ -683,10 +717,11 @@ def _runtime_checks() -> dict[str, Any]:
 
         definition_count = len(library.list_definitions())
         project_count = len(projects.list_projects())
+        expected_project_count = len(set(SAMPLE_PROJECT_IDS.values()))
 
     # Prove that selecting a downstream block executes prerequisites, pauses at
     # the live collector, and resumes only after a controlled response exists.
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-dependency-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-dependency-") as temp_dir:
         base = Path(temp_dir)
         shutil.copytree(source_data, base / "examples" / "block_platform" / "data", dirs_exist_ok=True)
         paths = PlatformPaths(base)
@@ -758,7 +793,7 @@ def _runtime_checks() -> dict[str, Any]:
     # Prove that attention badges are instance-specific and include a concrete
     # reason/action instead of copying an unrelated project-wide failure to
     # every reusable definition.
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-diagnostics-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-diagnostics-") as temp_dir:
         base = Path(temp_dir)
         shutil.copytree(source_data, base / "examples" / "block_platform" / "data", dirs_exist_ok=True)
         paths = PlatformPaths(base)
@@ -811,6 +846,7 @@ def _runtime_checks() -> dict[str, Any]:
     return {
         "definition_count": definition_count,
         "project_count": project_count,
+        "expected_project_count": expected_project_count,
         "first_install": first,
         "second_install": second,
         "idempotent": second == {"definitions": [], "projects": []},
@@ -826,11 +862,11 @@ def _runtime_checks() -> dict[str, Any]:
             for item in project_entries
             if item.get("key") in {"ankieter", "client_matching"}
         } == {"ankieter": True, "client_matching": True},
-        "all_ready": len(project_entries) == 6
+        "all_ready": len(project_entries) == expected_project_count
         and all(item.get("ready") and item.get("graph_valid") and item.get("vertical_layout") for item in project_entries),
-        "all_rich_reports": len(project_entries) == 6
+        "all_rich_reports": len(project_entries) == expected_project_count
         and all(item.get("reports") and all(report.get("rich") for report in item["reports"]) for item in project_entries),
-        "all_graph_node_metrics": len(project_entries) == 6
+        "all_graph_node_metrics": len(project_entries) == expected_project_count
         and all(
             all(bool(value) for value in (item.get("graph_node_metrics") or {}).values())
             for item in project_entries
@@ -933,7 +969,7 @@ def _test_response_bank_checks() -> dict[str, Any]:
             "ok": path.is_file() and rows == expected["rows"] and catalog_rows.get(filename) == expected["rows"],
         }
 
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-test-responses-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-test-responses-") as temp_dir:
         base = Path(temp_dir)
         shutil.copytree(ROOT / "examples" / "block_platform" / "data", base / "examples" / "block_platform" / "data", dirs_exist_ok=True)
         shutil.copytree(root, base / "examples" / "block_platform" / "test_responses", dirs_exist_ok=True)
@@ -1089,7 +1125,7 @@ def _report_connection_and_layout_checks() -> dict[str, Any]:
     report_ports = {port.name: port for port in report_profile.get("input_ports", [])}
     report_types = {str(item.get("key")) for item in report_type_catalog()}
 
-    manual = ROOT / "ANKIETERM_3.3.54_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md"
+    manual = ROOT / f"ANKIETERM_{RELEASE_VERSION}_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md"
     manual_docx = manual.with_suffix(".docx")
     manual_pdf = manual.with_suffix(".pdf")
     manual_text = manual.read_text(encoding="utf-8") if manual.is_file() else ""
@@ -1323,7 +1359,7 @@ def _ai_disclosure_and_graph_parity_checks() -> dict[str, Any]:
     editor_source = (ROOT / "ankieterm_blocks" / "friendly_editors.py").read_text(encoding="utf-8")
     design_source = (ROOT / "ankieterm_blocks" / "report_design.py").read_text(encoding="utf-8")
 
-    tutorial_md = ROOT / "ANKIETERM_3.3.54_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md"
+    tutorial_md = ROOT / f"ANKIETERM_{RELEASE_VERSION}_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md"
     tutorial_docx = tutorial_md.with_suffix(".docx")
     tutorial_pdf = tutorial_md.with_suffix(".pdf")
     tutorial_text = tutorial_md.read_text(encoding="utf-8") if tutorial_md.is_file() else ""
@@ -1414,11 +1450,11 @@ def _ai_disclosure_and_graph_parity_checks() -> dict[str, Any]:
         "release_documents": all(
             (ROOT / name).is_file()
             for name in (
-                "README_DOSTAWA_3.3.54.md",
-                "RELEASE_NOTES_3.3.54.md",
+                f"README_DOSTAWA_{RELEASE_VERSION}.md",
+                f"RELEASE_NOTES_{RELEASE_VERSION}.md",
                 "ANKIETERM_BLOCK_PLATFORM_V3.md",
-                "INSTALLATION_3.3.54.md",
-                "DISCORD_KROTKI_ANKIETERM_3.3.54.md",
+                f"INSTALLATION_{RELEASE_VERSION}.md",
+                f"DISCORD_KROTKI_ANKIETERM_{RELEASE_VERSION}.md",
             )
         ),
         "no_secret_material": all(
@@ -1664,7 +1700,7 @@ def _runtime_artifact_persistence_checks() -> dict[str, Any]:
     legacy_step = StepExecution.model_validate({"instance_id": "legacy", "progress": 0.68})
     source_data = ROOT / "examples" / "block_platform" / "data"
     observed: list[dict[str, Any]] = []
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-persistence-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-persistence-") as temp_dir:
         base = Path(temp_dir)
         shutil.copytree(source_data, base / "examples" / "block_platform" / "data", dirs_exist_ok=True)
         paths = PlatformPaths(base)
@@ -1848,7 +1884,7 @@ def _ai_advice_application_checks() -> dict[str, Any]:
         }
     )
     implementation_results: dict[str, bool] = {}
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-ai-apply-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-ai-apply-") as temp_dir:
         workspace = Path(temp_dir)
         for implementation, model in sorted(CONFIG_MODELS.items()):
             try:
@@ -2165,7 +2201,7 @@ def _transform_ai_canonicalization_checks() -> dict[str, Any]:
         strict=True,
     )
 
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-ai-history-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-ai-history-") as temp_dir:
         history = Path(temp_dir) / "history" / "ai_assistance.jsonl"
         attempt = make_assistance_attempt(
             implementation="transform",
@@ -2218,7 +2254,7 @@ def _transform_ai_canonicalization_checks() -> dict[str, Any]:
 
 
 def _ai_grouping_chart_regression_checks() -> dict[str, Any]:
-    """Verify 3.3.54 categorical AI, grouping and chart editor regressions."""
+    """Verify categorical AI, grouping and chart editor regressions."""
 
     import numpy as np
     import pandas as pd
@@ -2513,7 +2549,7 @@ def _ai_live_examples_checks() -> dict[str, Any]:
         "auto_provider_supported": "MML_PROVIDER=auto" in env_example,
         "quality_score_is_not_ai_score": score_payload.get("score_kind") == "report_template_quality"
         and "not scores of OpenAI/Ollama output" in str(score_payload.get("note") or ""),
-        "documentation_present": (ROOT / "AI_LIVE_EXAMPLES_3.3.54.md").is_file(),
+        "documentation_present": (ROOT / f"AI_LIVE_EXAMPLES_{RELEASE_VERSION}.md").is_file(),
         "no_api_key_shipped": not (ROOT / ".env").exists(),
         "test_present": (ROOT / "tests" / "test_ai_live_examples_3_3_54.py").is_file(),
     }
@@ -2560,7 +2596,7 @@ def _system_integrity_admin_checks() -> dict[str, Any]:
             token in (ROOT / "ui" / "panels" / "system_integrity_panel.py").read_text(encoding="utf-8")
             for token in ("Verify current file fingerprint", "VERIFIED_LOCAL", "Revoke local verification")
         ),
-        "local_integrity_verification_documentation": (ROOT / "LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.54.md").is_file(),
+        "local_integrity_verification_documentation": (ROOT / f"LOCAL_FILE_INTEGRITY_VERIFICATION_{RELEASE_VERSION}.md").is_file(),
         "documentation_audit": documentation.get("status") == "PASS",
         "localization_audit": (
             localization.get("status") == "PASS"
@@ -2606,7 +2642,7 @@ def verify() -> dict[str, Any]:
     checks: dict[str, Any] = {
         "block_platform_version": BLOCK_PLATFORM_VERSION,
         "base_app_version": BASE_APP_VERSION,
-        "release_version_ok": BLOCK_PLATFORM_VERSION == "3.3.54" and BASE_APP_VERSION == "2.6.23",
+        "release_version_ok": BLOCK_PLATFORM_VERSION == APP_VERSION and BASE_APP_VERSION == "2.6.23",
         "generic_project_model": hasattr(models, "ProjectGraph") and not hasattr(models, "SurveyProject"),
         "project_model_name": ProjectGraph.__name__,
     }
@@ -2639,7 +2675,7 @@ def verify() -> dict[str, Any]:
     checks["no_legacy_patch_tooling"] = {
         "scripts/apply_patch_3_3_template.py": not (ROOT / "scripts" / "apply_patch_3_3_template.py").exists(),
         "scripts/build_release_3_3.py": not (ROOT / "scripts" / "build_release_3_3.py").exists(),
-        "installation_has_no_apply_patch": "apply_patch.py" not in (ROOT / "INSTALLATION_3.3.54.md").read_text(encoding="utf-8"),
+        "installation_has_no_apply_patch": "apply_patch.py" not in (ROOT / f"INSTALLATION_{RELEASE_VERSION}.md").read_text(encoding="utf-8"),
     }
     checks["no_legacy_patch_tooling_ok"] = all(checks["no_legacy_patch_tooling"].values())
 
@@ -2709,7 +2745,7 @@ def verify() -> dict[str, Any]:
         "25-34;Średnie;Psy;Nad wodą;Mężczyzna\n"
     ).encode()
     detected = SourceManager.detect_csv_settings(survey_like_csv)
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-source-header-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-source-header-") as temp_dir:
         source_root = Path(temp_dir)
         source_path = source_root / "survey.csv"
         source_path.write_bytes(survey_like_csv)
@@ -2866,9 +2902,21 @@ def verify() -> dict[str, Any]:
 
     catalog = load_catalog(app_root=ROOT)
     samples_source = (ROOT / "ankieterm_blocks" / "samples.py").read_text(encoding="utf-8")
+    catalog_project_ids = {project.project_id for project in catalog.projects}
+    declared_project_ids = set(catalog.project_aliases.values())
+    runtime_aliases_present = all(alias in catalog.project_aliases for alias in RUNTIME_SAMPLE_ALIASES)
+    runtime_project_ids = {
+        catalog.project_aliases[alias]
+        for alias in RUNTIME_SAMPLE_ALIASES
+        if alias in catalog.project_aliases
+    }
     checks["declarative_catalog"] = {
         "definitions": len(catalog.definitions),
         "projects": len(catalog.projects),
+        "project_ids": sorted(catalog_project_ids),
+        "declared_project_ids": sorted(declared_project_ids),
+        "runtime_project_ids": sorted(runtime_project_ids),
+        "runtime_aliases_present": runtime_aliases_present,
         "source_files": [path.relative_to(catalog.root).as_posix() for path in catalog.source_files],
         "fingerprint": catalog.fingerprint,
         "samples_has_hardcoded_graph": "ProjectGraph(" in samples_source,
@@ -2876,7 +2924,9 @@ def verify() -> dict[str, Any]:
     }
     checks["declarative_catalog_ok"] = (
         len(catalog.definitions) == 46
-        and len(catalog.projects) == 6
+        and runtime_aliases_present
+        and catalog_project_ids == declared_project_ids
+        and runtime_project_ids == declared_project_ids
         and all(path.suffix.casefold() in {".json", ".yaml", ".yml"} for path in catalog.source_files)
         and "ProjectGraph(" not in samples_source
         and "BlockDefinition(" not in samples_source
@@ -2976,7 +3026,7 @@ def verify() -> dict[str, Any]:
 
     mutation_details: dict[str, Any] = {}
     try:
-        with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-mutations-") as temp_dir:
+        with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-mutations-") as temp_dir:
             mutation_paths = PlatformPaths(Path(temp_dir))
             mutation_library = LibraryRepository(mutation_paths)
             mutation_projects = ProjectRepository(mutation_paths)
@@ -3439,7 +3489,7 @@ def verify() -> dict[str, Any]:
 
     input_failures: dict[str, str] = {}
     candidate_counts: dict[str, int] = {}
-    with tempfile.TemporaryDirectory(prefix="ankieterm-3.3.54-inputs-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"ankieterm-{RELEASE_VERSION}-inputs-") as temp_dir:
         input_paths = PlatformPaths(Path(temp_dir))
         input_paths.base = ROOT
         input_paths.library = Path(temp_dir) / "BlockLibrary"
@@ -3520,7 +3570,7 @@ def verify() -> dict[str, Any]:
     checks["runtime"] = _runtime_checks()
     checks["runtime_ok"] = (
         checks["runtime"]["definition_count"] == 46
-        and checks["runtime"]["project_count"] == 6
+        and checks["runtime"]["project_count"] == checks["runtime"]["expected_project_count"]
         and checks["runtime"]["idempotent"]
         and checks["runtime"]["all_ready"]
         and checks["runtime"]["all_rich_reports"]
@@ -3627,7 +3677,7 @@ def main() -> int:
     if args.json:
         print(payload, end="")
     else:
-        print(f"Ankieterm Block Platform 3.3.54: {result['status']}")
+        print(f"Ankieterm Block Platform {RELEASE_VERSION}: {result['status']}")
         print(payload, end="")
     return 0 if result["status"] == "PASS" else 1
 

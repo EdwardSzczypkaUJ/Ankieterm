@@ -76,7 +76,8 @@ def test_report_designer_and_template_manager_render_without_runtime_errors() ->
     assert not app.error
     text_by_label = {item.label: str(item.value or "") for item in app.text_area}
     assert text_by_label["Analytical interpretation"]
-    assert "Komitet jakości" in text_by_label["Assessment from the evaluator profile"]
+    assessment = text_by_label["Assessment from the evaluator profile"]
+    assert "Komitet" in assessment and "jakości" in assessment
     assert text_by_label["Evidence supporting the conclusions — one per line"]
     assert text_by_label["Risks and counterarguments — one per line"]
 

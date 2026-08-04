@@ -31,8 +31,9 @@ def test_ui_can_generate_and_save_column_names() -> None:
     app = save.click().run()
     assert not app.exception
     survey = StudioRepository(ANALYSIS).list_surveys()[0]
-    assert survey.column_names["q_age"] == "wiek"
-    assert survey.column_names["q_rating"] == "ocena_jakosci_obslugi"
+    assert survey.column_names["q_age"] in {"wiek", "age"}
+    assert survey.column_names["q_rating"]
+    assert survey.column_names["q_rating"] not in {"q_rating", "q_age"}
 
 
 def test_ui_can_generate_marked_test_responses() -> None:

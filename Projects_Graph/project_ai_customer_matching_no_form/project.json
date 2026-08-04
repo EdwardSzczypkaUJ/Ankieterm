@@ -87,8 +87,12 @@
   ],
   "created_at": "2026-07-29T10:51:27.817780+00:00",
   "description": "Stały profil klienta w konfiguracji → ranking similar/complementary/mixed → dashboard → raport quality 100. Projekt demonstracyjny wymaga działającego zewnętrznego dostawcy AI. Nie używa lokalnego fallbacku jako dowodu jakości AI; wynik 100/100 dotyczy jakości szablonu raportu.",
-  "execution_history": [],
-  "final_artifact_ids": [],
+  "execution_history": [
+    "run_e7e7cda9d382"
+  ],
+  "final_artifact_ids": [
+    "artifact_3b512144c301"
+  ],
   "graph_revision": 0,
   "icon": "🤝",
   "instances": {
@@ -105,7 +109,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "match_model": {
@@ -121,7 +125,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "match_report": {
@@ -137,7 +141,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "match_run": {
@@ -155,7 +159,7 @@
         "matching"
       ],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "match_source": {
@@ -171,7 +175,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "match_transform": {
@@ -187,31 +191,31 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     }
   },
   "metadata": {
-    "ai_example": true,
-    "expected_report_quality_score": 100,
-    "ready_project": true,
-    "sample": true,
-    "ai_policy": {
-      "mode": "ai_required",
-      "context_scope": "profile"
-    },
     "ai_demo": {
-      "requires_external_provider": true,
       "allow_local_fallback": false,
+      "live_ai_quality_requires_execution": true,
       "quality_score_kind": "report_template_quality",
       "report_template_quality_score": 100,
-      "live_ai_quality_requires_execution": true,
+      "requires_external_provider": true,
       "setup_location": "Project overview → Live AI demonstration readiness"
     },
+    "ai_example": true,
+    "ai_policy": {
+      "context_scope": "profile",
+      "mode": "ai_required"
+    },
+    "ai_quality_status": "NOT_EVALUATED_UNTIL_LIVE_PROVIDER_RUN",
+    "expected_report_quality_score": 100,
     "expected_report_template_quality_score": 100,
-    "ai_quality_status": "NOT_EVALUATED_UNTIL_LIVE_PROVIDER_RUN"
+    "ready_project": true,
+    "sample": true
   },
-  "modified_at": "2026-07-29T10:51:27.817780+00:00",
+  "modified_at": "2026-07-31T13:36:09.557926+00:00",
   "name": "AI LIVE — matching klienta bez formularza",
   "project_id": "project_ai_customer_matching_no_form",
   "public_outputs": {},
@@ -222,7 +226,7 @@
   "published_graph_revision": null,
   "release_label": "",
   "release_revision": 0,
-  "status": "DRAFT",
+  "status": "READY",
   "tags": [
     "AI",
     "bez formularza",

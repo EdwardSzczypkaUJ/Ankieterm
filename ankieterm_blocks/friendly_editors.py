@@ -60,6 +60,7 @@ from .assistance_application import (
     apply_form_draft,
     apply_report_chart_plan,
     apply_report_narrative,
+    canonical_chart_spec,
 )
 from .assistance_review import (
     change_by_path,
@@ -117,6 +118,7 @@ from .grouping_engine import (
     fit_grouping_model,
     resolve_grouping_features,
 )
+from .grouping_quality import grouping_metric_rows
 from .config_contracts import validate_block_config
 from .editor_patterns import (
     AIAssistanceDecorator,
@@ -4393,6 +4395,33 @@ def _grouping_editor(config: dict[str, Any], prefix: str, frame: pd.DataFrame | 
                         unavailable_quality.append(f"{metric_label}: {reason}")
                     if unavailable_quality:
                         st.caption(_tr("Unavailable quality measures: {details}", details="; ".join(unavailable_quality)))
+                    metric_rows = []
+                    for metric in grouping_metric_rows(fitted.quality):
+                        value = metric.get("value")
+                        metric_rows.append(
+                            {
+                                _tr("Metric"): metric.get("label"),
+                                _tr("Status"): metric.get("status"),
+                                _tr("Value"): (
+                                    f"{float(value):.6g}" if value is not None else "—"
+                                ),
+                                _tr("Interpretation direction"): {
+                                    "higher_is_better": _tr("Higher is better"),
+                                    "lower_is_better": _tr("Lower is better"),
+                                }.get(
+                                    str(metric.get("direction") or ""),
+                                    str(metric.get("direction") or ""),
+                                ),
+                                _tr("Unavailability reason"): str(
+                                    metric.get("reason") or ""
+                                ),
+                            }
+                        )
+                    st.dataframe(
+                        pd.DataFrame(metric_rows),
+                        width="stretch",
+                        hide_index=True,
+                    )
                     st.markdown(f"##### {_tr('Group sizes')}")
                     st.dataframe(group_counts, width='stretch', hide_index=True)
                     if fitted.search_results:
@@ -5974,6 +6003,20 @@ def _report_editor(
         result["include_methodology"] = c6.checkbox(_tr("Include methodology"), value=bool(result.get("include_methodology", True)), key=_key(prefix, "report.methodology_toggle"))
         result["include_filters"] = st.checkbox(_tr("Include filter and selection description"), value=bool(result.get("include_filters", True)), key=_key(prefix, "report.filters"))
         result["author"] = st.text_input(_tr("Author"), value=str(result.get("author") or "Ankieterm"), key=_key(prefix, "report.author"))
+        with st.expander(_tr("Report export formats"), expanded=False):
+            result["generate_pdf"] = st.checkbox(
+                _tr("Generate PDF together with HTML"),
+                value=bool(result.get("generate_pdf", True)),
+                key=_key(prefix, "report.generate_pdf"),
+                help=_tr(
+                    "The PDF is rendered from the final HTML after charts, quality checks, AI disclosure, ProjectGraph and lineage are added."
+                ),
+            )
+            st.caption(
+                _tr(
+                    "HTML remains the interactive source. PDF is a printable A4 snapshot generated with WeasyPrint."
+                )
+            )
         with st.expander(_tr("Automatic visual dashboard"), expanded=True):
             v1, v2, v3, v4 = st.columns([1.5, 1, 1, 1])
             result["auto_visualizations"] = v1.checkbox(
@@ -8277,6 +8320,9 @@ class ColumnMappingBlockEditor(BaseBlockEditor):
 
     def render_form(self, context: BlockEditorContext) -> dict[str, Any]:
         return _column_mapping_editor(context.config, context.key_prefix, context.frame)
+
+    def render_without_inputs(self, context: BlockEditorContext) -> dict[str, Any]:
+        return _column_mapping_editor(context.config, context.key_prefix, None)
 
 
 @register_block_editor("value_mapping")

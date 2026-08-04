@@ -8,6 +8,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from ankieterm_blocks.project_management import ProjectManager
+from ankieterm_blocks.samples import SAMPLE_PROJECT_IDS
 from ankieterm_blocks.storage import (
     ArtifactRepository,
     ExecutionRepository,
@@ -61,7 +62,7 @@ def test_actual_projects_are_sidebar_items_and_body_has_no_project_catalog(tmp_p
 
     projects = ProjectRepository(paths)
     stored = projects.list_projects(include_archived=True)
-    assert len(stored) == 6
+    assert len(stored) == len(set(SAMPLE_PROJECT_IDS.values()))
 
     top = menu_cfg[0]
     assert f"· {len(stored)}" in top["label"]
@@ -134,10 +135,11 @@ def test_sidebar_project_branch_refreshes_after_project_creation_without_duplica
     menu._augment_projects(menu_cfg)
     top = menu_cfg[0]
     stored = projects.list_projects(include_archived=True)
-    assert len(stored) == 7
-    assert top["label"].count("· 7") == 1
+    expected_count = len(set(SAMPLE_PROJECT_IDS.values())) + 1
+    assert len(stored) == expected_count
+    assert top["label"].count(f"· {expected_count}") == 1
     existing = top["children"][0]
-    assert len(existing["children"]) == 7
+    assert len(existing["children"]) == expected_count
     assert any(
         child["key"] == f"projects.project.{created.project_id}"
         and "Mój projekt roboczy" in child["label"]
@@ -147,4 +149,4 @@ def test_sidebar_project_branch_refreshes_after_project_creation_without_duplica
         )
         for child in existing["children"]
     )
-    assert len({child["key"] for child in existing["children"]}) == 7
+    assert len({child["key"] for child in existing["children"]}) == expected_count

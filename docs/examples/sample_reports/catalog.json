@@ -1,0 +1,413 @@
+{
+  "format": "ankieterm.sample-report-pdf-gallery.v1",
+  "product": "Ankieterm Block Platform",
+  "version": "3.3.55",
+  "author": "Edward Szczypka",
+  "author_email": "edward@szczypka.guru",
+  "sample_pack_version": "2.6.20",
+  "count": 19,
+  "generation_mode": "deterministic local narrative; no external AI calls",
+  "items": [
+    {
+      "order": 1,
+      "key": "employee_executive",
+      "name": "Puls pracowników — raport zarządczy",
+      "category": "HR / zarząd",
+      "description": "Krótki raport dla zarządu: satysfakcja, eNPS, obciążenie, wsparcie przełożonego i różnice między działami.",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "executive",
+      "theme": "executive",
+      "test_focus": [
+        "kolorowe wykresy",
+        "wnioski AI/lokalne",
+        "profil zarządczy",
+        "edycja tekstu"
+      ],
+      "file": "01_employee_executive.pdf",
+      "pages": 7,
+      "size_bytes": 252076,
+      "sha256": "22c3a2a8a18a520cb7b1036573c05c373343bd3d16d8b0acbec71beb6eb15074",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 2,
+      "key": "employee_retention",
+      "name": "Ryzyko odejść i retencja — raport ostrzegawczy",
+      "category": "HR / ryzyko",
+      "description": "Raport skupiony na osobach o podwyższonym ryzyku odejścia, niskiej satysfakcji lub wysokim obciążeniu.",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "risk",
+      "theme": "operational",
+      "test_focus": [
+        "filtr zapisany we wzorcu",
+        "Tree ↔ SQL",
+        "kontrargumenty",
+        "profil konserwatywny"
+      ],
+      "file": "02_employee_retention.pdf",
+      "pages": 7,
+      "size_bytes": 215201,
+      "sha256": "76d374a3a7db2538bab860ed5e7d78cf1bdeaa18968d135f3ff699b1ddd5268a",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 3,
+      "key": "employee_methodology",
+      "name": "Badanie pracowników — raport metodologiczny",
+      "category": "Metodologia",
+      "description": "Techniczny raport o jakości próby, brakach danych, rozkładach i ograniczeniach interpretacyjnych.",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "research",
+      "theme": "academic",
+      "test_focus": [
+        "jakość danych",
+        "ograniczenia",
+        "standard dowodów strict",
+        "aneks techniczny"
+      ],
+      "file": "03_employee_methodology.pdf",
+      "pages": 7,
+      "size_bytes": 256143,
+      "sha256": "fc803b29c91f193b7459b2e7807b251603a7b45c340510ceaf589f0dfc5d247e",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 4,
+      "key": "customer_executive",
+      "name": "Doświadczenie klienta — NPS i CSAT",
+      "category": "CX / produkt",
+      "description": "Raport produktowo-zarządczy o satysfakcji, lojalności, wysiłku klienta i różnicach między kanałami.",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "product",
+      "theme": "executive",
+      "test_focus": [
+        "NPS/CSAT",
+        "wykresy kanałów",
+        "profil product ownera",
+        "rekomendacje"
+      ],
+      "file": "04_customer_executive.pdf",
+      "pages": 7,
+      "size_bytes": 264516,
+      "sha256": "a19ba71fe4fc053534ecfd0b3c1dd08fd96773319e1bbad30a741ee33e9b6dfc",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 5,
+      "key": "customer_recovery",
+      "name": "Reklamacje i odzyskiwanie klienta",
+      "category": "CX / operacje",
+      "description": "Raport operacyjny dla spraw nierozwiązanych przy pierwszym kontakcie lub z niską oceną klienta.",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "risk",
+      "theme": "operational",
+      "test_focus": [
+        "filtr problemowych przypadków",
+        "czas obsługi",
+        "ryzyka",
+        "działania naprawcze"
+      ],
+      "file": "05_customer_recovery.pdf",
+      "pages": 6,
+      "size_bytes": 223312,
+      "sha256": "641c2893fbabc15561a550bf469a4399879d968d95688ccca9e3c340d702e7ad",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 6,
+      "key": "training_effectiveness",
+      "name": "Efektywność szkoleń — raport L&D",
+      "category": "Rozwój / szkolenia",
+      "description": "Raport o przyroście wiedzy, użyteczności, ocenie trenera i gotowości zastosowania wiedzy.",
+      "dataset_key": "training_evaluation",
+      "evaluator_key": "learning",
+      "theme": "professional",
+      "test_focus": [
+        "przyrost wiedzy",
+        "porównanie formatów",
+        "rekomendacje rozwojowe",
+        "profil L&D"
+      ],
+      "file": "06_training_effectiveness.pdf",
+      "pages": 7,
+      "size_bytes": 281975,
+      "sha256": "144781035ad2c2a21fcd31383c9ef2cfcfed893d4dc04860263c48b78326c086",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 7,
+      "key": "training_followup",
+      "name": "Szkolenia — plan działań po badaniu",
+      "category": "Rozwój / działania",
+      "description": "Raport dla uczestników deklarujących niski przyrost wiedzy, brak planu zastosowania lub niską rekomendację.",
+      "dataset_key": "training_evaluation",
+      "evaluator_key": "learning",
+      "theme": "workshop",
+      "test_focus": [
+        "filtr wielowarunkowy",
+        "grupy AND/OR",
+        "plan działań",
+        "pytania dalsze"
+      ],
+      "file": "07_training_followup.pdf",
+      "pages": 6,
+      "size_bytes": 243223,
+      "sha256": "ec259dac308b40d55c5b04d3daa0bc60b096d7f4adca2eb1d33ccbdd29e7fe01",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 8,
+      "key": "employee_storytelling",
+      "name": "Głos pracowników — raport narracyjny",
+      "category": "HR / komunikacja",
+      "description": "Ciepły raport narracyjny łączący najważniejsze wskaźniki z kontekstem, komentarzami i historią doświadczenia pracownika.",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "communications",
+      "theme": "storytelling",
+      "test_focus": [
+        "styl storytelling",
+        "głos respondentów",
+        "czytelny kontekst",
+        "komunikacja wewnętrzna"
+      ],
+      "file": "08_employee_storytelling.pdf",
+      "pages": 7,
+      "size_bytes": 214115,
+      "sha256": "6e49e4913fd933fae8915902c0fbe6d185d425bc3430554be0be213a2d16346c",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 9,
+      "key": "employee_one_page",
+      "name": "Puls pracowników — jednostronicowy brief",
+      "category": "HR / szybka decyzja",
+      "description": "Kompaktowy brief ograniczony do najważniejszych liczb, trzech wniosków, trzech ryzyk i trzech działań.",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "executive",
+      "theme": "one_page",
+      "test_focus": [
+        "one-page",
+        "krótka forma",
+        "priorytety",
+        "decyzje"
+      ],
+      "file": "09_employee_one_page.pdf",
+      "pages": 3,
+      "size_bytes": 151442,
+      "sha256": "2cf887a8166793f8ddfc61f45b0cb255c5698fae53f44272d85a063bef2e6d8f",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 10,
+      "key": "customer_public",
+      "name": "Doświadczenie klienta — raport dla szerokiego odbiorcy",
+      "category": "CX / komunikacja publiczna",
+      "description": "Raport w prostym języku, z większą typografią, widocznym kontrastem i objaśnieniem znaczenia wskaźników.",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "communications",
+      "theme": "public",
+      "test_focus": [
+        "dostępność",
+        "prosty język",
+        "wysoki kontrast",
+        "odbiorca nietechniczny"
+      ],
+      "file": "10_customer_public.pdf",
+      "pages": 6,
+      "size_bytes": 195915,
+      "sha256": "f948c1c7308ad2eb22d8e548be2060e5df0dc0d813c0ea8a6dea4d60c9ae16a8",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 11,
+      "key": "customer_minimal",
+      "name": "CX — minimalistyczne podsumowanie",
+      "category": "CX / szybki odczyt",
+      "description": "Spokojny, oszczędny raport z ograniczoną liczbą elementów dekoracyjnych i naciskiem na dane.",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "product",
+      "theme": "minimal",
+      "test_focus": [
+        "minimal",
+        "krótki raport",
+        "bez przeładowania",
+        "czytelność"
+      ],
+      "file": "11_customer_minimal.pdf",
+      "pages": 4,
+      "size_bytes": 143610,
+      "sha256": "2661934f3d8aea932c2a74e4be3c064032eec72ef2c75a298b223e67e14cfbe4",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 12,
+      "key": "customer_operations",
+      "name": "Obsługa klienta — operacyjny przegląd kanałów i SLA",
+      "category": "CX / operacje",
+      "description": "Gęsty raport do cyklicznego przeglądu kanałów, czasów obsługi, pierwszego kontaktu i kategorii reklamacji.",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "operations",
+      "theme": "operational",
+      "test_focus": [
+        "dashboard operacyjny",
+        "SLA",
+        "cykliczny przegląd",
+        "działania właścicieli"
+      ],
+      "file": "12_customer_operations.pdf",
+      "pages": 7,
+      "size_bytes": 268934,
+      "sha256": "fabd7f20788b631d16de54917f38c969b65c1c393d7a403c5e671790b0741e7b",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 13,
+      "key": "training_workshop",
+      "name": "Warsztat po szkoleniu — plan usprawnień",
+      "category": "Rozwój / warsztat",
+      "description": "Szablon do wspólnej sesji z trenerami i L&D: obserwacje, hipotezy, decyzje, właściciele i terminy.",
+      "dataset_key": "training_evaluation",
+      "evaluator_key": "facilitator",
+      "theme": "workshop",
+      "test_focus": [
+        "warsztat",
+        "action plan",
+        "właściciele",
+        "terminy i hipotezy"
+      ],
+      "file": "13_training_workshop.pdf",
+      "pages": 7,
+      "size_bytes": 244606,
+      "sha256": "8c4e4d41c1c9694dc79f920b8017791a213c72db19c24167b84e727d63caeaae",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 14,
+      "key": "training_academic",
+      "name": "Ewaluacja szkolenia — raport badawczy",
+      "category": "Rozwój / badanie",
+      "description": "Formalny raport z naciskiem na metodę, jakość pomiaru, ograniczenia i odróżnienie satysfakcji od efektu uczenia.",
+      "dataset_key": "training_evaluation",
+      "evaluator_key": "research",
+      "theme": "academic",
+      "test_focus": [
+        "styl akademicki",
+        "metodologia",
+        "ograniczenia",
+        "aneks"
+      ],
+      "file": "14_training_academic.pdf",
+      "pages": 6,
+      "size_bytes": 204744,
+      "sha256": "f339537bc0a9855eb576acb2d3f4d643a4483c4d8e9d590a98779144617e81f3",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 15,
+      "key": "clustering_segmentation",
+      "name": "Klasteryzacja i segmentacja — raport analityczny",
+      "category": "Analiza danych / klasteryzacja",
+      "description": "Raport opisujący liczebność segmentów, cechy wyróżniające, jakość grupowania, ograniczenia i możliwe zastosowania.",
+      "dataset_key": null,
+      "evaluator_key": "research",
+      "theme": "technical",
+      "test_focus": [
+        "klasteryzacja",
+        "profile grup",
+        "jakość modelu",
+        "ograniczenia interpretacji"
+      ],
+      "file": "15_clustering_segmentation.pdf",
+      "pages": 5,
+      "size_bytes": 55412,
+      "sha256": "b950941c249b7978541c389f56c73c75e2aff27c5ad070ea918a8cc03408a3ad",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 16,
+      "key": "matching_similarity",
+      "name": "Podobieństwo i dopasowanie — raport rankingowy",
+      "category": "Analiza danych / dopasowanie",
+      "description": "Raport o rankingach podobieństwa, komplementarności, jakości dopasowania i ograniczeniach wyniku.",
+      "dataset_key": null,
+      "evaluator_key": "research",
+      "theme": "workshop",
+      "test_focus": [
+        "matching",
+        "similar",
+        "complementary",
+        "mixed",
+        "wyjaśnienia rankingu"
+      ],
+      "file": "16_matching_similarity.pdf",
+      "pages": 5,
+      "size_bytes": 55418,
+      "sha256": "96a208ce645443130b37302e671feb946075cefba252857a6d509dd3a7be7faf",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 17,
+      "key": "survey_form_results",
+      "name": "Wyniki ankiety lub formularza — raport pełny",
+      "category": "Formularze / ankiety",
+      "description": "Raport wyników formularza z opisem próby, jakości danych, rozkładów odpowiedzi, wykresów i rekomendacji.",
+      "dataset_key": null,
+      "evaluator_key": "research",
+      "theme": "storytelling",
+      "test_focus": [
+        "formularz",
+        "odpowiedzi",
+        "jakość danych",
+        "wykresy",
+        "rekomendacje"
+      ],
+      "file": "17_survey_form_results.pdf",
+      "pages": 5,
+      "size_bytes": 55490,
+      "sha256": "ae6ff3f4f9a41620be7792a5ef9aafe6f570aebf2e0a82fafc02c50fb93d7619",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 18,
+      "key": "universal_decision_brief",
+      "name": "Uniwersalny jednostronicowy brief decyzyjny",
+      "category": "Uniwersalny / decyzja",
+      "description": "Wzorzec bez sztywnego kontraktu źródła, który można przypiąć do dowolnego datasetu i ograniczyć do kluczowych decyzji.",
+      "dataset_key": null,
+      "evaluator_key": "executive",
+      "theme": "one_page",
+      "test_focus": [
+        "dowolne źródło",
+        "one-page",
+        "szybka decyzja",
+        "brak sztywnego kontraktu"
+      ],
+      "file": "18_universal_decision_brief.pdf",
+      "pages": 2,
+      "size_bytes": 48055,
+      "sha256": "8dd897718438fdd36828d7571ffd2f67b351a63660ce29047a89ae15078b9839",
+      "generation_mode": "deterministic_local_no_external_ai"
+    },
+    {
+      "order": 19,
+      "key": "universal_quality",
+      "name": "Uniwersalny audyt jakości danych",
+      "category": "Uniwersalny",
+      "description": "Wzorzec bez kontraktu konkretnego źródła. Można go zastosować do dowolnego datasetu i rozbudować własnymi wykresami.",
+      "dataset_key": null,
+      "evaluator_key": "data_steward",
+      "theme": "technical",
+      "test_focus": [
+        "dowolne źródło",
+        "brak sztywnego kontraktu",
+        "jakość danych",
+        "własne sekcje"
+      ],
+      "file": "19_universal_quality.pdf",
+      "pages": 5,
+      "size_bytes": 55264,
+      "sha256": "6836cd37c78e5906e15d298c32c9aa78f292ff5cb936a556338b18d6c19c5d77",
+      "generation_mode": "deterministic_local_no_external_ai"
+    }
+  ]
+}

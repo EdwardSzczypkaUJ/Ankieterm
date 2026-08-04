@@ -182,16 +182,25 @@ def _clean_environment(unit_root: Path) -> dict[str, str]:
             env.pop(key, None)
     existing = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = str(ROOT) + (os.pathsep + existing if existing else "")
+    pycache_dir = unit_root / "pycache"
+    pycache_dir.mkdir(parents=True, exist_ok=True)
     env.update(
         PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
         PYTHONHASHSEED="0",
         PYTHONUTF8="1",
         PYTHONIOENCODING="utf-8",
+        PYTHONPYCACHEPREFIX=str(pycache_dir),
         OMP_NUM_THREADS="1",
         OPENBLAS_NUM_THREADS="1",
         MKL_NUM_THREADS="1",
         NUMEXPR_NUM_THREADS="1",
         STREAMLIT_BROWSER_GATHER_USAGE_STATS="false",
+        ANKIETERM_RELEASE_GATE="1",
+        MML_PROVIDER="disabled",
+        MML_MODEL="",
+        MML_OPENAI_API_KEY="",
+        OPENAI_API_KEY="",
+        AI_API_KEY="",
     )
     temp_dir = unit_root / "t"
     temp_dir.mkdir(parents=True, exist_ok=True)

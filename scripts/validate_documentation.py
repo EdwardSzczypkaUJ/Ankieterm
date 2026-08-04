@@ -28,7 +28,11 @@ def main() -> int:
     result = validate()
     output = ROOT / "validation" / f"FRESH_SOURCE_DOCUMENTATION_VALIDATION_{BLOCK_PLATFORM_VERSION}.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     if result["status"] == "FAIL":
         print("Documentation validation failed:")
         for error in result.get("errors", []):

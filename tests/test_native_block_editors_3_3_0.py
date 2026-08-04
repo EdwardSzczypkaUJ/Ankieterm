@@ -354,7 +354,7 @@ def test_sample_install_is_idempotent_and_vertical_layout_is_derived(tmp_path: P
 
     _, library, projects, first, second = _install_workspace(tmp_path)
     assert len(first["definitions"]) == 46
-    assert len(first["projects"]) == 6
+    assert len(first["projects"]) == len(set(SAMPLE_PROJECT_IDS.values()))
     assert second == {"definitions": [], "projects": []}
     assert sorted(project.project_id for project in projects.list_projects()) == sorted(set(SAMPLE_PROJECT_IDS.values()))
 
@@ -410,7 +410,13 @@ def test_all_four_native_projects_execute_ready_and_generate_rich_reports(tmp_pa
         payload = codec.load(report_artifact).data
         html_path = Path(str(payload["html_path"]))
         html = html_path.read_text(encoding="utf-8")
-        assert "Project graph" in html
+        assert 'id="ankieterm-project-graph"' in html
+        assert (
+            "project_graph_ui.png" in html
+            or "project-graph-ui-snapshot" in html
+            or "data:image/png" in html
+            or "<svg" in html
+        )
         assert "Lineage" in html
         assert "Input artifact classes" in html
         report_paths.append(html_path)

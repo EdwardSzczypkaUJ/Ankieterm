@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ankieterm_blocks.catalog import load_catalog
 from ankieterm_blocks.editor_support import CATEGORY_NAVIGATION
+from ankieterm_blocks.samples import SAMPLE_PROJECT_IDS
 from ankieterm_blocks.storage import LibraryRepository, PlatformPaths, ProjectRepository
 from core.entity_i18n import definition_display_name
 
@@ -96,7 +97,7 @@ def test_first_menu_render_bootstraps_and_shows_actual_saved_blocks_in_all_categ
     projects = ProjectRepository(paths)
     definitions = library.list_definitions(include_drafts=True)
     assert len(definitions) == 46
-    assert len(projects.list_projects()) == 6
+    assert len(projects.list_projects()) == len(set(SAMPLE_PROJECT_IDS.values()))
     assert menu.open_all is False
 
     expected_by_category: dict[str, list] = {}

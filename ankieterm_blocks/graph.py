@@ -12,6 +12,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any
 
+from .config_merge import merge_block_config
 from .models import (
     BlockDefinition,
     BlockInstance,
@@ -37,14 +38,7 @@ from .storage import LibraryRepository, ProjectRepository
 def _merge_config(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
     """Merge an instance override without introducing an alternative schema."""
 
-    output = deepcopy(base)
-    for key, value in override.items():
-        if isinstance(value, dict) and isinstance(output.get(key), dict):
-            output[key] = _merge_config(output[key], value)
-        else:
-            output[key] = deepcopy(value)
-    return output
-
+    return merge_block_config(base, override)
 
 _GENERIC_COMPATIBILITY: dict[str, set[str]] = {
     "dataset": {"dataset", "grouped_dataset", "responses_dataset"},

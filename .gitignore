@@ -52,3 +52,34 @@ Thumbs.db
 # Required runtime bundle of the graphical ProjectGraph editor
 !ankieterm_blocks/graph_component/frontend/build/
 !ankieterm_blocks/graph_component/frontend/build/**
+
+# Required runtime bundle of the staged Condition Tree editor
+!survey_studio/condition_tree/frontend/build/
+!survey_studio/condition_tree/frontend/build/**
+
+# Ankieterm: lokalne dane wykonania - nie commitowac
+
+# Tymczasowe przestrzenie robocze edytorow
+.editor_workspaces/
+
+# Wyniki uruchomien projektow - pozostaja na dysku
+Projects_Graph/**/runs/
+Projects_Graph/**/artifacts/
+
+# Bazy, raporty i slady generowane podczas pracy programu
+Projects_Graph/**/.workflow/studio/
+Projects_Graph/**/.workflow/reports/
+Projects_Graph/**/.workflow/llm_traces/
+Projects_Graph/**/.workflow/profiling/
+Projects_Graph/**/.workflow/filters/
+Projects_Graph/**/.workflow/charts/
+
+# Odpowiedzi respondentow moga zawierac dane uzytkownikow
+Projects_Graph/**/forms/*/responses/
+
+# Wyniki pojedynczych uruchomien bramy
+validation/gate_runs/
+
+# Deterministic JSONL fixtures are source examples, not runtime logs.
+!examples/block_platform/test_responses/
+!examples/block_platform/test_responses/*.jsonl

@@ -61,8 +61,8 @@ def test_examples_are_declarative_catalog_documents() -> None:
     catalog = load_catalog(app_root=ROOT)
     assert catalog.schema_version == 1
     assert len(catalog.definitions) == 46
-    assert len(catalog.projects) == 6
-    assert set(catalog.project_aliases) == {"ankieter", "clustering", "crm_join", "pycaret", "client_matching", "client_matching_form", "client_matching_manual"}
+    assert len(catalog.projects) == 7
+    assert set(catalog.project_aliases) == {"ankieter", "clustering", "filter_tree", "crm_join", "pycaret", "client_matching", "client_matching_form", "client_matching_manual"}
     assert all(path.suffix in {".json", ".yaml", ".yml"} for path in catalog.source_files)
     assert all(item.metadata.get("catalog_file") for item in catalog.definitions)
     assert all(item.metadata.get("catalog_file") for item in catalog.projects)
@@ -76,7 +76,7 @@ def test_examples_are_declarative_catalog_documents() -> None:
         (ROOT / "examples" / "block_platform" / "catalog" / "catalog.json").read_text(encoding="utf-8")
     )
     assert len(manifest["definition_files"]) == 46
-    assert len(manifest["project_files"]) == 6
+    assert len(manifest["project_files"]) == 7
 
 
 def test_declarative_catalog_install_is_idempotent(tmp_path: Path) -> None:
@@ -88,11 +88,11 @@ def test_declarative_catalog_install_is_idempotent(tmp_path: Path) -> None:
     second = install_catalog(library, projects)
 
     assert len(first["definitions"]) == 46
-    assert len(first["projects"]) == 6
+    assert len(first["projects"]) == 7
     assert second["definitions"] == []
     assert second["projects"] == []
     assert len(second["skipped_definitions"]) == 46
-    assert len(second["skipped_projects"]) == 6
+    assert len(second["skipped_projects"]) == 7
 
 
 def test_bind_input_replaces_single_connection_and_marks_downstream_stale(tmp_path: Path) -> None:

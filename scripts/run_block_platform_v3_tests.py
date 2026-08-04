@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the Ankieterm Block Platform 3.3.54 release regression.
+"""Run the current Ankieterm Block Platform release regression.
 
 The release gate deliberately tests the new platform rather than the removed
 pre-block panel wrappers.  It has two modes:
@@ -29,6 +29,15 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# Imported after repository-root injection so the script works from any cwd.
+from core.version import APP_VERSION  # noqa: E402
+
+VERSION = str(APP_VERSION)
+VERSION_TOKEN = VERSION.replace(".", "_")
+SUITE_NAME = f"Ankieterm Block Platform {VERSION} release regression"
 
 CORE_BATCHES: list[list[str]] = [
     [
@@ -225,7 +234,7 @@ def _run_batch(index: int, files: list[str], timeout: int, *, scope: str) -> dic
         "sys.stdout.flush(); sys.stderr.flush(); "
         "os._exit(int(code))"
     )
-    log_dir = ROOT / "validation" / "test_batches_3_3_54"
+    log_dir = ROOT / "validation" / f"test_batches_{VERSION_TOKEN}"
     log_dir.mkdir(parents=True, exist_ok=True)
     log_path = log_dir / f"{scope}_batch_{index}.log"
     started = time.monotonic()
@@ -319,7 +328,7 @@ def _combine(batches: list[dict[str, Any]], *, scope: str, expected_batches: int
     returncodes_ok = complete and all(int(item.get("returncode") or 0) == 0 for item in batches)
     payload: dict[str, Any] = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
-        "suite": "Ankieterm Block Platform 3.3.54 release regression",
+        "suite": SUITE_NAME,
         "scope": scope,
         "execution_model": f"{expected_batches} isolated pytest process(es); no historical pre-block wrapper tests",
         "expected_batches": expected_batches,
@@ -345,7 +354,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--output",
-        default=str(ROOT / "validation" / "block_platform_3_3_54_test_results.json"),
+        default=str(ROOT / "validation" / f"block_platform_{VERSION_TOKEN}_test_results.json"),
         help="Combined JSON evidence file",
     )
     parser.add_argument("--timeout", type=int, default=300, help="Maximum seconds for one batch")
@@ -354,7 +363,7 @@ def main() -> int:
     parser.add_argument(
         "--combine-existing",
         action="store_true",
-        help="Combine validation/test_batches_3_3_54/<scope>_batch_*.json without rerunning pytest",
+        help=f"Combine validation/test_batches_{VERSION_TOKEN}/<scope>_batch_*.json without rerunning pytest",
     )
     args = parser.parse_args()
     scope, batches = _selected_batches(bool(args.core_only))
@@ -362,7 +371,7 @@ def main() -> int:
 
     if not args.core_only and importlib.util.find_spec("streamlit") is None:
         result = {
-            "suite": "Ankieterm Block Platform 3.3.54 release regression",
+            "suite": SUITE_NAME,
             "scope": scope,
             "status": "DEPENDENCY_MISSING",
             "missing": ["streamlit"],
@@ -382,7 +391,7 @@ def main() -> int:
     if args.combine_existing:
         evidence: list[dict[str, Any]] = []
         for index in range(1, len(batches) + 1):
-            path = ROOT / "validation" / "test_batches_3_3_54" / f"{scope}_batch_{index}.json"
+            path = ROOT / "validation" / f"test_batches_{VERSION_TOKEN}" / f"{scope}_batch_{index}.json"
             if not path.is_file():
                 raise SystemExit(f"Missing batch evidence: {path}")
             evidence.append(json.loads(path.read_text(encoding="utf-8")))

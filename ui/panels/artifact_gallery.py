@@ -19,6 +19,9 @@ from ankieterm_blocks.models import Artifact, ProjectExecution, ProjectGraph
 from ankieterm_blocks.runtime import ArtifactCodec, ArtifactValue
 from ankieterm_blocks.storage import ArtifactRepository, ProjectRepository
 from core.i18n import _tr
+from ui.grouping_quality import render_grouping_quality
+from ui.report_pdf_controls import render_report_pdf_controls
+from ui.report_formats import resolve_report_format_path
 
 
 _REPORT_TYPES = {"report", "html", "report_html"}
@@ -432,9 +435,16 @@ def render_artifact_preview(
                 fingerprint=f"`{artifact.fingerprint[:12]}`",
             )
         )
+    data: Any = None
     try:
         value: ArtifactValue = codec.load(artifact)
         data = value.data
+        render_grouping_quality(
+            data,
+            value.metadata,
+            artifact.metadata,
+            title=True,
+        )
         if isinstance(data, pd.DataFrame):
             if _category(artifact) == "assessments":
                 _render_assessment(data)
@@ -517,6 +527,22 @@ def render_artifact_preview(
                 st.json({key: item for key, item in data.items() if key != "html"}, expanded=False)
             else:
                 st.json(dict(data), expanded=False)
+            if category == "reports":
+                pdf_path = resolve_report_format_path(
+                    data,
+                    artifact.metadata,
+                    project_dir=project_repository.project_dir(artifact.project_id),
+                    format_name="pdf",
+                )
+                if pdf_path is not None:
+                    st.download_button(
+                        _tr("Download PDF"),
+                        pdf_path.read_bytes(),
+                        file_name=pdf_path.name,
+                        mime="application/pdf",
+                        key=f"{key_prefix}::pdf::{artifact.artifact_id}",
+                        width="stretch",
+                    )
         elif isinstance(data, str):
             if artifact.mime_type == "text/html":
                 st.components.v1.html(
@@ -538,6 +564,25 @@ def render_artifact_preview(
             st.write(data)
     except Exception as exc:
         st.warning(f"{_tr('Preview unavailable')}: {exc}")
+
+    if category == "reports":
+        render_report_pdf_controls(
+            payload=(
+                data
+                if isinstance(data, Mapping)
+                else {"html": data}
+                if isinstance(data, str)
+                else {}
+            ),
+            metadata=artifact.metadata,
+            project_dir=project_repository.project_dir(
+                artifact.project_id
+            ),
+            artifact_path=artifact.path,
+            key_prefix=(
+                f"{key_prefix}::report-pdf::{artifact.artifact_id}"
+            ),
+        )
 
     _download_payload(
         artifact=artifact,

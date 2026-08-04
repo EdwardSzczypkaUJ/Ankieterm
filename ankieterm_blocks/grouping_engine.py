@@ -8,11 +8,19 @@ assumes survey-, customer- or respondent-specific column names.
 from __future__ import annotations
 
 import math
+import os
+import warnings
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
 import numpy as np
 import pandas as pd
+
+from .grouping_quality import (
+    GROUPING_METRIC_CONTRACT_VERSION,
+    normalise_grouping_quality,
+)
 
 
 SUPPORTED_GROUPING_ALGORITHMS = (
@@ -233,6 +241,79 @@ def transform_grouping_encoder(frame: pd.DataFrame, model: Mapping[str, Any]) ->
     return PreparedGroupingData(joined, features, encoded_columns, dict(model))
 
 
+
+def grouping_native_thread_limit(
+    record_count: int,
+    config: Mapping[str, Any],
+) -> int:
+    """Resolve a small fit-only native thread limit for Windows/MKL safety.
+
+    The limit is intentionally local to estimator fitting.  No persistent
+    OMP/MKL environment variable is changed, so unrelated runtime operations
+    keep their normal thread settings.
+    """
+
+    raw = config.get("native_thread_limit", 2)
+    try:
+        requested = max(1, int(raw))
+    except (TypeError, ValueError):
+        requested = 2
+    try:
+        chunk_size = max(
+            1,
+            int(config.get("native_thread_chunk_size", 256) or 256),
+        )
+    except (TypeError, ValueError):
+        chunk_size = 256
+    try:
+        records = max(1, int(record_count))
+    except (TypeError, ValueError):
+        records = 1
+    active_chunks = max(1, math.ceil(records / chunk_size))
+    return max(1, min(requested, active_chunks))
+
+
+@contextmanager
+def grouping_native_thread_scope(
+    record_count: int,
+    config: Mapping[str, Any],
+):
+    """Limit BLAS/OpenMP threads only while a grouping estimator is fitting."""
+
+    limit = grouping_native_thread_limit(record_count, config)
+    try:
+        from threadpoolctl import threadpool_limits
+    except Exception:  # pragma: no cover - threadpoolctl is a runtime dependency
+        yield limit
+        return
+
+    # Scikit-learn may still emit the well-known Windows/MKL warning while it
+    # checks the pre-context runtime.  The exact warning is suppressed only in
+    # this already-mitigated fit scope; all unrelated warnings remain visible.
+    with warnings.catch_warnings():
+        warnings.filterwarnings(
+            "ignore",
+            message=r"KMeans is known to have a memory leak on Windows with MKL.*",
+            category=UserWarning,
+        )
+        with threadpool_limits(limits=limit):
+            yield limit
+
+
+def _fit_predict_limited(
+    estimator: Any,
+    matrix: np.ndarray,
+    config: Mapping[str, Any],
+) -> tuple[np.ndarray, dict[str, Any]]:
+    with grouping_native_thread_scope(len(matrix), config) as limit:
+        labels = estimator.fit_predict(matrix)
+    return np.asarray(labels), {
+        "native_thread_limit": int(limit),
+        "native_thread_scope": "fit_predict",
+        "native_thread_controller": "threadpoolctl",
+        "windows_mkl_mitigation": bool(os.name == "nt"),
+    }
+
 def _quality_score_for_selection(quality: Mapping[str, Any], metric: str) -> float | None:
     raw = quality.get(metric)
     if raw is None:
@@ -249,13 +330,16 @@ def evaluate_grouping(
     *,
     metrics: Sequence[str] | None = None,
     distance_metric: str = "euclidean",
+    engine: str = "",
+    algorithm: str = "",
 ) -> dict[str, Any]:
     configured = [str(value) for value in (metrics or SUPPORTED_EVALUATION_METRICS)]
     configured = list(
         dict.fromkeys(value for value in configured if value in SUPPORTED_EVALUATION_METRICS)
     )
-    # Always calculate the stable core set. Older saved configs often contained
-    # only silhouette, which made Calinski-Harabasz and Davies-Bouldin vanish.
+    # The stable core is always evaluated.  Older persisted configs often
+    # listed only silhouette; V15 keeps those projects compatible while
+    # publishing all three measures through one explicit contract.
     requested = list(SUPPORTED_EVALUATION_METRICS)
     labels = np.asarray(labels)
     noise_count = int(np.sum(labels == -1))
@@ -264,55 +348,68 @@ def evaluate_grouping(
     clean_labels = labels[mask]
     unique = sorted(set(int(value) for value in clean_labels.tolist()))
     quality: dict[str, Any] = {
+        "metric_contract_version": GROUPING_METRIC_CONTRACT_VERSION,
         "cluster_count": len(unique),
         "noise_count": noise_count,
         "evaluated_records": int(len(clean_matrix)),
         "distance_metric": _normalise_metric(distance_metric),
         "configured_metrics": list(configured),
         "requested_metrics": list(requested),
+        "engine": str(engine or ""),
+        "algorithm": str(algorithm or ""),
     }
     for metric in SUPPORTED_EVALUATION_METRICS:
         quality[metric] = None
+
     if len(unique) < 2 or len(clean_matrix) <= len(unique):
-        quality["evaluation_note"] = "At least two non-noise clusters and more records than clusters are required."
-        for metric in requested:
-            quality[metric] = None
-        return quality
+        quality["evaluation_note"] = (
+            "At least two non-noise clusters and more records than clusters are required."
+        )
+        return normalise_grouping_quality(quality, engine=engine, algorithm=algorithm)
+
     try:
-        from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score, silhouette_score
+        from sklearn.metrics import (
+            calinski_harabasz_score,
+            davies_bouldin_score,
+            silhouette_score,
+        )
     except Exception as exc:  # pragma: no cover - dependency error is reported at runtime
         quality["evaluation_note"] = f"scikit-learn metrics unavailable: {exc}"
-        for metric in requested:
-            quality[metric] = None
-        return quality
+        return normalise_grouping_quality(quality, engine=engine, algorithm=algorithm)
 
-    if "silhouette" in requested:
-        try:
-            quality["silhouette"] = float(
-                silhouette_score(clean_matrix, clean_labels, metric=_normalise_metric(distance_metric))
+    try:
+        quality["silhouette"] = float(
+            silhouette_score(
+                clean_matrix,
+                clean_labels,
+                metric=_normalise_metric(distance_metric),
             )
-        except Exception as exc:
-            quality["silhouette"] = None
-            quality["silhouette_error"] = str(exc)
-    if "calinski_harabasz" in requested:
-        try:
-            quality["calinski_harabasz"] = float(calinski_harabasz_score(clean_matrix, clean_labels))
-        except Exception as exc:
-            quality["calinski_harabasz"] = None
-            quality["calinski_harabasz_error"] = str(exc)
-    if "davies_bouldin" in requested:
-        try:
-            quality["davies_bouldin"] = float(davies_bouldin_score(clean_matrix, clean_labels))
-        except Exception as exc:
-            quality["davies_bouldin"] = None
-            quality["davies_bouldin_error"] = str(exc)
-    quality["calculated_metrics"] = [
-        metric for metric in requested if quality.get(metric) is not None
-    ]
-    return quality
+        )
+    except Exception as exc:
+        quality["silhouette_error"] = str(exc)
 
+    try:
+        quality["calinski_harabasz"] = float(
+            calinski_harabasz_score(clean_matrix, clean_labels)
+        )
+    except Exception as exc:
+        quality["calinski_harabasz_error"] = str(exc)
 
-def _fit_single_algorithm(matrix: np.ndarray, config: Mapping[str, Any], *, n_clusters: int | None = None) -> tuple[np.ndarray, dict[str, Any]]:
+    try:
+        quality["davies_bouldin"] = float(
+            davies_bouldin_score(clean_matrix, clean_labels)
+        )
+    except Exception as exc:
+        quality["davies_bouldin_error"] = str(exc)
+
+    return normalise_grouping_quality(quality, engine=engine, algorithm=algorithm)
+
+def _fit_single_algorithm(
+    matrix: np.ndarray,
+    config: Mapping[str, Any],
+    *,
+    n_clusters: int | None = None,
+) -> tuple[np.ndarray, dict[str, Any]]:
     algorithm = str(config.get("algorithm") or "kmeans").casefold()
     clusters = max(2, int(n_clusters if n_clusters is not None else config.get("n_clusters", 3)))
     seed = int(config.get("seed", 42))
@@ -332,13 +429,14 @@ def _fit_single_algorithm(matrix: np.ndarray, config: Mapping[str, Any], *, n_cl
             tol=max(float(config.get("tolerance", 1e-4)), 1e-12),
             random_state=seed,
         )
-        labels = estimator.fit_predict(matrix)
+        labels, thread_metadata = _fit_predict_limited(estimator, matrix, config)
         model = {
             "estimator": "kmeans",
             "centers": estimator.cluster_centers_.tolist(),
             "inertia": float(estimator.inertia_),
             "iterations": int(estimator.n_iter_),
             "predictable": True,
+            **thread_metadata,
         }
         return labels.astype(int), model
 
@@ -352,13 +450,14 @@ def _fit_single_algorithm(matrix: np.ndarray, config: Mapping[str, Any], *, n_cl
             batch_size=max(10, int(config.get("batch_size", 256))),
             random_state=seed,
         )
-        labels = estimator.fit_predict(matrix)
+        labels, thread_metadata = _fit_predict_limited(estimator, matrix, config)
         return labels.astype(int), {
             "estimator": "mini_batch_kmeans",
             "centers": estimator.cluster_centers_.tolist(),
             "inertia": float(estimator.inertia_),
             "iterations": int(estimator.n_iter_),
             "predictable": True,
+            **thread_metadata,
         }
 
     if algorithm == "agglomerative":
@@ -435,7 +534,14 @@ def fit_grouping_model(matrix: np.ndarray, config: Mapping[str, Any]) -> Groupin
         best_model: dict[str, Any] | None = None
         for candidate in range(low, high + 1):
             labels, model = _fit_single_algorithm(matrix, config, n_clusters=candidate)
-            quality = evaluate_grouping(matrix, labels, metrics=metrics, distance_metric=evaluation_metric)
+            quality = evaluate_grouping(
+                matrix,
+                labels,
+                metrics=metrics,
+                distance_metric=evaluation_metric,
+                engine=algorithm,
+                algorithm=algorithm,
+            )
             score = _quality_score_for_selection(quality, selection_metric)
             search_results.append({"n_clusters": candidate, "score": score, "quality": quality})
             if score is not None and (best_score is None or score > best_score):
@@ -444,13 +550,27 @@ def fit_grouping_model(matrix: np.ndarray, config: Mapping[str, Any]) -> Groupin
                 best_model = model
                 selected_clusters = candidate
         if best_labels is not None and best_model is not None:
-            quality = evaluate_grouping(matrix, best_labels, metrics=metrics, distance_metric=evaluation_metric)
+            quality = evaluate_grouping(
+                matrix,
+                best_labels,
+                metrics=metrics,
+                distance_metric=evaluation_metric,
+                engine=algorithm,
+                algorithm=algorithm,
+            )
             best_model["selected_n_clusters"] = selected_clusters
             best_model["selection_metric"] = selection_metric
             return GroupingFitResult(best_labels, best_model, quality, selected_clusters, search_results)
 
     labels, model = _fit_single_algorithm(matrix, config)
-    quality = evaluate_grouping(matrix, labels, metrics=metrics, distance_metric=evaluation_metric)
+    quality = evaluate_grouping(
+        matrix,
+        labels,
+        metrics=metrics,
+        distance_metric=evaluation_metric,
+        engine=algorithm,
+        algorithm=algorithm,
+    )
     if algorithm != "dbscan":
         selected_clusters = int(config.get("n_clusters", 3))
     return GroupingFitResult(labels, model, quality, selected_clusters, search_results)
@@ -484,6 +604,9 @@ __all__ = [
     "evaluate_grouping",
     "fit_grouping_encoder",
     "fit_grouping_model",
+    "grouping_native_thread_limit",
+    "grouping_native_thread_scope",
+    "normalise_grouping_quality",
     "predict_grouping_labels",
     "resolve_grouping_features",
     "transform_grouping_encoder",

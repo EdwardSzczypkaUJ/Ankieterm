@@ -1,0 +1,46 @@
+{
+  "graph_revision": 0,
+  "layout_version": 4,
+  "mode": "DESIGN",
+  "modified_at": "2026-07-30T18:52:14.612964+00:00",
+  "nodes": {
+    "chart": {
+      "collapsed": false,
+      "manual": true,
+      "x": 275.0,
+      "y": 874.0
+    },
+    "filter": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 620.0
+    },
+    "model": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 350.0
+    },
+    "report": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 1160.0
+    },
+    "src": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 80.0
+    }
+  },
+  "project_id": "project_filter_tree_analysis",
+  "simplified": false,
+  "view_revision": 3,
+  "viewport": {
+    "x": 299.25927734375,
+    "y": -217.10415649414062,
+    "zoom": 1.0
+  }
+}

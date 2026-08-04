@@ -4,7 +4,7 @@
   "catalog_id": "ankieterm_builtin_examples",
   "purpose": "Preinstalled reusable BlockLibrary and ready example ProjectGraph documents.",
   "definitions": 46,
-  "projects": 6,
+  "projects": 7,
   "portable_paths": true,
   "source_catalog": "examples/block_platform/catalog",
   "notes": [

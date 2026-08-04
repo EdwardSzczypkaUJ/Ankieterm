@@ -73,8 +73,12 @@
   ],
   "created_at": "2026-07-28T21:06:43.755672+00:00",
   "description": "Demonstracja opcjonalnego lazy import PyCaret z działającym fallbackiem.",
-  "execution_history": [],
-  "final_artifact_ids": [],
+  "execution_history": [
+    "run_ee6e10211015"
+  ],
+  "final_artifact_ids": [
+    "artifact_e25ea7435033"
+  ],
   "graph_revision": 0,
   "icon": "🧪",
   "instances": {
@@ -91,7 +95,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "py_group": {
@@ -107,7 +111,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "py_report": {
@@ -123,7 +127,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     },
     "py_source": {
@@ -139,7 +143,7 @@
       "notes": "",
       "public_output_ports": [],
       "resolved_version": 1,
-      "status": "PENDING",
+      "status": "READY",
       "version_mode": "PINNED"
     }
   },
@@ -152,7 +156,7 @@
     "ready_project": true,
     "sample": true
   },
-  "modified_at": "2026-07-28T21:06:43.755672+00:00",
+  "modified_at": "2026-07-31T13:44:03.220804+00:00",
   "name": "PyCaret z lekcji",
   "project_id": "project_pycaret_lesson",
   "public_outputs": {},
@@ -163,7 +167,7 @@
   "published_graph_revision": null,
   "release_label": "",
   "release_revision": 0,
-  "status": "DRAFT",
+  "status": "READY",
   "tags": [
     "gotowy",
     "pycaret",

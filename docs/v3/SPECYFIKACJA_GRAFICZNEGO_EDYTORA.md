@@ -1,4 +1,4 @@
-# Specyfikacja graficznego edytora projektu - 3.3.54
+# Specyfikacja graficznego edytora projektu - 3.3.55
 
 ## Źródło stanu
 

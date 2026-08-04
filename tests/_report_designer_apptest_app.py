@@ -1,6 +1,15 @@
 from __future__ import annotations
 
+import os
 import shutil
+
+# This fixture must be deterministic and offline.  Process-level values take
+# precedence over any developer .env discovered by SurveyAnalyticsStudio.
+os.environ["MML_PROVIDER"] = "disabled"
+os.environ["MML_MODEL"] = ""
+os.environ["MML_OPENAI_API_KEY"] = ""
+os.environ["OPENAI_API_KEY"] = ""
+os.environ["AI_API_KEY"] = ""
 from pathlib import Path
 
 import pandas as pd

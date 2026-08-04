@@ -11,6 +11,7 @@ from survey_studio.condition_tree import add_rule, empty_tree, tree_to_mask
 from survey_studio.domain import (
     ChartSpec,
     EvaluatorProfile,
+    NarrativePlan,
     ReportColumnContract,
     ReportSection,
     ReportSourceContract,
@@ -348,6 +349,29 @@ def test_saving_adapted_template_preserves_inherited_value_mapping_on_raw_domain
     ]
     assert captured.source_contract.value_mapping_name == "Kategorie bazowe"
     assert captured.source_contract.value_mappings_applied is True
+
+
+def test_ai_narrative_explicitly_attributes_the_selected_evaluator(monkeypatch) -> None:
+    service = AIService(
+        config=AIConfiguration(provider="openai", model="test-model", api_key="test-key")
+    )
+    profile = EvaluatorProfile(
+        owner_id="tester",
+        name="Komitet jakości",
+        role="Komitet jakości",
+    )
+    raw = NarrativePlan(evaluator_assessment="Dane wymagają ostrożnej interpretacji.")
+    monkeypatch.setattr(service, "_structured", lambda *args, **kwargs: raw)
+
+    generated = service.narrative(
+        report_goal="Ocena jakości",
+        context={"row_count": 4},
+        evaluator_profile=profile,
+    )
+
+    assert "Komitet jakości" in generated.evaluator_assessment
+    assert "Dane wymagają ostrożnej interpretacji" in generated.evaluator_assessment
+    assert raw.evaluator_assessment == "Dane wymagają ostrożnej interpretacji."
 
 
 def test_evaluator_profile_repository_and_tailored_local_narrative(tmp_path: Path) -> None:

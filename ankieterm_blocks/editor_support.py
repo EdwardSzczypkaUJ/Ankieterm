@@ -13,6 +13,8 @@ from typing import Any
 
 import pandas as pd
 
+from .config_merge import is_complete_atomic_override, merge_block_config
+from .arrow_display import prepare_arrow_safe_frame
 from .models import PortSpec
 
 
@@ -43,25 +45,19 @@ def unique_column_names(columns: Iterable[Any], *, separator: str = "__") -> lis
     return output
 
 
-def dataframe_for_display(frame: pd.DataFrame) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
-    """Create a shallow display copy with unique labels and an alias report.
+def dataframe_for_display(
+    frame: pd.DataFrame,
+) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
+    """Create a PyArrow-safe display copy without mutating business data.
 
-    The source dataframe is never mutated.  Returned aliases describe only the
-    columns that had to be renamed for Streamlit/PyArrow rendering.
+    Duplicate labels receive deterministic aliases. Heterogeneous object
+    columns are normalised only in the presentation copy, so Streamlit never
+    has to guess one Arrow type for values such as text, integers, bytes,
+    dictionaries and lists stored in the same column.
     """
 
-    original = [str(column) for column in frame.columns]
-    unique = unique_column_names(original)
-    aliases = [
-        {"position": index, "original": old, "display": new}
-        for index, (old, new) in enumerate(zip(original, unique, strict=True))
-        if old != new
-    ]
-    if not aliases:
-        return frame, []
-    rendered = frame.copy(deep=False)
-    rendered.columns = unique
-    return rendered, aliases
+    rendered, diagnostics = prepare_arrow_safe_frame(frame)
+    return rendered, list(diagnostics.get("column_aliases") or [])
 
 ARTIFACT_TYPES = [
     "dataset",
@@ -721,14 +717,7 @@ def value_mappings_from_rows(rows: Iterable[Mapping[str, Any]]) -> dict[str, dic
 
 
 def deep_merge(base: Mapping[str, Any] | None, override: Mapping[str, Any] | None) -> dict[str, Any]:
-    result = deepcopy(dict(base or {}))
-    for key, value in dict(override or {}).items():
-        if isinstance(value, Mapping) and isinstance(result.get(key), Mapping):
-            result[key] = deep_merge(result[key], value)
-        else:
-            result[key] = deepcopy(value)
-    return result
-
+    return merge_block_config(base, override)
 
 def deep_diff(base: Mapping[str, Any] | None, effective: Mapping[str, Any] | None) -> dict[str, Any]:
     """Return only values that differ from ``base``.
@@ -746,7 +735,10 @@ def deep_diff(base: Mapping[str, Any] | None, effective: Mapping[str, Any] | Non
             output[key] = deepcopy(value)
             continue
         base_value = left[key]
-        if isinstance(value, Mapping) and isinstance(base_value, Mapping):
+        if is_complete_atomic_override(str(key), value):
+            if value != base_value:
+                output[key] = deepcopy(value)
+        elif isinstance(value, Mapping) and isinstance(base_value, Mapping):
             nested = deep_diff(base_value, value)
             if nested:
                 output[key] = nested

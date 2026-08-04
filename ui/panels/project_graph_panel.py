@@ -93,6 +93,8 @@ except Exception:  # pragma: no cover - optional hardening fallback
         return value
 from ui.panels.base_panel import BasePanel
 from ui.panels.artifact_gallery import render_project_result_gallery
+from ui.grouping_quality import render_grouping_quality
+from ui.report_formats import resolve_report_format_path
 
 _STATUS_ICON = {
     "DRAFT": "○",
@@ -3697,6 +3699,12 @@ class ProjectGraphPanel(BasePanel):
         )
         try:
             value = self.codec.load(artifact)
+            render_grouping_quality(
+                value.data,
+                value.metadata,
+                artifact.metadata,
+                title=True,
+            )
             if isinstance(value.data, pd.DataFrame):
                 st.dataframe(value.data.head(100), width='stretch')
             elif isinstance(value.data, dict):
@@ -3727,6 +3735,22 @@ class ProjectGraphPanel(BasePanel):
                         mime="text/html",
                         key=self._k(f"{prefix}-report-html::{artifact.artifact_id}"),
                     )
+                if str(artifact.artifact_type).casefold() in {"report", "report_html"}:
+                    pdf_path = resolve_report_format_path(
+                        value.data,
+                        artifact.metadata,
+                        project_dir=self.projects.project_dir(artifact.project_id),
+                        format_name="pdf",
+                    )
+                    if pdf_path is not None:
+                        st.download_button(
+                            _tr("Download PDF"),
+                            pdf_path.read_bytes(),
+                            file_name=pdf_path.name,
+                            mime="application/pdf",
+                            key=self._k(f"{prefix}-report-pdf::{artifact.artifact_id}"),
+                            width="stretch",
+                        )
             elif isinstance(value.data, str):
                 if artifact.mime_type == "text/html":
                     st.components.v1.html(value.data, height=720, scrolling=True)

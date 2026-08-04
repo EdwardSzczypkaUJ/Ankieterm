@@ -13,20 +13,14 @@ from core.entity_i18n import (
 from core.i18n import _tr
 
 from .ai_assistance import MODE_LABELS, resolved_mode
+from .config_merge import merge_block_config
 from .graph import GraphExporter, GraphValidator, artifact_type_compatible
 from .models import Artifact, Connection, GraphViewState, ProjectExecution, ProjectGraph, VersionMode
 from .storage import ArtifactRepository, LibraryRepository, ProjectRepository
 
 
 def _deep_merge_config(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
-    output = dict(base)
-    for key, value in override.items():
-        if isinstance(value, dict) and isinstance(output.get(key), dict):
-            output[key] = _deep_merge_config(dict(output[key]), value)
-        else:
-            output[key] = value
-    return output
-
+    return merge_block_config(base, override)
 
 class GraphProjectionBuilder:
     def __init__(

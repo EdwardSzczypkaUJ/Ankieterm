@@ -45,6 +45,7 @@ from core.app_state import AppState
 from core.entity_i18n import definition_display_name, instance_display_name, project_display_name
 from core.i18n import _tr
 from ui.panels.base_panel import BasePanel
+from ui.report_formats import resolve_report_format_path
 
 CATEGORY_LABELS = {
     "data_sources": "Data sources",
@@ -1132,6 +1133,7 @@ class BlockLibraryPanel(BasePanel):
         test_config = deepcopy(draft.default_config)
         if draft.implementation == "data_source" and isinstance(primary, pd.DataFrame):
             test_config = {**test_config, "source_mode": "inline", "records": primary.where(pd.notna(primary), None).to_dict(orient="records")}
+        workspace_dir = self.paths.library / "definition_tests" / draft.definition_id
         with st.expander(_tr("Temporary friendly test override"), expanded=False):
             test_config = render_friendly_config_editor(
                 draft.implementation,
@@ -1139,7 +1141,7 @@ class BlockLibraryPanel(BasePanel):
                 key_prefix=self._k(f"test-config::{draft.definition_id}::v{draft.version}"),
                 frame=primary,
                 frames=frames,
-                workspace_dir=self.paths.library / "definition_tests" / draft.definition_id,
+                workspace_dir=workspace_dir,
             )
         if st.button(_tr("Run independent block test"), key=self._k(f"test-run::{draft.definition_id}"), type="primary"):
             try:
@@ -1172,6 +1174,21 @@ class BlockLibraryPanel(BasePanel):
                                         mime="text/html",
                                         key=self._k(f"test-html-download::{draft.definition_id}::{port}"),
                                     )
+                                    pdf_path = resolve_report_format_path(
+                                        value.data,
+                                        value.metadata,
+                                        project_dir=workspace_dir,
+                                        format_name="pdf",
+                                    )
+                                    if pdf_path is not None:
+                                        st.download_button(
+                                            _tr("Download PDF"),
+                                            pdf_path.read_bytes(),
+                                            file_name=pdf_path.name,
+                                            mime="application/pdf",
+                                            key=self._k(f"test-pdf-download::{draft.definition_id}::{port}"),
+                                            width="stretch",
+                                        )
                                 else:
                                     st.json(dict(value.data))
                             else:
