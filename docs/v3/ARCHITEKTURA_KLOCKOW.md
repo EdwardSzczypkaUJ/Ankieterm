@@ -1,4 +1,4 @@
-# Architektura niezależnych klocków - Ankieterm Block Platform 3.3.55
+# Architektura niezależnych klocków - Ankieterm Block Platform 3.3.56
 
 ## Reguła nadrzędna
 

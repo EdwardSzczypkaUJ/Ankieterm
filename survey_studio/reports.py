@@ -1,14 +1,19 @@
 from __future__ import annotations
 
+import base64
 import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
 import zipfile
 from dataclasses import dataclass
+from datetime import UTC, datetime
+from functools import cache
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -17,7 +22,13 @@ import pandas as pd
 from jinja2 import BaseLoader, Environment, select_autoescape
 
 from core.telemetry import operation, set_object_status
-from core.version import APP_AUTHOR, APP_AUTHOR_EMAIL, APP_NAME, APP_VERSION
+from core.version import (
+    APP_AUTHOR,
+    APP_AUTHOR_EMAIL,
+    APP_NAME,
+    APP_RELEASE_DATE,
+    APP_VERSION,
+)
 
 from .charts import REPORT_PALETTE, ChartService, style_plotly_traces
 from .domain import (
@@ -37,6 +48,135 @@ from .storage import AtomicJsonStore, WorkspacePaths, utc_now
 
 _KALEIDO_EXPORT_LOCK = threading.Lock()
 _KALEIDO_EXPORT_AVAILABLE: bool | None = None
+
+REPORTS_ROOT = Path(__file__).resolve().parents[1]
+REPORT_MONOGRAM_FILENAME = "ankieterm_monogram.png"
+REPORT_MONOGRAM_PATH = (
+    REPORTS_ROOT / "assets" / "branding" / REPORT_MONOGRAM_FILENAME
+)
+
+
+@cache
+def _report_monogram_data_uri() -> str:
+    try:
+        raw = REPORT_MONOGRAM_PATH.read_bytes()
+    except OSError:
+        return ""
+    return "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+
+
+def _copy_report_monogram(report_dir: Path) -> Path | None:
+    if not REPORT_MONOGRAM_PATH.is_file():
+        return None
+    target = report_dir / "images" / REPORT_MONOGRAM_FILENAME
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(REPORT_MONOGRAM_PATH, target)
+    return target
+
+
+def _display_datetime(value: Any) -> str:
+    """Return a human-friendly report timestamp without the ISO ``T``."""
+
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+
+    normalized = raw[:-1] + "+00:00" if raw.endswith("Z") else raw
+    try:
+        parsed = datetime.fromisoformat(normalized)
+    except ValueError:
+        return re.sub(r"(?<=\d)T(?=\d)", " ", raw).removesuffix("Z")
+
+    if parsed.tzinfo is not None:
+        parsed = parsed.astimezone(UTC)
+    return parsed.strftime("%Y-%m-%d %H:%M:%S")
+
+
+_ISO_T_TIMESTAMP_RE = re.compile(
+    r"(?<!\d)"
+    r"(?P<date>\d{4}-\d{2}-\d{2})"
+    r"[Tt]"
+    r"(?P<time>\d{2}:\d{2}:\d{2})"
+    r"(?:\.\d+)?"
+    r"(?:Z|[+-]\d{2}:?\d{2})?"
+    r"(?!\d)"
+)
+_HIDDEN_TIMESTAMP_TAGS = frozenset(
+    {"script", "style", "template", "noscript"}
+)
+
+
+def _humanize_iso_timestamp_match(match: re.Match[str]) -> str:
+    return f"{match.group('date')} {match.group('time')}"
+
+
+class _VisibleTimestampRewriter(HTMLParser):
+    """Rewrite visible ISO timestamps without touching JS/CSS payloads."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.parts: list[str] = []
+        self.visible_matches: list[str] = []
+        self._hidden_depth = 0
+
+    def handle_starttag(
+        self,
+        tag: str,
+        attrs: list[tuple[str, str | None]],
+    ) -> None:
+        self.parts.append(self.get_starttag_text())
+        if tag.casefold() in _HIDDEN_TIMESTAMP_TAGS:
+            self._hidden_depth += 1
+
+    def handle_startendtag(
+        self,
+        tag: str,
+        attrs: list[tuple[str, str | None]],
+    ) -> None:
+        self.parts.append(self.get_starttag_text())
+
+    def handle_endtag(self, tag: str) -> None:
+        self.parts.append(f"</{tag}>")
+        if tag.casefold() in _HIDDEN_TIMESTAMP_TAGS and self._hidden_depth:
+            self._hidden_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._hidden_depth:
+            self.parts.append(data)
+            return
+        self.visible_matches.extend(
+            match.group(0) for match in _ISO_T_TIMESTAMP_RE.finditer(data)
+        )
+        self.parts.append(
+            _ISO_T_TIMESTAMP_RE.sub(_humanize_iso_timestamp_match, data)
+        )
+
+    def handle_entityref(self, name: str) -> None:
+        self.parts.append(f"&{name};")
+
+    def handle_charref(self, name: str) -> None:
+        self.parts.append(f"&#{name};")
+
+    def handle_comment(self, data: str) -> None:
+        self.parts.append(f"<!--{data}-->")
+
+    def handle_decl(self, decl: str) -> None:
+        self.parts.append(f"<!{decl}>")
+
+    def handle_pi(self, data: str) -> None:
+        self.parts.append(f"<?{data}>")
+
+    def unknown_decl(self, data: str) -> None:
+        self.parts.append(f"<![{data}]>")
+
+
+def _humanize_visible_html_timestamps(
+    source: str,
+) -> tuple[str, tuple[str, ...]]:
+    parser = _VisibleTimestampRewriter()
+    parser.feed(source)
+    parser.close()
+    return "".join(parser.parts), tuple(parser.visible_matches)
 
 
 @dataclass(slots=True)
@@ -80,9 +220,26 @@ _HTML_TEMPLATE = r"""<!doctype html>
 * { box-sizing:border-box; }
 body { margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; color:var(--ink); background:linear-gradient(145deg,#eef4fb 0%,#f8fafc 52%,#eefbf8 100%); line-height:1.55; }
 .report { max-width:1180px; margin:32px auto; background:var(--paper); padding:52px 64px 72px; box-shadow:0 12px 42px rgba(20,35,55,.12); border-radius:18px; overflow:hidden; }
-.cover { position:relative; margin:-52px -64px 36px; padding:48px 64px 34px; color:#fff; background:linear-gradient(120deg,#1d4ed8 0%,#2563eb 38%,#0d9488 100%); }
-.cover::after { content:""; position:absolute; right:-70px; top:-95px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.13); }
-.cover .muted,.cover .meta { color:rgba(255,255,255,.84); }
+.cover { position:relative; overflow:hidden; margin:-52px -64px 36px; padding:48px 64px 42px; color:#fff; background:linear-gradient(110deg,#1d4ed8 0%,#2563eb 45%,#0d9488 100%); }
+.cover::before { content:""; position:absolute; right:18px; top:8px; width:230px; height:150px; opacity:.20; background-image:radial-gradient(rgba(255,255,255,.58) 1.2px,transparent 1.2px); background-size:16px 16px; }
+.cover::after { content:""; position:absolute; right:-108px; top:-125px; width:410px; height:410px; border-radius:50%; background:rgba(104,225,227,.18); }
+.cover-title { position:relative; z-index:2; }
+.cover-title h1 { max-width:none; font-size:3.05rem; letter-spacing:-.03em; margin:.35rem 0 0; }
+.cover-grid { position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:52px; align-items:center; margin-top:34px; }
+.cover-grid.no-brand { grid-template-columns:1fr; }
+.cover-text { min-width:0; }
+.cover-description { position:relative; z-index:2; max-width:none; margin:30px 0 0; font-size:1.22rem; line-height:1.55; color:rgba(255,255,255,.92); }
+.cover-rule { width:150px; height:4px; margin:0 0 24px; border-radius:999px; background:linear-gradient(90deg,#2f8cff,#45d0d9); }
+.cover-brand { position:relative; z-index:3; width:340px; height:340px; display:flex; align-items:center; justify-content:center; padding:0; margin:0 auto; background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible; }
+.cover-brand::before { content:""; position:absolute; inset:-18px; border-radius:50%; background:radial-gradient(circle at center,rgba(126,238,240,.10) 0%,rgba(126,238,240,.18) 56%,rgba(126,238,240,0) 78%); }
+.cover-brand img { position:relative; display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:contain; padding:0; margin:0; background:transparent; border:0; border-radius:0; box-shadow:none; filter:drop-shadow(0 12px 18px rgba(4,16,42,.30)); }
+.cover .muted,.cover .meta { color:rgba(255,255,255,.88); }
+.cover .meta strong { color:#fff; }
+/* ankieterm-stacked-cover-metadata-v2 */
+.cover-metadata { display:grid; grid-template-columns:1fr; gap:7px; color:rgba(255,255,255,.90); font-size:.90rem; line-height:1.32; }
+.cover-metadata-row { display:grid; grid-template-columns:126px minmax(0,1fr); gap:10px; align-items:baseline; }
+.cover-metadata-label { color:#fff; font-weight:700; white-space:nowrap; }
+.cover-metadata-value { min-width:0; overflow-wrap:anywhere; }
 h1 { font-size:2.35rem; margin:.2rem 0 .5rem; line-height:1.16; }
 h2 { margin-top:2.1rem; padding-bottom:.42rem; border-bottom:2px solid #dce8fb; color:#173b76; }
 h3 { margin-top:1.4rem; }
@@ -214,17 +371,41 @@ body.theme-one_page table { margin:8px 0 12px; font-size:.75rem; }
 body.theme-one_page th,body.theme-one_page td { padding:4px 5px; }
 body.theme-one_page .callout,body.theme-one_page .interpretation,body.theme-one_page .evaluator,body.theme-one_page .risk { padding:9px 11px; margin:8px 0; }
 body.theme-one_page footer { margin-top:18px; }
+body.theme-one_page .cover-title h1 { font-size:1.85rem; }
+body.theme-one_page .cover-grid { grid-template-columns:minmax(0,1fr) 150px; gap:22px; margin-top:16px; }
+body.theme-one_page .cover-description { margin-top:14px; font-size:.9rem; }
+body.theme-one_page .cover-rule { width:92px; height:3px; margin:0 0 12px; }
+body.theme-one_page .cover-brand { width:142px; height:142px; }
 
-@media print { * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; } body { background:#fff; } .report { margin:0; max-width:none; box-shadow:none; border-radius:0; padding:24mm 18mm; } .cover { margin:-24mm -18mm 12mm; padding:18mm; } th { position:static; } .interactive-chart { display:none; } .static-chart { display:block; } }
-@media (max-width:720px) { .report { margin:0; padding:28px 20px; } h1 { font-size:1.8rem; } }
+@media print { * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; } body { background:#fff; } .report { margin:0; max-width:none; box-shadow:none; border-radius:0; padding:24mm 18mm; } .cover { margin:-24mm -18mm 12mm; padding:18mm; } .cover-title h1 { font-size:2.55rem; } .cover-description { margin-top:7mm; font-size:1rem; } .cover-grid { grid-template-columns:minmax(0,1fr) 62mm; gap:7mm; margin-top:7mm; } .cover-rule { margin-top:0; } .cover-brand { width:58mm; height:58mm; } th { position:static; } .interactive-chart { display:none; } .static-chart { display:block; } }
+@media (max-width:720px) { .report { margin:0; padding:28px 20px; } h1 { font-size:1.8rem; } .cover-title h1 { font-size:2.15rem; } .cover-description { margin-top:22px; } .cover-grid { grid-template-columns:1fr; gap:24px; margin-top:28px; } .cover-brand { width:240px; height:240px; } .cover-metadata-row { grid-template-columns:1fr; gap:1px; } .cover-metadata-label { white-space:normal; } }
 </style>
 </head>
 <body class="theme-{{ theme }}"><main class="report">
-<header class="cover">
-  <div class="muted">{{ software_name|upper }} · v{{ software_version }}</div>
-  <h1>{{ title }}</h1>
-  {% if description %}<p class="editable-text">{{ description }}</p>{% endif %}
-  <div class="meta">Wygenerowano: {{ generated_at }} · Zbiór: {{ dataset_label }} · Autor: {{ author }}</div>
+<header class="cover" data-report-cover-layout="full-width-description-metadata-brand">
+  <div class="cover-title">
+    <div class="muted">{{ software_name|upper }}</div>
+    <h1>{{ title }}</h1>
+  </div>
+  {% if description %}<p class="editable-text cover-description" data-report-cover-section="description">{{ description }}</p>{% endif %}
+  <div class="cover-grid{% if not branding_monogram_data_uri %} no-brand{% endif %}" data-report-cover-section="metadata-brand">
+    <div class="cover-text">
+      <div class="cover-rule" aria-hidden="true"></div>
+      <div class="cover-metadata" data-report-metadata="stacked" data-report-author-source="software">
+        <div class="cover-metadata-row" data-report-meta="release-number"><span class="cover-metadata-label">Numer wydania:</span><span class="cover-metadata-value">{{ release_number }}</span></div>
+        <div class="cover-metadata-row" data-report-meta="release-date"><span class="cover-metadata-label">Data wydania:</span><span class="cover-metadata-value">{{ release_date }}</span></div>
+        <div class="cover-metadata-row" data-report-meta="author"><span class="cover-metadata-label">Autor:</span><span class="cover-metadata-value">{{ software_author }}</span></div>
+        <div class="cover-metadata-row" data-report-meta="contact"><span class="cover-metadata-label">Kontakt:</span><span class="cover-metadata-value">{{ software_author_email }}</span></div>
+        <div class="cover-metadata-row" data-report-meta="generated-at"><span class="cover-metadata-label">Wygenerowano:</span><span class="cover-metadata-value">{{ generated_at_display }}</span></div>
+        <div class="cover-metadata-row" data-report-meta="dataset"><span class="cover-metadata-label">Zbiór:</span><span class="cover-metadata-value">{{ dataset_label }}</span></div>
+      </div>
+    </div>
+    {% if branding_monogram_data_uri %}
+    <div class="cover-brand" data-branding-asset="ankieterm_monogram">
+      <img src="{{ branding_monogram_data_uri }}" alt="{{ software_name }} monogram">
+    </div>
+    {% endif %}
+  </div>
 </header>
 
 {% for item in layout_items %}
@@ -876,8 +1057,11 @@ class ReportBuilder:
         report_dir = self.paths.reports / report_id
         report_dir.mkdir(parents=True, exist_ok=False)
 
-        chart_entries: list[dict[str, Any]] = []
         images_dir = report_dir / "images"
+        images_dir.mkdir(parents=True, exist_ok=True)
+        branding_monogram_path = _copy_report_monogram(report_dir)
+
+        chart_entries: list[dict[str, Any]] = []
         plotly_js_included = False
         for index, chart_spec in enumerate(spec.chart_specs):
             try:
@@ -919,20 +1103,33 @@ class ReportBuilder:
             )
             plotly_js_included = True
 
+        generated_at = utc_now()
         context = {
             "report_id": report_id,
             "title": spec.title,
             "description": spec.description,
             "language": template.language,
             "theme": normalize_report_theme(template.theme),
-            "generated_at": utc_now(),
+            "generated_at": generated_at,
+            "generated_at_display": _display_datetime(generated_at),
             "dataset_id": spec.dataset_id,
             "dataset_label": spec.dataset_label or spec.dataset_id,
-            "author": author.display_name,
+            "author": str(author.display_name or APP_AUTHOR).strip() or APP_AUTHOR,
             "software_name": APP_NAME,
             "software_version": APP_VERSION,
+            "release_number": f"v{APP_VERSION}",
+            "release_date": APP_RELEASE_DATE,
             "software_author": APP_AUTHOR,
             "software_author_email": APP_AUTHOR_EMAIL,
+            "branding_monogram_data_uri": _report_monogram_data_uri(),
+            "branding_monogram_path": (
+                str(branding_monogram_path) if branding_monogram_path else ""
+            ),
+            "branding_monogram_relative": (
+                branding_monogram_path.relative_to(report_dir).as_posix()
+                if branding_monogram_path
+                else ""
+            ),
             "filter_description": spec.filter_description,
             "overview": profile.get("overview", {}),
             "columns": profile.get("columns", []),
@@ -958,6 +1155,7 @@ class ReportBuilder:
         }
         html_path = report_dir / "report.html"
         rendered_html = self.environment.from_string(_HTML_TEMPLATE).render(**context)
+        rendered_html, _ = _humanize_visible_html_timestamps(rendered_html)
         html_path.write_text(rendered_html, encoding="utf-8")
 
         markdown_path = report_dir / "report.md"
@@ -970,14 +1168,34 @@ class ReportBuilder:
         manifest_payload = {
             "report_id": report_id,
             "created_at": context["generated_at"],
+            "created_at_display": context["generated_at_display"],
             "spec": spec.model_dump(mode="json"),
             "template": template.model_dump(mode="json"),
             "author": author.model_dump(mode="json"),
             "software": {
                 "name": APP_NAME,
                 "version": APP_VERSION,
+                "release_date": APP_RELEASE_DATE,
                 "author": APP_AUTHOR,
                 "author_email": APP_AUTHOR_EMAIL,
+            },
+            "cover_metadata": {
+                "layout": "full_width_description_stacked_metadata_brand",
+                "release_number": context["release_number"],
+                "release_date": context["release_date"],
+                "author": context["software_author"],
+                "contact": context["software_author_email"],
+                "generated_at_display": context["generated_at_display"],
+                "dataset_label": context["dataset_label"],
+            },
+            "branding": {
+                "monogram": {
+                    "asset": "assets/branding/ankieterm_monogram.png",
+                    "report_copy": context["branding_monogram_relative"] or None,
+                    "embedded_in_html": bool(
+                        context["branding_monogram_data_uri"]
+                    ),
+                }
             },
             "profile_summary": profile.get("overview", {}),
             "narrative_provenance": {
@@ -1001,6 +1219,7 @@ class ReportBuilder:
                 "xlsx": xlsx_path.name if xlsx_path else None,
                 "pdf": pdf_path.name if pdf_path else None,
                 "chart_images": [entry["image"] for entry in chart_entries if entry.get("image")],
+                "branding_monogram": context["branding_monogram_relative"] or None,
             },
         }
         manifest_path = report_dir / "manifest.json"
@@ -1054,11 +1273,12 @@ class ReportBuilder:
             "",
             context.get("description") or "",
             "",
+            f"**Numer wydania:** {context['release_number']}  ",
+            f"**Data wydania:** {context['release_date']}  ",
+            f"**Autor:** {context['software_author']}  ",
+            f"**Kontakt:** {context['software_author_email']}  ",
+            f"**Wygenerowano:** {context['generated_at_display']}  ",
             f"**Zbiór:** {context['dataset_label']}  ",
-            f"**Wygenerowano:** {context['generated_at']}  ",
-            f"**Autor raportu:** {context['author']}",
-            f"**Oprogramowanie:** {context['software_name']} v{context['software_version']}",
-            f"**Autor oprogramowania:** {context['software_author']} <{context['software_author_email']}>",
             "",
         ]
 
@@ -1238,6 +1458,13 @@ class ReportBuilder:
             if style_name in styles:
                 styles[style_name].font.name = theme_definition.docx_font
 
+        branding_monogram_raw = str(
+            context.get("branding_monogram_path") or ""
+        ).strip()
+        branding_monogram_path = (
+            Path(branding_monogram_raw) if branding_monogram_raw else None
+        )
+
         title_paragraph = document.add_heading(context["title"], level=0)
         title_paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
         try:
@@ -1246,13 +1473,34 @@ class ReportBuilder:
                 run.font.color.rgb = accent_rgb
         except Exception:
             pass
-        document.add_paragraph(context.get("description") or "")
-        document.add_paragraph(
-            f"Zbiór: {context['dataset_label']} | Autor raportu: {context['author']} | {context['generated_at']}"
+
+        description_paragraph = document.add_paragraph(
+            context.get("description") or ""
         )
-        document.add_paragraph(
-            f"Oprogramowanie: {APP_NAME} v{APP_VERSION} | Autor oprogramowania: {APP_AUTHOR} | {APP_AUTHOR_EMAIL}"
+        description_paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+
+        cover_table = document.add_table(rows=1, cols=2)
+        cover_table.autofit = False
+        left_cell, right_cell = cover_table.rows[0].cells
+        left_cell.width = Inches(4.20)
+        right_cell.width = Inches(2.30)
+
+        left_cell.paragraphs[0].add_run(
+            f"Numer wydania: {context['release_number']}"
         )
+        left_cell.add_paragraph(f"Data wydania: {context['release_date']}")
+        left_cell.add_paragraph(f"Autor: {context['software_author']}")
+        left_cell.add_paragraph(f"Kontakt: {context['software_author_email']}")
+        left_cell.add_paragraph(f"Wygenerowano: {context['generated_at_display']}")
+        left_cell.add_paragraph(f"Zbiór: {context['dataset_label']}")
+
+        if branding_monogram_path and branding_monogram_path.is_file():
+            brand_paragraph = right_cell.paragraphs[0]
+            brand_paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            brand_paragraph.add_run().add_picture(
+                str(branding_monogram_path),
+                width=Inches(2.20),
+            )
 
         content = context["content"]
         overview = context["overview"]
@@ -1518,6 +1766,23 @@ class ReportBuilder:
             alignment=TA_LEFT,
             spaceAfter=6 * mm,
         )
+        cover_body_style = ParagraphStyle(
+            "SurveyCoverBody",
+            parent=styles["BodyText"],
+            fontName=regular_font,
+            fontSize=10,
+            leading=14,
+            textColor=colors.white,
+            spaceAfter=2.2 * mm,
+        )
+        cover_meta_style = ParagraphStyle(
+            "SurveyCoverMeta",
+            parent=cover_body_style,
+            fontSize=8.2,
+            leading=11,
+            textColor=colors.HexColor("#EAF2FF"),
+            spaceAfter=1.2 * mm,
+        )
         h2_style = ParagraphStyle(
             "SurveyH2",
             parent=styles["Heading2"],
@@ -1621,6 +1886,28 @@ class ReportBuilder:
             except Exception:
                 return []
 
+        def report_brand_image() -> Any | None:
+            image_path = report_dir / "images" / REPORT_MONOGRAM_FILENAME
+            if not image_path.is_file():
+                return None
+            try:
+                width, height = ImageReader(str(image_path)).getSize()
+                max_side = 55 * mm
+                scale = min(
+                    max_side / max(width, 1),
+                    max_side / max(height, 1),
+                    1.0,
+                )
+                image = Image(
+                    str(image_path),
+                    width=width * scale,
+                    height=height * scale,
+                )
+                image.hAlign = "RIGHT"
+                return image
+            except Exception:
+                return None
+
         def markdown_table(block: list[str]) -> Table | None:
             rows: list[list[str]] = []
             for line_value in block:
@@ -1685,27 +1972,81 @@ class ReportBuilder:
                 continue
             if stripped.startswith("# "):
                 title = stripped[2:].strip()
+                cover_description_lines: list[Any] = []
+                cover_metadata_lines: list[Any] = []
+                lookahead = index + 1
+                while lookahead < len(lines):
+                    candidate = lines[lookahead].strip()
+                    if candidate.startswith("## "):
+                        break
+                    if candidate and candidate != "---":
+                        target = (
+                            cover_metadata_lines
+                            if candidate.startswith("**")
+                            else cover_description_lines
+                        )
+                        style = (
+                            cover_meta_style
+                            if candidate.startswith("**")
+                            else cover_body_style
+                        )
+                        target.append(
+                            Paragraph(inline_markup(candidate), style)
+                        )
+                    lookahead += 1
+
+                brand_image = report_brand_image()
+                description_cell = cover_description_lines or [
+                    Spacer(1, 1 * mm)
+                ]
+                metadata_cell = cover_metadata_lines or [Spacer(1, 1 * mm)]
+                if brand_image is None:
+                    cover_data = [
+                        [Paragraph(inline_markup(title), title_style)],
+                        [description_cell],
+                        [metadata_cell],
+                    ]
+                    cover_widths = [174 * mm]
+                else:
+                    cover_data = [
+                        [Paragraph(inline_markup(title), title_style), ""],
+                        [description_cell, ""],
+                        [metadata_cell, brand_image],
+                    ]
+                    cover_widths = [116 * mm, 58 * mm]
                 cover = Table(
-                    [[Paragraph(inline_markup(title), title_style)]],
-                    colWidths=[174 * mm],
+                    cover_data,
+                    colWidths=cover_widths,
                     hAlign="LEFT",
                 )
-                cover.setStyle(
-                    TableStyle(
+                cover_style = [
+                    ("BACKGROUND", (0, 0), (-1, -1), accent),
+                    ("BOX", (0, 0), (-1, -1), 0, accent),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 10 * mm),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 8 * mm),
+                    ("TOPPADDING", (0, 0), (-1, -1), 7 * mm),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6 * mm),
+                ]
+                if brand_image is not None:
+                    cover_style.extend(
                         [
-                            ("BACKGROUND", (0, 0), (-1, -1), accent),
-                            ("BOX", (0, 0), (-1, -1), 0, accent),
-                            ("LEFTPADDING", (0, 0), (-1, -1), 12 * mm),
-                            ("RIGHTPADDING", (0, 0), (-1, -1), 12 * mm),
-                            ("TOPPADDING", (0, 0), (-1, -1), 12 * mm),
-                            ("BOTTOMPADDING", (0, 0), (-1, -1), 10 * mm),
+                            ("SPAN", (0, 0), (1, 0)),
+                            ("SPAN", (0, 1), (1, 1)),
+                            ("LEFTPADDING", (1, 2), (1, 2), 1 * mm),
+                            ("RIGHTPADDING", (1, 2), (1, 2), 1 * mm),
+                            ("TOPPADDING", (1, 2), (1, 2), 1 * mm),
+                            ("BOTTOMPADDING", (1, 2), (1, 2), 1 * mm),
+                            ("ALIGN", (1, 2), (1, 2), "CENTER"),
                         ]
                     )
-                )
+                cover.setStyle(TableStyle(cover_style))
                 if not first_title:
                     story.append(PageBreak())
                 story.extend([cover, Spacer(1, 5 * mm)])
                 first_title = False
+                index = lookahead
+                continue
             elif stripped.startswith("## "):
                 story.extend(
                     [

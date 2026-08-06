@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ankieterm-block-platform"
-version = "3.3.55"
+version = "3.3.56"
 description = "Generic Streamlit platform for reusable versioned blocks, typed ProjectGraphs, data workflows, forms, AI assistance, visualisations and evidence-based reports."
 readme = "README.md"
 requires-python = ">=3.11"

@@ -4,7 +4,13 @@ import json
 from pathlib import Path
 
 from core import event_bus, status
-from core.version import APP_AUTHOR, APP_AUTHOR_EMAIL, APP_NAME, APP_VERSION
+from core.version import (
+    APP_AUTHOR,
+    APP_AUTHOR_EMAIL,
+    APP_NAME,
+    APP_RELEASE_DATE,
+    APP_VERSION,
+)
 from survey_studio.report_examples import (
     generate_sample_reports,
     install_sample_report_pack,
@@ -135,6 +141,7 @@ def test_generate_ready_sample_report_uses_normal_report_engine_and_telemetry(tm
     assert manifest["software"] == {
         "name": APP_NAME,
         "version": APP_VERSION,
+        "release_date": APP_RELEASE_DATE,
         "author": APP_AUTHOR,
         "author_email": APP_AUTHOR_EMAIL,
     }

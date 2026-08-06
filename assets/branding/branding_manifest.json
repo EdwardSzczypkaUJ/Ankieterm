@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "target_version": "3.3.56",
+  "created_at": "2026-08-04T21:03:47.909222+00:00",
+  "branding_policy": {
+    "full_illustration_usage": [
+      "UI About panel",
+      "one selected documentation location"
+    ],
+    "monogram_usage": [
+      "HTML reports",
+      "PDF reports",
+      "documentation"
+    ],
+    "micro_variant_in_scope": false,
+    "favicon_change_in_scope": false,
+    "report_cover_layout": "full-width title followed by metadata/monogram two-column row"
+  },
+  "assets": [
+    {
+      "id": "about_hero",
+      "path": "assets/branding/ankieterm_about_hero.jpg",
+      "sha256": "aeeb9318014051daf01a355f17fc7294ed08ccdcfc37fd8ef08325783804620b",
+      "bytes": 462502,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "format": "JPEG",
+      "transparent": false,
+      "source": "User-supplied full illustration",
+      "recommended_usage": {
+        "ui_max_width_px": 720,
+        "documentation_max_width_px": 760
+      }
+    },
+    {
+      "id": "report_monogram",
+      "path": "assets/branding/ankieterm_monogram.png",
+      "sha256": "0e2a28eef109b8c41cea0f0ad1e073e04f27e1512acb503b825efdefc09442d0",
+      "bytes": 820751,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "format": "PNG",
+      "transparent": true,
+      "source": "Selected middle monogram generated in this conversation",
+      "recommended_usage": {
+        "html_cover_width_px": 250,
+        "html_one_page_width_px": 108,
+        "pdf_cover_width_mm": 40,
+        "documentation_width_px": 120,
+        "background": "transparent outside; black linework with white interior fill",
+        "container": "no white tile, no border, subtle drop shadow only"
+      }
+    }
+  ]
+}

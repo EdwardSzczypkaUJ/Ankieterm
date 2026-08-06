@@ -1,4 +1,4 @@
-# Dokumentacja architektury Ankieterm Block Platform 3.3.55
+# Dokumentacja architektury Ankieterm Block Platform 3.3.56
 
 > **Autor:** Edward Szczypka  
 > **Kontakt:** edward@szczypka.guru
@@ -18,9 +18,15 @@ Wszystkie dokumenty opisują jeden model systemu: reusable definitions w Bibliot
 - [Projekt klasteryzacji](PRZEWODNIK_PROJEKT_KLASTERYZACJA.md)
 - [Galeria 19 przykładowych raportów PDF](../examples/sample_reports/README.md)
 
-Bieżące informacje o wydaniu, tutorial, kontrola integralności i dokumentacja administratora znajdują się w katalogu głównym paczki 3.3.55.
+Bieżące informacje o wydaniu, tutorial, kontrola integralności i dokumentacja administratora znajdują się w katalogu głównym paczki 3.3.56.
 
 ---
 
 **Autor oprogramowania i dokumentacji:** Edward Szczypka  
 **Kontakt:** edward@szczypka.guru
+
+## Raporty ProjectGraph z OpenAI - 3.3.56
+
+- [11 raportów HTML/PDF](../examples/projectgraph_ai_reports_3.3.56/README.md)
+- Autor: Edward Szczypka
+- Kontakt: edward@szczypka.guru

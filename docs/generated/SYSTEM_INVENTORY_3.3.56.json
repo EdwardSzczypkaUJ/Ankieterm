@@ -1,0 +1,545 @@
+{
+  "application": {
+    "name": "Ankieterm Block Platform",
+    "version": "3.3.56",
+    "release_date": "2026-08-05",
+    "author": "Edward Szczypka",
+    "author_email": "edward@szczypka.guru"
+  },
+  "menu": [
+    {
+      "key": "about",
+      "label": "About"
+    },
+    {
+      "key": "block-library",
+      "label": "Block library",
+      "children": [
+        {
+          "key": "blocks.data_sources",
+          "label": "Data sources"
+        },
+        {
+          "key": "blocks.data_models",
+          "label": "Data models and schemas"
+        },
+        {
+          "key": "blocks.column_mappings",
+          "label": "Column mappings"
+        },
+        {
+          "key": "blocks.value_mappings",
+          "label": "Value mappings"
+        },
+        {
+          "key": "blocks.transformations",
+          "label": "Data transformations"
+        },
+        {
+          "key": "blocks.filters",
+          "label": "Filters"
+        },
+        {
+          "key": "blocks.aggregations",
+          "label": "Aggregations"
+        },
+        {
+          "key": "blocks.joins",
+          "label": "Data joins"
+        },
+        {
+          "key": "blocks.form_schemas",
+          "label": "Form schemas"
+        },
+        {
+          "key": "blocks.form_rules",
+          "label": "Validation and logic rules"
+        },
+        {
+          "key": "blocks.form_publishers",
+          "label": "Form publishers"
+        },
+        {
+          "key": "blocks.response_collectors",
+          "label": "Response collectors"
+        },
+        {
+          "key": "blocks.result_stores",
+          "label": "Result stores"
+        },
+        {
+          "key": "blocks.assessments",
+          "label": "Preliminary assessments"
+        },
+        {
+          "key": "blocks.grouping",
+          "label": "Grouping configurations"
+        },
+        {
+          "key": "blocks.matching",
+          "label": "Matching configurations"
+        },
+        {
+          "key": "blocks.charts",
+          "label": "Chart templates"
+        },
+        {
+          "key": "blocks.reports",
+          "label": "Report templates"
+        },
+        {
+          "key": "blocks.exports",
+          "label": "Exports"
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "label": "Projects",
+      "children": [
+        {
+          "key": "projects.workspace",
+          "label": "Project workspace"
+        },
+        {
+          "key": "projects.map",
+          "label": "Project map"
+        }
+      ]
+    },
+    {
+      "key": "tests",
+      "label": "Tests",
+      "children": [
+        {
+          "key": "test-status",
+          "label": "Statuses"
+        },
+        {
+          "key": "test-events",
+          "label": "Events"
+        },
+        {
+          "key": "test-shared",
+          "label": "Shared Variables"
+        },
+        {
+          "key": "playground",
+          "label": "Playground"
+        }
+      ]
+    },
+    {
+      "key": "setup",
+      "label": "Configuration",
+      "children": [
+        {
+          "key": "packages",
+          "label": "Packages / Setup"
+        },
+        {
+          "key": "settings-mml",
+          "label": "MML defaults (.env)"
+        },
+        {
+          "key": "system-integrity",
+          "label": "System integrity and documentation"
+        }
+      ]
+    }
+  ],
+  "analysis_steps": [
+    {
+      "key": "analysis_home",
+      "label": "Ankiety i odpowiedzi / ekran analizy"
+    },
+    {
+      "key": "sources",
+      "label": "Sources"
+    },
+    {
+      "key": "data_modeler",
+      "label": "Data Modeler"
+    },
+    {
+      "key": "schema",
+      "label": "Schema mapping"
+    },
+    {
+      "key": "value_mapping",
+      "label": "Value mapping"
+    },
+    {
+      "key": "profiling",
+      "label": "Profiling"
+    },
+    {
+      "key": "filters",
+      "label": "Filters"
+    },
+    {
+      "key": "charts",
+      "label": "Charts"
+    },
+    {
+      "key": "reports",
+      "label": "Reports"
+    },
+    {
+      "key": "templates",
+      "label": "Report templates"
+    }
+  ],
+  "question_types": [
+    "text",
+    "textarea",
+    "number",
+    "single_choice",
+    "multiple_choice",
+    "boolean",
+    "date",
+    "rating"
+  ],
+  "question_templates": [
+    {
+      "key": "text",
+      "name": "Short text question",
+      "question_type": "text"
+    },
+    {
+      "key": "textarea",
+      "name": "Long text question",
+      "question_type": "textarea"
+    },
+    {
+      "key": "number",
+      "name": "Number question",
+      "question_type": "number"
+    },
+    {
+      "key": "single_choice",
+      "name": "Single-choice question",
+      "question_type": "single_choice"
+    },
+    {
+      "key": "multiple_choice",
+      "name": "Multiple-choice question",
+      "question_type": "multiple_choice"
+    },
+    {
+      "key": "boolean",
+      "name": "Yes / no question",
+      "question_type": "boolean"
+    },
+    {
+      "key": "date",
+      "name": "Date question",
+      "question_type": "date"
+    },
+    {
+      "key": "rating",
+      "name": "Rating 1–5",
+      "question_type": "rating"
+    },
+    {
+      "key": "nps",
+      "name": "NPS 0–10",
+      "question_type": "rating"
+    },
+    {
+      "key": "satisfaction",
+      "name": "Satisfaction 1–5",
+      "question_type": "rating"
+    },
+    {
+      "key": "age",
+      "name": "Respondent age",
+      "question_type": "number"
+    },
+    {
+      "key": "email",
+      "name": "E-mail address",
+      "question_type": "text"
+    }
+  ],
+  "source_types": [
+    "csv",
+    "txt/tsv",
+    "excel/xlsx/xls",
+    "json/jsonl/ndjson",
+    "parquet/pq",
+    "sql/database",
+    "survey",
+    "modeled/materialized"
+  ],
+  "filter_operators": [
+    "eq",
+    "ne",
+    "gt",
+    "gte",
+    "lt",
+    "lte",
+    "contains",
+    "not_contains",
+    "starts_with",
+    "ends_with",
+    "in",
+    "not_in",
+    "between",
+    "not_between",
+    "like",
+    "not_like",
+    "is_null",
+    "not_null"
+  ],
+  "chart_types": [
+    "bar",
+    "horizontal_bar",
+    "line",
+    "area",
+    "scatter",
+    "histogram",
+    "box",
+    "pie",
+    "heatmap"
+  ],
+  "report_themes": [
+    {
+      "key": "professional",
+      "label": "Professional",
+      "description": "Balanced business report with a polished cover, metric cards and full analytical sections.",
+      "best_for": "standard survey reports, management and external recipients"
+    },
+    {
+      "key": "executive",
+      "label": "Executive",
+      "description": "Strong board-ready visual hierarchy with dark navy, concise decision blocks and high-contrast metrics.",
+      "best_for": "board meetings, directors and decision briefs"
+    },
+    {
+      "key": "minimal",
+      "label": "Minimal",
+      "description": "Quiet and restrained layout with flat surfaces, generous whitespace and reduced decoration.",
+      "best_for": "short internal reports and recipients who prefer simple documents"
+    },
+    {
+      "key": "academic",
+      "label": "Academic / research",
+      "description": "Publication-oriented typography with serif headings, restrained colour and emphasis on methodology and limitations.",
+      "best_for": "research papers, methodology reviews and academic appendices"
+    },
+    {
+      "key": "storytelling",
+      "label": "Storytelling",
+      "description": "Editorial report with warm colours, narrative callouts and stronger emphasis on respondent voice and context.",
+      "best_for": "communication reports, stakeholder stories and change narratives"
+    },
+    {
+      "key": "operational",
+      "label": "Operational dashboard",
+      "description": "Compact, high-information layout designed for recurring reviews, service levels and operational actions.",
+      "best_for": "weekly operations, service reviews, incident and SLA reporting"
+    },
+    {
+      "key": "public",
+      "label": "Public / accessible",
+      "description": "Accessible, plain-language style with larger text, visible contrast and clear explanations for non-technical audiences.",
+      "best_for": "public summaries, residents, employees and broad audiences"
+    },
+    {
+      "key": "workshop",
+      "label": "Workshop / action plan",
+      "description": "Facilitation-oriented layout with action blocks, prompts and highlighted decisions for group workshops.",
+      "best_for": "retrospectives, workshops, action planning and team discussions"
+    },
+    {
+      "key": "technical",
+      "label": "Technical / audit",
+      "description": "Data-contract and audit style with dense tables, monospace accents and explicit provenance information.",
+      "best_for": "data quality, engineering, compliance and reproducibility reviews"
+    },
+    {
+      "key": "one_page",
+      "label": "One-page brief",
+      "description": "Very compact decision brief that keeps the most important findings, evidence and actions close together.",
+      "best_for": "one-page summaries, email attachments and rapid decision meetings"
+    }
+  ],
+  "sample_report_templates": [
+    {
+      "key": "employee_executive",
+      "name": "Puls pracowników — raport zarządczy",
+      "category": "HR / zarząd",
+      "theme": "executive",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "executive"
+    },
+    {
+      "key": "employee_retention",
+      "name": "Ryzyko odejść i retencja — raport ostrzegawczy",
+      "category": "HR / ryzyko",
+      "theme": "operational",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "risk"
+    },
+    {
+      "key": "employee_methodology",
+      "name": "Badanie pracowników — raport metodologiczny",
+      "category": "Metodologia",
+      "theme": "academic",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "research"
+    },
+    {
+      "key": "customer_executive",
+      "name": "Doświadczenie klienta — NPS i CSAT",
+      "category": "CX / produkt",
+      "theme": "executive",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "product"
+    },
+    {
+      "key": "customer_recovery",
+      "name": "Reklamacje i odzyskiwanie klienta",
+      "category": "CX / operacje",
+      "theme": "operational",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "risk"
+    },
+    {
+      "key": "training_effectiveness",
+      "name": "Efektywność szkoleń — raport L&D",
+      "category": "Rozwój / szkolenia",
+      "theme": "professional",
+      "dataset_key": "training_evaluation",
+      "evaluator_key": "learning"
+    },
+    {
+      "key": "training_followup",
+      "name": "Szkolenia — plan działań po badaniu",
+      "category": "Rozwój / działania",
+      "theme": "workshop",
+      "dataset_key": "training_evaluation",
+      "evaluator_key": "learning"
+    },
+    {
+      "key": "employee_storytelling",
+      "name": "Głos pracowników — raport narracyjny",
+      "category": "HR / komunikacja",
+      "theme": "storytelling",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "communications"
+    },
+    {
+      "key": "employee_one_page",
+      "name": "Puls pracowników — jednostronicowy brief",
+      "category": "HR / szybka decyzja",
+      "theme": "one_page",
+      "dataset_key": "employee_pulse",
+      "evaluator_key": "executive"
+    },
+    {
+      "key": "customer_public",
+      "name": "Doświadczenie klienta — raport dla szerokiego odbiorcy",
+      "category": "CX / komunikacja publiczna",
+      "theme": "public",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "communications"
+    },
+    {
+      "key": "customer_minimal",
+      "name": "CX — minimalistyczne podsumowanie",
+      "category": "CX / szybki odczyt",
+      "theme": "minimal",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "product"
+    },
+    {
+      "key": "customer_operations",
+      "name": "Obsługa klienta — operacyjny przegląd kanałów i SLA",
+      "category": "CX / operacje",
+      "theme": "operational",
+      "dataset_key": "customer_experience",
+      "evaluator_key": "operations"
+    },
+    {
+      "key": "training_workshop",
+      "name": "Warsztat po szkoleniu — plan usprawnień",
+      "category": "Rozwój / warsztat",
+      "theme": "workshop",
+      "dataset_key": "training_evaluation",
+      "evaluator_key": "facilitator"
+    },
+    {
+      "key": "training_academic",
+      "name": "Ewaluacja szkolenia — raport badawczy",
+      "category": "Rozwój / badanie",
+      "theme": "academic",
+      "dataset_key": "training_evaluation",
+      "evaluator_key": "research"
+    },
+    {
+      "key": "clustering_segmentation",
+      "name": "Klasteryzacja i segmentacja — raport analityczny",
+      "category": "Analiza danych / klasteryzacja",
+      "theme": "technical",
+      "dataset_key": null,
+      "evaluator_key": "research"
+    },
+    {
+      "key": "matching_similarity",
+      "name": "Podobieństwo i dopasowanie — raport rankingowy",
+      "category": "Analiza danych / dopasowanie",
+      "theme": "workshop",
+      "dataset_key": null,
+      "evaluator_key": "research"
+    },
+    {
+      "key": "survey_form_results",
+      "name": "Wyniki ankiety lub formularza — raport pełny",
+      "category": "Formularze / ankiety",
+      "theme": "storytelling",
+      "dataset_key": null,
+      "evaluator_key": "research"
+    },
+    {
+      "key": "universal_decision_brief",
+      "name": "Uniwersalny jednostronicowy brief decyzyjny",
+      "category": "Uniwersalny / decyzja",
+      "theme": "one_page",
+      "dataset_key": null,
+      "evaluator_key": "executive"
+    },
+    {
+      "key": "universal_quality",
+      "name": "Uniwersalny audyt jakości danych",
+      "category": "Uniwersalny",
+      "theme": "technical",
+      "dataset_key": null,
+      "evaluator_key": "data_steward"
+    }
+  ],
+  "report_formats": [
+    "HTML",
+    "Markdown",
+    "DOCX",
+    "XLSX",
+    "PDF",
+    "ZIP bundle",
+    "manifest.json"
+  ],
+  "canonical_paths": {
+    "analysis_root": "Projects/<projekt>/<analiza>/",
+    "workflow": ".workflow/",
+    "studio": ".workflow/studio/",
+    "database": ".workflow/studio/studio.sqlite3",
+    "analytical_data": ".workflow/studio/data/",
+    "survey_exports": ".workflow/studio/exports/",
+    "filters": ".workflow/filters/",
+    "profiling": ".workflow/profiling/",
+    "charts": ".workflow/charts/",
+    "reports": ".workflow/reports/",
+    "llm_traces": ".workflow/llm_traces/",
+    "uploads": ".workflow/uploads/"
+  }
+}

@@ -26,7 +26,7 @@ def test_sample_report_pdf_gallery_matches_the_complete_catalog() -> None:
 
     assert catalog["format"] == "ankieterm.sample-report-pdf-gallery.v1"
     assert catalog["product"] == APP_NAME
-    assert catalog["version"] == APP_VERSION == "3.3.55"
+    assert catalog["version"] == APP_VERSION == "3.3.56"
     assert catalog["author"] == APP_AUTHOR
     assert catalog["author_email"] == APP_AUTHOR_EMAIL
     assert catalog["count"] == len(blueprints) == 19
@@ -53,7 +53,7 @@ def test_gallery_is_linked_from_release_documentation() -> None:
         "README.md": "docs/examples/sample_reports/README.md",
         "examples/report_examples/README.md": "../../docs/examples/sample_reports/README.md",
         "docs/v3/README.md": "../examples/sample_reports/README.md",
-        "RELEASE_NOTES_3.3.55.md": "docs/examples/sample_reports/README.md",
+        "RELEASE_NOTES_3.3.56.md": "docs/examples/sample_reports/README.md",
     }
     for relative, link in documentation_links.items():
         text = (ROOT / relative).read_text(encoding="utf-8")

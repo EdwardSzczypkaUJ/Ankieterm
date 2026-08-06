@@ -1,0 +1,46 @@
+{
+  "graph_revision": 0,
+  "layout_version": 4,
+  "mode": "DESIGN",
+  "modified_at": "2026-07-30T16:34:16.073454+00:00",
+  "nodes": {
+    "dq_chart": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 890.0
+    },
+    "dq_model": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 350.0
+    },
+    "dq_report": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 1160.0
+    },
+    "dq_source": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 80.0
+    },
+    "dq_transform": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 620.0
+    }
+  },
+  "project_id": "project_ai_data_quality_audit",
+  "simplified": false,
+  "view_revision": 2,
+  "viewport": {
+    "x": 894.444507630278,
+    "y": 3020.000213340491,
+    "zoom": 1.0
+  }
+}

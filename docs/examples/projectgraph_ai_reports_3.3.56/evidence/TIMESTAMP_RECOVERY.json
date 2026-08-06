@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "project_id": "project_ai_customer_matching_no_form",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_ai_customer_segmentation",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_ai_data_quality_audit",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_ai_operational_kpi",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_ankieter_full",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_client_matching_manual_welcome_v2",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_client_matching_welcome_v2",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_clustering_similarity",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_filter_tree_analysis",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_pycaret_lesson",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    },
+    {
+      "project_id": "project_responses_crm",
+      "raw_iso_t_count": 1,
+      "visible_iso_t_count": 0,
+      "visible_values": [],
+      "pdf_regenerated": false
+    }
+  ],
+  "backup": "C:\\Users\\edzio\\Downloads\\ANKIETERM_PROJECTGRAPH_REPORTS_3.3.56_20260805-125324\\_timestamp_recovery_backup_20260805-143708"
+}

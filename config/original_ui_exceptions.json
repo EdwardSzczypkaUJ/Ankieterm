@@ -26,22 +26,22 @@
     "themes/colors.csv": {
       "reason": "Approved current palette catalogue used by the preserved original theme loader.",
       "sha256": "e8f9b3d955c5f20c54b3817a21b302fdd92cfc7f59f03a8a8d7d3e870d46d92f",
-      "approved_for_release": "3.3.55"
+      "approved_for_release": "3.3.56"
     },
     "ui/panels/custom_control_panel.py": {
       "reason": "Approved language-catalog editor correction with safe translation fallback.",
       "sha256": "d8f37f3eebcdb49e75d6b2fe52d918cf7e6f117f4e65d0020c300d25318be21c",
-      "approved_for_release": "3.3.55"
+      "approved_for_release": "3.3.56"
     },
     "ui/panels/001/analysis_step_panel.py": {
       "reason": "Approved compatibility mirror of the current analytical-step integration.",
       "sha256": "b78b8c80ec3e5463ab61fd571b053bf9e2c8a4cfedf6caa2ccd618853b322985",
-      "approved_for_release": "3.3.55"
+      "approved_for_release": "3.3.56"
     },
     "ui/panels/wizard_workbench_panel.py": {
-      "reason": "Approved current Wizard Workbench integration for the 3.3.55 release candidate; exact fingerprint only.",
+      "reason": "Approved current Wizard Workbench integration for the 3.3.56 release candidate; exact fingerprint only.",
       "sha256": "361120626cf95a62df6d97f07770fd53497b523f096c1d12de54a16125a1a875",
-      "approved_for_release": "3.3.55"
+      "approved_for_release": "3.3.56"
     }
   }
 }

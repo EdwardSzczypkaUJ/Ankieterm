@@ -1,6 +1,6 @@
 {
   "format": "ankieterm.documentation-registry.v1",
-  "current_version": "3.3.55",
+  "current_version": "3.3.56",
   "base_version": "2.6.23",
   "product_name": "Ankieterm Block Platform",
   "required": [
@@ -45,9 +45,10 @@
       "kind": "markdown",
       "minimum_words": 500,
       "required_phrases": [
-        "3.3.55",
-        "System integrity",
-        "Documentation validation"
+        "3.3.56",
+        "ProjectGraph",
+        "OpenAI",
+        "documentation"
       ],
       "version_policy": "current-content"
     },
@@ -58,23 +59,23 @@
       "required_phrases": [
         "ProjectGraph",
         "SharedVar",
-        "Ankieterm Block Platform 3.3.55"
+        "Ankieterm Block Platform 3.3.56"
       ],
       "version_policy": "current-content"
     },
     {
-      "path": "README_DOSTAWA_3.3.55.md",
+      "path": "README_DOSTAWA_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 180,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "System integrity",
         "Documentation validation"
       ],
       "version_policy": "filename-current"
     },
     {
-      "path": "INSTALLATION_3.3.55.md",
+      "path": "INSTALLATION_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 120,
       "required_phrases": [
@@ -85,7 +86,7 @@
       "version_policy": "filename-current"
     },
     {
-      "path": "RELEASE_NOTES_3.3.55.md",
+      "path": "RELEASE_NOTES_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 160,
       "required_phrases": [
@@ -96,7 +97,7 @@
       "version_policy": "filename-current"
     },
     {
-      "path": "ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.55.md",
+      "path": "ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 500,
       "required_phrases": [
@@ -109,7 +110,7 @@
       "version_policy": "filename-current"
     },
     {
-      "path": "REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.55.md",
+      "path": "REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 250,
       "required_phrases": [
@@ -126,7 +127,7 @@
       "kind": "markdown",
       "minimum_words": 2600,
       "required_phrases": [
-        "Ankieterm Block Platform 3.3.55",
+        "Ankieterm Block Platform 3.3.56",
         "ProjectGraph",
         "SharedVar",
         "original_ui_manifest",
@@ -157,14 +158,14 @@
       "kind": "latex",
       "minimum_words": 2000,
       "required_phrases": [
-        "Ankieterm Block Platform 3.3.55",
+        "Ankieterm Block Platform 3.3.56",
         "ProjectGraph",
         "original_ui_manifest"
       ],
       "version_policy": "current-content"
     },
     {
-      "path": "ANKIETERM_3.3.55_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
+      "path": "ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
       "kind": "markdown",
       "minimum_words": 2000,
       "required_phrases": [
@@ -176,23 +177,23 @@
       "version_policy": "filename-current"
     },
     {
-      "path": "ANKIETERM_3.3.55_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.docx",
+      "path": "ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.docx",
       "kind": "docx",
       "minimum_bytes": 50000,
       "version_policy": "sidecar-current",
-      "source": "ANKIETERM_3.3.55_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
+      "source": "ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
       "required_phrases": []
     },
     {
-      "path": "ANKIETERM_3.3.55_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf",
+      "path": "ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf",
       "kind": "pdf",
       "minimum_bytes": 80000,
       "version_policy": "sidecar-current",
-      "source": "ANKIETERM_3.3.55_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
+      "source": "ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
       "required_phrases": []
     },
     {
-      "path": "DISCORD_KROTKI_ANKIETERM_3.3.55.md",
+      "path": "DISCORD_KROTKI_ANKIETERM_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 80,
       "required_phrases": [
@@ -203,7 +204,7 @@
       "version_policy": "filename-current"
     },
     {
-      "path": "OPIS_ANKIETERM_3.3.55.md",
+      "path": "OPIS_ANKIETERM_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 180,
       "required_phrases": [
@@ -218,14 +219,14 @@
       "kind": "markdown",
       "minimum_words": 150,
       "required_phrases": [
-        "Ankieterm Block Platform 3.3.55",
+        "Ankieterm Block Platform 3.3.56",
         "Dokumenty wymagane",
         "Dokumenty historyczne"
       ],
       "version_policy": "current-content"
     },
     {
-      "path": "docs/generated/SYSTEM_INVENTORY_3.3.55.md",
+      "path": "docs/generated/SYSTEM_INVENTORY_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 250,
       "required_phrases": [
@@ -240,7 +241,7 @@
       "kind": "markdown",
       "minimum_words": 100,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "ProjectGraph",
         "Edward Szczypka"
       ],
@@ -251,7 +252,7 @@
       "kind": "markdown",
       "minimum_words": 500,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "PASS",
         "SystemIntegrityPanel"
       ],
@@ -262,7 +263,7 @@
       "kind": "markdown",
       "minimum_words": 450,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "ProjectGraph",
         "SharedVar",
         "Report Quality Preflight"
@@ -274,7 +275,7 @@
       "kind": "latex",
       "minimum_words": 300,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "ProjectGraph",
         "Edward Szczypka"
       ],
@@ -285,7 +286,7 @@
       "kind": "json",
       "minimum_bytes": 20000,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "Edward Szczypka",
         "definition_count"
       ],
@@ -296,7 +297,7 @@
       "kind": "markdown",
       "minimum_words": 3000,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "46",
         "Inputy",
         "Outputy"
@@ -308,7 +309,7 @@
       "kind": "markdown",
       "minimum_words": 180,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "WAITING_FOR_INPUT",
         "ProjectGraph"
       ],
@@ -319,7 +320,7 @@
       "kind": "markdown",
       "minimum_words": 220,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "_group_id",
         "Calinski-Harabasz",
         "SharedVar"
@@ -331,7 +332,7 @@
       "kind": "markdown",
       "minimum_words": 180,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "Auto spread",
         "Ports and connections"
       ],
@@ -342,7 +343,7 @@
       "kind": "markdown",
       "minimum_words": 350,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "Auto spread",
         "ProjectGraph",
         "drag"
@@ -354,7 +355,7 @@
       "kind": "latex",
       "minimum_words": 300,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "ProjectGraph",
         "Edward Szczypka"
       ],
@@ -365,7 +366,7 @@
       "kind": "markdown",
       "minimum_words": 180,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "Assistance and AI settings",
         "DRAFT"
       ],
@@ -376,7 +377,7 @@
       "kind": "markdown",
       "minimum_words": 180,
       "required_phrases": [
-        "3.3.55",
+        "3.3.56",
         "Run whole project",
         "WAITING_FOR_INPUT"
       ],
@@ -391,7 +392,7 @@
       "required_phrases": []
     },
     {
-      "path": "RELEASE_VALIDATION_REPORT_3.3.55.md",
+      "path": "RELEASE_VALIDATION_REPORT_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 180,
       "required_phrases": [
@@ -402,7 +403,7 @@
       "version_policy": "filename-current"
     },
     {
-      "path": "MANIFEST_ZMIAN_3.3.55.md",
+      "path": "MANIFEST_ZMIAN_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 180,
       "required_phrases": [
@@ -413,7 +414,7 @@
       "version_policy": "filename-current"
     },
     {
-      "path": "AI_LIVE_EXAMPLES_3.3.55.md",
+      "path": "AI_LIVE_EXAMPLES_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 220,
       "required_phrases": [
@@ -427,7 +428,7 @@
       "version_policy": "filename-current"
     },
     {
-      "path": "LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.55.md",
+      "path": "LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.56.md",
       "kind": "markdown",
       "minimum_words": 250,
       "required_phrases": [
@@ -444,7 +445,7 @@
       "kind": "markdown",
       "minimum_words": 300,
       "required_phrases": [
-        "Ankieterm Block Platform 3.3.55",
+        "Ankieterm Block Platform 3.3.56",
         "19",
         "sample_report_catalog",
         "SHA-256",
@@ -459,12 +460,47 @@
       "minimum_bytes": 10000,
       "required_phrases": [
         "ankieterm.sample-report-pdf-gallery.v1",
-        "3.3.55",
+        "3.3.56",
         "employee_executive",
         "universal_quality",
         "sha256"
       ],
       "version_policy": "current-content"
+    },
+    {
+      "path": "docs/examples/projectgraph_ai_reports_3.3.56/README.md",
+      "kind": "markdown",
+      "minimum_words": 180,
+      "required_phrases": [
+        "Ankieterm Block Platform 3.3.56",
+        "11",
+        "OpenAI",
+        "is_test=true",
+        "Edward Szczypka",
+        "edward@szczypka.guru"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/examples/projectgraph_ai_reports_3.3.56/catalog.json",
+      "kind": "json",
+      "minimum_bytes": 4000,
+      "required_phrases": [
+        "ankieterm.projectgraph-ai-report-gallery.v1",
+        "3.3.56",
+        "openai",
+        "project_ankieter_full",
+        "project_ai_operational_kpi",
+        "sha256"
+      ],
+      "version_policy": "current-content"
+    },
+    {
+      "path": "docs/examples/projectgraph_ai_reports_3.3.56/index.html",
+      "kind": "html",
+      "minimum_bytes": 1000,
+      "required_phrases": [],
+      "version_policy": ""
     }
   ],
   "historical_globs": [
@@ -472,7 +508,9 @@
     "**/*_3.3.0.*",
     "**/*_3.3.21_*",
     "**/*_3.3.50.*",
-    "*3.3.54*"
+    "*3.3.54*",
+    "*3.3.55*",
+    "**/*3.3.55*"
   ],
   "ignored_globs": [
     ".git/**",
@@ -485,7 +523,10 @@
     ".editor_workspaces/**",
     "**/__pycache__/**",
     "**/.pytest_cache/**",
-    "docs/reference_ankieterm_3.3.54.docx"
+    "docs/reference_ankieterm_3.3.54.docx",
+    "docs/examples/projectgraph_ai_reports_3.3.56/reports/**",
+    "docs/examples/projectgraph_ai_reports_3.3.56/project_snapshots/**",
+    "docs/examples/projectgraph_ai_reports_3.3.56/evidence/**"
   ],
   "forbidden_current_phrases": [
     "Stage A Plugin GUI"

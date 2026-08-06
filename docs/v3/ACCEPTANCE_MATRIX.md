@@ -1,4 +1,4 @@
-# Macierz kryteriów akceptacji - Ankieterm Block Platform 3.3.55
+# Macierz kryteriów akceptacji - Ankieterm Block Platform 3.3.56
 
 > **Autor:** Edward Szczypka  
 > **Kontakt:** edward@szczypka.guru

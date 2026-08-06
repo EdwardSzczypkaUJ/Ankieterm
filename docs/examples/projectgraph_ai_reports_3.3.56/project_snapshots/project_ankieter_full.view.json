@@ -1,0 +1,88 @@
+{
+  "graph_revision": 0,
+  "layout_version": 4,
+  "mode": "DESIGN",
+  "modified_at": "2026-07-28T21:06:43.732552+00:00",
+  "nodes": {
+    "ank_adapter": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 1160.0
+    },
+    "ank_assessment": {
+      "collapsed": false,
+      "manual": false,
+      "x": 520.0,
+      "y": 1430.0
+    },
+    "ank_chart": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 2240.0
+    },
+    "ank_collect": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 890.0
+    },
+    "ank_columns": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 1430.0
+    },
+    "ank_filter": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 1970.0
+    },
+    "ank_form": {
+      "collapsed": false,
+      "manual": false,
+      "x": 520.0,
+      "y": 80.0
+    },
+    "ank_publish": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 620.0
+    },
+    "ank_recipients": {
+      "collapsed": false,
+      "manual": false,
+      "x": 80.0,
+      "y": 80.0
+    },
+    "ank_report": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 2510.0
+    },
+    "ank_rules": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 350.0
+    },
+    "ank_values": {
+      "collapsed": false,
+      "manual": false,
+      "x": 300.0,
+      "y": 1700.0
+    }
+  },
+  "project_id": "project_ankieter_full",
+  "simplified": false,
+  "view_revision": 2,
+  "viewport": {
+    "x": 0.0,
+    "y": 0.0,
+    "zoom": 1.0
+  }
+}

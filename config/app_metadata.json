@@ -1,9 +1,9 @@
 {
   "name": "Ankieterm Block Platform",
-  "version": "3.3.55",
+  "version": "3.3.56",
   "base_version": "2.6.23",
   "author": "Edward Szczypka",
   "author_email": "edward@szczypka.guru",
-  "release_date": "2026-08-01",
+  "release_date": "2026-08-05",
   "copyright": "© 2026 Edward Szczypka"
 }

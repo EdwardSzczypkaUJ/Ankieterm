@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 
 LABEL org.opencontainers.image.title="Ankieterm Block Platform" \
-      org.opencontainers.image.version="3.3.55" \
+      org.opencontainers.image.version="3.3.56" \
       org.opencontainers.image.authors="Edward Szczypka <edward@szczypka.guru>" \
       org.opencontainers.image.description="Generic platform for reusable blocks, typed ProjectGraphs, data, forms, AI and evidence-based reports."
 

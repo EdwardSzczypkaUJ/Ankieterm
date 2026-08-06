@@ -1,6 +1,15 @@
+## 3.3.56 - 2026-08-05
+
+- Added 11 documented ProjectGraph reports generated through OpenAI (gpt-4.1-mini).
+- Added final report branding, stacked canonical metadata and enlarged monogram.
+- Added canonical author/contact in every report.
+- Added human-readable visible timestamps without the ISO T separator.
+- Updated public package, container and documentation metadata to 3.3.56.
+- Author: Edward Szczypka; contact: edward@szczypka.guru.
+
 # Changelog
 
-## 3.3.55 - 2026-07-29
+## 3.3.56 - 2026-07-29
 
 - Added administrator System integrity and documentation panel.
 - Added original UI baseline audit using original_ui_manifest and approved-change registry.
@@ -1102,7 +1111,7 @@
 - dodano retry bez `temperature` dla modeli AI odrzucających ten parametr;
 - poprawiono trwały zapis końcowej pozycji przeciąganego węzła.
 
-## 3.3.55 - 2026-07-29
+## 3.3.56 - 2026-07-29
 
 - Corrected the four AI examples so they require a live external provider instead of silently falling back to deterministic local generation.
 - Added project-level AI readiness, provider setup and a structured provider test.

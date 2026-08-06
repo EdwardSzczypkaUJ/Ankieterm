@@ -1,0 +1,17 @@
+{
+  "schema_version": 5,
+  "project_count": 11,
+  "release_number": "v3.3.56",
+  "release_date": "2026-08-05",
+  "author": "Edward Szczypka",
+  "contact": "edward@szczypka.guru",
+  "provider": "openai",
+  "model": "gpt-4.1-mini",
+  "provider_configuration_required_for_recovery": false,
+  "total_seeded_test_responses": 2,
+  "total_removed_test_responses": 2,
+  "recovered_without_ai_rerun": true,
+  "cover_layout": "full_width_description_stacked_metadata_brand",
+  "source_status_unchanged": true,
+  "completed_at": "2026-08-05T16:42:42.877041+00:00"
+}

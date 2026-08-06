@@ -1,4 +1,4 @@
-# Ankieterm Block Platform 3.3.55
+# Ankieterm Block Platform 3.3.56
 
 **Autor oprogramowania i dokumentacji:** Edward Szczypka  
 **Kontakt:** edward@szczypka.guru  
@@ -53,13 +53,13 @@ Aplikacja jest dostępna domyślnie pod `http://localhost:8501`.
 
 ## Dokumentacja startowa
 
-- `README_DOSTAWA_3.3.55.md` - mapa wydania.
-- `INSTALLATION_3.3.55.md` - instalacja Windows i Ubuntu.
+- `README_DOSTAWA_3.3.56.md` - mapa wydania.
+- `INSTALLATION_3.3.56.md` - instalacja Windows i Ubuntu.
 - `ANKIETERM_BLOCK_PLATFORM_V3.pdf` - architektura całej platformy.
-- `ANKIETERM_3.3.55_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf` - pełny tutorial.
-- `ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.55.md` - kontrola oryginalności, integralności i dokumentacji.
-- `REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.55.md` - jakość raportów i wygodniejszy graf.
-- `AI_LIVE_EXAMPLES_3.3.55.md` - konfiguracja i uczciwa ocena przykładów wymagających prawdziwego AI.
+- `ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf` - pełny tutorial.
+- `ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.56.md` - kontrola oryginalności, integralności i dokumentacji.
+- `REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.56.md` - jakość raportów i wygodniejszy graf.
+- `AI_LIVE_EXAMPLES_3.3.56.md` - konfiguracja i uczciwa ocena przykładów wymagających prawdziwego AI.
 - [Galeria 19 przykładowych raportów PDF](docs/examples/sample_reports/README.md) - komplet wzorców raportowych, stabilne linki, liczba stron i sumy SHA-256.
 
 ## Weryfikacja
@@ -75,4 +75,10 @@ System integrity rozróżnia pliki byte-identical z oryginalnego UI, zaakceptowa
 
 ## Local file integrity verification
 
-The administrator integrity panel distinguishes immutable release files from local configuration. A file such as `.env` is initially reported as untracked and can be explicitly verified by pinning its current SHA-256 fingerprint. Only the path, fingerprint, reason and audit metadata are stored; API keys and file contents are never copied into the verification registry. Any later change produces `VERIFICATION_STALE` until the administrator reviews the file again. See `LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.55.md`.
+The administrator integrity panel distinguishes immutable release files from local configuration. A file such as `.env` is initially reported as untracked and can be explicitly verified by pinning its current SHA-256 fingerprint. Only the path, fingerprint, reason and audit metadata are stored; API keys and file contents are never copied into the verification registry. Any later change produces `VERIFICATION_STALE` until the administrator reviews the file again. See `LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.56.md`.
+
+## Raporty ProjectGraph z OpenAI - 3.3.56
+
+- [11 raportów HTML/PDF](docs/examples/projectgraph_ai_reports_3.3.56/README.md)
+- Autor: Edward Szczypka
+- Kontakt: edward@szczypka.guru

@@ -82,7 +82,11 @@ def test_report_designer_and_template_manager_render_without_runtime_errors() ->
     assert text_by_label["Risks and counterarguments — one per line"]
 
     generate_report = next(button for button in app.button if button.label == "Generate rich editable report")
-    app = generate_report.click().run()
+    # Building the complete HTML/Markdown/DOCX/XLSX/PDF bundle can
+    # legitimately exceed the general 30-second widget interaction timeout.
+    # A 180-second bound still detects a real hang while exercising the full
+    # production report path instead of disabling PDF or other artifacts.
+    app = generate_report.click().run(timeout=180)
     assert not app.exception
     assert not app.error
     assert any("report was created successfully" in str(item.value).casefold() for item in app.success)

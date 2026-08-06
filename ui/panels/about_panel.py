@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import base64
-import textwrap
-from html import escape as _xml_escape
+from functools import cache
+from html import escape as _html_escape
+from pathlib import Path
 
 import streamlit as st
 
@@ -18,6 +19,16 @@ from core.version import (
 
 from .base_panel import BasePanel
 
+ROOT = Path(__file__).resolve().parents[2]
+ABOUT_HERO_PATH = ROOT / "assets" / "branding" / "ankieterm_about_hero.jpg"
+ABOUT_COLUMN_WIDTHS = (1.0, 1.0)
+
+
+@cache
+def _about_hero_data_uri() -> str:
+    raw = ABOUT_HERO_PATH.read_bytes()
+    return "data:image/jpeg;base64," + base64.b64encode(raw).decode("ascii")
+
 
 class AboutPanel(BasePanel):
     """Localized product overview.
@@ -31,138 +42,153 @@ class AboutPanel(BasePanel):
     key = "about"
 
     @staticmethod
-    def _hero_svg_data_uri() -> str:
-        hero_title = _xml_escape(_tr("Composable data and AI workflows"))
-        hero_subtitle = _xml_escape(
-            _tr("Reusable blocks → typed ProjectGraph → governed artifacts")
-        )
-        svg = f"""
-        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" fill="none">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="520" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#0F172A"/>
-              <stop offset="1" stop-color="#1D4ED8"/>
-            </linearGradient>
-            <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#FFFFFF" stop-opacity="0.22"/>
-              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.08"/>
-            </linearGradient>
-            <filter id="blur" x="0" y="0" width="1200" height="520" filterUnits="userSpaceOnUse">
-              <feGaussianBlur stdDeviation="20"/>
-            </filter>
-          </defs>
-
-          <rect width="1200" height="520" rx="28" fill="url(#bg)"/>
-          <circle cx="180" cy="96" r="84" fill="#60A5FA" fill-opacity="0.18" filter="url(#blur)"/>
-          <circle cx="1030" cy="92" r="100" fill="#22C55E" fill-opacity="0.14" filter="url(#blur)"/>
-          <circle cx="980" cy="420" r="86" fill="#A78BFA" fill-opacity="0.16" filter="url(#blur)"/>
-
-          <rect x="58" y="58" width="1084" height="404" rx="26" fill="url(#card)" stroke="rgba(255,255,255,0.26)"/>
-
-          <rect x="96" y="118" width="338" height="224" rx="22" fill="#0B1220" fill-opacity="0.85" stroke="#93C5FD" stroke-opacity="0.35"/>
-          <rect x="118" y="144" width="118" height="18" rx="9" fill="#60A5FA" fill-opacity="0.92"/>
-          <rect x="118" y="182" width="274" height="14" rx="7" fill="#E2E8F0" fill-opacity="0.85"/>
-          <rect x="118" y="208" width="252" height="14" rx="7" fill="#CBD5E1" fill-opacity="0.65"/>
-          <rect x="118" y="234" width="232" height="14" rx="7" fill="#CBD5E1" fill-opacity="0.55"/>
-          <rect x="118" y="278" width="90" height="34" rx="12" fill="#22C55E"/>
-          <rect x="220" y="278" width="114" height="34" rx="12" fill="#1D4ED8"/>
-
-          <rect x="470" y="96" width="296" height="144" rx="22" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.20"/>
-          <rect x="494" y="122" width="180" height="16" rx="8" fill="#F8FAFC" fill-opacity="0.90"/>
-          <rect x="494" y="156" width="228" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.72"/>
-          <rect x="494" y="180" width="208" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.56"/>
-          <circle cx="716" cy="190" r="20" fill="#22C55E" fill-opacity="0.85"/>
-          <path d="M707 190.5l7 7 12-15" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <rect x="796" y="96" width="284" height="144" rx="22" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.20"/>
-          <rect x="820" y="122" width="120" height="16" rx="8" fill="#F8FAFC" fill-opacity="0.90"/>
-          <rect x="820" y="158" width="212" height="14" rx="7" fill="#93C5FD" fill-opacity="0.85"/>
-          <rect x="820" y="186" width="164" height="14" rx="7" fill="#A7F3D0" fill-opacity="0.82"/>
-          <rect x="820" y="214" width="188" height="14" rx="7" fill="#C4B5FD" fill-opacity="0.82"/>
-
-          <rect x="470" y="268" width="610" height="150" rx="22" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.20"/>
-          <path d="M512 367c58-28 88-76 134-76 48 0 58 52 106 52 41 0 58-36 95-36 41 0 72 54 121 54 36 0 64-22 84-38" stroke="#93C5FD" stroke-width="8" stroke-linecap="round"/>
-          <path d="M512 384c52 0 78-38 124-38 42 0 60 28 108 28 46 0 66-30 110-30 39 0 58 22 90 22 42 0 70-26 108-54" stroke="#22C55E" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
-          <circle cx="650" cy="291" r="8" fill="#93C5FD"/>
-          <circle cx="824" cy="343" r="8" fill="#22C55E"/>
-          <circle cx="1018" cy="309" r="8" fill="#C4B5FD"/>
-
-          <text x="104" y="384" fill="#F8FAFC" font-size="34" font-family="Arial, sans-serif" font-weight="700">{hero_title}</text>
-          <text x="104" y="420" fill="#CBD5E1" font-size="20" font-family="Arial, sans-serif">{hero_subtitle}</text>
-        </svg>
-        """
-        raw = textwrap.dedent(svg).strip().encode("utf-8")
-        return "data:image/svg+xml;base64," + base64.b64encode(raw).decode("ascii")
-
-    @staticmethod
     def _translated_bullet(source_text: str) -> None:
         """Render a bullet whose source has already been routed through ``_tr``."""
 
         st.write(f"• {source_text}")
 
     def render(self, **kwargs) -> None:
-        image_uri = self._hero_svg_data_uri()
-
+        image_uri = _about_hero_data_uri()
+        overview_label = _html_escape(_tr("Analytics assistant overview"))
+        headline = _html_escape(
+            _tr("Reusable blocks, ProjectGraphs and evidence-based reports")
+        )
+        workflow_label = _html_escape(_tr("Composable data and AI workflows"))
+        governance_flow = _html_escape(
+            _tr("Reusable blocks → typed ProjectGraph → governed artifacts")
+        )
         st.markdown(
             f"""
-            <div style="
+            <section data-about-section="headline" style="
                 border:1px solid rgba(148,163,184,.20);
-                border-radius:24px;
-                overflow:hidden;
-                background:linear-gradient(180deg, rgba(15,23,42,.03), rgba(15,23,42,.01));
-                margin-bottom:1rem;
+                border-radius:18px;
+                padding:1rem 1.15rem;
+                margin:0 0 1rem 0;
+                background:rgba(15,23,42,.025);
             ">
-                <img src="{image_uri}" alt="{_tr('Analytics assistant overview')}"
-                     style="display:block;width:100%;height:auto;max-height:360px;object-fit:cover;" />
-            </div>
+                <div data-about-copy="overview-label" style="
+                    font-size:.72rem;
+                    font-weight:700;
+                    letter-spacing:.09em;
+                    text-transform:uppercase;
+                    opacity:.64;
+                    margin:0 0 .42rem 0;
+                ">{overview_label}</div>
+                <h2 style="margin:0;line-height:1.2;">🧩 {headline}</h2>
+                <div data-about-copy="workflow-label" style="
+                    margin:.55rem 0 .18rem 0;
+                    font-size:1rem;
+                    font-weight:650;
+                    line-height:1.35;
+                ">{workflow_label}</div>
+                <div data-about-copy="governance-flow" style="
+                    font-size:.86rem;
+                    line-height:1.4;
+                    opacity:.72;
+                ">{governance_flow}</div>
+            </section>
             """,
             unsafe_allow_html=True,
         )
 
-        st.markdown(f"## 🧩 {_tr('Reusable blocks, ProjectGraphs and evidence-based reports')}")
-        st.markdown(
-            f"""
-            <div style="
-                display:flex;
-                flex-wrap:wrap;
-                align-items:center;
-                gap:.55rem;
-                margin:-.35rem 0 .65rem 0;
-            ">
-                <span style="font-weight:700;">{APP_NAME}</span>
-                <span style="
-                    display:inline-flex;
-                    align-items:center;
-                    border:1px solid rgba(96,165,250,.42);
-                    border-radius:999px;
-                    padding:.18rem .62rem;
-                    background:rgba(59,130,246,.12);
-                    font-weight:700;
-                    white-space:nowrap;
-                ">{_tr('Software version')}: v{APP_VERSION}</span>
-                <span style="opacity:.72;white-space:nowrap;">
-                    {_tr('Release date')}: {APP_RELEASE_DATE}
-                </span>
-            </div>
-            <div style="
-                border:1px solid rgba(148,163,184,.24);
-                border-radius:14px;
-                padding:.75rem .9rem;
-                margin:0 0 1rem 0;
-                background:rgba(15,23,42,.035);
-            ">
-                <strong>{_tr('Software author')}:</strong> {APP_AUTHOR}<br>
-                <strong>{_tr('Contact')}:</strong>
-                <a href="mailto:{APP_AUTHOR_EMAIL}">{APP_AUTHOR_EMAIL}</a><br>
-                <span style="opacity:.72;">{APP_COPYRIGHT}</span>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.write(
+        content_col, visual_col = st.columns(ABOUT_COLUMN_WIDTHS, gap="large")
+
+        with content_col:
+            app_name = _html_escape(APP_NAME)
+            version_label = _html_escape(_tr("Software version"))
+            version_value = _html_escape(f"v{APP_VERSION}")
+            release_label = _html_escape(_tr("Release date"))
+            release_value = _html_escape(APP_RELEASE_DATE)
+            author_label = _html_escape(_tr("Software author"))
+            author_value = _html_escape(APP_AUTHOR)
+            contact_label = _html_escape(_tr("Contact"))
+            contact_value = _html_escape(APP_AUTHOR_EMAIL)
+            copyright_value = _html_escape(APP_COPYRIGHT)
+            st.markdown(
+                f"""
+                <section data-about-column="content" style="
+                    height:100%;
+                    border:1px solid rgba(148,163,184,.20);
+                    border-radius:18px;
+                    padding:1rem 1.15rem;
+                    background:rgba(15,23,42,.025);
+                ">
+                    <div data-about-row="app-name" style="
+                        font-size:1.35rem;
+                        font-weight:700;
+                        line-height:1.25;
+                        margin:0 0 1rem 0;
+                    ">{app_name}</div>
+                    <div data-about-row="software-version" style="
+                        border-bottom:1px solid rgba(148,163,184,.18);
+                        padding:0 0 .75rem 0;
+                        margin:0 0 .75rem 0;
+                    ">
+                        <strong>{version_label}:</strong> {version_value}
+                    </div>
+                    <div data-about-row="release-date" style="
+                        border-bottom:1px solid rgba(148,163,184,.18);
+                        padding:0 0 .75rem 0;
+                        margin:0 0 .75rem 0;
+                    ">
+                        <strong>{release_label}:</strong> {release_value}
+                    </div>
+                    <div data-about-row="author-card" style="
+                        border:1px solid rgba(148,163,184,.24);
+                        border-radius:14px;
+                        padding:.85rem .95rem;
+                        background:rgba(15,23,42,.035);
+                        line-height:1.7;
+                    ">
+                        <strong>{author_label}:</strong> {author_value}<br>
+                        <strong>{contact_label}:</strong>
+                        <a href="mailto:{contact_value}">{contact_value}</a><br>
+                        <span style="opacity:.72;">{copyright_value}</span>
+                    </div>
+                </section>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        with visual_col:
+            image_alt = _html_escape(APP_NAME)
+            st.markdown(
+                f"""
+                <section data-about-column="visual"
+                         data-branding-asset="ankieterm_about_hero"
+                         style="
+                            border:1px solid rgba(148,163,184,.24);
+                            border-radius:18px;
+                            overflow:hidden;
+                            background:rgba(15,23,42,.035);
+                            box-shadow:0 16px 34px rgba(15,23,42,.14);
+                            width:100%;
+                            margin:0 0 1rem 0;
+                         ">
+                    <img src="{image_uri}" alt="{image_alt}"
+                         style="display:block;width:100%;height:auto;" />
+                </section>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        description = _html_escape(
             _tr(
                 "Ankieterm Block Platform is a complete environment for building data, form, AI and reporting workflows from reusable, versioned blocks connected in a typed ProjectGraph."
             )
+        )
+        st.markdown(
+            f"""
+            <section data-about-section="description" style="
+                border:1px solid rgba(148,163,184,.20);
+                border-radius:18px;
+                padding:.9rem 1.1rem;
+                margin:.15rem 0 1.25rem 0;
+                background:rgba(15,23,42,.025);
+                line-height:1.65;
+            ">{description}</section>
+            """,
+            unsafe_allow_html=True,
         )
 
         col1, col2 = st.columns([1, 1])

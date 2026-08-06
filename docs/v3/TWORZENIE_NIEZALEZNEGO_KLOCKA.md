@@ -1,4 +1,4 @@
-# Tworzenie niezależnego klocka - Ankieterm 3.3.55
+# Tworzenie niezależnego klocka - Ankieterm 3.3.56
 
 1. Otwórz **Biblioteka klocków** i rozwiń kategorię.
 2. Wybierz **Utwórz nowy...**. Istniejące definicje są widoczne bezpośrednio pod kategorią.

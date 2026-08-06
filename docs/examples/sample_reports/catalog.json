@@ -1,10 +1,9 @@
 {
   "format": "ankieterm.sample-report-pdf-gallery.v1",
   "product": "Ankieterm Block Platform",
-  "version": "3.3.55",
+  "version": "3.3.56",
   "author": "Edward Szczypka",
   "author_email": "edward@szczypka.guru",
-  "sample_pack_version": "2.6.20",
   "count": 19,
   "generation_mode": "deterministic local narrative; no external AI calls",
   "items": [
@@ -25,8 +24,8 @@
       ],
       "file": "01_employee_executive.pdf",
       "pages": 7,
-      "size_bytes": 252076,
-      "sha256": "22c3a2a8a18a520cb7b1036573c05c373343bd3d16d8b0acbec71beb6eb15074",
+      "size_bytes": 1205722,
+      "sha256": "5fe0580e846ed715802f84d8a8d2e61469d94f2498b8bbedba5dee6fde502567",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -46,8 +45,8 @@
       ],
       "file": "02_employee_retention.pdf",
       "pages": 7,
-      "size_bytes": 215201,
-      "sha256": "76d374a3a7db2538bab860ed5e7d78cf1bdeaa18968d135f3ff699b1ddd5268a",
+      "size_bytes": 1169964,
+      "sha256": "1f2db2defc4edac67ff72275589f71b8659edeba67e1c73728d52615b2baf3c2",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -67,8 +66,8 @@
       ],
       "file": "03_employee_methodology.pdf",
       "pages": 7,
-      "size_bytes": 256143,
-      "sha256": "fc803b29c91f193b7459b2e7807b251603a7b45c340510ceaf589f0dfc5d247e",
+      "size_bytes": 1207848,
+      "sha256": "5bb0eed5bd9906897e7f43dcf44bfbf5a1bf7e58faa4b3862b19ae88166c0d9d",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -88,8 +87,8 @@
       ],
       "file": "04_customer_executive.pdf",
       "pages": 7,
-      "size_bytes": 264516,
-      "sha256": "a19ba71fe4fc053534ecfd0b3c1dd08fd96773319e1bbad30a741ee33e9b6dfc",
+      "size_bytes": 1220723,
+      "sha256": "18872fe696cfc988ac449ce89cc64a909e0e2257b4ca089c4b450f0d5820f491",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -109,8 +108,8 @@
       ],
       "file": "05_customer_recovery.pdf",
       "pages": 6,
-      "size_bytes": 223312,
-      "sha256": "641c2893fbabc15561a550bf469a4399879d968d95688ccca9e3c340d702e7ad",
+      "size_bytes": 1181165,
+      "sha256": "23d1178afcc040f0d18d93b42836fc9687eae262dc45ce9704d2b12b226ab767",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -130,8 +129,8 @@
       ],
       "file": "06_training_effectiveness.pdf",
       "pages": 7,
-      "size_bytes": 281975,
-      "sha256": "144781035ad2c2a21fcd31383c9ef2cfcfed893d4dc04860263c48b78326c086",
+      "size_bytes": 1231375,
+      "sha256": "e8fd13a60f2484c5d4fb4981e772e0853bc86bc18b0437ce6dd5628c998b5dd3",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -151,8 +150,8 @@
       ],
       "file": "07_training_followup.pdf",
       "pages": 6,
-      "size_bytes": 243223,
-      "sha256": "ec259dac308b40d55c5b04d3daa0bc60b096d7f4adca2eb1d33ccbdd29e7fe01",
+      "size_bytes": 1190598,
+      "sha256": "6a326d90e130a0fc8a734cdcf575921678178ebb7171a38cfa2d60dcd47b4ab0",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -172,8 +171,8 @@
       ],
       "file": "08_employee_storytelling.pdf",
       "pages": 7,
-      "size_bytes": 214115,
-      "sha256": "6e49e4913fd933fae8915902c0fbe6d185d425bc3430554be0be213a2d16346c",
+      "size_bytes": 1168705,
+      "sha256": "22fa040f706f32f08355b7659353c75ad603e6231fab8e6cfa717ce35abfbc4a",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -193,8 +192,8 @@
       ],
       "file": "09_employee_one_page.pdf",
       "pages": 3,
-      "size_bytes": 151442,
-      "sha256": "2cf887a8166793f8ddfc61f45b0cb255c5698fae53f44272d85a063bef2e6d8f",
+      "size_bytes": 1108304,
+      "sha256": "bcf9e0d98830969763789a6ed23bfa846c10d1651916a616d0b9d4aab5dd6701",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -214,8 +213,8 @@
       ],
       "file": "10_customer_public.pdf",
       "pages": 6,
-      "size_bytes": 195915,
-      "sha256": "f948c1c7308ad2eb22d8e548be2060e5df0dc0d813c0ea8a6dea4d60c9ae16a8",
+      "size_bytes": 1153308,
+      "sha256": "192c4077793f32cf47cdc496751a4d94013f6731c1feed68d07c33e7ada9e4af",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -235,8 +234,8 @@
       ],
       "file": "11_customer_minimal.pdf",
       "pages": 4,
-      "size_bytes": 143610,
-      "sha256": "2661934f3d8aea932c2a74e4be3c064032eec72ef2c75a298b223e67e14cfbe4",
+      "size_bytes": 1103724,
+      "sha256": "4613bdf0d1160285b5fc6477615b77b87ebb917f76a33ba0dc88082b02fa50f9",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -256,8 +255,8 @@
       ],
       "file": "12_customer_operations.pdf",
       "pages": 7,
-      "size_bytes": 268934,
-      "sha256": "fabd7f20788b631d16de54917f38c969b65c1c393d7a403c5e671790b0741e7b",
+      "size_bytes": 1221542,
+      "sha256": "1effe1d511d132801699a8db5c99aada10502048258c7ea2786450c909baac9b",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -277,8 +276,8 @@
       ],
       "file": "13_training_workshop.pdf",
       "pages": 7,
-      "size_bytes": 244606,
-      "sha256": "8c4e4d41c1c9694dc79f920b8017791a213c72db19c24167b84e727d63caeaae",
+      "size_bytes": 1193687,
+      "sha256": "5e84730eb25df2cd8eb73b7fd2e8244d2badbfcfdee16184c845425105ac0846",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -298,8 +297,8 @@
       ],
       "file": "14_training_academic.pdf",
       "pages": 6,
-      "size_bytes": 204744,
-      "sha256": "f339537bc0a9855eb576acb2d3f4d643a4483c4d8e9d590a98779144617e81f3",
+      "size_bytes": 1161973,
+      "sha256": "ce497a6f990ed0e50c563ee74272632292cae49d8f071956e4aeea5f3f128ae3",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -319,8 +318,8 @@
       ],
       "file": "15_clustering_segmentation.pdf",
       "pages": 5,
-      "size_bytes": 55412,
-      "sha256": "b950941c249b7978541c389f56c73c75e2aff27c5ad070ea918a8cc03408a3ad",
+      "size_bytes": 1017452,
+      "sha256": "c8b305973fbd0bfd27ce3033280b958c3723d97eb1101d6608ca978fd9599a64",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -341,8 +340,8 @@
       ],
       "file": "16_matching_similarity.pdf",
       "pages": 5,
-      "size_bytes": 55418,
-      "sha256": "96a208ce645443130b37302e671feb946075cefba252857a6d509dd3a7be7faf",
+      "size_bytes": 1017485,
+      "sha256": "d781c370751bb2bbd0d9b91bade722c7cefbd8f21f6b2bcbd83e7a9f10d1518f",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -363,8 +362,8 @@
       ],
       "file": "17_survey_form_results.pdf",
       "pages": 5,
-      "size_bytes": 55490,
-      "sha256": "ae6ff3f4f9a41620be7792a5ef9aafe6f570aebf2e0a82fafc02c50fb93d7619",
+      "size_bytes": 1017587,
+      "sha256": "959ec2fd896f5b5218defdae377bb4b4ff4b2d875b06f9fd7dd360c504f6d31c",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -384,8 +383,8 @@
       ],
       "file": "18_universal_decision_brief.pdf",
       "pages": 2,
-      "size_bytes": 48055,
-      "sha256": "8dd897718438fdd36828d7571ffd2f67b351a63660ce29047a89ae15078b9839",
+      "size_bytes": 1010218,
+      "sha256": "17877eac5eb51cd7217ad8839d5423832a7524334e30495d0ccf155a13d0c627",
       "generation_mode": "deterministic_local_no_external_ai"
     },
     {
@@ -405,8 +404,8 @@
       ],
       "file": "19_universal_quality.pdf",
       "pages": 5,
-      "size_bytes": 55264,
-      "sha256": "6836cd37c78e5906e15d298c32c9aa78f292ff5cb936a556338b18d6c19c5d77",
+      "size_bytes": 1017327,
+      "sha256": "f098011708c3274a7ec737a37b9b867811d191b942b87c4ca42862bbe205a108",
       "generation_mode": "deterministic_local_no_external_ai"
     }
   ]

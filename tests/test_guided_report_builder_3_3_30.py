@@ -27,7 +27,7 @@ def _workspace(tmp_path: Path):
 def test_release_version_is_current() -> None:
     from ankieterm_blocks.version import BLOCK_PLATFORM_VERSION
 
-    assert BLOCK_PLATFORM_VERSION == "3.3.55"
+    assert BLOCK_PLATFORM_VERSION == "3.3.56"
 
 
 def test_report_type_is_rendered_before_report_content_tabs() -> None:

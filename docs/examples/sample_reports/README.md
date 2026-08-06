@@ -1,4 +1,4 @@
-# Galeria przykładowych raportów PDF - Ankieterm Block Platform 3.3.55
+# Galeria przykładowych raportów PDF - Ankieterm Block Platform 3.3.56
 
 > **Autor oprogramowania i dokumentacji:** Edward Szczypka  
 > **Kontakt:** [edward@szczypka.guru](mailto:edward@szczypka.guru)  

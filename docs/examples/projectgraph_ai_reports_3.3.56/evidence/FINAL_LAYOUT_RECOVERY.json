@@ -1,0 +1,93 @@
+{
+  "backup": "C:\\Users\\edzio\\Downloads\\ANKIETERM_PROJECTGRAPH_REPORTS_3.3.56_20260805-125324\\_final_layout_recovery_backup_20260805-183819",
+  "records": [
+    {
+      "project_id": "project_ai_customer_matching_no_form",
+      "generated_at_display": "2026-08-05 10:55:23",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "Raport rankingu podobnych i komplementarnych klientów bez formularza i bez wysyłki kontaktu.",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_ai_customer_segmentation",
+      "generated_at_display": "2026-08-05 10:57:48",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "Pełny raport evidence-based o segmentach klientów, jakości modelu i bezpiecznym zastosowaniu wyników.",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_ai_data_quality_audit",
+      "generated_at_display": "2026-08-05 10:54:31",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "Porównanie jakości danych wejściowych i oczyszczonych, z priorytetami naprawczymi i dowodami.",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_ai_operational_kpi",
+      "generated_at_display": "2026-08-05 10:56:16",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "Raport miesięcznych KPI z odchyleniami, ryzykami, właścicielami i działaniami na kolejny cykl.",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_ankieter_full",
+      "generated_at_display": "2026-08-05 10:59:33",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_client_matching_manual_welcome_v2",
+      "generated_at_display": "2026-08-05 11:01:53",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "Klient lub operator wybiera cztery wartości w dedykowanym edytorze. System zwraca ranking anonimowych participant_id; projekt nie wykonuje kontaktu.",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_client_matching_welcome_v2",
+      "generated_at_display": "2026-08-05 11:00:44",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "Ranking anonimowych rekordów na podstawie wartości wybranych przez klienta. CSV nie zawiera danych kontaktowych ani kolumny zgody.",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_clustering_similarity",
+      "generated_at_display": "2026-08-05 11:03:58",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_filter_tree_analysis",
+      "generated_at_display": "2026-08-05 11:02:57",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "Raport pokazuje wpływ kanonicznego drzewa warunków na dane, wykresy, raport i lineage.",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_pycaret_lesson",
+      "generated_at_display": "2026-08-05 11:05:59",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    },
+    {
+      "project_id": "project_responses_crm",
+      "generated_at_display": "2026-08-05 11:05:07",
+      "dataset_label": "Końcowy zbiór projektu",
+      "description": "",
+      "author": "Edward Szczypka",
+      "contact": "edward@szczypka.guru"
+    }
+  ]
+}
