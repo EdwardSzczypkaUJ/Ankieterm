@@ -1,7 +1,7 @@
-# Ankieterm Block Platform 3.3.56
+# Ankieterm Block Platform 3.3.57
 
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
-**Kontakt:** edward@szczypka.guru  
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
+**Kontakt:** edward@szczypka.guru<br>
 **Bazowa powłoka aplikacji:** Ankieterm 2.6.23
 
 Ankieterm Block Platform jest generycznym środowiskiem no-code / low-code do budowania procesów danych, formularzy, analiz i AI z niezależnych, wersjonowanych klocków. Jedynym modelem projektu jest `ProjectGraph`: skierowany graf instancji definicji z typowanymi wejściami i wyjściami. Ankieta, klasteryzacja, matching klientów, wzbogacanie CRM, dashboard i raport HTML nie są odrębnymi typami projektów - są różnymi grafami zbudowanymi z tej samej Biblioteki klocków.
@@ -53,13 +53,14 @@ Aplikacja jest dostępna domyślnie pod `http://localhost:8501`.
 
 ## Dokumentacja startowa
 
-- `README_DOSTAWA_3.3.56.md` - mapa wydania.
-- `INSTALLATION_3.3.56.md` - instalacja Windows i Ubuntu.
+- `README_DOSTAWA_3.3.57.md` - mapa wydania.
+- `INSTALLATION_3.3.57.md` - instalacja Windows i Ubuntu.
+- `SYSTEM_REQUIREMENTS_3.3.57.md` - zależności systemowe dla runtime i budowania dokumentacji.
 - `ANKIETERM_BLOCK_PLATFORM_V3.pdf` - architektura całej platformy.
-- `ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf` - pełny tutorial.
-- `ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.56.md` - kontrola oryginalności, integralności i dokumentacji.
-- `REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.56.md` - jakość raportów i wygodniejszy graf.
-- `AI_LIVE_EXAMPLES_3.3.56.md` - konfiguracja i uczciwa ocena przykładów wymagających prawdziwego AI.
+- `ANKIETERM_3.3.57_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf` - pełny tutorial.
+- `ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.57.md` - kontrola oryginalności, integralności i dokumentacji.
+- `REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.57.md` - jakość raportów i wygodniejszy graf.
+- `AI_LIVE_EXAMPLES_3.3.57.md` - konfiguracja i uczciwa ocena przykładów wymagających prawdziwego AI.
 - [Galeria 19 przykładowych raportów PDF](docs/examples/sample_reports/README.md) - komplet wzorców raportowych, stabilne linki, liczba stron i sumy SHA-256.
 
 ## Weryfikacja
@@ -75,9 +76,9 @@ System integrity rozróżnia pliki byte-identical z oryginalnego UI, zaakceptowa
 
 ## Local file integrity verification
 
-The administrator integrity panel distinguishes immutable release files from local configuration. A file such as `.env` is initially reported as untracked and can be explicitly verified by pinning its current SHA-256 fingerprint. Only the path, fingerprint, reason and audit metadata are stored; API keys and file contents are never copied into the verification registry. Any later change produces `VERIFICATION_STALE` until the administrator reviews the file again. See `LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.56.md`.
+The administrator integrity panel distinguishes immutable release files from local configuration. A file such as `.env` is initially reported as untracked and can be explicitly verified by pinning its current SHA-256 fingerprint. Only the path, fingerprint, reason and audit metadata are stored; API keys and file contents are never copied into the verification registry. Any later change produces `VERIFICATION_STALE` until the administrator reviews the file again. See `LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.57.md`.
 
-## Raporty ProjectGraph z OpenAI - 3.3.56
+## Raporty ProjectGraph z OpenAI - stabilna galeria wydania 3.3.56
 
 - [11 raportów HTML/PDF](docs/examples/projectgraph_ai_reports_3.3.56/README.md)
 - Autor: Edward Szczypka

@@ -1,4 +1,4 @@
-# Tworzenie niezależnego klocka - Ankieterm 3.3.56
+# Tworzenie niezależnego klocka - Ankieterm 3.3.57
 
 1. Otwórz **Biblioteka klocków** i rozwiń kategorię.
 2. Wybierz **Utwórz nowy...**. Istniejące definicje są widoczne bezpośrednio pod kategorią.
@@ -38,5 +38,5 @@ klasteryzacji, CRM, audycie albo raporcie operacyjnym.
 
 ---
 
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru

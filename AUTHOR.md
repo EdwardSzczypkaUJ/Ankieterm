@@ -1,8 +1,8 @@
 # Autor oprogramowania
 
-**Projekt:** Ankieterm Block Platform 3.3.56
-**Autor oprogramowania i architektury:** Edward Szczypka  
-**Kontakt:** [edward@szczypka.guru](mailto:edward@szczypka.guru)  
+**Projekt:** Ankieterm Block Platform 3.3.57
+**Autor oprogramowania i architektury:** Edward Szczypka<br>
+**Kontakt:** [edward@szczypka.guru](mailto:edward@szczypka.guru)<br>
 **Bazowa powłoka aplikacji:** Ankieterm 2.6.23
 
 Edward Szczypka jest autorem oprogramowania, architektury klocków, mechanizmu `ProjectGraph`, dokumentacji produktu oraz przykładów dostarczanych z wydaniem. Informacja o autorstwie jest utrzymywana w jednym kanonicznym zestawie metadanych i prezentowana w panelu About, dokumentacji, pakiecie Python, etykietach obrazu Docker, plikach cytowania oraz metadanych raportów.

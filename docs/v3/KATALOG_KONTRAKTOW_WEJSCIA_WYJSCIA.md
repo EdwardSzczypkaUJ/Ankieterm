@@ -1,9 +1,9 @@
-# Katalog kontraktów wejścia/wyjścia - Ankieterm Block Platform 3.3.56
+# Katalog kontraktów wejścia/wyjścia - Ankieterm Block Platform 3.3.57
 
 Katalog został wygenerowany z deklaratywnych definicji znajdujących się w `examples/block_platform/catalog/definitions`.
 
-**Liczba reusable definitions:** 46  
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
+**Liczba reusable definitions:** 46<br>
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru
 
 ## Zasady kontraktów
@@ -1345,5 +1345,5 @@ Zamienia braki w fav_place i gender na czytelną kategorię Brak odpowiedzi bez 
 
 ---
 
-**Autor:** Edward Szczypka  
+**Autor:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru

@@ -1,13 +1,13 @@
-# Galeria przykładowych raportów PDF - Ankieterm Block Platform 3.3.56
+# Galeria przykładowych raportów PDF - Ankieterm Block Platform 3.3.57
 
-> **Autor oprogramowania i dokumentacji:** Edward Szczypka  
-> **Kontakt:** [edward@szczypka.guru](mailto:edward@szczypka.guru)  
-> **Liczba raportów:** 19  
+> **Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
+> **Kontakt:** [edward@szczypka.guru](mailto:edward@szczypka.guru)<br>
+> **Liczba raportów:** 19<br>
 > **Tryb generowania:** deterministyczna narracja lokalna, bez zewnętrznych wywołań AI.
 
-Galeria zawiera gotowe pliki PDF wygenerowane z wszystkich wzorców zwracanych przez 
-`survey_studio.report_examples.sample_report_catalog()`. Każdy raport używa syntetycznych 
-danych demonstracyjnych albo uniwersalnego kontraktu wejścia. Pliki służą do przeglądu 
+Galeria zawiera gotowe pliki PDF wygenerowane z wszystkich wzorców zwracanych przez
+`survey_studio.report_examples.sample_report_catalog()`. Każdy raport używa syntetycznych
+danych demonstracyjnych albo uniwersalnego kontraktu wejścia. Pliki służą do przeglądu
 wyglądu, struktury, motywów, filtrów, sekcji jakości danych i sposobu prezentowania wniosków.
 
 ## Jak korzystać
@@ -43,13 +43,13 @@ wyglądu, struktury, motywów, filtrów, sekcji jakości danych i sposobu prezen
 
 ## Zakres galerii
 
-Galeria obejmuje raporty HR, CX, L&D, raporty narracyjne i publiczne, raporty metodologiczne, 
-operacyjne, techniczne, jednostronicowe, a także przykłady dla klasteryzacji, dopasowania, 
-wyników formularza i uniwersalnego audytu jakości danych. Wszystkie 19 plików są częścią 
+Galeria obejmuje raporty HR, CX, L&D, raporty narracyjne i publiczne, raporty metodologiczne,
+operacyjne, techniczne, jednostronicowe, a także przykłady dla klasteryzacji, dopasowania,
+wyników formularza i uniwersalnego audytu jakości danych. Wszystkie 19 plików są częścią
 dokumentacji wydania i są sprawdzane przez test `test_sample_report_pdf_gallery_3_3_55.py`.
 
 ## Uwagi o AI i danych
 
-Do wygenerowania tej galerii nie jest wymagany klucz API. Narracja pochodzi z lokalnego, 
-deterministycznego fallbacku aplikacji. Oznaczenie `[PRZYKŁAD]` w nagłówku odróżnia materiały 
+Do wygenerowania tej galerii nie jest wymagany klucz API. Narracja pochodzi z lokalnego,
+deterministycznego fallbacku aplikacji. Oznaczenie `[PRZYKŁAD]` w nagłówku odróżnia materiały
 demonstracyjne od raportów użytkownika. Zbiory danych są syntetyczne i nie zawierają danych respondentów.

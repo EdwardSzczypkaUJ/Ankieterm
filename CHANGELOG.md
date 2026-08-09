@@ -1,3 +1,14 @@
+# Changelog
+
+## 3.3.57 - 2026-08-07
+
+- Fixed the sole CI failure: Ruff `I001` import-block formatting in `tests/test_graph_frontend_packaging_3_3_55.py`.
+- Confirmed GitHub Actions success for Python 3.11, 3.12 and 3.13 on the hotfix push, pull request and merged `main`.
+- Updated public release metadata and current documentation to 3.3.57 while retaining base shell version 2.6.23.
+- Rebuilt the clustering tutorial DOCX/PDF from the current Markdown, removed inherited stale 3.3.55 metadata and fixed duplicate captions and page splits.
+- Preserved the stable OpenAI ProjectGraph report gallery under `docs/examples/projectgraph_ai_reports_3.3.56`.
+- Author: Edward Szczypka; contact: edward@szczypka.guru.
+
 ## 3.3.56 - 2026-08-05
 
 - Added 11 documented ProjectGraph reports generated through OpenAI (gpt-4.1-mini).
@@ -6,8 +17,6 @@
 - Added human-readable visible timestamps without the ISO T separator.
 - Updated public package, container and documentation metadata to 3.3.56.
 - Author: Edward Szczypka; contact: edward@szczypka.guru.
-
-# Changelog
 
 ## 3.3.56 - 2026-07-29
 

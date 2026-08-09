@@ -1,0 +1,1148 @@
+{
+  "status": "PASS",
+  "current_version": "3.3.57",
+  "base_version": "2.6.23",
+  "registry": "config/documentation_registry.json",
+  "summary": {
+    "required": 45,
+    "current": 45,
+    "invalid": 0,
+    "missing": 0,
+    "outdated": 0,
+    "historical": 45,
+    "unregistered": 19
+  },
+  "required_items": [
+    {
+      "path": "README.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 5522,
+      "words": 645,
+      "versions": [
+        "3.3.57",
+        "2.6.23",
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "AUTHOR.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 1510,
+      "words": 174,
+      "versions": [
+        "3.3.57",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "NOTICE.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 809,
+      "words": 97,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "CHANGELOG.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 68514,
+      "words": 8473,
+      "versions": [
+        "3.3.57",
+        "2.6.23",
+        "3.3.55",
+        "3.3.56",
+        "3.3.50",
+        "3.3.48",
+        "3.3.47",
+        "3.3.46",
+        "3.3.42",
+        "3.3.38",
+        "3.3.37",
+        "3.3.40",
+        "3.3.36",
+        "3.3.39",
+        "3.3.35",
+        "3.3.34",
+        "3.3.33",
+        "3.3.32",
+        "3.3.31",
+        "3.3.30"
+      ]
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 1097,
+      "words": 126,
+      "versions": [
+        "3.3.57",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "README_DOSTAWA_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 3091,
+      "words": 401,
+      "versions": [
+        "3.3.57",
+        "3.3.56",
+        "0.16.1"
+      ]
+    },
+    {
+      "path": "INSTALLATION_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 2528,
+      "words": 330,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "RELEASE_NOTES_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 2188,
+      "words": 284,
+      "versions": [
+        "3.3.57",
+        "3.3.56",
+        "0.16.1"
+      ]
+    },
+    {
+      "path": "ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 7406,
+      "words": 870,
+      "versions": [
+        "3.3.57",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 2364,
+      "words": 289,
+      "versions": [
+        "3.3.57",
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "ANKIETERM_BLOCK_PLATFORM_V3.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 24419,
+      "words": 2920,
+      "versions": [
+        "3.3.57",
+        "2.6.23",
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "ANKIETERM_BLOCK_PLATFORM_V3.docx",
+      "kind": "docx",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 311465,
+      "words": 0,
+      "versions": []
+    },
+    {
+      "path": "ANKIETERM_BLOCK_PLATFORM_V3.pdf",
+      "kind": "pdf",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 513356,
+      "words": 0,
+      "versions": []
+    },
+    {
+      "path": "ANKIETERM_BLOCK_PLATFORM_V3.tex",
+      "kind": "latex",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 31813,
+      "words": 3976,
+      "versions": [
+        "3.3.57",
+        "2.6.23",
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.57_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 29520,
+      "words": 3672,
+      "versions": [
+        "3.3.57",
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.57_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.docx",
+      "kind": "docx",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 108719,
+      "words": 0,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.57_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf",
+      "kind": "pdf",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 485363,
+      "words": 0,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "DISCORD_KROTKI_ANKIETERM_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 921,
+      "words": 114,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "OPIS_ANKIETERM_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 2241,
+      "words": 271,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/MANIFEST_DOKUMENTACJI.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 10642,
+      "words": 1014,
+      "versions": [
+        "3.3.57",
+        "3.3.56",
+        "3.3.54",
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "docs/generated/SYSTEM_INVENTORY_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 7785,
+      "words": 782,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/README.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 1498,
+      "words": 149,
+      "versions": [
+        "3.3.57",
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "docs/v3/ACCEPTANCE_MATRIX.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 8329,
+      "words": 969,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/ARCHITEKTURA_KLOCKOW.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 4104,
+      "words": 472,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/ARCHITEKTURA_KLOCKOW.tex",
+      "kind": "latex",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 7134,
+      "words": 797,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/KATALOG_KONTRAKTOW_WEJSCIA_WYJSCIA.json",
+      "kind": "json",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 77663,
+      "words": 4216,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/KATALOG_KONTRAKTOW_WEJSCIA_WYJSCIA.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 49089,
+      "words": 4091,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/PRZEWODNIK_PROJEKT_ANKIETER.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 1715,
+      "words": 195,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/PRZEWODNIK_PROJEKT_KLASTERYZACJA.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 2187,
+      "words": 246,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/SKLADANIE_PROJEKTU.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 1693,
+      "words": 223,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/SPECYFIKACJA_GRAFICZNEGO_EDYTORA.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 3398,
+      "words": 391,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/SPECYFIKACJA_GRAFICZNEGO_EDYTORA.tex",
+      "kind": "latex",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 9785,
+      "words": 1186,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/TWORZENIE_NIEZALEZNEGO_KLOCKA.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 1732,
+      "words": 201,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/URUCHAMIANIE_PROJEKTU.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 1605,
+      "words": 203,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/v3/ANKIETERM_BLOCK_PLATFORM_V3.pdf",
+      "kind": "pdf",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 513356,
+      "words": 0,
+      "versions": []
+    },
+    {
+      "path": "RELEASE_VALIDATION_REPORT_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 4626,
+      "words": 549,
+      "versions": [
+        "3.3.57",
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "MANIFEST_ZMIAN_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 2573,
+      "words": 335,
+      "versions": [
+        "3.3.57",
+        "3.3.56",
+        "0.16.1"
+      ]
+    },
+    {
+      "path": "AI_LIVE_EXAMPLES_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 3078,
+      "words": 445,
+      "versions": [
+        "3.3.57",
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 3041,
+      "words": 345,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/examples/sample_reports/README.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 5370,
+      "words": 529,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/examples/sample_reports/catalog.json",
+      "kind": "json",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 15139,
+      "words": 1028,
+      "versions": [
+        "3.3.57"
+      ]
+    },
+    {
+      "path": "docs/examples/projectgraph_ai_reports_3.3.56/README.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 3577,
+      "words": 332,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "docs/examples/projectgraph_ai_reports_3.3.56/catalog.json",
+      "kind": "json",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 11275,
+      "words": 618,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "docs/examples/projectgraph_ai_reports_3.3.56/index.html",
+      "kind": "html",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 5026,
+      "words": 0,
+      "versions": []
+    },
+    {
+      "path": "SYSTEM_REQUIREMENTS_3.3.57.md",
+      "kind": "markdown",
+      "required": true,
+      "status": "CURRENT",
+      "issues": [],
+      "size_bytes": 3706,
+      "words": 446,
+      "versions": [
+        "3.3.57"
+      ]
+    }
+  ],
+  "catalog_items": [
+    {
+      "path": "ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 7404,
+      "versions": [
+        "3.3.54",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 7404,
+      "versions": [
+        "3.3.55",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "ADMIN_INTEGRITY_AND_DOCUMENTATION_VALIDATION_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 7404,
+      "versions": [
+        "3.3.56",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "AI_LIVE_EXAMPLES_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 2154,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "AI_LIVE_EXAMPLES_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 2154,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "AI_LIVE_EXAMPLES_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 2762,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.54_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.docx",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 98029,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.54_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 29566,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.54_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 445650,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.55_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.docx",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 98026,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.55_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 29566,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.55_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 445510,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.docx",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 98026,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 29566,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "ANKIETERM_3.3.56_TUTORIAL_RAPORT_KLASTERYZACJI_KROK_PO_KROKU.pdf",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 445510,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "DISCORD_KROTKI_ANKIETERM_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 917,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "DISCORD_KROTKI_ANKIETERM_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 917,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "DISCORD_KROTKI_ANKIETERM_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 917,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "docs/examples/sample_reports/01_employee_executive.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1205722,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/02_employee_retention.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1169964,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/03_employee_methodology.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1207848,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/04_customer_executive.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1220723,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/05_customer_recovery.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1181165,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/06_training_effectiveness.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1231375,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/07_training_followup.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1190598,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/08_employee_storytelling.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1168705,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/09_employee_one_page.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1108304,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/10_customer_public.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1153308,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/11_customer_minimal.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1103724,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/12_customer_operations.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1221542,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/13_training_workshop.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1193687,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/14_training_academic.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1161973,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/15_clustering_segmentation.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1017452,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/16_matching_similarity.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1017485,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/17_survey_form_results.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1017587,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/18_universal_decision_brief.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1010218,
+      "versions": []
+    },
+    {
+      "path": "docs/examples/sample_reports/19_universal_quality.pdf",
+      "status": "UNREGISTERED",
+      "reason": "Document is not part of the current required documentation registry.",
+      "size_bytes": 1017327,
+      "versions": []
+    },
+    {
+      "path": "docs/generated/SYSTEM_INVENTORY_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 7785,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "docs/generated/SYSTEM_INVENTORY_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 7785,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "docs/generated/SYSTEM_INVENTORY_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 7785,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "INSTALLATION_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 1972,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "INSTALLATION_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 1988,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "INSTALLATION_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 1988,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 3039,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 3039,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "LOCAL_FILE_INTEGRITY_VERIFICATION_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 3039,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "MANIFEST_ZMIAN_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 3612,
+      "versions": [
+        "3.3.54",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "MANIFEST_ZMIAN_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 3612,
+      "versions": [
+        "3.3.55",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "MANIFEST_ZMIAN_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 4220,
+      "versions": [
+        "3.3.56",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "OPIS_ANKIETERM_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 2239,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "OPIS_ANKIETERM_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 2239,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "OPIS_ANKIETERM_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 2239,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "README_DOSTAWA_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 4219,
+      "versions": [
+        "3.3.54",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "README_DOSTAWA_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 4342,
+      "versions": [
+        "3.3.55",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "README_DOSTAWA_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 4950,
+      "versions": [
+        "3.3.56",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "RELEASE_NOTES_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 4549,
+      "versions": [
+        "3.3.54",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "RELEASE_NOTES_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 5044,
+      "versions": [
+        "3.3.55",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "RELEASE_NOTES_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 5652,
+      "versions": [
+        "3.3.56",
+        "2.6.23"
+      ]
+    },
+    {
+      "path": "RELEASE_VALIDATION_REPORT_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 4256,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "RELEASE_VALIDATION_REPORT_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 4256,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "RELEASE_VALIDATION_REPORT_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 4864,
+      "versions": [
+        "3.3.56"
+      ]
+    },
+    {
+      "path": "REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.54.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 2354,
+      "versions": [
+        "3.3.54"
+      ]
+    },
+    {
+      "path": "REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.55.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 2354,
+      "versions": [
+        "3.3.55"
+      ]
+    },
+    {
+      "path": "REPORT_QUALITY_AND_GRAPH_USABILITY_3.3.56.md",
+      "status": "HISTORICAL",
+      "reason": "Explicitly classified as historical documentation.",
+      "size_bytes": 2354,
+      "versions": [
+        "3.3.56"
+      ]
+    }
+  ],
+  "metadata_issues": [],
+  "errors": [],
+  "warnings": [],
+  "block_platform_version": "3.3.57",
+  "document_count": 45
+}

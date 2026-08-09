@@ -1,4 +1,4 @@
-# Uruchamianie projektu - Ankieterm 3.3.56
+# Uruchamianie projektu - Ankieterm 3.3.57
 
 Ekran **Run project** jest wykonawczy i nie zawiera kontrolek zmieniających graf.
 
@@ -41,5 +41,5 @@ Bootstrap jest idempotentny i nie nadpisuje projektów użytkownika.
 
 ---
 
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru

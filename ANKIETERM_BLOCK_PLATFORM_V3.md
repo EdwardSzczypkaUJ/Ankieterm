@@ -1,18 +1,18 @@
-# Ankieterm Block Platform 3.3.56
+# Ankieterm Block Platform 3.3.57
 
 ## Architektura niezależnych klocków, grafów projektowych i kontrolowanego runtime
 
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
-**Kontakt:** edward@szczypka.guru  
-**Wydanie platformy:** 3.3.56
-**Bazowa powłoka aplikacji:** Ankieterm 2.6.23  
-**Data dokumentu:** 28 lipca 2026
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
+**Kontakt:** edward@szczypka.guru<br>
+**Wydanie platformy:** 3.3.57<br>
+**Bazowa powłoka aplikacji:** Ankieterm 2.6.23<br>
+**Data dokumentu:** 7 sierpnia 2026
 
 ---
 
 ## 1. Cel dokumentu
 
-Ankieterm Block Platform 3.3.56 rozwija istniejącą aplikację Ankieterm bez przepisywania jej od zera. Zachowuje powłokę Streamlit, centralne i18n, layouty, wrappery paneli, `AppState`, `SharedVar`, `EventBus`, `Status`, źródła danych, Data Modeler, mapowania, filtry, formularze, odpowiedzi, wykresy i bogaty generator raportów. Nowa warstwa porządkuje te możliwości w jeden model architektoniczny:
+Ankieterm Block Platform 3.3.57 rozwija istniejącą aplikację Ankieterm bez przepisywania jej od zera. Zachowuje powłokę Streamlit, centralne i18n, layouty, wrappery paneli, `AppState`, `SharedVar`, `EventBus`, `Status`, źródła danych, Data Modeler, mapowania, filtry, formularze, odpowiedzi, wykresy i bogaty generator raportów. Nowa warstwa porządkuje te możliwości w jeden model architektoniczny:
 
 > **Projekt jest wyłącznie grafem instancji niezależnych, wersjonowanych klocków o typowanych wejściach i wyjściach.**
 
@@ -22,11 +22,11 @@ Dokument opisuje strukturę systemu, lifecycle definicji i projektów, runtime, 
 
 ## 2. Tożsamość produktu i relacja do bazowego Ankietera
 
-Publiczną nazwą produktu jest **Ankieterm Block Platform**, a bieżącą wersją 3.3.56. Wersja 2.6.23 oznacza bazową powłokę, z której zachowano mechanizmy interfejsu i infrastruktury. Te numery nie mogą być używane zamiennie. Panel About, raporty, metadane pakietu, dokumentacja i panel administratora pokazują wersję platformy, natomiast wersja bazowa jest informacją techniczną.
+Publiczną nazwą produktu jest **Ankieterm Block Platform**, a bieżącą wersją 3.3.57. Wersja 2.6.23 oznacza bazową powłokę, z której zachowano mechanizmy interfejsu i infrastruktury. Te numery nie mogą być używane zamiennie. Panel About, raporty, metadane pakietu, dokumentacja i panel administratora pokazują wersję platformy, natomiast wersja bazowa jest informacją techniczną.
 
 Historyczny opis aplikacji jako środowiska przeznaczonego głównie do budowy ankiet nie reprezentuje już zakresu produktu. Ankieterm nie ogranicza się do projektowania kwestionariuszy. Obsługuje procesy wieloźródłowe, przygotowanie danych, formularze, klasteryzację, matching, dashboardy, raportowanie evidence-based, eksporty oraz integrację artefaktów między projektami.
 
-![Dwuwarstwowa architektura platformy](docs/images/arch_layers_3.3.56.png)
+![](docs/images/arch_layers_3.3.56.png "Dwuwarstwowa architektura platformy")
 
 *Rysunek 1. Biblioteka definicji, ProjectGraph, runtime, artefakty oraz wspólny interfejs.*
 
@@ -221,7 +221,7 @@ Model nie zapisuje konfiguracji bezpośrednio. Odpowiedź jest normalizowana do 
 
 Błędy AI i fallbacki są zapisywane w historii pomocy. Problemy diagnostycznego `llm_trace` nie unieważniają prawidłowej odpowiedzi modelu. Provider nie może wysyłać nieobsługiwanych parametrów, a wartości nagłówków HTTP są walidowane bez blokowania Unicode w promptach.
 
-![Przepływ runtime](docs/images/runtime_3.3.56.png)
+![](docs/images/runtime_3.3.56.png "Przepływ runtime")
 
 *Rysunek 2. Preflight, plan topologiczny, wykonanie, WAITING, zapis i kontynuacja.*
 
@@ -299,7 +299,7 @@ Layout może różnić się dla respondenta, operatora, analityka, menedżera i 
 
 Statusy obejmują `DRAFT`, `PENDING`, `RUNNING`, `READY`, `STALE`, `WAITING_FOR_INPUT`, `BLOCKED`, `FAILED` i `ARCHIVED`. EventBus zapisuje zdarzenia biznesowe, a debug jest mechanizmem diagnostycznym. Wyłączenie debug zatrzymuje kolekcję nowych wpisów, ale nie wyłącza statusów, eventów, historii ani błędów biznesowych.
 
-![Panel administratora](docs/images/admin_3.3.56.png)
+![](docs/images/admin_3.3.57.png "Panel administratora")
 
 *Rysunek 3. Trzy niezależne audyty oraz wspólny raport administracyjny.*
 
@@ -383,7 +383,7 @@ Po uruchomieniu administrator powinien wykonać System integrity, otworzyć proj
 
 ## 22. Podsumowanie
 
-Ankieterm Block Platform 3.3.56 jest biblioteką niezależnych, wersjonowanych klocków z typowanymi portami. Projekt jest wyłącznie grafem ich instancji. Interfejs, runtime, artefakty, AI i administracja korzystają z jednego modelu oraz zachowanych mechanizmów `SharedVar`, AppState, Status i EventBus. Oryginalność powłoki jest mierzalna przez `original_ui_manifest`, a **Documentation validation** zapewnia, że instrukcje odpowiadają rzeczywistemu wydaniu.
+Ankieterm Block Platform 3.3.57 jest biblioteką niezależnych, wersjonowanych klocków z typowanymi portami. Projekt jest wyłącznie grafem ich instancji. Interfejs, runtime, artefakty, AI i administracja korzystają z jednego modelu oraz zachowanych mechanizmów `SharedVar`, AppState, Status i EventBus. Oryginalność powłoki jest mierzalna przez `original_ui_manifest`, a **Documentation validation** zapewnia, że instrukcje odpowiadają rzeczywistemu wydaniu.
 
 ## 23. Zasady rozszerzania platformy
 

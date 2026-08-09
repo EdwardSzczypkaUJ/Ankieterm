@@ -1,6 +1,6 @@
-# Macierz kryteriów akceptacji - Ankieterm Block Platform 3.3.56
+# Macierz kryteriów akceptacji - Ankieterm Block Platform 3.3.57
 
-> **Autor:** Edward Szczypka  
+> **Autor:** Edward Szczypka<br>
 > **Kontakt:** edward@szczypka.guru
 
 Legenda:
@@ -67,5 +67,5 @@ Pełna certyfikacja wydania jest wykonywana na świeżo rozpakowanym ZIP-ie. Tes
 
 ---
 
-**Autor:** Edward Szczypka  
+**Autor:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru
