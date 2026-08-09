@@ -1,4 +1,4 @@
-# Architektura Ankieterm Block Platform 3.3.56
+# Architektura Ankieterm Block Platform 3.3.57
 
 Ten krótki plik jest punktem wejścia do pełnej dokumentacji `ANKIETERM_BLOCK_PLATFORM_V3.pdf`.
 
@@ -8,5 +8,5 @@ Platforma wykorzystuje centralne i18n, AppState, SharedVar, EventBus i Status za
 
 Pełna dokumentacja opisuje Bibliotekę klocków, wersjonowanie, publikację, porty, DAG, formularze, grupowanie, matching, wykresy, raporty, AI, runtime, artefakty, lineage, bezpieczeństwo, panel administracyjny, `original_ui_manifest` oraz Documentation validation.
 
-**Autor:** Edward Szczypka  
+**Autor:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru

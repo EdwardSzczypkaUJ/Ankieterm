@@ -18,9 +18,9 @@ from core.version import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_public_metadata_is_aligned_for_3_3_56() -> None:
-    assert APP_VERSION == BLOCK_PLATFORM_VERSION == "3.3.56"
-    assert APP_RELEASE_DATE == BLOCK_PLATFORM_RELEASE_DATE == "2026-08-05"
+def test_public_metadata_is_aligned_for_3_3_57() -> None:
+    assert APP_VERSION == BLOCK_PLATFORM_VERSION == "3.3.57"
+    assert APP_RELEASE_DATE == BLOCK_PLATFORM_RELEASE_DATE == "2026-08-07"
     assert APP_AUTHOR == "Edward Szczypka"
     assert APP_AUTHOR_EMAIL == "edward@szczypka.guru"
 
@@ -40,20 +40,20 @@ def test_public_metadata_is_aligned_for_3_3_56() -> None:
     assert registry["current_version"] == APP_VERSION
 
 
-def test_distribution_metadata_uses_3_3_56() -> None:
+def test_distribution_metadata_uses_3_3_57() -> None:
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
     compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
 
-    assert re.search(r'(?m)^version = "3\.3\.56"$', pyproject)
-    assert 'version: "3.3.56"' in citation
-    assert 'date-released: "2026-08-05"' in citation
-    assert 'org.opencontainers.image.version="3.3.56"' in dockerfile
-    assert "ankieterm-block-platform:3.3.56" in compose
+    assert re.search(r'(?m)^version = "3\.3\.57"$', pyproject)
+    assert 'version: "3.3.57"' in citation
+    assert 'date-released: "2026-08-07"' in citation
+    assert 'org.opencontainers.image.version="3.3.57"' in dockerfile
+    assert "ankieterm-block-platform:3.3.57" in compose
 
 
-def test_openai_report_gallery_is_registered_for_current_release() -> None:
+def test_openai_report_gallery_3_3_56_is_preserved_for_stable_links() -> None:
     registry = json.loads(
         (ROOT / "config" / "documentation_registry.json").read_text(
             encoding="utf-8"
@@ -67,5 +67,6 @@ def test_openai_report_gallery_is_registered_for_current_release() -> None:
     assert readme in required
     assert catalog in required
     assert index in required
-    assert required[readme]["version_policy"] == "current-content"
-    assert required[catalog]["version_policy"] == "current-content"
+    assert required[readme]["version_policy"] == ""
+    assert required[catalog]["version_policy"] == ""
+    assert required[index]["version_policy"] == ""

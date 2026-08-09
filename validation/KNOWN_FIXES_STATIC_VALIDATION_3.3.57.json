@@ -1,0 +1,1664 @@
+{
+  "block_platform_version": "3.3.57",
+  "base_app_version": "2.6.23",
+  "release_version_ok": true,
+  "generic_project_model": true,
+  "project_model_name": "ProjectGraph",
+  "layouts": {
+    "admin": [
+      "about",
+      "block-library",
+      "projects",
+      "tests",
+      "setup"
+    ],
+    "customer": [
+      "about",
+      "block-library",
+      "projects"
+    ],
+    "customer_restricted": [
+      "about",
+      "block-library",
+      "projects"
+    ]
+  },
+  "layouts_ok": true,
+  "project_workspace": {
+    "layouts": {
+      "admin": {
+        "keys": [
+          "projects.workspace",
+          "projects.map"
+        ],
+        "classes": [
+          "ui.panels.project_workspace_panel.ProjectWorkspacePanel",
+          "ui.panels.project_graph_panel.ProjectGraphPanel"
+        ]
+      },
+      "customer": {
+        "keys": [
+          "projects.workspace",
+          "projects.map"
+        ],
+        "classes": [
+          "ui.panels.project_workspace_panel.ProjectWorkspacePanel",
+          "ui.panels.project_graph_panel.ProjectGraphPanel"
+        ]
+      },
+      "customer_restricted": {
+        "keys": [
+          "projects.workspace",
+          "projects.map"
+        ],
+        "classes": [
+          "ui.panels.project_workspace_panel.ProjectWorkspacePanel",
+          "ui.panels.project_graph_panel.ProjectGraphPanel"
+        ]
+      }
+    },
+    "layouts_ok": true,
+    "static_tokens": {
+      "create": true,
+      "import": true,
+      "sidebar_catalog": true,
+      "actual_project_route": true,
+      "project_function_submenu": true,
+      "published_form_workspace": true,
+      "full_width_body": true,
+      "embedded_graph": true,
+      "execution_only_run_view": true,
+      "embedded_editing_is_design_only": true,
+      "dependency_aware_partial_execution": true,
+      "duplicate": true,
+      "archive": true,
+      "restore": true,
+      "delete_archived": true,
+      "export": true,
+      "import_bundle": true
+    },
+    "static_ok": true,
+    "lifecycle": {
+      "initial_count": 7,
+      "final_count": 10,
+      "clone_is_working_copy": true,
+      "clone_status": "DRAFT",
+      "metadata_preserved_revision": true,
+      "archived": true,
+      "restored": true,
+      "imported_independent": true,
+      "blank_is_project_graph": true,
+      "expected_project_count": 7
+    },
+    "lifecycle_ok": true,
+    "verified": true
+  },
+  "project_workspace_ok": true,
+  "removed_wrappers": {
+    "ankieterm_blocks/adapters.py": true,
+    "ankieterm_blocks/legacy_editor_bridges.py": true,
+    "ankieterm_blocks/legacy_editor_provenance.json": true,
+    "ui/panels/integrated_projects_panel.py": true,
+    "ui/panels/integrated_analysis_step_panel.py": true,
+    "ui/panels/survey_studio_panel.py": true,
+    "survey_studio/condition_tree/workspace.py": true
+  },
+  "removed_wrappers_ok": true,
+  "no_legacy_patch_tooling": {
+    "scripts/apply_patch_3_3_template.py": true,
+    "scripts/build_release_3_3.py": true,
+    "installation_has_no_apply_patch": true
+  },
+  "no_legacy_patch_tooling_ok": true,
+  "registered_editors": {
+    "data_source": "DataSourceBlockEditor",
+    "data_model": "DataModelBlockEditor",
+    "column_mapping": "ColumnMappingBlockEditor",
+    "value_mapping": "ValueMappingBlockEditor",
+    "transform": "TransformBlockEditor",
+    "filter": "FilterBlockEditor",
+    "aggregation": "AggregationBlockEditor",
+    "join": "JoinBlockEditor",
+    "form_schema": "FormSchemaBlockEditor",
+    "form_rules": "FormRulesBlockEditor",
+    "form_publisher": "FormPublisherBlockEditor",
+    "response_collector": "ResponseCollectorBlockEditor",
+    "response_adapter": "ResponseAdapterBlockEditor",
+    "preliminary_assessment": "PreliminaryAssessmentBlockEditor",
+    "grouping": "GroupingBlockEditor",
+    "matching": "MatchingBlockEditor",
+    "chart": "ChartBlockEditor",
+    "report": "ReportBlockEditor",
+    "export": "ExportBlockEditor",
+    "passthrough": "PassthroughBlockEditor"
+  },
+  "dedicated_editors_ok": true,
+  "data_model_join_contract": {
+    "data_model_single_dataset": true,
+    "join_multi_dataset": true,
+    "join_insertion_service": true,
+    "data_model_shortcut": true,
+    "join_source_shortcut": true
+  },
+  "data_model_join_contract_ok": true,
+  "data_transformation_studio": {
+    "operation_count": 24,
+    "fillna_categorical": true,
+    "missing_indicator": true,
+    "grouped_median": true,
+    "numeric_output": true,
+    "text_cleanup": true,
+    "date_output": true,
+    "audit_complete": true,
+    "strict_contract": true,
+    "friendly_ui": true,
+    "shared_engine": true,
+    "verified": true
+  },
+  "data_transformation_studio_ok": true,
+  "report_connections_and_layout": {
+    "separate_project_connection_flows": true,
+    "separate_instance_port_panels": true,
+    "cardinality_aware_ui": true,
+    "add_wizard_separates_port_sides": true,
+    "atomic_multi_binding_service": true,
+    "guided_report_setup": true,
+    "report_planner": true,
+    "report_input_manager": true,
+    "report_ports_multiple": true,
+    "report_types": true,
+    "clustering_preset": true,
+    "strict_report_contract": true,
+    "report_type_ui": true,
+    "responsive_transform_actions": true,
+    "narrower_project_tree": true,
+    "current_manual": true,
+    "manual_formats": true,
+    "transform_profile_unchanged": true,
+    "verified": true
+  },
+  "report_connections_and_layout_ok": true,
+  "chart_readability": {
+    "native_plotly_gallery": true,
+    "single_and_vertical_modes": true,
+    "no_nested_card_scrollbars": true,
+    "explicit_chart_height": true,
+    "responsive_single_column": true,
+    "full_width_editor_preview": true,
+    "documentation": true,
+    "verified": true
+  },
+  "chart_readability_ok": true,
+  "ai_disclosure_graph_parity": {
+    "diagnostic_missing_key": true,
+    "fallback_record": true,
+    "strict_report_fields": true,
+    "report_disclosure_renderer": true,
+    "saved_view_graph_renderer": true,
+    "parallel_edge_svg": true,
+    "editor_disclosure": true,
+    "design_provenance": true,
+    "current_tutorial": true,
+    "tutorial_formats": true,
+    "release_documents": true,
+    "no_secret_material": true,
+    "test_present": true,
+    "verified": true
+  },
+  "ai_disclosure_graph_parity_ok": true,
+  "grouping_studio_ai_compat": {
+    "native_editor_present": true,
+    "algorithms_exposed": true,
+    "contract_has_algorithm_and_quality": true,
+    "engine_executes": true,
+    "single_preview_runtime_engine": true,
+    "openai_temperature_retry": true,
+    "i18n_temperature_retry": true,
+    "sklearn_dependency_declared": true,
+    "verified": true
+  },
+  "grouping_studio_ai_compat_ok": true,
+  "runtime_artifact_persistence": {
+    "legacy_execution_payload_supported": true,
+    "runtime_heartbeat_implementation": true,
+    "atomic_payload_writes": true,
+    "non_durable_progress_checkpoint_supported": true,
+    "persistence_fields_in_model": true,
+    "ui_exposes_stage": true,
+    "grouping_completed": true,
+    "heartbeat_observed": true,
+    "all_grouping_outputs_persisted": true,
+    "artifact_persistence_metadata": true,
+    "no_temporary_payloads_left": true,
+    "observed_updates": [
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      },
+      {
+        "progress": 1.0,
+        "stage": "complete",
+        "message": "Created 3 artifact(s).",
+        "output": "",
+        "output_index": 3,
+        "total_outputs": 3
+      }
+    ],
+    "verified": true
+  },
+  "runtime_artifact_persistence_ok": true,
+  "source_header_data_model_preview": {
+    "survey_header_detected": true,
+    "header_columns": true,
+    "header_not_data_row": true,
+    "header_false_is_explicit": true,
+    "resolved_source": true,
+    "shared_reader_in_runtime": true,
+    "shared_reader_in_data_model_preview": true,
+    "preview_after_header_control": true,
+    "canonical_source_module": true
+  },
+  "source_header_data_model_preview_ok": true,
+  "mapping_pipeline_consistency": {
+    "renamed_column_visible": true,
+    "column_mapping_metadata": true,
+    "old_value_mapping_key_migrated": true,
+    "mapped_renamed_values": true,
+    "mapped_second_column": true,
+    "changed_target_auto_enables": true,
+    "categorical_new_labels_supported": true,
+    "categorical_dtype_preserved": true,
+    "categorical_mapping_count": true,
+    "canonical_helpers_shared": true,
+    "runtime_checks_current_configuration": true,
+    "editor_keeps_mapping_draft": true,
+    "live_saved_pipeline_preview": true,
+    "visible_prerequisite_plan": true,
+    "visible_effective_and_override_config": true
+  },
+  "mapping_pipeline_consistency_ok": true,
+  "new_ui_has_no_old_panels": true,
+  "declarative_catalog": {
+    "definitions": 46,
+    "projects": 7,
+    "project_ids": [
+      "project_ankieter_full",
+      "project_client_matching_manual_welcome_v2",
+      "project_client_matching_welcome_v2",
+      "project_clustering_similarity",
+      "project_filter_tree_analysis",
+      "project_pycaret_lesson",
+      "project_responses_crm"
+    ],
+    "declared_project_ids": [
+      "project_ankieter_full",
+      "project_client_matching_manual_welcome_v2",
+      "project_client_matching_welcome_v2",
+      "project_clustering_similarity",
+      "project_filter_tree_analysis",
+      "project_pycaret_lesson",
+      "project_responses_crm"
+    ],
+    "runtime_project_ids": [
+      "project_ankieter_full",
+      "project_client_matching_manual_welcome_v2",
+      "project_client_matching_welcome_v2",
+      "project_clustering_similarity",
+      "project_filter_tree_analysis",
+      "project_pycaret_lesson",
+      "project_responses_crm"
+    ],
+    "runtime_aliases_present": true,
+    "source_files": [
+      "catalog.json",
+      "definitions/def_data_source_csv.json",
+      "definitions/def_data_source_v1.json",
+      "definitions/def_data_source_v2.json",
+      "definitions/def_data_source_crm.json",
+      "definitions/def_data_model.json",
+      "definitions/def_data_model_clustering.json",
+      "definitions/def_column_mapping.json",
+      "definitions/def_column_mapping_clustering.json",
+      "definitions/def_value_mapping.json",
+      "definitions/def_transform.json",
+      "definitions/def_filter.json",
+      "definitions/def_filter_active_customers.json",
+      "definitions/def_aggregation.json",
+      "definitions/def_join.json",
+      "definitions/def_form_schema.json",
+      "definitions/def_form_rules.json",
+      "definitions/def_form_publisher.json",
+      "definitions/def_response_collector.json",
+      "definitions/def_response_adapter.json",
+      "definitions/def_preliminary_assessment.json",
+      "definitions/def_result_store.json",
+      "definitions/def_grouping.json",
+      "definitions/def_grouping_pycaret.json",
+      "definitions/def_grouping_crm.json",
+      "definitions/def_matching.json",
+      "definitions/def_chart.json",
+      "definitions/def_chart_groups.json",
+      "definitions/def_chart_pycaret.json",
+      "definitions/def_report.json",
+      "definitions/def_report_clustering.json",
+      "definitions/def_report_pycaret.json",
+      "definitions/def_report_crm.json",
+      "definitions/def_export.json",
+      "definitions/def_data_source_client_matching_v2.json",
+      "definitions/def_data_model_client_matching_v2.json",
+      "definitions/def_value_mapping_client_matching_v2.json",
+      "definitions/def_form_schema_client_profile_no_consent.json",
+      "definitions/def_form_rules_client_profile_no_consent.json",
+      "definitions/def_form_publisher_client_profile_no_consent.json",
+      "definitions/def_response_collector_client_profile_demo.json",
+      "definitions/def_response_adapter_client_profile.json",
+      "definitions/def_matching_client_welcome_v2.json",
+      "definitions/def_chart_client_matching_welcome_v2.json",
+      "definitions/def_report_client_matching_welcome_v2.json",
+      "definitions/def_matching_client_manual_welcome_v2.json",
+      "definitions/def_report_client_manual_welcome_v2.json",
+      "projects/project_ankieter_full.json",
+      "projects/project_clustering_similarity.json",
+      "projects/project_responses_crm.json",
+      "projects/project_pycaret_lesson.json",
+      "projects/project_client_matching_welcome_v2.json",
+      "projects/project_client_matching_manual_welcome_v2.json",
+      "projects/project_filter_tree_analysis.json"
+    ],
+    "fingerprint": "da7112d41199d39cc2aaa4798041d64c292238183d09b036f0f8acdd282c6162",
+    "samples_has_hardcoded_graph": false,
+    "samples_has_hardcoded_definition": false
+  },
+  "declarative_catalog_ok": true,
+  "collapsed_master_detail_library_ok": true,
+  "ready_catalog_categories": {
+    "aggregations": 1,
+    "assessments": 1,
+    "charts": 4,
+    "column_mappings": 2,
+    "data_models": 3,
+    "data_sources": 5,
+    "exports": 1,
+    "filters": 2,
+    "form_publishers": 2,
+    "form_rules": 2,
+    "form_schemas": 2,
+    "grouping": 3,
+    "joins": 1,
+    "matching": 3,
+    "reports": 6,
+    "response_collectors": 2,
+    "result_stores": 3,
+    "transformations": 1,
+    "value_mappings": 2
+  },
+  "stable_editor_selection_ok": true,
+  "direct_new_block_and_remove_ok": true,
+  "consistent_graph_mutations": {
+    "stale_confirmation_rejected": true,
+    "all_blocks_preserved_after_stale_confirmation": true,
+    "exact_target_removed": true,
+    "exact_post_removal_instance_set": true,
+    "view_reconciled": true,
+    "selection_cleared": true,
+    "static_ui_contract": true,
+    "remaining_instances": [
+      "instance_66c0538a424b",
+      "instance_c7e9eb52a63e"
+    ],
+    "view_nodes": [
+      "instance_66c0538a424b",
+      "instance_c7e9eb52a63e"
+    ]
+  },
+  "consistent_graph_mutations_ok": true,
+  "guided_dataset_binding_ok": true,
+  "form_question_workflow_ok": true,
+  "source_input_visible": true,
+  "mature_services_reused": true,
+  "vertical_graph_ok": true,
+  "graph_layout_persistence": {
+    "reconciliation_changed_stale_view": true,
+    "layout_version_upgraded": true,
+    "tree_and_canvas_node_ids_match": true,
+    "overlapping_nodes_repaired": true,
+    "manual_position_persisted": true,
+    "viewport_callback_merges_only_viewport": true,
+    "drag_move_not_replaced_by_click": true,
+    "verified": true
+  },
+  "graph_layout_persistence_ok": true,
+  "smooth_graph_navigation_ok": true,
+  "direct_graph_editing_ok": true,
+  "dual_editor_ok": true,
+  "graph_frontend_safe": true,
+  "published_forms_ui_ok": true,
+  "published_form_runtime_contract_ok": true,
+  "waiting_form_inline_ok": true,
+  "colorful_charts_ok": true,
+  "semantic_chart_legends": {
+    "discrete_showlegend": true,
+    "discrete_title": true,
+    "discrete_trace_names": true,
+    "discrete_traces_visible": true,
+    "continuous_uses_colorbar": true,
+    "continuous_title": true,
+    "catalog_definitions": {
+      "def_chart.json": true,
+      "def_chart_client_matching_welcome_v2.json": true,
+      "def_chart_groups.json": true,
+      "def_chart_pycaret.json": true
+    }
+  },
+  "semantic_chart_legends_ok": true,
+  "runtime_postprocessing_progress_ok": true,
+  "vectorized_matching_ok": true,
+  "fast_dynamic_menu_ok": true,
+  "graph_node_metrics_frontend_ok": true,
+  "potential_inputs": {
+    "ports": 72,
+    "candidate_counts": {
+      "def_aggregation.dataset": 24,
+      "def_preliminary_assessment.dataset": 24,
+      "def_chart.dataset": 28,
+      "def_chart_groups.dataset": 28,
+      "def_chart_pycaret.dataset": 28,
+      "def_chart_client_matching_welcome_v2.dataset": 28,
+      "def_column_mapping.dataset": 24,
+      "def_column_mapping_clustering.dataset": 24,
+      "def_data_model_clustering.dataset": 24,
+      "def_data_model_client_matching_v2.dataset": 24,
+      "def_data_model.dataset": 24,
+      "def_export.artifact": 61,
+      "def_filter.dataset": 24,
+      "def_filter_active_customers.dataset": 24,
+      "def_form_publisher.form": 3,
+      "def_form_publisher.recipients": 25,
+      "def_form_publisher_client_profile_no_consent.form": 3,
+      "def_form_publisher_client_profile_no_consent.recipients": 25,
+      "def_form_rules.form_schema": 3,
+      "def_form_rules_client_profile_no_consent.form_schema": 3,
+      "def_form_schema.source_schema": 4,
+      "def_form_schema_client_profile_no_consent.source_schema": 4,
+      "def_grouping.dataset": 24,
+      "def_grouping.model": 3,
+      "def_grouping_pycaret.dataset": 24,
+      "def_grouping_pycaret.model": 3,
+      "def_grouping_crm.dataset": 24,
+      "def_grouping_crm.model": 3,
+      "def_join.datasets": 24,
+      "def_matching_client_welcome_v2.dataset": 25,
+      "def_matching_client_welcome_v2.queries": 25,
+      "def_matching.dataset": 25,
+      "def_matching.queries": 25,
+      "def_matching_client_manual_welcome_v2.dataset": 25,
+      "def_report_pycaret.datasets": 28,
+      "def_report_pycaret.charts": 5,
+      "def_report_pycaret.forms": 3,
+      "def_report_pycaret.models": 4,
+      "def_report_pycaret.texts": 2,
+      "def_report_client_matching_welcome_v2.datasets": 28,
+      "def_report_client_matching_welcome_v2.charts": 5,
+      "def_report_client_matching_welcome_v2.forms": 3,
+      "def_report_client_matching_welcome_v2.models": 4,
+      "def_report_client_matching_welcome_v2.texts": 2,
+      "def_report_clustering.datasets": 28,
+      "def_report_clustering.charts": 5,
+      "def_report_clustering.forms": 3,
+      "def_report_clustering.models": 4,
+      "def_report_clustering.texts": 2,
+      "def_report_crm.datasets": 28,
+      "def_report_crm.charts": 5,
+      "def_report_crm.forms": 3,
+      "def_report_crm.models": 4,
+      "def_report_crm.texts": 2,
+      "def_report_client_manual_welcome_v2.datasets": 28,
+      "def_report_client_manual_welcome_v2.charts": 5,
+      "def_report_client_manual_welcome_v2.forms": 3,
+      "def_report_client_manual_welcome_v2.models": 4,
+      "def_report_client_manual_welcome_v2.texts": 2,
+      "def_report.datasets": 28,
+      "def_report.charts": 5,
+      "def_report.forms": 3,
+      "def_report.models": 4,
+      "def_report.texts": 2,
+      "def_response_collector_client_profile_demo.publication": 3,
+      "def_response_collector.publication": 3,
+      "def_result_store.dataset": 24,
+      "def_response_adapter.responses": 3,
+      "def_response_adapter_client_profile.responses": 3,
+      "def_transform.dataset": 24,
+      "def_value_mapping_client_matching_v2.dataset": 24,
+      "def_value_mapping.dataset": 24
+    },
+    "failures": {}
+  },
+  "potential_inputs_ok": true,
+  "project_publication": {
+    "published_status": true,
+    "public_visibility": true,
+    "first_revision": true,
+    "immutable_snapshot": true,
+    "release_assets_copied": true,
+    "portable_release_bundle": true,
+    "semantic_change_returns_to_draft": true,
+    "restore_as_draft": true,
+    "restored_view_snapshot": true,
+    "workspace_ui": true,
+    "publication_menu_route": true,
+    "block_output_ui": true,
+    "verified": true
+  },
+  "project_publication_ok": true,
+  "strict_contracts": {
+    "rejected": {
+      "source_delimiter_alias": true,
+      "value_mapping_alias": true,
+      "filter_group_alias": true,
+      "flat_filter_alias": true,
+      "flat_join_alias": true,
+      "join_validate_alias": true,
+      "form_schema_alias": true,
+      "collector_path_alias": true
+    },
+    "all_removed_aliases_rejected": true,
+    "canonical_join_ok": true
+  },
+  "strict_contracts_ok": true,
+  "language_order": [
+    "english",
+    "polski",
+    "#U0440#U0443#U0441#U0441#U043a#U0438#U0439",
+    "#U0627#U0644#U0639#U0631#U0628#U064a#U0629"
+  ],
+  "language_fallback_ok": true,
+  "datasets": {
+    "DANE_PRZYKLADOWE_V1.csv": {
+      "rows": 140,
+      "columns": 5,
+      "sha256": "37b627581aab164ebf98c08ac1aee5708e02a23f45f6c4d44cb874d2774cf14b",
+      "ok": true
+    },
+    "DANE_PRZYKLADOWE_V2.csv": {
+      "rows": 229,
+      "columns": 5,
+      "sha256": "9fb7d0b91c3601ccddb140101dfe7973484f6e25a0b378598ed7b3a180a3742e",
+      "ok": true
+    }
+  },
+  "datasets_ok": true,
+  "test_response_bank": {
+    "catalog_present": true,
+    "catalog_kind": "test_response_catalog",
+    "files": {
+      "ankieter_training_test_responses_40.csv": {
+        "present": true,
+        "rows": 40,
+        "catalog_rows": 40,
+        "sha256": "51b310cbddfd16e19098c7fe1bdca7e2b7c73f9d7641b0bdfad4c7282184e150",
+        "ok": true
+      },
+      "ankieter_training_test_responses_10.jsonl": {
+        "present": true,
+        "rows": 10,
+        "catalog_rows": 10,
+        "sha256": "7b64a25c94f376741bb248392fac66d18c0e53b11e289adc04ab86d007d0b2fb",
+        "ok": true
+      },
+      "client_matching_test_profiles_24.csv": {
+        "present": true,
+        "rows": 24,
+        "catalog_rows": 24,
+        "sha256": "132f2bbc38acfbd7b36f19d9c79e280508b63df9272bece89cfec29499da8b8a",
+        "ok": true
+      },
+      "client_matching_test_profiles_10.jsonl": {
+        "present": true,
+        "rows": 10,
+        "catalog_rows": 10,
+        "sha256": "12e870d90af70877fd791845d8b31dfd61d4286a6df6f39d1487065229c50d9e",
+        "ok": true
+      }
+    },
+    "safety": {
+      "waiting_before_import": true,
+      "imported": true,
+      "counts": {
+        "total": 40,
+        "real": 0,
+        "test": 40,
+        "latest_response_id": "resp_bef2bde1f87f4097",
+        "latest_submitted_at": "2026-07-24T02:12:00Z"
+      },
+      "separate_counts": true,
+      "production_gate_remains_waiting": true,
+      "explicit_test_mode_ready": true
+    },
+    "verified": true
+  },
+  "test_response_bank_ok": true,
+  "runtime": {
+    "definition_count": 46,
+    "project_count": 7,
+    "expected_project_count": 7,
+    "first_install": {
+      "definitions": [
+        "def_data_source_csv",
+        "def_data_source_v1",
+        "def_data_source_v2",
+        "def_data_source_crm",
+        "def_data_model",
+        "def_data_model_clustering",
+        "def_column_mapping",
+        "def_column_mapping_clustering",
+        "def_value_mapping",
+        "def_transform",
+        "def_filter",
+        "def_filter_active_customers",
+        "def_aggregation",
+        "def_join",
+        "def_form_schema",
+        "def_form_rules",
+        "def_form_publisher",
+        "def_response_collector",
+        "def_response_adapter",
+        "def_preliminary_assessment",
+        "def_result_store",
+        "def_grouping",
+        "def_grouping_pycaret",
+        "def_grouping_crm",
+        "def_matching",
+        "def_chart",
+        "def_chart_groups",
+        "def_chart_pycaret",
+        "def_report",
+        "def_report_clustering",
+        "def_report_pycaret",
+        "def_report_crm",
+        "def_export",
+        "def_data_source_client_matching_v2",
+        "def_data_model_client_matching_v2",
+        "def_value_mapping_client_matching_v2",
+        "def_form_schema_client_profile_no_consent",
+        "def_form_rules_client_profile_no_consent",
+        "def_form_publisher_client_profile_no_consent",
+        "def_response_collector_client_profile_demo",
+        "def_response_adapter_client_profile",
+        "def_matching_client_welcome_v2",
+        "def_chart_client_matching_welcome_v2",
+        "def_report_client_matching_welcome_v2",
+        "def_matching_client_manual_welcome_v2",
+        "def_report_client_manual_welcome_v2"
+      ],
+      "projects": [
+        "project_ankieter_full",
+        "project_clustering_similarity",
+        "project_responses_crm",
+        "project_pycaret_lesson",
+        "project_client_matching_welcome_v2",
+        "project_client_matching_manual_welcome_v2",
+        "project_filter_tree_analysis"
+      ]
+    },
+    "second_install": {
+      "definitions": [],
+      "projects": []
+    },
+    "idempotent": true,
+    "projects": [
+      {
+        "key": "ankieter",
+        "project_id": "project_ankieter_full",
+        "graph_valid": true,
+        "vertical_layout": true,
+        "initial_status": "WAITING",
+        "interactive_gate": true,
+        "status": "READY",
+        "steps": 8,
+        "final_artifacts": 1,
+        "reports": [
+          {
+            "path": "C:\\Users\\edzio\\AppData\\Local\\Temp\\a357-rkdfmr0v\\runtime_temp\\ankieterm-3.3.57-verify-s3c28u8g\\Projects_Graph\\project_ankieter_full\\.workflow\\reports\\report_bba066d5416a\\report.html",
+            "bytes": 6033144,
+            "rich": true,
+            "primary_dataset_ref": "ank_filter::dataset",
+            "primary_dataset_type": "dataset",
+            "group_column": "",
+            "columns": [
+              "consent",
+              "is_test",
+              "publication_id",
+              "respondent_id",
+              "response_id",
+              "status",
+              "submitted_at",
+              "token",
+              "comment",
+              "department",
+              "next_step",
+              "recommend",
+              "score",
+              "work_evidence",
+              "work_summary"
+            ]
+          }
+        ],
+        "graph_node_metrics": {
+          "declared_outputs_visible": true,
+          "definition_usages_nonzero": true,
+          "materialized_outputs_consistent": true
+        },
+        "ready": true
+      },
+      {
+        "key": "clustering",
+        "project_id": "project_clustering_similarity",
+        "graph_valid": true,
+        "vertical_layout": true,
+        "initial_status": "READY",
+        "interactive_gate": false,
+        "status": "READY",
+        "steps": 8,
+        "final_artifacts": 1,
+        "reports": [
+          {
+            "path": "C:\\Users\\edzio\\AppData\\Local\\Temp\\a357-rkdfmr0v\\runtime_temp\\ankieterm-3.3.57-verify-s3c28u8g\\Projects_Graph\\project_clustering_similarity\\.workflow\\reports\\report_6b838e7f1fcb\\report.html",
+            "bytes": 6029352,
+            "rich": true,
+            "primary_dataset_ref": "cl_group::grouped_dataset",
+            "primary_dataset_type": "grouped_dataset",
+            "group_column": "_group_id",
+            "columns": [
+              "age_band",
+              "education_level",
+              "fav_animals",
+              "fav_place",
+              "gender",
+              "fav_place_was_missing",
+              "_group_id"
+            ]
+          }
+        ],
+        "graph_node_metrics": {
+          "declared_outputs_visible": true,
+          "definition_usages_nonzero": true,
+          "materialized_outputs_consistent": true
+        },
+        "ready": true
+      },
+      {
+        "key": "pycaret",
+        "project_id": "project_pycaret_lesson",
+        "graph_valid": true,
+        "vertical_layout": true,
+        "initial_status": "READY",
+        "interactive_gate": false,
+        "status": "READY",
+        "steps": 4,
+        "final_artifacts": 1,
+        "reports": [
+          {
+            "path": "C:\\Users\\edzio\\AppData\\Local\\Temp\\a357-rkdfmr0v\\runtime_temp\\ankieterm-3.3.57-verify-s3c28u8g\\Projects_Graph\\project_pycaret_lesson\\.workflow\\reports\\report_d35d6a5ad314\\report.html",
+            "bytes": 6027242,
+            "rich": true,
+            "primary_dataset_ref": "py_group::grouped_dataset",
+            "primary_dataset_type": "grouped_dataset",
+            "group_column": "_group_id",
+            "columns": [
+              "age",
+              "edu_level",
+              "fav_animals",
+              "fav_place",
+              "gender",
+              "_group_id"
+            ]
+          }
+        ],
+        "graph_node_metrics": {
+          "declared_outputs_visible": true,
+          "definition_usages_nonzero": true,
+          "materialized_outputs_consistent": true
+        },
+        "ready": true
+      },
+      {
+        "key": "crm_join",
+        "project_id": "project_responses_crm",
+        "graph_valid": true,
+        "vertical_layout": true,
+        "initial_status": "READY",
+        "interactive_gate": false,
+        "status": "READY",
+        "steps": 5,
+        "final_artifacts": 1,
+        "reports": [
+          {
+            "path": "C:\\Users\\edzio\\AppData\\Local\\Temp\\a357-rkdfmr0v\\runtime_temp\\ankieterm-3.3.57-verify-s3c28u8g\\Projects_Graph\\project_responses_crm\\.workflow\\reports\\report_f4067c7c39f5\\report.html",
+            "bytes": 6026013,
+            "rich": true,
+            "primary_dataset_ref": "crm_group::grouped_dataset",
+            "primary_dataset_type": "grouped_dataset",
+            "group_column": "_group_id",
+            "columns": [
+              "consent",
+              "is_test",
+              "publication_id",
+              "respondent_id",
+              "response_id",
+              "status",
+              "submitted_at",
+              "token",
+              "comment",
+              "department",
+              "next_step",
+              "recommend",
+              "score",
+              "work_evidence",
+              "work_summary",
+              "crm_segment",
+              "customer_value",
+              "account_manager",
+              "active_customer",
+              "_group_id"
+            ]
+          }
+        ],
+        "graph_node_metrics": {
+          "declared_outputs_visible": true,
+          "definition_usages_nonzero": true,
+          "materialized_outputs_consistent": true
+        },
+        "ready": true
+      },
+      {
+        "key": "client_matching",
+        "project_id": "project_client_matching_welcome_v2",
+        "graph_valid": true,
+        "vertical_layout": true,
+        "initial_status": "WAITING",
+        "interactive_gate": true,
+        "status": "READY",
+        "steps": 5,
+        "final_artifacts": 1,
+        "reports": [
+          {
+            "path": "C:\\Users\\edzio\\AppData\\Local\\Temp\\a357-rkdfmr0v\\runtime_temp\\ankieterm-3.3.57-verify-s3c28u8g\\Projects_Graph\\project_client_matching_welcome_v2\\.workflow\\reports\\report_29fd68d00bf3\\report.html",
+            "bytes": 6036432,
+            "rich": true,
+            "primary_dataset_ref": "cm_match::matching",
+            "primary_dataset_type": "matching_result",
+            "group_column": "",
+            "columns": [
+              "source_record",
+              "source_name",
+              "candidate_record",
+              "candidate_name",
+              "ranking",
+              "similarity",
+              "complementarity",
+              "final_score",
+              "common_features",
+              "complementary_features",
+              "explanation",
+              "source_age",
+              "source_edu_level",
+              "source_fav_animals",
+              "source_fav_place",
+              "candidate_age",
+              "candidate_edu_level",
+              "candidate_fav_animals",
+              "candidate_fav_place",
+              "candidate_gender"
+            ]
+          }
+        ],
+        "graph_node_metrics": {
+          "declared_outputs_visible": true,
+          "definition_usages_nonzero": true,
+          "materialized_outputs_consistent": true
+        },
+        "ready": true
+      },
+      {
+        "key": "client_matching_manual",
+        "project_id": "project_client_matching_manual_welcome_v2",
+        "graph_valid": true,
+        "vertical_layout": true,
+        "initial_status": "READY",
+        "interactive_gate": false,
+        "status": "READY",
+        "steps": 6,
+        "final_artifacts": 1,
+        "reports": [
+          {
+            "path": "C:\\Users\\edzio\\AppData\\Local\\Temp\\a357-rkdfmr0v\\runtime_temp\\ankieterm-3.3.57-verify-s3c28u8g\\Projects_Graph\\project_client_matching_manual_welcome_v2\\.workflow\\reports\\report_7ec28dd9f81c\\report.html",
+            "bytes": 6035602,
+            "rich": true,
+            "primary_dataset_ref": "cm_match::matching",
+            "primary_dataset_type": "matching_result",
+            "group_column": "",
+            "columns": [
+              "source_record",
+              "source_name",
+              "candidate_record",
+              "candidate_name",
+              "ranking",
+              "similarity",
+              "complementarity",
+              "final_score",
+              "common_features",
+              "complementary_features",
+              "explanation",
+              "source_age",
+              "source_edu_level",
+              "source_fav_animals",
+              "source_fav_place",
+              "candidate_age",
+              "candidate_edu_level",
+              "candidate_fav_animals",
+              "candidate_fav_place",
+              "candidate_gender"
+            ]
+          }
+        ],
+        "graph_node_metrics": {
+          "declared_outputs_visible": true,
+          "definition_usages_nonzero": true,
+          "materialized_outputs_consistent": true
+        },
+        "ready": true
+      },
+      {
+        "key": "filter_tree",
+        "project_id": "project_filter_tree_analysis",
+        "graph_valid": true,
+        "vertical_layout": true,
+        "initial_status": "READY",
+        "interactive_gate": false,
+        "status": "READY",
+        "steps": 5,
+        "final_artifacts": 1,
+        "reports": [
+          {
+            "path": "C:\\Users\\edzio\\AppData\\Local\\Temp\\a357-rkdfmr0v\\runtime_temp\\ankieterm-3.3.57-verify-s3c28u8g\\Projects_Graph\\project_filter_tree_analysis\\.workflow\\reports\\report_9bdc764c6bdd\\report.html",
+            "bytes": 6008681,
+            "rich": true,
+            "primary_dataset_ref": "filter::dataset",
+            "primary_dataset_type": "dataset",
+            "group_column": "",
+            "columns": [
+              "age",
+              "edu_level",
+              "fav_animals",
+              "fav_place",
+              "gender"
+            ]
+          }
+        ],
+        "graph_node_metrics": {
+          "declared_outputs_visible": true,
+          "definition_usages_nonzero": true,
+          "materialized_outputs_consistent": true
+        },
+        "ready": true
+      }
+    ],
+    "published_form": {
+      "initial_execution_id": "run_e72d6fe34dd8",
+      "initial_status": "WAITING",
+      "waiting_instance_id": "ank_collect",
+      "waiting_code": "FORM_RESPONSE_REQUIRED",
+      "publication_id": "pub_870222bff2f1101c",
+      "interactive_in_app": true,
+      "field_count": 8,
+      "saved_response_id": "resp_5ae0e7755240455c",
+      "stored_response_count": 1,
+      "resumed_execution_id": "run_cf94c8bbd645",
+      "resumed_from_execution_id": "run_e72d6fe34dd8",
+      "processed_status": "READY",
+      "selected_response_count": 1,
+      "assessment_artifact_id": "artifact_391bd2f28394",
+      "assessment_type": "PRELIMINARY",
+      "human_review_required": true,
+      "assessment_count": 1,
+      "verified": true
+    },
+    "published_form_ok": true,
+    "dependency_execution": {
+      "preview_plan": [
+        "ank_form",
+        "ank_recipients",
+        "ank_rules",
+        "ank_publish",
+        "ank_collect",
+        "ank_adapter",
+        "ank_columns",
+        "ank_values",
+        "ank_filter"
+      ],
+      "prerequisites": [
+        "ank_form",
+        "ank_recipients",
+        "ank_rules",
+        "ank_publish",
+        "ank_collect",
+        "ank_adapter",
+        "ank_columns",
+        "ank_values"
+      ],
+      "target": [
+        "ank_filter"
+      ],
+      "waiting_plan": [
+        "ank_form",
+        "ank_recipients",
+        "ank_rules",
+        "ank_publish",
+        "ank_collect",
+        "ank_adapter",
+        "ank_columns",
+        "ank_values",
+        "ank_filter"
+      ],
+      "waiting_status": "WAITING",
+      "waiting_code": "FORM_RESPONSE_REQUIRED",
+      "publication_exists": true,
+      "collector_artifact_before_response": true,
+      "controlled_response_id": "resp_93b8748e1d994d2a",
+      "collectors": [
+        "ank_collect"
+      ],
+      "resumed_plan": [
+        "ank_collect",
+        "ank_adapter",
+        "ank_columns",
+        "ank_values",
+        "ank_filter"
+      ],
+      "resumed_status": "READY",
+      "filter_artifact_exists": true,
+      "project_status_after_partial": "STALE",
+      "verified": true
+    },
+    "dependency_execution_ok": true,
+    "attention_diagnostics": {
+      "crm_source": [
+        {
+          "project_id": "project_responses_crm",
+          "project_name": "Połączenie odpowiedzi z CRM",
+          "instance_id": "crm_source",
+          "instance_name": "Źródło CRM",
+          "status": "PENDING",
+          "attention_required": false,
+          "reason": "The block has not produced a current artifact yet.",
+          "action": "Run the block with prerequisites when you need its output.",
+          "code": "not_executed"
+        }
+      ],
+      "failed_filter": {
+        "project_id": "project_responses_crm",
+        "project_name": "Połączenie odpowiedzi z CRM",
+        "instance_id": "crm_filter",
+        "instance_name": "Aktywni klienci",
+        "status": "FAILED",
+        "attention_required": true,
+        "reason": "ValueError: required column 'active' is missing",
+        "action": "Open the project result or run view, correct this block's configuration/input and retry it with prerequisites.",
+        "code": "execution_failed"
+      },
+      "verified": true
+    },
+    "attention_diagnostics_ok": true,
+    "interactive_gates_ok": true,
+    "all_ready": true,
+    "all_rich_reports": true,
+    "all_graph_node_metrics": true,
+    "clustering_primary_dataset_ok": true
+  },
+  "runtime_ok": true,
+  "examples": {
+    "manifest_present": true,
+    "status": "PASS",
+    "project_count": 6,
+    "files": [
+      {
+        "path": "examples/block_platform/graphs/project_ankieter_full.json",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_ankieter_full.mmd",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_ankieter_full.dot",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_ankieter_full.svg",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_ankieter_full.png",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/reports/project_ankieter_full_report.html",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_clustering_similarity.json",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_clustering_similarity.mmd",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_clustering_similarity.dot",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_clustering_similarity.svg",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_clustering_similarity.png",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/reports/project_clustering_similarity_report.html",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_pycaret_lesson.json",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_pycaret_lesson.mmd",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_pycaret_lesson.dot",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_pycaret_lesson.svg",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_pycaret_lesson.png",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/reports/project_pycaret_lesson_report.html",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_responses_crm.json",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_responses_crm.mmd",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_responses_crm.dot",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_responses_crm.svg",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_responses_crm.png",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/reports/project_responses_crm_report.html",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.json",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.mmd",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.dot",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.svg",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_welcome_v2.png",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/reports/project_client_matching_welcome_v2_report.html",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.json",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.mmd",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.dot",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.svg",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/graphs/project_client_matching_manual_welcome_v2.png",
+        "ok": true
+      },
+      {
+        "path": "examples/block_platform/reports/project_client_matching_manual_welcome_v2_report.html",
+        "ok": true
+      }
+    ],
+    "verified": true
+  },
+  "examples_ok": true,
+  "ai_advice_application": {
+    "all_native_contracts_accept_applied_local_advice": true,
+    "native_contract_count": 20,
+    "per_implementation": {
+      "aggregation": true,
+      "chart": true,
+      "column_mapping": true,
+      "data_model": true,
+      "data_source": true,
+      "export": true,
+      "filter": true,
+      "form_publisher": true,
+      "form_rules": true,
+      "form_schema": true,
+      "grouping": true,
+      "join": true,
+      "matching": true,
+      "passthrough": true,
+      "preliminary_assessment": true,
+      "report": true,
+      "response_adapter": true,
+      "response_collector": true,
+      "transform": true,
+      "value_mapping": true
+    },
+    "pending_draft_survives_rerun": true,
+    "pending_draft_detects_saved_state": true,
+    "pending_draft_rejects_external_revision": true,
+    "chart_plan_updates_primary_and_collection": true,
+    "form_draft_updates_native_fields": true,
+    "report_advice_updates_narrative_and_charts": true,
+    "universal_collapsible_ai_control": true,
+    "specialised_ai_controls_collapsible": true,
+    "per_chart_friendly_editor_present": true,
+    "friendly_ai_review_before_expert_json": true,
+    "permission_resilient_project_workspace": true,
+    "verified": true
+  },
+  "ai_advice_application_ok": true,
+  "transform_ai_canonicalization": {
+    "strict_contract_aliases_are_canonical": true,
+    "complete_proposal_is_non_empty_and_executable": true,
+    "split_pointer_proposal_builds_first_operation": true,
+    "remove_intent_becomes_drop_missing_rows": true,
+    "categorical_new_marker_is_safe": true,
+    "drop_missing_rows_really_removes_rows": true,
+    "failed_ai_attempt_is_durable": true,
+    "history_visible_in_native_editor": true,
+    "verified": true
+  },
+  "transform_ai_canonicalization_ok": true,
+  "ai_grouping_chart_regressions": {
+    "categorical_profile_safe": true,
+    "categorical_matching_safe": true,
+    "grouping_bare_scalar_canonicalized": true,
+    "all_three_grouping_metrics": true,
+    "chart_orientation_null_safe": true,
+    "dual_chart_editing": true,
+    "verified": true
+  },
+  "ai_grouping_chart_regressions_ok": true,
+  "chart_design_and_unicode_transport": {
+    "incomplete_ai_bar_repaired_with_real_x": true,
+    "sparse_ai_plan_supplemented": true,
+    "all_completed_charts_use_existing_columns": true,
+    "quick_table_changes_are_executable_draft": true,
+    "wysiwyg_chart_editor_present": true,
+    "chart_plan_repair_is_shared_pure_service": true,
+    "ai_prompt_requires_executable_axes": true,
+    "unicode_header_diagnostic_is_secret_safe": true,
+    "unicode_prompts_remain_supported": true,
+    "verified": true
+  },
+  "chart_design_and_unicode_transport_ok": true,
+  "debug_control": {
+    "silent_while_disabled": true,
+    "collected_while_enabled": true,
+    "stopped_after_disable": true,
+    "persisted_state_applied_early": true,
+    "no_forced_debug_true": true,
+    "explicit_admin_override_only": true,
+    "widget_audit_gated": true,
+    "panel_defaults_inactive": true,
+    "panel_explains_disabled_state": true,
+    "verified": true
+  },
+  "debug_control_ok": true,
+  "shared_dataset_context": {
+    "grouped_dataset_selected": true,
+    "group_column_visible": true,
+    "shared_context_published": true,
+    "shared_selection_published": true,
+    "raw_frames_not_copied": true,
+    "contract_fields": true,
+    "descriptors_include_group": true,
+    "test_present": true,
+    "documentation_present": true,
+    "verified": true
+  },
+  "shared_dataset_context_ok": true,
+  "ai_live_examples": {
+    "project_count": true,
+    "definition_count": true,
+    "projects_named_ai_live": true,
+    "project_policy_ai_required": true,
+    "external_provider_required": true,
+    "all_definitions_inherit_project_policy": true,
+    "report_runtime_ai_enabled": true,
+    "blocked_without_provider": true,
+    "ready_when_provider_configured": true,
+    "inline_provider_setup": true,
+    "run_gate_present": true,
+    "auto_provider_supported": true,
+    "quality_score_is_not_ai_score": true,
+    "documentation_present": true,
+    "no_api_key_shipped": true,
+    "test_present": true,
+    "verified": true
+  },
+  "ai_live_examples_ok": true,
+  "system_integrity_admin": {
+    "admin_panel_registered": true,
+    "customer_layouts_restricted": true,
+    "original_ui_audit": true,
+    "release_integrity_audit": true,
+    "local_integrity_verification_api": true,
+    "local_integrity_verification_ui": true,
+    "local_integrity_verification_documentation": true,
+    "documentation_audit": true,
+    "localization_audit": true,
+    "package_accounting": true,
+    "architecture_documentation": true,
+    "report_quality_preset": true,
+    "graph_drag_handle": true,
+    "auto_spread_present": true,
+    "verified": true,
+    "original_ui": {
+      "tracked": 42,
+      "original": 17,
+      "approved_changes": 25,
+      "unexpected_changes": 0,
+      "missing": 0,
+      "originality_percent": 40.5,
+      "compatible_percent": 100.0
+    },
+    "release_integrity": {
+      "tracked": 760,
+      "exact": 760,
+      "verified_local": 0,
+      "verified_local_files": 0,
+      "verified_local_overrides": 0,
+      "modified": 0,
+      "missing": 0,
+      "untracked": 0,
+      "verification_stale": 0,
+      "verification_orphaned": 0
+    },
+    "documentation": {
+      "required": 45,
+      "current": 45,
+      "invalid": 0,
+      "missing": 0,
+      "outdated": 0,
+      "historical": 45,
+      "unregistered": 19
+    },
+    "localization": {
+      "source_keys": 2289,
+      "english_present": 2289,
+      "polish_present": 2289,
+      "critical_keys": 166,
+      "critical_translated": 332
+    },
+    "package_counts": {
+      "ok": 24,
+      "missing": 0,
+      "outdated": 0,
+      "unknown": 0,
+      "not_applicable": 0,
+      "invalid": 0
+    },
+    "package_total": 24,
+    "package_unaccounted": 0
+  },
+  "system_integrity_admin_ok": true,
+  "gates": {
+    "release_version_ok": true,
+    "generic_project_model": true,
+    "layouts_ok": true,
+    "project_workspace_ok": true,
+    "project_publication_ok": true,
+    "removed_wrappers_ok": true,
+    "no_legacy_patch_tooling_ok": true,
+    "dedicated_editors_ok": true,
+    "data_model_join_contract_ok": true,
+    "data_transformation_studio_ok": true,
+    "report_connections_and_layout_ok": true,
+    "chart_readability_ok": true,
+    "chart_design_and_unicode_transport_ok": true,
+    "transform_ai_canonicalization_ok": true,
+    "ai_grouping_chart_regressions_ok": true,
+    "ai_disclosure_graph_parity_ok": true,
+    "grouping_studio_ai_compat_ok": true,
+    "runtime_artifact_persistence_ok": true,
+    "source_header_data_model_preview_ok": true,
+    "mapping_pipeline_consistency_ok": true,
+    "new_ui_has_no_old_panels": true,
+    "declarative_catalog_ok": true,
+    "collapsed_master_detail_library_ok": true,
+    "potential_inputs_ok": true,
+    "guided_dataset_binding_ok": true,
+    "form_question_workflow_ok": true,
+    "source_input_visible": true,
+    "mature_services_reused": true,
+    "vertical_graph_ok": true,
+    "graph_layout_persistence_ok": true,
+    "smooth_graph_navigation_ok": true,
+    "direct_graph_editing_ok": true,
+    "stable_editor_selection_ok": true,
+    "direct_new_block_and_remove_ok": true,
+    "consistent_graph_mutations_ok": true,
+    "dual_editor_ok": true,
+    "graph_frontend_safe": true,
+    "published_forms_ui_ok": true,
+    "published_form_runtime_contract_ok": true,
+    "waiting_form_inline_ok": true,
+    "colorful_charts_ok": true,
+    "semantic_chart_legends_ok": true,
+    "runtime_postprocessing_progress_ok": true,
+    "vectorized_matching_ok": true,
+    "fast_dynamic_menu_ok": true,
+    "graph_node_metrics_frontend_ok": true,
+    "strict_contracts_ok": true,
+    "language_fallback_ok": true,
+    "datasets_ok": true,
+    "test_response_bank_ok": true,
+    "runtime_ok": true,
+    "examples_ok": true,
+    "shared_dataset_context_ok": true,
+    "ai_live_examples_ok": true,
+    "system_integrity_admin_ok": true,
+    "debug_control_ok": true
+  },
+  "status": "PASS"
+}

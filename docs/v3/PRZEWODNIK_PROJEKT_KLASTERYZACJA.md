@@ -1,4 +1,4 @@
-# Przewodnik: Klasteryzacja i podobieństwo (3.3.56)
+# Przewodnik: Klasteryzacja i podobieństwo (3.3.57)
 
 `project_clustering_similarity` korzysta z `DANE_PRZYKLADOWE_V2.csv`:
 
@@ -35,5 +35,5 @@ W `Run project` wybierz cały projekt albo Report jako cel z prerekwizytami. Pla
 
 ---
 
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru

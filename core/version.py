@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 APP_NAME = "Ankieterm Block Platform"
-APP_VERSION = "3.3.56"
+APP_VERSION = "3.3.57"
 BASE_APP_VERSION = "2.6.23"
-APP_RELEASE_DATE = "2026-08-05"
+APP_RELEASE_DATE = "2026-08-07"
 APP_AUTHOR = "Edward Szczypka"
 APP_AUTHOR_EMAIL = "edward@szczypka.guru"
 APP_COPYRIGHT_YEAR = "2026"

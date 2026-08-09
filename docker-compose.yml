@@ -4,10 +4,10 @@ services:
       context: .
       args:
         APP_REQUIREMENTS: "${DOCKER_REQUIREMENTS_FILE:-requirements.txt}"
-    image: ankieterm-block-platform:3.3.56
+    image: ankieterm-block-platform:3.3.57
     labels:
       org.opencontainers.image.title: "Ankieterm Block Platform"
-      org.opencontainers.image.version: "3.3.56"
+      org.opencontainers.image.version: "3.3.57"
       org.opencontainers.image.authors: "Edward Szczypka <edward@szczypka.guru>"
     ports:
       - "8501:8501"

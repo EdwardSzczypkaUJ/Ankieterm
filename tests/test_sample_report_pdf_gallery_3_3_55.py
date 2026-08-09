@@ -26,7 +26,7 @@ def test_sample_report_pdf_gallery_matches_the_complete_catalog() -> None:
 
     assert catalog["format"] == "ankieterm.sample-report-pdf-gallery.v1"
     assert catalog["product"] == APP_NAME
-    assert catalog["version"] == APP_VERSION == "3.3.56"
+    assert catalog["version"] == APP_VERSION == "3.3.57"
     assert catalog["author"] == APP_AUTHOR
     assert catalog["author_email"] == APP_AUTHOR_EMAIL
     assert catalog["count"] == len(blueprints) == 19

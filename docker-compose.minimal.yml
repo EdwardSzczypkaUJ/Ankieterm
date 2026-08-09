@@ -3,4 +3,4 @@ services:
     build:
       args:
         APP_REQUIREMENTS: requirements_min.txt
-    image: ankieterm-block-platform:3.3.56-minimal
+    image: ankieterm-block-platform:3.3.57-minimal

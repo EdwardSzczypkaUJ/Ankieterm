@@ -1,4 +1,4 @@
-# Przewodnik: Ankieter - pełny przepływ (3.3.56)
+# Przewodnik: Ankieter - pełny przepływ (3.3.57)
 
 `project_ankieter_full` jest zwykłym `ProjectGraph`:
 
@@ -29,5 +29,5 @@ Schemat formularza, reguły, mapowania, filtr, wykresy i raport otwierają włas
 
 ---
 
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru

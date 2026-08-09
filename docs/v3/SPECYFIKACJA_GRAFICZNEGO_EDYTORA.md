@@ -1,4 +1,4 @@
-# Specyfikacja graficznego edytora projektu - 3.3.56
+# Specyfikacja graficznego edytora projektu - 3.3.57
 
 ## Źródło stanu
 
@@ -74,5 +74,5 @@ Po zaznaczeniu węzła jego krawędzie otrzymują wyższy kontrast i większą g
 
 ---
 
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru

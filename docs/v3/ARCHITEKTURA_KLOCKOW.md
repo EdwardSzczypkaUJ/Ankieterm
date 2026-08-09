@@ -1,4 +1,4 @@
-# Architektura niezależnych klocków - Ankieterm Block Platform 3.3.56
+# Architektura niezależnych klocków - Ankieterm Block Platform 3.3.57
 
 ## Reguła nadrzędna
 
@@ -88,5 +88,5 @@ waliduje aktualność dokumentacji. Kontrola jest dostępna tylko w layoucie adm
 
 ---
 
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru

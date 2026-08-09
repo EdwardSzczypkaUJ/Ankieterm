@@ -6,8 +6,8 @@ authors:
   - family-names: "Szczypka"
     given-names: "Edward"
     email: "edward@szczypka.guru"
-version: "3.3.56"
-date-released: "2026-08-05"
+version: "3.3.57"
+date-released: "2026-08-07"
 repository-code: ""
 abstract: >-
   Generyczna platforma Streamlit do budowania procesów jako grafów niezależnych,

@@ -1,4 +1,4 @@
-# Składanie projektu - Ankieterm 3.3.56
+# Składanie projektu - Ankieterm 3.3.57
 
 1. Rozwiń **Projects** i wybierz **Create new project**.
 2. Utwórz pusty `ProjectGraph` albo skopiuj szablon.
@@ -32,5 +32,5 @@ Chart.chart               -> Report.charts
 
 ---
 
-**Autor oprogramowania i dokumentacji:** Edward Szczypka  
+**Autor oprogramowania i dokumentacji:** Edward Szczypka<br>
 **Kontakt:** edward@szczypka.guru
